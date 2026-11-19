@@ -35,7 +35,7 @@
 - [ ] image loading と intrinsic size
 - [ ] `getComputedStyle()` の layout-dependent resolved value と残る layout-dependent API
 - [ ] CSSOM の `@namespace` parsing と `CSSNamespaceRule` の `prefix`、`namespaceURI`、`cssText`、`type`
-- [ ] CSSOM の `CSS` global と Web Animations の `Element.animate`
+- [ ] Web Animations の `Element.animate`
 
 ### Forms and controls
 
@@ -48,7 +48,7 @@
 
 ### Document surface
 
-- [ ] Selection API の `Selection` object、Document / Window の `getSelection()`、コードによる range の関連付けと保持
+- [x] Selection API の `Selection` object、Document / Window の `getSelection()`、コードによる range の関連付けと保持
 - [ ] pointer 操作を含むユーザー操作による Selection の生成と DOM mutation / atomic move 時の選択補正
 
 ## Events
@@ -58,7 +58,7 @@
 - [ ] `Event` / `CustomEvent` constructor と legacy initializer の required argument conversion
 - [ ] `Event` / `Node` の legacy constants と interface / instance property placement
 - [ ] `UIEvent` / `KeyboardEvent` constructor、legacy factory alias と realm 公開
-- [ ] composed path と shadow boundary
+- [x] composed path と shadow boundary
 - [ ] event retargeting
 - [ ] `cancelBubble` / propagation flag / event phase の dispatch 前後と redispatch時の状態
 - [ ] default action

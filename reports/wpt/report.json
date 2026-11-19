@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261118t135823774z-1530795",
+    "id": "20261119t145014787z-4087346",
     "state": "completed",
     "palim": {
-      "revision": "b487d93598fa3496081f84c3058b04dfe649e05d",
+      "revision": "b1c98968755869c3e0a4f5447e9737c5ebb9aade",
       "dirty": false,
-      "imageId": "sha256:312dcd4fc4e248f1393f339c3f15982588a43c3c4331c3e6b5cdbbbafc0e99aa"
+      "imageId": "sha256:ae7d62afcb981ecdaf6623ea1f9e735842e2fbdffd300ed99856c364a7e811f2"
     },
     "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-11-18T14:38:09.146Z",
+    "snapshotAt": "2026-11-19T15:28:49.481Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1102,
-    "fail": 686,
+    "pass": 1160,
+    "fail": 643,
     "skip": 248,
-    "error": 66,
-    "timeout": 127,
+    "error": 52,
+    "timeout": 126,
     "pending": 0
   },
   "areas": [
@@ -65,8 +65,8 @@
       "totals": {
         "total": 209,
         "executed": 209,
-        "pass": 87,
-        "fail": 104,
+        "pass": 91,
+        "fail": 100,
         "skip": 5,
         "error": 10,
         "timeout": 3,
@@ -78,10 +78,10 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 36,
-        "fail": 199,
+        "pass": 46,
+        "fail": 191,
         "skip": 0,
-        "error": 14,
+        "error": 12,
         "timeout": 24,
         "pending": 0
       }
@@ -104,11 +104,11 @@
       "totals": {
         "total": 214,
         "executed": 214,
-        "pass": 40,
-        "fail": 57,
+        "pass": 52,
+        "fail": 49,
         "skip": 101,
-        "error": 5,
-        "timeout": 11,
+        "error": 2,
+        "timeout": 10,
         "pending": 0
       }
     },
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 322,
-        "fail": 60,
+        "pass": 323,
+        "fail": 59,
         "skip": 5,
         "error": 1,
         "timeout": 27,
@@ -143,8 +143,8 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 32,
-        "fail": 32,
+        "pass": 41,
+        "fail": 23,
         "skip": 3,
         "error": 2,
         "timeout": 0,
@@ -196,9 +196,9 @@
         "total": 70,
         "executed": 70,
         "pass": 22,
-        "fail": 32,
+        "fail": 33,
         "skip": 1,
-        "error": 13,
+        "error": 12,
         "timeout": 2,
         "pending": 0
       }
@@ -247,10 +247,10 @@
       "totals": {
         "total": 317,
         "executed": 317,
-        "pass": 59,
-        "fail": 79,
+        "pass": 71,
+        "fail": 75,
         "skip": 132,
-        "error": 14,
+        "error": 6,
         "timeout": 33,
         "pending": 0
       }
@@ -273,8 +273,8 @@
       "totals": {
         "total": 79,
         "executed": 79,
-        "pass": 62,
-        "fail": 16,
+        "pass": 72,
+        "fail": 6,
         "skip": 0,
         "error": 0,
         "timeout": 1,
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 106055,
-    "pass": 87446,
-    "fail": 18184,
+    "total": 107967,
+    "pass": 92503,
+    "fail": 15031,
     "skip": 248,
-    "error": 50,
-    "timeout": 127
+    "error": 59,
+    "timeout": 126
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1100,
-      "fail": 635,
+      "pass": 1157,
+      "fail": 592,
       "skip": 209,
-      "error": 61,
-      "timeout": 101,
+      "error": 48,
+      "timeout": 100,
       "pending": 0
     },
     "areas": [
@@ -333,8 +333,8 @@
         "totals": {
           "total": 202,
           "executed": 202,
-          "pass": 87,
-          "fail": 100,
+          "pass": 91,
+          "fail": 96,
           "skip": 3,
           "error": 9,
           "timeout": 3,
@@ -346,10 +346,10 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 35,
-          "fail": 191,
+          "pass": 45,
+          "fail": 183,
           "skip": 0,
-          "error": 14,
+          "error": 12,
           "timeout": 24,
           "pending": 0
         }
@@ -372,11 +372,11 @@
         "totals": {
           "total": 211,
           "executed": 211,
-          "pass": 40,
-          "fail": 56,
+          "pass": 52,
+          "fail": 48,
           "skip": 99,
-          "error": 5,
-          "timeout": 11,
+          "error": 2,
+          "timeout": 10,
           "pending": 0
         }
       },
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 322,
-          "fail": 60,
+          "pass": 323,
+          "fail": 59,
           "skip": 5,
           "error": 1,
           "timeout": 27,
@@ -411,8 +411,8 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 32,
-          "fail": 12,
+          "pass": 41,
+          "fail": 3,
           "skip": 0,
           "error": 2,
           "timeout": 0,
@@ -464,9 +464,9 @@
           "total": 70,
           "executed": 70,
           "pass": 22,
-          "fail": 32,
+          "fail": 33,
           "skip": 1,
-          "error": 13,
+          "error": 12,
           "timeout": 2,
           "pending": 0
         }
@@ -515,10 +515,10 @@
         "totals": {
           "total": 242,
           "executed": 242,
-          "pass": 59,
-          "fail": 64,
+          "pass": 70,
+          "fail": 60,
           "skip": 100,
-          "error": 11,
+          "error": 4,
           "timeout": 8,
           "pending": 0
         }
@@ -541,8 +541,8 @@
         "totals": {
           "total": 79,
           "executed": 79,
-          "pass": 62,
-          "fail": 16,
+          "pass": 72,
+          "fail": 6,
           "skip": 0,
           "error": 0,
           "timeout": 1,
@@ -577,28 +577,18 @@
       }
     ],
     "subtests": {
-      "total": 105598,
-      "pass": 87391,
-      "fail": 17849,
+      "total": 107510,
+      "pass": 92447,
+      "fail": 14697,
       "skip": 209,
-      "error": 48,
-      "timeout": 101
+      "error": 57,
+      "timeout": 100
     },
     "nonPassingTests": [
       {
-        "url": "/css/cssom/CSS-escape-numeric-id.html",
-        "status": "fail",
-        "message": "\"CSS\" is not defined"
-      },
-      {
-        "url": "/css/cssom/CSS-namespace-object-class-string.html",
-        "status": "fail",
-        "message": "\"CSS\" is not defined"
-      },
-      {
         "url": "/css/cssom/CSS-supports.html",
         "status": "fail",
-        "message": "\"CSS\" is not defined"
+        "message": "assert_equals: Specified value expected \"min(100px, 50%)\" but got \"\""
       },
       {
         "url": "/css/cssom/CSSCounterStyleRule.html",
@@ -668,7 +658,7 @@
       {
         "url": "/css/cssom/CSSKeyframesRule-appendRule-multiple.html",
         "status": "fail",
-        "message": "sheet.replaceSync is not a function. (In \"sheet.replaceSync(\"@keyframes test {}\")\", it is undefined)"
+        "message": "keyframes.appendRule is not a function. (In \"keyframes.appendRule(\"from { opacity: 0 }\")\", it is undefined)"
       },
       {
         "url": "/css/cssom/CSSKeyframesRule-deleteRule-detach.html",
@@ -693,12 +683,12 @@
       {
         "url": "/css/cssom/CSSRule-type.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "\"CSSImportRule\" is not defined"
       },
       {
         "url": "/css/cssom/CSSStyleDeclaration-indexed-properties.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"margin-top\" but got (undefined) undefined"
+        "message": "assert_equals: expected (string) \"padding-top\" but got (undefined) undefined"
       },
       {
         "url": "/css/cssom/CSSStyleDeclaration-iterator.html",
@@ -726,14 +716,9 @@
         "message": "assert_equals: expected (number) 3 but got (undefined) undefined"
       },
       {
-        "url": "/css/cssom/CSSStyleSheet-constructable-baseURL.html",
-        "status": "fail",
-        "message": "sheet.replaceSync is not a function. (In \"sheet.replaceSync(`* { background-image: url(\"${fileName}\"); }`)\", it is undefined)"
-      },
-      {
         "url": "/css/cssom/CSSStyleSheet-constructable-cssRules.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: sheet.replaceSync is not a function. (In \"sheet.replaceSync('span {color:blue;}')\", it is undefined)\""
+        "message": "assert_equals: Sheet should apply expected \"rgb(0, 255, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html",
@@ -748,27 +733,17 @@
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-invalidation.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: sheet.replaceSync is not a function. (In \"sheet.replaceSync('span {color:var(--color, red);}')\", it is undefined)\""
+        "message": "assert_equals: Sheet should apply expected \"rgb(255, 0, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-replace-cssRules.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: sheet.replaceSync is not a function. (In \"sheet.replaceSync(text)\", it is undefined)\""
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert undefined to object\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html",
         "status": "error",
         "message": "SyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html:1:1\n<!doctype html>\n^\nSyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html:1:1\n<!doctype html>\n^\nReferenceError: \"promise_test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html:3:1"
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-constructable-replace-thenable.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: sheet.replace is not a function. (In \"sheet.replace(\"a { color: red; }\")\", it is undefined)\""
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-constructable-replaceSync-detached.html",
-        "status": "fail",
-        "message": "sheet.replaceSync is not a function. (In \"sheet.replaceSync(\".a {} .b {}\")\", it is undefined)"
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable.html",
@@ -784,16 +759,6 @@
         "url": "/css/cssom/CSSStyleSheet-modify-after-removal.html",
         "status": "fail",
         "message": "Cannot convert undefined to object"
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-replace-detach-old-rules.html",
-        "status": "fail",
-        "message": "sheet.replaceSync is not a function. (In \"sheet.replaceSync(\"p { color: red; }\")\", it is undefined)"
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-replace-parse-errors.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: sheet[method] is not a function. (In \"sheet[method](\"p { color: red; }\")\", it is undefined)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-template-adoption.html",
@@ -873,22 +838,22 @@
       {
         "url": "/css/cssom/adoptedstylesheets-cascade-order.html",
         "status": "fail",
-        "message": "red.replaceSync is not a function. (In \"red.replaceSync(\"#target { color: red; }\")\", it is undefined)"
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/adoptedstylesheets-modify-array-and-sheet.html",
-        "status": "error",
-        "message": "TypeError: sheet_a.replaceSync is not a function. (In \"sheet_a.replaceSync(\"#target { color: red; }\")\", it is undefined)"
+        "status": "fail",
+        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/adoptedstylesheets-observablearray-removal.html",
         "status": "fail",
-        "message": "sheet.replaceSync is not a function. (In \"sheet.replaceSync(`#target { color: ${color}; }`)\", it is undefined)"
+        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/adoptedstylesheets-observablearray.html",
         "status": "fail",
-        "message": "sheet1.replaceSync is not a function. (In \"sheet1.replaceSync('#target {background-color:lime !important;}')\", it is undefined)"
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/css/cssom/at-namespace.html",
@@ -973,7 +938,7 @@
       {
         "url": "/css/cssom/css-style-declaration-modifications.html",
         "status": "fail",
-        "message": "assert_equals: expected \"margin-left: 10px; padding-left: 10px;\" but got \"\""
+        "message": "assert_equals: expected \"margin-left: 10px; padding-left: 10px;\" but got \"margin-left: 10px;\""
       },
       {
         "url": "/css/cssom/css-style-reparse.html",
@@ -1012,8 +977,8 @@
       },
       {
         "url": "/css/cssom/cssom-getPropertyValue-common-checks.html",
-        "status": "error",
-        "message": "ReferenceError: \"CSS\" is not defined"
+        "status": "fail",
+        "message": "assert_array_equals: lengths differ, expected array [] length 0, got [[\"background-color\", \"\"], [\"color\", \"\"], [\"float\", \"\"], [\"visibility\", \"\"]] length 4"
       },
       {
         "url": "/css/cssom/cssom-pagerule.html",
@@ -1106,11 +1071,6 @@
         "message": "Rule index is outside the rule list"
       },
       {
-        "url": "/css/cssom/escape.html",
-        "status": "fail",
-        "message": "\"CSS\" is not defined"
-      },
-      {
         "url": "/css/cssom/flex-serialization.html",
         "status": "fail",
         "message": "assert_equals: expected \"flex: initial;\" but got \"\""
@@ -1124,11 +1084,6 @@
         "url": "/css/cssom/font-shorthand-serialization.html",
         "status": "fail",
         "message": "assert_equals: expected \"font: 10px / 1 Ahem;\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/font-variant-shorthand-serialization.html",
-        "status": "fail",
-        "message": "\"CSS\" is not defined"
       },
       {
         "url": "/css/cssom/functional-values-comma.html",
@@ -1273,7 +1228,7 @@
       {
         "url": "/css/cssom/getComputedStyle-math-function-percentage.html",
         "status": "fail",
-        "message": "assert_equals: expected \"calc(100% - 16px)\" but got \"auto\""
+        "message": "assert_equals: expected \"calc(100% - 16px)\" but got \"calc(100% - 1rem)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-mutations.html",
@@ -1322,7 +1277,7 @@
       },
       {
         "url": "/css/cssom/getComputedStyle-pseudo.html",
-        "status": "fail",
+        "status": "error",
         "message": "assert_equals: expected (string) \"100px\" but got (undefined) undefined"
       },
       {
@@ -1408,7 +1363,7 @@
       {
         "url": "/css/cssom/inline-style-001.html",
         "status": "fail",
-        "message": "assert_equals: expected \"margin-left: 5px;\" but got \"\""
+        "message": "assert_equals: expected \"margin-left: 10px; padding-left: 10px;\" but got \"margin-left: 10px;\""
       },
       {
         "url": "/css/cssom/insertRule-across-context.html",
@@ -1463,7 +1418,7 @@
       {
         "url": "/css/cssom/medialist-mutation-after-owner-gc.html",
         "status": "timeout",
-        "message": "palim execution timed out"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/css/cssom/mediaquery-sort-dedup.html",
@@ -1538,7 +1493,7 @@
       {
         "url": "/css/cssom/serialize-namespaced-type-selectors.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"e\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"e\" but got \"*|e\""
       },
       {
         "url": "/css/cssom/serialize-values.html",
@@ -1549,11 +1504,6 @@
         "url": "/css/cssom/serialize-variable-reference-whitespace.html",
         "status": "fail",
         "message": "assert_equals: expected \"rgb(32, 47, 242)\" but got \"#202FF2\""
-      },
-      {
-        "url": "/css/cssom/serialize-variable-reference.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"font: var(--a);\" but got \"\""
       },
       {
         "url": "/css/cssom/set-selector-text-attachment.html",
@@ -1577,8 +1527,8 @@
       },
       {
         "url": "/css/cssom/shorthand-values.html",
-        "status": "error",
-        "message": "ReferenceError: \"CSS\" is not defined"
+        "status": "fail",
+        "message": "assert_equals: expected \"border: 1px;\" but got \"\""
       },
       {
         "url": "/css/cssom/style-attr-update-across-documents.html",
@@ -1766,11 +1716,6 @@
         "message": "assert_throws_dom: function \"() => { customizedBuiltin.attachInternals() }\" did not throw"
       },
       {
-        "url": "/custom-elements/adopted-callback.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"XMLHttpRequest\" is not defined\""
-      },
-      {
         "url": "/custom-elements/builtin-coverage.html",
         "status": "fail",
         "message": "assert_equals: Cloning a customized built-in element should succeed. expected function \"class extends HTMLAnchorElement {}\" but got function \"function HTMLAnchorElement() { [native code] }\""
@@ -1786,11 +1731,6 @@
         "message": "assert_equals: expected 1 but got 2"
       },
       {
-        "url": "/custom-elements/connected-callbacks.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"XMLHttpRequest\" is not defined\""
-      },
-      {
         "url": "/custom-elements/cross-realm-callback-report-exception.html",
         "status": "timeout",
         "message": "b'ReferenceError: \"onerrorCalls\" is not defined\\n    at <anonymous> (http://web-platform.test:8000/custom-elements/cross-realm-callback-report-exception.html:4:26)\\nTypeError: Cannot convert undefined to object\\n    at http://web-platform.test:8000/custom-elements/cross-realm-callback-report-exception.html:5:21'"
@@ -1799,11 +1739,6 @@
         "url": "/custom-elements/customized-built-in-constructor-exceptions.html",
         "status": "fail",
         "message": "assert_true: expected true got false"
-      },
-      {
-        "url": "/custom-elements/disconnected-callbacks.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"XMLHttpRequest\" is not defined\""
       },
       {
         "url": "/custom-elements/element-internals-aria-element-reflection.html",
@@ -2003,7 +1938,7 @@
       {
         "url": "/custom-elements/reactions/Document.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: contentDocument.getSelection is not a function. (In \"contentDocument.getSelection()\", it is undefined)\""
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: contentDocument.execCommand is not a function. (In \"contentDocument.execCommand('delete', false, null)\", it is undefined)\""
       },
       {
         "url": "/custom-elements/reactions/Element.html",
@@ -2069,11 +2004,6 @@
         "url": "/custom-elements/reactions/Range.html",
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"attributeChanged\"] length 2, got [\"constructed\", \"attributeChanged\", \"disconnected\", \"adopted\"] length 4"
-      },
-      {
-        "url": "/custom-elements/reactions/Selection.html",
-        "status": "fail",
-        "message": "window.getSelection is not a function. (In \"window.getSelection()\", it is undefined)"
       },
       {
         "url": "/custom-elements/reactions/ShadowRoot.html",
@@ -2248,7 +2178,7 @@
       {
         "url": "/custom-elements/state/state-css-selector-shadow-dom.html",
         "status": "error",
-        "message": "TypeError: undefined is not a function"
+        "message": "TypeError: Cannot convert undefined to object"
       },
       {
         "url": "/custom-elements/state/state-css-selector.html",
@@ -2283,7 +2213,7 @@
       {
         "url": "/custom-elements/upgrading.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"XMLHttpRequest\" is not defined\""
+        "message": "assert_false: Upgrading should fail. expected false got true"
       },
       {
         "url": "/custom-elements/upgrading/Document-importNode-customized-builtins.html",
@@ -2316,16 +2246,6 @@
         "message": "assert_false: cancelBubble must be false after an event has been dispatched. expected false got true"
       },
       {
-        "url": "/dom/events/Event-dispatch-bubbles-false.html",
-        "status": "fail",
-        "message": "assert_array_equals: targets lengths differ, expected array [object \"[object Object]\", Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Event.bubbles ..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <td id=\"target\">Over the river, Charlie</td>, [...]] length 9, got [Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Event.bubbles ..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <td id=\"target\">Over the river, Charlie</td>, [...]] length 8"
-      },
-      {
-        "url": "/dom/events/Event-dispatch-bubbles-true.html",
-        "status": "fail",
-        "message": "assert_array_equals: targets lengths differ, expected array [object \"[object Object]\", Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Event.bubbles ..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...], [...]] length 16, got [Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Event.bubbles ..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...]] length 14"
-      },
-      {
         "url": "/dom/events/Event-dispatch-click.html",
         "status": "timeout",
         "message": "palim execution timed out"
@@ -2334,16 +2254,6 @@
         "url": "/dom/events/Event-dispatch-detached-input-and-change.html",
         "status": "fail",
         "message": "input.click is not a function. (In \"input.click()\", it is undefined)"
-      },
-      {
-        "url": "/dom/events/Event-dispatch-handlers-changed.html",
-        "status": "fail",
-        "message": "assert_array_equals: actual_targets lengths differ, expected array [object \"[object Object]\", Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Dispatch addit..., Element node <body><div id=\"log\"></div>\n\n<table id=\"table\" border=\"1\" ..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...], [...], [...]] length 17, got [Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Dispatch addit..., Element node <body><div id=\"log\"></div>\n\n<table id=\"table\" border=\"1\" ..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...]] length 14"
-      },
-      {
-        "url": "/dom/events/Event-dispatch-listener-order.window.html",
-        "status": "fail",
-        "message": "assert_array_equals: expected property 4 to be \"capturing SPAN\" but got \"bubbling SPAN\" (expected array [\"capturing SECTION\", \"capturing DIV\", \"capturing #document-fragment\", \"capturing P\", \"capturing SPAN\", \"bubbling SPAN\", \"bubbling P\", \"bubbling #document-fragment\", \"bubbling DIV\", \"bubbling SECTION\"] got [\"capturing SECTION\", \"capturing DIV\", \"capturing #document-fragment\", \"capturing P\", \"bubbling SPAN\", \"capturing SPAN\", \"bubbling P\", \"bubbling #document-fragment\", \"bubbling DIV\", \"bubbling SECTION\"])"
       },
       {
         "url": "/dom/events/Event-dispatch-multiple-cancelBubble.html",
@@ -2356,19 +2266,9 @@
         "message": "assert_array_equals: lengths differ, expected array [Element node <div id=\"parent\" style=\"display: none\">\n    <input id=\"ta...] length 1, got [] length 0"
       },
       {
-        "url": "/dom/events/Event-dispatch-omitted-capture.html",
-        "status": "fail",
-        "message": "assert_array_equals: targets lengths differ, expected array [Element node <td id=\"target\">Over the river, Charlie</td>, Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <html><head><meta charset=\"utf-8\">\n<title>EventTarget.add..., Document node with 2 children, object \"[object Object]\"] length 8, got [Element node <td id=\"target\">Over the river, Charlie</td>, Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <html><head><meta charset=\"utf-8\">\n<title>EventTarget.add..., Document node with 2 children] length 7"
-      },
-      {
         "url": "/dom/events/Event-dispatch-on-disabled-elements.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/dom/events/Event-dispatch-order-at-target.html",
-        "status": "fail",
-        "message": "assert_array_equals: bubbles: true expected property 0 to be \"capturing\" but got \"bubbling\" (expected array [\"capturing\", \"bubbling\"] got [\"bubbling\", \"capturing\"])"
       },
       {
         "url": "/dom/events/Event-dispatch-order.html",
@@ -2381,24 +2281,9 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/dom/events/Event-dispatch-reenter.html",
-        "status": "fail",
-        "message": "assert_array_equals: actual_targets lengths differ, expected array [object \"[object Object]\", Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Dispatch addit..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <td id=\"target\">Over the river, Charlie</td>, Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., [...], [...], [...], [...], [...], [...], [...], [...]] length 16, got [Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Dispatch addit..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <td id=\"target\">Over the river, Charlie</td>, Element node <tr id=\"parent\">\n        <td id=\"target\">Over the river, ..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., [...], [...], [...], [...], [...], [...], [...]] length 14"
-      },
-      {
         "url": "/dom/events/Event-dispatch-single-activation-behavior.html",
         "status": "error",
         "message": "32 duplicate test names: \"When clicking child <INPUT></INPUT> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <FORM><BUTTON type=submit></BUTTON></FORM>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <FORM><BUTTON type=reset></BUTTON></FORM>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <A></A>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <AREA></AREA>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <DETAILS><SUMMARY></SUMMARY></DETAILS>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <LABEL><BUTTON type=button></BUTTON></LABEL>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <FORM><BUTTON type=submit></BUTTON></FORM>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <FORM><BUTTON type=reset></BUTTON></FORM>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <A></A>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <AREA></AREA>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <DETAILS><SUMMARY></SUMMARY></DETAILS>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <LABEL><BUTTON type=button></BUTTON></LABEL>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=submit></BUTTON></FORM> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=submit></BUTTON></FORM> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=reset></BUTTON></FORM> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=reset></BUTTON></FORM> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <A></A> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <A></A> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <AREA></AREA> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <AREA></AREA> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <DETAILS><SUMMARY></SUMMARY></DETAILS> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <DETAILS><SUMMARY></SUMMARY></DETAILS> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <LABEL><BUTTON type=button></BUTTON></LABEL> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <LABEL><BUTTON type=button></BUTTON></LABEL> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\""
-      },
-      {
-        "url": "/dom/events/Event-dispatch-target-moved.html",
-        "status": "fail",
-        "message": "assert_array_equals: targets lengths differ, expected array [object \"[object Object]\", Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Determined eve..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        \n        <td>Dorian</td>\n    </tr>, Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...], [...]] length 16, got [Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title> Determined eve..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        \n        <td>Dorian</td>\n    </tr>, Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...]] length 14"
-      },
-      {
-        "url": "/dom/events/Event-dispatch-target-removed.html",
-        "status": "fail",
-        "message": "assert_array_equals: targets lengths differ, expected array [object \"[object Object]\", Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title>Determined even..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        \n        <td>Dorian</td>\n    </tr>, Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...], [...]] length 16, got [Document node with 2 children, Element node <html><head><meta charset=\"utf-8\">\n<title>Determined even..., Element node <body><div id=\"log\"></div>\n<table id=\"table\" border=\"1\" s..., Element node <table id=\"table\" border=\"1\" style=\"display: none\">\n    <..., Element node <tbody id=\"table-body\">\n    <tr id=\"table-row\">\n        <..., Element node <tr id=\"parent\">\n        \n        <td>Dorian</td>\n    </tr>, Element node <td id=\"target\">Over the river, Charlie</td>, [...], [...], [...], [...], [...], [...], [...]] length 14"
       },
       {
         "url": "/dom/events/Event-dispatch-throwing-multiple-globals.html",
@@ -2477,23 +2362,18 @@
       },
       {
         "url": "/dom/events/EventTarget-constructible.any.html",
-        "status": "error",
-        "message": "TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
+        "status": "fail",
+        "message": "target.on is not a function. (In \"target.on(\"foo\", listener)\", it is undefined)"
       },
       {
         "url": "/dom/events/EventTarget-constructible.any.worker.html",
-        "status": "error",
-        "message": "Error in remote http://web-platform.test:8000/dom/events/EventTarget-constructible.any.worker.js: TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
+        "status": "fail",
+        "message": "target.on is not a function. (In \"target.on(\"foo\", listener)\", it is undefined)"
       },
       {
         "url": "/dom/events/EventTarget-dispatchEvent.html",
         "status": "fail",
         "message": "The event interface \"BeforeUnloadEvent\" is not supported"
-      },
-      {
-        "url": "/dom/events/EventTarget-window-constructor.html",
-        "status": "fail",
-        "message": "assert_equals: expected (object) Element node <body>\n<script>\n\"use strict\";\n\ntest(t => {\n  const eventT... but got (undefined) undefined"
       },
       {
         "url": "/dom/events/KeyEvent-initKeyEvent.html",
@@ -2828,7 +2708,7 @@
       {
         "url": "/dom/events/relatedTarget.window.html",
         "status": "fail",
-        "message": "\"XMLHttpRequest\" is not defined"
+        "message": "assert_equals: expected Element node <div><p></p></div> but got null"
       },
       {
         "url": "/dom/events/scrolling/iframe-chains.html",
@@ -3126,11 +3006,6 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/dom/events/shadow-relatedTarget.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/dom/events/webkit-animation-end-event.html",
         "status": "fail",
         "message": "assert_equals: onanimationend should initially be null expected (object) null but got (undefined) undefined"
@@ -3151,11 +3026,6 @@
         "message": "assert_equals: ontransitionend should initially be null expected (object) null but got (undefined) undefined"
       },
       {
-        "url": "/dom/events/window-composed-path.html",
-        "status": "error",
-        "message": "TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
-      },
-      {
         "url": "/dom/events/window-event-restored-after-throwing-onerror.html",
         "status": "fail",
         "message": "assert_equals: window.event is the outer event before the nested dispatch expected (object) object \"[object Object]\" but got (undefined) undefined"
@@ -3169,11 +3039,6 @@
         "url": "/dom/nodes/Document-contentType/contentType/contenttype_javascripturi.html",
         "status": "fail",
         "message": "assert_equals: expected \"text/html\" but got \"\""
-      },
-      {
-        "url": "/dom/nodes/Document-contentType/contentType/xhr_responseType_document.html",
-        "status": "fail",
-        "message": "\"XMLHttpRequest\" is not defined"
       },
       {
         "url": "/dom/nodes/Document-createEvent.https.html",
@@ -3646,54 +3511,9 @@
         "message": "assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function \"function() {\n                try {\n                    actualRange.insertNode(actualNode);\n                } catch (e) {\n                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {\n                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);\n                    }\n                    if (actualDoctype != actualIframe.contentDocument.firstChild) {\n                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);\n                    }\n                    throw e;\n                }\n            }\" did not throw"
       },
       {
-        "url": "/dom/ranges/Range-mutations-appendChild.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-appendData.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-dataChange.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-deleteData.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-insertBefore.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-insertData.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-removeChild.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-replaceChild.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-replaceData.html",
-        "status": "fail",
-        "message": "\"getSelection\" is not defined"
-      },
-      {
         "url": "/dom/ranges/Range-mutations-splitText.html",
         "status": "fail",
-        "message": "\"getSelection\" is not defined"
+        "message": "assert_equals: Wrong end container expected Text node \"U\" but got Text node \"vwxyzab\""
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-base-pushstate.html",
@@ -3928,7 +3748,7 @@
       {
         "url": "/html/dom/documents/dom-tree-accessors/Document.currentScript.html",
         "status": "timeout",
-        "message": "b'SyntaxError: Unexpected token\\nhttp://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:2\\n{\\n ^\\nReferenceError: \"undefinedfn\" is not defined\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:1\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:18:29\\nReferenceError: \"XMLHttpRequest\" is not defined\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:2:21\\nError: The tokenizer input stream is closed\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:2:102'"
+        "message": "b'SyntaxError: Unexpected token\\nhttp://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:2\\n{\\n ^\\nReferenceError: \"undefinedfn\" is not defined\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:1\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:18:29\\nError: The tokenizer input stream is closed\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:2:102'"
       },
       {
         "url": "/html/dom/elements/elements-in-the-dom/click-in-progress-flag.html",
@@ -4087,8 +3907,8 @@
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/getter.html",
-        "status": "error",
-        "message": "ReferenceError: \"CSS\" is not defined"
+        "status": "fail",
+        "message": "assert_equals: outerText expected (string) \"abc\" but got (undefined) undefined"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-setter.html",
@@ -4557,13 +4377,13 @@
       },
       {
         "url": "/shadow-dom/Extensions-to-Event-Interface.html",
-        "status": "error",
-        "message": "TypeError: event.composedPath is not a function. (In \"event.composedPath()\", it is undefined)"
+        "status": "fail",
+        "message": "assert_array_equals: lengths differ, expected array [\"B1a\", \"B1c-S\", \"B1-SR\", \"B1\", \"B-SR\"] length 5, got [\"B1a\", \"B1c-S\", \"B1-SR\"] length 3"
       },
       {
         "url": "/shadow-dom/HighlightRegistry-highlightsFromPoint.html",
         "status": "fail",
-        "message": "assert_throws_js: function \"() => { CSS.highlights.highlightsFromPoint(10, 10, {shadowRoots: [container]}); }\" threw object \"ReferenceError: \"CSS\" is not defined\" (\"ReferenceError\") expected instance of function \"function TypeError() { [native code] }\" (\"TypeError\")"
+        "message": "\"Highlight\" is not defined"
       },
       {
         "url": "/shadow-dom/MouseEvent-prototype-offsetX-offsetY.html",
@@ -4584,11 +4404,6 @@
         "url": "/shadow-dom/attachShadow-with-ShadowRoot.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/capturing-and-bubbling-event-listeners-across-shadow-trees.html",
-        "status": "error",
-        "message": "TypeError: event.composedPath is not a function. (In \"event.composedPath()\", it is undefined)"
       },
       {
         "url": "/shadow-dom/declarative/declarative-parser-interaction.html",
@@ -4686,49 +4501,14 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/shadow-dom/event-composed-path-after-dom-mutation.html",
-        "status": "fail",
-        "message": "e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/event-composed-path-with-related-target.html",
-        "status": "error",
-        "message": "TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/event-composed-path.html",
-        "status": "error",
-        "message": "TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
-      },
-      {
         "url": "/shadow-dom/event-composed.html",
-        "status": "error",
-        "message": "TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/event-inside-slotted-node.html",
         "status": "fail",
-        "message": "assert_equals: EventPath must contain [target, target parent, slot, slot parent, shadow root, shadow host] expected 6 but got 3"
-      },
-      {
-        "url": "/shadow-dom/event-post-dispatch-listenerless.html",
-        "status": "fail",
-        "message": "assert_equals: target is retargeted to the host expected Element node <div></div> but got Element node <div></div>"
-      },
-      {
-        "url": "/shadow-dom/event-post-dispatch-no-listeners.html",
-        "status": "fail",
-        "message": "assert_equals: event.target should be the shadow host (retargeted) after dispatch expected Element node <div id=\"host\">\n    \n  </div> but got Element node <div id=\"target\"></div>"
+        "message": "target.click is not a function. (In \"target.click()\", it is undefined)"
       },
       {
         "url": "/shadow-dom/event-post-dispatch.html",
-        "status": "error",
-        "message": "TypeError: event.composedPath is not a function. (In \"event.composedPath()\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/event-with-related-target.html",
-        "status": "error",
-        "message": "TypeError: event.composedPath is not a function. (In \"event.composedPath()\", it is undefined)"
+        "status": "fail",
+        "message": "assert_equals: expected (object) object \"[object Object]\" but got (undefined) undefined"
       },
       {
         "url": "/shadow-dom/execcommand-insertList-in-shadow.html",
@@ -5376,16 +5156,6 @@
         "message": "assert_equals: Wrong exception type expected (number) 9 but got (undefined) undefined"
       },
       {
-        "url": "/shadow-dom/untriaged/events/event-dispatch/test-003.html",
-        "status": "fail",
-        "message": "event.composedPath is not a function. (In \"event.composedPath()\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/untriaged/events/retargeting-relatedtarget/test-002.html",
-        "status": "fail",
-        "message": "assert_equals: Wrong related target expected \"host\" but got \"div1\""
-      },
-      {
         "url": "/shadow-dom/untriaged/html-elements-in-shadow-trees/html-forms/test-003.html",
         "status": "fail",
         "message": "form.submit is not a function. (In \"form.submit()\", it is undefined)"
@@ -5431,14 +5201,9 @@
         "message": "assert_equals: expected (string) \"inherit\" but got (undefined) undefined"
       },
       {
-        "url": "/shadow-dom/untriaged/user-interaction/ranges-and-selections/test-001.html",
-        "status": "fail",
-        "message": "window.getSelection is not a function. (In \"window.getSelection()\", it is undefined)"
-      },
-      {
         "url": "/shadow-dom/untriaged/user-interaction/ranges-and-selections/test-002.html",
         "status": "fail",
-        "message": "d.defaultView.getSelection is not a function. (In \"d.defaultView.getSelection()\", it is undefined)"
+        "message": "s.getSelection is not a function. (In \"s.getSelection()\", it is undefined)"
       },
       {
         "url": "/shadow-dom/wheel-event-related-target.html",
@@ -5448,7 +5213,7 @@
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
@@ -5488,7 +5253,7 @@
       {
         "url": "/url/failure.html",
         "status": "fail",
-        "message": "\"XMLHttpRequest\" is not defined"
+        "message": "assert_throws_dom: function \"() => frame.contentWindow.location = test.input\" did not throw"
       },
       {
         "url": "/url/historical.any.html",
@@ -5503,7 +5268,7 @@
       {
         "url": "/url/idlharness.any.worker.html",
         "status": "fail",
-        "message": "\"fetch\" is not defined"
+        "message": "assert_false: webkitURL should not exist expected false got true"
       },
       {
         "url": "/url/javascript-urls.window.html",
@@ -5514,56 +5279,6 @@
         "url": "/url/percent-encoding.window.html",
         "status": "fail",
         "message": "\"TextEncoder\" is not defined"
-      },
-      {
-        "url": "/url/url-constructor.any.worker.html?exclude=(file|javascript|mailto)",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-constructor.any.worker.html?include=file",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-constructor.any.worker.html?include=javascript",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-constructor.any.worker.html?include=mailto",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-origin.any.worker.html",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-setters.any.worker.html?exclude=(file|javascript|mailto)",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-setters.any.worker.html?include=file",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-setters.any.worker.html?include=javascript",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/url-setters.any.worker.html?include=mailto",
-        "status": "fail",
-        "message": "\"fetch\" is not defined"
-      },
-      {
-        "url": "/url/urlencoded-parser.any.worker.html",
-        "status": "fail",
-        "message": "\"Request\" is not defined"
       },
       {
         "url": "/xhr/formdata.html",
@@ -5621,10 +5336,10 @@
     "totals": {
       "total": 123,
       "executed": 123,
-      "pass": 2,
+      "pass": 3,
       "fail": 51,
       "skip": 39,
-      "error": 5,
+      "error": 4,
       "timeout": 26,
       "pending": 0
     },
@@ -5816,10 +5531,10 @@
         "totals": {
           "total": 75,
           "executed": 75,
-          "pass": 0,
+          "pass": 1,
           "fail": 15,
           "skip": 32,
-          "error": 3,
+          "error": 2,
           "timeout": 25,
           "pending": 0
         }
@@ -5879,8 +5594,8 @@
     ],
     "subtests": {
       "total": 457,
-      "pass": 55,
-      "fail": 335,
+      "pass": 56,
+      "fail": 334,
       "skip": 39,
       "error": 2,
       "timeout": 26
@@ -5894,7 +5609,7 @@
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-disallow-import.tentative.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: sheet.replaceSync is not a function. (In \"sheet.replaceSync(import_text)\", it is undefined)\""
+        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
       },
       {
         "url": "/css/cssom/caretRangeFromPoint-replace-document.tentative.html",
@@ -5979,12 +5694,12 @@
       {
         "url": "/dom/ranges/Range-cloneContents-around-shadow.tentative.html",
         "status": "fail",
-        "message": "\"getSelection\" is not defined"
+        "message": "Nodes have no common ancestor"
       },
       {
         "url": "/dom/ranges/Range-deleteContents-around-shadow.tentative.html",
         "status": "fail",
-        "message": "\"getSelection\" is not defined"
+        "message": "Nodes have no common ancestor"
       },
       {
         "url": "/dom/ranges/Range-expand-shadow.tentative.html",
@@ -5994,7 +5709,7 @@
       {
         "url": "/dom/ranges/Range-extractContents-around-shadow.tentative.html",
         "status": "fail",
-        "message": "\"getSelection\" is not defined"
+        "message": "Nodes have no common ancestor"
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-auto-disconnect.html",
@@ -6039,12 +5754,12 @@
       {
         "url": "/dom/ranges/tentative/OpaqueRange-highlight.html",
         "status": "fail",
-        "message": "\"CSS\" is not defined"
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-highlightsFromPoint.html",
         "status": "fail",
-        "message": "\"CSS\" is not defined"
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-interactive-basic.html",
@@ -6305,11 +6020,6 @@
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-serialization.html",
         "status": "fail",
         "message": "host.getHTML is not a function. (In \"host.getHTML(opts)\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/event-dispatch-order.tentative.html",
-        "status": "error",
-        "message": "TypeError: e.composedPath is not a function. (In \"e.composedPath()\", it is undefined)"
       },
       {
         "url": "/shadow-dom/focus-navigation/menu/tentative/focus-menu-elements.html",
