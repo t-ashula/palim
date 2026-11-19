@@ -346,6 +346,19 @@ describe("custom element reactions", () => {
     expect(customElementRegistryForNode(child)).toBe(targetGlobal);
   });
 
+  it("uses the document global registry for attachShadow by default", () => {
+    const document = parseHTML();
+    const registry = new CustomElementRegistry(false);
+    setDocumentCustomElementRegistry(document, registry);
+    const host = document.createElement("div", {
+      customElementRegistry: null,
+    });
+
+    const shadowRoot = host.attachShadow({ mode: "open" });
+
+    expect(customElementRegistryForNode(shadowRoot)).toBe(registry);
+  });
+
   it("preserves an inherited null shadow-root registry during adoption", () => {
     const source = parseHTML();
     const target = parseHTML();

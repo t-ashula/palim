@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import {
+  CustomElementRegistry,
+  customElementRegistryForNode,
+  customElementRegistryStateForNode,
+  setDocumentCustomElementRegistry,
+} from "../../../src/dom/custom-elements.js";
 import { parseHTML } from "../../helper/dom.js";
 import { Document, Element, ShadowRoot } from "../../public-test-api.js";
 
@@ -54,5 +60,62 @@ describe("ShadowRoot", () => {
     expect(clone).not.toBe(host);
     expect(clone.shadowRoot?.clonable).toBe(true);
     expect(clone.shadowRoot?.firstElementChild?.localName).toBe("span");
+  });
+
+  it("sets a null registry on a declarative shadow root that requests one", () => {
+    const document = Document.parseHTMLUnsafe(
+      [
+        '<div id="default"><template shadowrootmode="open" ',
+        "shadowrootclonable></template></div>",
+        '<div id="null"><template shadowrootmode="open" shadowrootclonable ',
+        "shadowrootcustomelementregistry><span></span></template></div>",
+      ].join(""),
+    );
+    const defaultRoot = document.querySelector("#default")?.shadowRoot;
+    const nullRoot = document.querySelector("#null")?.shadowRoot;
+    if (defaultRoot === null || defaultRoot === undefined || nullRoot == null) {
+      throw new Error("missing declarative shadow root");
+    }
+    const nullRegistryChild = nullRoot.firstElementChild;
+    if (nullRegistryChild === null) {
+      throw new Error("missing null registry shadow child");
+    }
+
+    expect(customElementRegistryStateForNode(defaultRoot)).toBeUndefined();
+    expect(customElementRegistryStateForNode(nullRoot)).toBeNull();
+    expect(customElementRegistryForNode(nullRegistryChild)).toBeNull();
+  });
+
+  it("preserves declarative registry selection when adopting a clone", () => {
+    const source = Document.parseHTMLUnsafe(
+      [
+        '<div id="default"><template shadowrootmode="open" ',
+        "shadowrootclonable></template></div>",
+        '<div id="null"><template shadowrootmode="open" shadowrootclonable ',
+        "shadowrootcustomelementregistry></template></div>",
+      ].join(""),
+    );
+    const defaultHost = source.querySelector("#default");
+    const nullHost = source.querySelector("#null");
+    if (defaultHost === null || nullHost === null) {
+      throw new Error("missing source host");
+    }
+    const target = parseHTML();
+    const targetRegistry = new CustomElementRegistry(false);
+    setDocumentCustomElementRegistry(target, targetRegistry);
+    const body = target.body;
+    if (body === null) {
+      throw new Error("missing target body");
+    }
+
+    body.append(defaultHost.cloneNode(true), nullHost.cloneNode(true));
+    const defaultRoot = target.querySelector("#default")?.shadowRoot;
+    const nullRoot = target.querySelector("#null")?.shadowRoot;
+    if (defaultRoot == null || nullRoot == null) {
+      throw new Error("missing adopted declarative shadow root");
+    }
+
+    expect(customElementRegistryForNode(defaultRoot)).toBe(targetRegistry);
+    expect(customElementRegistryForNode(nullRoot)).toBeNull();
   });
 });

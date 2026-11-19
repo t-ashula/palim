@@ -1,5 +1,5 @@
 import type { AttributeData, DocumentFragment, Node } from "../dom.js";
-import { Document, Element, Text } from "../dom.js";
+import { Document, Element, ShadowRoot, Text } from "../dom.js";
 import type { CustomElementRegistry } from "../dom/custom-elements.js";
 import { customElementRegistryForNode } from "../dom/custom-elements.js";
 import type { ScriptingMode } from "../dom/node-implementation.js";
@@ -14,6 +14,7 @@ import type {
   HTMLDocumentParserSessionOptions,
 } from "../dom/nodes.js";
 import {
+  adoptNodeForFragmentParsing,
   appendCharacterData,
   appendNode,
   attributeNodes,
@@ -28,6 +29,7 @@ import {
   createText,
   documentIsQuirks,
   insertNodeBefore,
+  markDeclarativeNullRegistryShadowRoot,
   removeNode,
   setAttributes,
   setDocumentParseErrors,
@@ -576,6 +578,12 @@ class TreeBuilder {
     const root = this.document.documentElement;
     while (root?.firstChild !== null && root?.firstChild !== undefined) {
       appendNode(fragment, root.firstChild);
+    }
+    if (this.#context instanceof Element) {
+      const document = this.#context.ownerDocument;
+      if (document !== null) {
+        adoptNodeForFragmentParsing(fragment, document);
+      }
     }
     return fragment;
   }
@@ -1220,7 +1228,13 @@ class TreeBuilder {
               mode: shadowRootMode,
               delegatesFocus: template.hasAttribute("shadowrootdelegatesfocus"),
               clonable: template.hasAttribute("shadowrootclonable"),
+              ...(template.hasAttribute("shadowrootcustomelementregistry")
+                ? { customElementRegistry: null }
+                : {}),
             });
+            if (template.hasAttribute("shadowrootcustomelementregistry")) {
+              markDeclarativeNullRegistryShadowRoot(shadowRoot);
+            }
             setShadowRootAvailableToElementInternals(shadowRoot);
             setTemplateContents(template, shadowRoot);
             removeNode(template);
@@ -2534,19 +2548,25 @@ class TreeBuilder {
       namespace === SVG_NAMESPACE
         ? (SVG_NAMES[token.name] ?? token.name)
         : token.name;
+    const template = this.#stack.findLast(
+      (ancestor) =>
+        ancestor.namespaceURI === HTML_NAMESPACE &&
+        ancestor.localName === "template",
+    );
+    const contents = template === undefined ? null : templateContents(template);
+    const customElementRegistry =
+      template === undefined
+        ? this.#customElementRegistry
+        : contents instanceof ShadowRoot
+          ? customElementRegistryForNode(contents)
+          : null;
     const element = createDOMElement(
       this.document,
       localName,
       namespace,
       null,
       token.attributes.is ?? null,
-      this.#stack.some(
-        (ancestor) =>
-          ancestor.namespaceURI === HTML_NAMESPACE &&
-          ancestor.localName === "template",
-      )
-        ? null
-        : this.#customElementRegistry,
+      customElementRegistry,
     );
     const attributes = Object.entries(token.attributes).map(
       ([sourceName, value]): AttributeData => {
@@ -2695,6 +2715,13 @@ class TreeBuilder {
       }
     }
     if (this.#streamingInsertion !== null) {
+      const document =
+        location.parent instanceof Document
+          ? location.parent
+          : location.parent.ownerDocument;
+      if (document !== null) {
+        adoptNodeForFragmentParsing(node, document);
+      }
       location.parent.insertBefore(node, location.reference);
     } else if (location.reference === null) {
       appendNode(location.parent, node);

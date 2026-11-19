@@ -262,6 +262,16 @@ describe("DOMRealmBinding", () => {
     }).not.toThrow();
   });
 
+  it("exposes declarative shadow root registry selection", () => {
+    const { engine, realm } = createTestRealm("");
+
+    evaluate(
+      engine,
+      realm,
+      fixture("parses-declarative-shadow-root-registry.js"),
+    );
+  });
+
   it("upgrades a detached candidate with the document registry", () => {
     const { engine, realm } = createTestRealm("");
 

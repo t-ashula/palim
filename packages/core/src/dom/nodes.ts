@@ -124,6 +124,7 @@ let styleSheetsForDocumentOrShadowRoot: (
 ) => StyleSheetList = () => {
   throw new TypeError("CSSOM stylesheet provider is not installed");
 };
+const DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS = new WeakSet<ShadowRoot>();
 import {
   createNodeIterator,
   createTreeWalker,
@@ -691,6 +692,15 @@ export function appendNode(parent: Node, node: Node): void {
     parentImplementation.children.length,
   );
   invalidateDescendantText(parentImplementation);
+}
+
+export function adoptNodeForFragmentParsing(
+  node: Node,
+  document: Document,
+): void {
+  if (node.ownerDocument !== document) {
+    updateNodeDocument(node, document);
+  }
 }
 
 export function insertNodeBefore(
@@ -2128,6 +2138,11 @@ export class Element extends Node {
     implementation.shadowRoot = shadowRootImplementation(shadowRoot);
     if (init.customElementRegistry !== undefined) {
       setCustomElementRegistryForNode(shadowRoot, init.customElementRegistry);
+    } else {
+      const registry = effectiveGlobalCustomElementRegistry(document);
+      if (registry !== null) {
+        setCustomElementRegistryForNode(shadowRoot, registry);
+      }
     }
     return shadowRoot;
   }
@@ -3606,6 +3621,12 @@ export function setShadowRootAvailableToElementInternals(
   shadowRootImplementation(shadowRoot).availableToElementInternals = true;
 }
 
+export function markDeclarativeNullRegistryShadowRoot(
+  shadowRoot: ShadowRoot,
+): void {
+  DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS.add(shadowRoot);
+}
+
 export function shadowRootForElementInternals(
   element: Element,
 ): ShadowRoot | null {
@@ -3963,12 +3984,19 @@ export function cloneNodeIntoDocument(
         document,
         fallbackCustomElementRegistry,
       );
+      const sourceShadowRegistry =
+        customElementRegistryStateForNode(sourceShadowRoot);
       const copyShadowRoot = copy.attachShadow({
         mode: sourceShadow.mode,
         delegatesFocus: sourceShadow.delegatesFocus,
         clonable: true,
-        customElementRegistry: shadowRegistry,
+        ...(sourceShadowRegistry === undefined && shadowRegistry === null
+          ? {}
+          : { customElementRegistry: shadowRegistry }),
       });
+      if (DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS.has(sourceShadowRoot)) {
+        markDeclarativeNullRegistryShadowRoot(copyShadowRoot);
+      }
       for (const child of childNodes(sourceShadowRoot)) {
         appendNode(
           copyShadowRoot,
@@ -5553,6 +5581,9 @@ function updateAdoptedCustomElementRegistries(
       continue;
     }
     if (descendant instanceof ShadowRoot) {
+      if (DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS.has(descendant)) {
+        continue;
+      }
       setCustomElementRegistryForNode(descendant, newEffectiveGlobalRegistry);
       continue;
     }
