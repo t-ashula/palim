@@ -1219,6 +1219,7 @@ class TreeBuilder {
             const shadowRoot = declarativeHost.attachShadow({
               mode: shadowRootMode,
               delegatesFocus: template.hasAttribute("shadowrootdelegatesfocus"),
+              clonable: template.hasAttribute("shadowrootclonable"),
             });
             setShadowRootAvailableToElementInternals(shadowRoot);
             setTemplateContents(template, shadowRoot);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { parseHTML } from "../../helper/dom.js";
-import { ShadowRoot } from "../../public-test-api.js";
+import { Document, Element, ShadowRoot } from "../../public-test-api.js";
 
 describe("ShadowRoot", () => {
   it("supports atomic moves within and across a shadow tree", () => {
@@ -34,5 +34,25 @@ describe("ShadowRoot", () => {
     expect(shadowRoot.mode).toBe("closed");
     expect(shadowRoot.host).toBe(host);
     expect(host.shadowRoot).toBeNull();
+  });
+
+  it("clones a declarative shadow root marked as clonable", () => {
+    const document = Document.parseHTMLUnsafe(
+      '<div><template shadowrootmode="open" shadowrootclonable><span></span></template></div>',
+    );
+    const host = document.querySelector("div");
+    if (host === null) {
+      throw new Error("missing shadow host");
+    }
+
+    const clone = host.cloneNode(true);
+    if (!(clone instanceof Element)) {
+      throw new Error("shadow host clone is not an Element");
+    }
+
+    expect(host.shadowRoot?.clonable).toBe(true);
+    expect(clone).not.toBe(host);
+    expect(clone.shadowRoot?.clonable).toBe(true);
+    expect(clone.shadowRoot?.firstElementChild?.localName).toBe("span");
   });
 });

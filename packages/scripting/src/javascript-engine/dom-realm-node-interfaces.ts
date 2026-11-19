@@ -2453,6 +2453,12 @@ export function installDocumentFragmentMembers(
         : binding.primitive(shadowRoot.delegatesFocus);
     },
   );
+  binding.attribute(binding.shadowRootPrototype, "clonable", (thisValue) => {
+    const shadowRoot = binding.shadowRoot(thisValue);
+    return shadowRoot === null
+      ? binding.typeError("Invalid ShadowRoot receiver")
+      : binding.primitive(shadowRoot.clonable);
+  });
   binding.attribute(binding.shadowRootPrototype, "mode", (thisValue) => {
     const shadowRoot = binding.shadowRoot(thisValue);
     return shadowRoot === null

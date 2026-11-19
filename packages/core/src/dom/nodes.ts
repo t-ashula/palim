@@ -3512,6 +3512,10 @@ export class ShadowRoot extends DocumentFragment {
     return shadowRootImplementation(this).delegatesFocus;
   }
 
+  get clonable(): boolean {
+    return shadowRootImplementation(this).clonable;
+  }
+
   get activeElement(): Element | null {
     const document = this.ownerDocument;
     if (document === null) {

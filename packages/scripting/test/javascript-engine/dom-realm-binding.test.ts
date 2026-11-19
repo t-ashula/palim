@@ -652,6 +652,12 @@ describe("DOMRealmBinding", () => {
     evaluate(engine, realm, fixture("connects-shadow-root.js"));
   });
 
+  it("exposes and clones a clonable ShadowRoot", () => {
+    const { engine, realm } = createTestRealm("<div></div>");
+
+    evaluate(engine, realm, fixture("clones-clonable-shadow-root.js"));
+  });
+
   it("connects MutationObserver to domain tree mutations", () => {
     const { engine, realm } = createTestRealm(`
       <div><section><span></span></section><main></main></div>
