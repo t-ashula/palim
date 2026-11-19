@@ -3604,6 +3604,7 @@ export const htmlDocumentParser = {
       removeNode(document.firstChild);
     }
     new TreeBuilder(input, {
+      allowDeclarativeShadowRoots: true,
       document,
       scriptingMode: documentImplementation(document).scriptingMode,
     }).parse();
@@ -3635,6 +3636,7 @@ export function createHTMLDocumentParserSession(
   }
   const implementation = documentImplementation(document);
   const builder = new TreeBuilder("", {
+    allowDeclarativeShadowRoots: true,
     document,
     ...(options.onElement === undefined
       ? {}

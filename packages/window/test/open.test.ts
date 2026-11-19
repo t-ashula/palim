@@ -40,6 +40,20 @@ describe("open", () => {
     ).toBe("fallback");
   });
 
+  it("parses declarative shadow roots in an HTML document", async () => {
+    const context = await open({
+      html: [
+        "<main>",
+        '<template shadowrootmode="open"><span>shadow</span></template>',
+        "</main>",
+      ].join(""),
+    });
+    const host = context.window.document.querySelector("main");
+
+    expect(host?.querySelector("template")).toBeNull();
+    expect(host?.shadowRoot?.innerHTML).toBe("<span>shadow</span>");
+  });
+
   it("parses host document writes without executing scripts", async () => {
     const context = await open({ html: "<p>old</p>" });
     const loaded = new Promise<void>((resolve) => {
@@ -54,7 +68,14 @@ describe("open", () => {
 
     context.window.document.open();
     context.window.document.write(
-      '<main>new<script>document.body.dataset.ran = "yes"</script></main>',
+      [
+        "<main>new<script>",
+        'document.body.dataset.ran = "yes"',
+        "</script></main>",
+        "<section>",
+        '<template shadowrootmode="open"><b>shadow</b></template>',
+        "</section>",
+      ].join(""),
     );
     context.window.document.close();
     await loaded;
@@ -63,6 +84,9 @@ describe("open", () => {
       'newdocument.body.dataset.ran = "yes"',
     );
     expect(context.window.document.body?.getAttribute("data-ran")).toBeNull();
+    expect(
+      context.window.document.querySelector("section")?.shadowRoot?.innerHTML,
+    ).toBe("<b>shadow</b>");
   });
 
   it("does not fetch script resources when scripting is disabled", async () => {
