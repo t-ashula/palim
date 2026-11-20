@@ -619,7 +619,6 @@ export class HTMLTokenizer {
           character === null
         ) {
           this.#currentAttributeEnd = this.#position - 1;
-          this.#finishAttribute();
           this.#state = "after-attribute-name";
           this.#reconsume();
         } else if (character === "=") {

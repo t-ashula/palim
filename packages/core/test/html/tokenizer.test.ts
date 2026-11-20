@@ -26,6 +26,20 @@ describe("HTML tokenizer", () => {
     );
   });
 
+  it("keeps an attribute pending across whitespace before its equals sign", () => {
+    const result = tokenize(
+      "<script src = '/resources/testharness.js'></script>",
+    );
+
+    expect(result.tokens[0]).toEqual({
+      type: "StartTag",
+      name: "script",
+      attributes: { src: "/resources/testharness.js" },
+      selfClosing: false,
+    });
+    expect(result.errors).toEqual([]);
+  });
+
   it("preserves the order of insertions made before tokenization resumes", () => {
     const tokenizer = new HTMLTokenizer("", { streaming: true });
 
