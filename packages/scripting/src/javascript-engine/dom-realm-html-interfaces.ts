@@ -1111,6 +1111,12 @@ export function installHTMLIFrameElementMembers(
 export function installHTMLLinkElementMembers(
   binding: DOMRealmBindingContext,
 ): void {
+  binding.attribute(binding.htmlLinkElementPrototype, "sheet", (thisValue) => {
+    const link = binding.htmlLinkElement(thisValue);
+    return link === null
+      ? binding.typeError("Invalid HTMLLinkElement receiver")
+      : binding.platformValue(link.sheet);
+  });
   for (const name of ["relList", "sizes"] as const) {
     binding.attribute(binding.htmlLinkElementPrototype, name, (thisValue) => {
       const link = binding.htmlLinkElement(thisValue);

@@ -30,6 +30,17 @@ describe("computedStyle", () => {
     expect(computedStyle(target).width).toBe("30px");
   });
 
+  test("resolves background color shorthands to computed colors", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>html { background: green }</style>",
+      "text/html",
+    );
+
+    expect(
+      computedStyle(requiredElement(document, "html"))["background-color"],
+    ).toBe("rgb(0, 128, 0)");
+  });
+
   test("resolves inherited and CSS-wide values after invalidation", () => {
     const document = new DOMParser().parseFromString(
       '<section style="font-size: 20px"><span style="font-size: inherit"></span></section>',

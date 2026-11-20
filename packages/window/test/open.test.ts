@@ -144,7 +144,9 @@ describe("open", () => {
     const context = await openWithResourceLoader("<body></body>", {
       load(url) {
         loadedURLs.push(url.href);
-        return Promise.resolve(cssResource("main { color: green }", url.href));
+        return Promise.resolve(
+          cssResource("html { background: green }", url.href),
+        );
       },
     });
     const link = context.window.document.createElement("link");
@@ -164,6 +166,123 @@ describe("open", () => {
     await loaded;
 
     expect(loadedURLs).toEqual(["https://example.test/main.css"]);
+    const root = context.window.document.documentElement;
+    assertElement(root, Element);
+    expect(link.sheet).toBe(context.window.document.styleSheets.item(0));
+    expect(link.sheet?.ownerNode).toBe(link);
+    expect(link.sheet?.disabled).toBe(false);
+    expect(
+      context.window
+        .getComputedStyle(root)
+        .getPropertyValue("background-color"),
+    ).toBe("rgb(0, 128, 0)");
+
+    const sheet = link.sheet;
+    if (sheet === null) {
+      throw new Error("The linked style sheet was not associated");
+    }
+    sheet.disabled = true;
+    expect(
+      context.window
+        .getComputedStyle(root)
+        .getPropertyValue("background-color"),
+    ).toBe("rgba(0, 0, 0, 0)");
+    sheet.disabled = false;
+    expect(
+      context.window
+        .getComputedStyle(root)
+        .getPropertyValue("background-color"),
+    ).toBe("rgb(0, 128, 0)");
+
+    link.disabled = true;
+    expect(link.sheet).toBe(null);
+    expect(sheet.ownerNode).toBe(null);
+    expect(context.window.document.styleSheets.length).toBe(0);
+    expect(
+      context.window
+        .getComputedStyle(root)
+        .getPropertyValue("background-color"),
+    ).toBe("rgba(0, 0, 0, 0)");
+  });
+
+  it("loads link style sheet imports before firing load", async () => {
+    const loadedURLs: string[] = [];
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        loadedURLs.push(url.href);
+        const source = url.href.endsWith("main.css")
+          ? '@import "nested.css";'
+          : "html { background: green }";
+        return Promise.resolve(cssResource(source, url.href));
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://example.test/main.css";
+    const loaded = new Promise<void>((resolve) => {
+      link.addEventListener(
+        "load",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+
+    context.window.document.head?.append(link);
+    await loaded;
+
+    expect(loadedURLs).toEqual([
+      "https://example.test/main.css",
+      "https://example.test/nested.css",
+    ]);
+    const importRule = link.sheet?.cssRules.item(0);
+    expect(importRule?.cssText).toBe('@import url("nested.css");');
+    expect("styleSheet" in (importRule ?? {})).toBe(true);
+    if (
+      importRule !== null &&
+      importRule !== undefined &&
+      "styleSheet" in importRule
+    ) {
+      expect(importRule.styleSheet).not.toBe(null);
+    }
+  });
+
+  it("keeps an unselected alternate link sheet disabled", async () => {
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        return Promise.resolve(
+          cssResource("html { background: green }", url.href),
+        );
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "alternate stylesheet";
+    link.title = "alternate";
+    link.href = "https://example.test/alternate.css";
+    const loaded = new Promise<void>((resolve) => {
+      link.addEventListener(
+        "load",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+
+    context.window.document.head?.append(link);
+    await loaded;
+
+    const root = context.window.document.documentElement;
+    assertElement(root, Element);
+    expect(link.sheet?.disabled).toBe(true);
+    expect(
+      context.window
+        .getComputedStyle(root)
+        .getPropertyValue("background-color"),
+    ).toBe("rgba(0, 0, 0, 0)");
   });
 
   it("fires link error when a style sheet resource fails", async () => {

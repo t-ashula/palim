@@ -885,6 +885,27 @@ describe("HTML element members", () => {
     expect(input.popoverTargetAction).toBe("hide");
   });
 
+  it("tracks explicitly enabled link state without copying it to clones", () => {
+    const document = parse('<link rel="alternate stylesheet" disabled>');
+    const link = select(document, "link");
+    if (!(link instanceof HTMLLinkElement)) {
+      throw new Error("link is not an HTMLLinkElement");
+    }
+
+    expect(link.explicitlyEnabled).toBe(false);
+    link.disabled = false;
+    expect(link.explicitlyEnabled).toBe(true);
+
+    const clone = link.cloneNode(false);
+    expect(clone).toBeInstanceOf(HTMLLinkElement);
+    expect((clone as HTMLLinkElement).explicitlyEnabled).toBe(false);
+
+    const untouched = document.createElement("link");
+    expect(untouched).toBeInstanceOf(HTMLLinkElement);
+    (untouched as HTMLLinkElement).disabled = false;
+    expect((untouched as HTMLLinkElement).explicitlyEnabled).toBe(false);
+  });
+
   it("implements the complete HTMLObjectElement member surface", () => {
     const object = select(
       parse(

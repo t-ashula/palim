@@ -135,6 +135,14 @@ export class ElementImplementation extends NodeImplementation {
   attributeMap: NamedNodeMap | null = null;
   classList: DOMTokenList | null = null;
   shadowRoot: ShadowRootImplementation | null = null;
+  attributeChangedSteps:
+    | ((
+        localName: string,
+        oldValue: string | null,
+        newValue: string | null,
+        namespace: string | null,
+      ) => void)
+    | null = null;
 
   constructor(
     document: DocumentImplementation,

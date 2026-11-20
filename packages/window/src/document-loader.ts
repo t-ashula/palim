@@ -1,5 +1,6 @@
 import type { Document, Element, EventTarget } from "@palim/core";
 import {
+  associateLinkedStyleSheet,
   createHTMLDocumentWithContentType,
   createImportedCSSStyleSheet,
   descendantElements,
@@ -13,10 +14,11 @@ import {
   originFromURL,
   parseHTMLIntoDocumentAsync,
   parseXML,
+  removeStyleSheetForElement,
   setHTMLIFrameElementContentWindow,
   URL,
 } from "@palim/core";
-import { updateDocumentLayout } from "@palim/css";
+import { invalidateComputedStyles, updateDocumentLayout } from "@palim/css";
 
 import { loadResource } from "./blob-url.js";
 import { decodeHTMLBytes } from "./html-byte-input.js";
@@ -291,6 +293,7 @@ export class WindowDocumentLoader {
         element.isConnected &&
         (localName === "href" ||
           localName === "rel" ||
+          localName === "title" ||
           localName === "disabled")
       ) {
         this.#processLinkElement(element);
@@ -764,6 +767,40 @@ export class WindowDocumentLoader {
       if (!(resource.body instanceof Uint8Array)) {
         throw new Error("The style sheet has no byte body");
       }
+      const finalURL =
+        resource.url === undefined
+          ? resourceURL
+          : new URL(resource.url, resourceURL);
+      const state = this.#linkElementStates.get(element);
+      if (
+        !this.#active ||
+        !element.isConnected ||
+        element.ownerDocument !== this.window.document ||
+        state?.generation !== generation ||
+        stylesheetLinkKey(element) !== key
+      ) {
+        return;
+      }
+      const decoded = decodeHTMLBytes(resource.body, {
+        ...(resource.encoding === undefined
+          ? {}
+          : { transportEncoding: resource.encoding }),
+      });
+      const sheet = associateLinkedStyleSheet(
+        element,
+        decoded.text,
+        finalURL.href,
+        isAlternateStyleSheetLink(element) && !element.explicitlyEnabled,
+        () => {
+          invalidateComputedStyles(this.window.document);
+        },
+      );
+      await Promise.all(
+        importRulesForStyleSheet(sheet).map((rule) =>
+          this.#loadStyleImport(rule, finalURL.href, new Set([finalURL.href])),
+        ),
+      );
+      invalidateComputedStyles(this.window.document);
     } catch {
       eventType = "error";
     }
@@ -783,6 +820,8 @@ export class WindowDocumentLoader {
     const generation =
       (this.#linkElementStates.get(element)?.generation ?? 0) + 1;
     this.#linkElementStates.set(element, { generation });
+    removeStyleSheetForElement(element);
+    invalidateComputedStyles(this.window.document);
     return generation;
   }
 
@@ -889,6 +928,13 @@ function isStylesheetLink(element: HTMLLinkElement): boolean {
     .includes("stylesheet");
 }
 
+function isAlternateStyleSheetLink(element: HTMLLinkElement): boolean {
+  return (element.getAttribute("rel") ?? "")
+    .toLowerCase()
+    .split(/[\t\n\f\r ]+/u)
+    .includes("alternate");
+}
+
 function stylesheetLinkKey(element: HTMLLinkElement): string | null {
   const href = element.getAttribute("href");
   if (
@@ -899,7 +945,13 @@ function stylesheetLinkKey(element: HTMLLinkElement): string | null {
   ) {
     return null;
   }
-  return `${baseURL(element).href}\u0000${href}`;
+  return [
+    baseURL(element).href,
+    href,
+    element.getAttribute("rel") ?? "",
+    element.getAttribute("title") ?? "",
+    element.explicitlyEnabled ? "enabled" : "default",
+  ].join("\u0000");
 }
 
 function resourceAttribute(element: Element, attribute: string): string[] {

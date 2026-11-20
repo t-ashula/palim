@@ -305,6 +305,26 @@ function installRuleListMembers(binding: DOMRealmBindingContext): void {
 }
 
 function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
+  binding.attribute(
+    binding.cssStyleSheetPrototype,
+    "disabled",
+    (thisValue) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      return sheet === null
+        ? binding.typeError("Invalid CSSStyleSheet receiver")
+        : binding.primitive(sheet.disabled);
+    },
+    (thisValue, argumentsList) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      if (sheet === null) {
+        return binding.typeError("Invalid CSSStyleSheet receiver");
+      }
+      sheet.disabled = binding.engine.toBoolean(
+        argumentsList[0] ?? binding.engine.fromPrimitive(undefined),
+      );
+      return binding.undefined();
+    },
+  );
   binding.attribute(binding.cssStyleSheetPrototype, "media", (thisValue) => {
     const sheet = cssStyleSheet(binding, thisValue);
     return sheet === null

@@ -6,6 +6,7 @@ export {
 export type { DOMParserSupportedType } from "./dom-parser.js";
 
 export {
+  associateLinkedStyleSheet,
   CSSRule,
   CSSConditionRule,
   CSSGroupingRule,
@@ -18,6 +19,7 @@ export {
   createImportedCSSStyleSheet,
   importRulesForStyleSheet,
   MediaList,
+  removeStyleSheetForElement,
   StyleSheetList,
 } from "./cssom.js";
 export { CSS } from "./css.js";

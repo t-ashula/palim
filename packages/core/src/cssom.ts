@@ -6,6 +6,7 @@ import { DOMException } from "./dom-exception.js";
 import type { CSSStyleProperties } from "./html-elements.js";
 import {
   createCSSStyleProperties,
+  setHTMLLinkStyleSheetProvider,
   setHTMLStyleSheetProvider,
 } from "./html-elements.js";
 
@@ -408,23 +409,27 @@ export class CSSStyleSheet {
   readonly #cssRules = new CSSRuleList(() => this.#rules);
   readonly #media: MediaList;
   #constructedMedia = "";
+  #ownerNode: Element | null;
+  #disabled = false;
+  #changeSteps: (() => void) | null = null;
 
   readonly constructed: boolean;
   readonly constructorDocument: Document | null;
   readonly baseURL: string | null;
 
   constructor(
-    readonly ownerNode: Element | null = null,
+    ownerNode: Element | null = null,
     constructorDocument: Document | null = null,
     baseURL: string | null = null,
     importedText?: string,
   ) {
     bindDOMInterface(this, this);
+    this.#ownerNode = ownerNode;
     this.constructed = ownerNode === null;
     this.constructorDocument = this.constructed ? constructorDocument : null;
     this.baseURL = this.constructed
       ? (baseURL ?? constructorDocument?.baseURI ?? null)
-      : (ownerNode?.baseURI ?? null);
+      : (baseURL ?? ownerNode?.baseURI ?? null);
     this.#media = new MediaList(
       () => this.ownerNode?.getAttribute("media") ?? this.#constructedMedia,
       (value) => {
@@ -440,6 +445,26 @@ export class CSSStyleSheet {
     } else {
       this.#rules.push(...parseRuleList(importedText, this));
     }
+  }
+
+  get ownerNode(): Element | null {
+    return this.#ownerNode;
+  }
+
+  get disabled(): boolean {
+    return this.#disabled;
+  }
+
+  set disabled(value: boolean) {
+    if (this.#disabled === value) {
+      return;
+    }
+    this.#disabled = value;
+    this.#changeSteps?.();
+  }
+
+  detachFromOwnerNode(): void {
+    this.#ownerNode = null;
   }
 
   get media(): MediaList {
@@ -470,6 +495,7 @@ export class CSSStyleSheet {
     }
     this.#rules.splice(insertionIndex, 0, parsed);
     this.updateOwnerNode();
+    this.#changeSteps?.();
     return insertionIndex;
   }
 
@@ -483,6 +509,7 @@ export class CSSStyleSheet {
     }
     this.#rules.splice(deletionIndex, 1)[0]?.detachFromStyleSheet();
     this.updateOwnerNode();
+    this.#changeSteps?.();
   }
 
   replaceSync(text: string): void {
@@ -497,6 +524,7 @@ export class CSSStyleSheet {
       rule.detachFromStyleSheet();
     }
     this.#rules.splice(0, this.#rules.length, ...replacement);
+    this.#changeSteps?.();
   }
 
   replace(text: string): Promise<CSSStyleSheet> {
@@ -508,11 +536,16 @@ export class CSSStyleSheet {
 
   ruleChanged(_rule: CSSRule): void {
     this.updateOwnerNode();
+    this.#changeSteps?.();
+  }
+
+  setChangeSteps(steps: (() => void) | null): void {
+    this.#changeSteps = steps;
   }
 
   private replaceFromOwnerNodeIfChanged(): void {
     if (
-      this.ownerNode !== null &&
+      this.ownerNode?.localName === "style" &&
       serializeRules(this.#rules) !== (this.ownerNode.textContent ?? "")
     ) {
       this.replaceFromOwnerNode();
@@ -520,7 +553,7 @@ export class CSSStyleSheet {
   }
 
   private replaceFromOwnerNode(): void {
-    if (this.ownerNode === null) {
+    if (this.ownerNode?.localName !== "style") {
       return;
     }
     const replacement = parseRuleList(this.ownerNode.textContent ?? "", this);
@@ -531,7 +564,7 @@ export class CSSStyleSheet {
   }
 
   private updateOwnerNode(): void {
-    if (this.ownerNode !== null) {
+    if (this.ownerNode?.localName === "style") {
       this.ownerNode.textContent = serializeRules(this.#rules);
     }
   }
@@ -557,14 +590,17 @@ export class StyleSheetList implements Iterable<CSSStyleSheet> {
   }
 
   private sheets(): CSSStyleSheet[] {
-    const elements = this.root.querySelectorAll("style");
+    const elements = this.root.querySelectorAll("style, link");
     const sheets: CSSStyleSheet[] = [];
     for (let index = 0; index < elements.length; index += 1) {
       const element = elements.item(index);
       if (element === null) {
         continue;
       }
-      const sheet = styleSheetForElement(element);
+      const sheet =
+        element.localName === "style"
+          ? styleSheetForElement(element)
+          : linkedStyleSheetForElement(element);
       if (sheet !== null) {
         sheets.push(sheet);
       }
@@ -583,6 +619,35 @@ export function styleSheetForElement(element: Element): CSSStyleSheet | null {
     STYLE_SHEETS.set(element, sheet);
   }
   return sheet;
+}
+
+function linkedStyleSheetForElement(element: Element): CSSStyleSheet | null {
+  return STYLE_SHEETS.get(element) ?? null;
+}
+
+export function associateLinkedStyleSheet(
+  element: Element,
+  text: string,
+  baseURL: string,
+  disabled: boolean,
+  changeSteps: (() => void) | null = null,
+): CSSStyleSheet {
+  removeStyleSheetForElement(element);
+  const sheet = new CSSStyleSheet(element, null, baseURL, text);
+  sheet.setChangeSteps(changeSteps);
+  sheet.disabled = disabled;
+  STYLE_SHEETS.set(element, sheet);
+  return sheet;
+}
+
+export function removeStyleSheetForElement(element: Element): void {
+  const sheet = STYLE_SHEETS.get(element);
+  if (sheet === undefined) {
+    return;
+  }
+  sheet.detachFromOwnerNode();
+  sheet.setChangeSteps(null);
+  STYLE_SHEETS.delete(element);
 }
 
 export function importRulesForStyleSheet(
@@ -612,6 +677,7 @@ export function styleSheetsForRoot(
 }
 
 setHTMLStyleSheetProvider(styleSheetForElement);
+setHTMLLinkStyleSheetProvider(linkedStyleSheetForElement);
 setStyleSheetsProvider(styleSheetsForRoot);
 
 function parseMediaQueryList(source: string): string[] {

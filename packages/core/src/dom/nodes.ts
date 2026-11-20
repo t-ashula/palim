@@ -1790,6 +1790,12 @@ function notifyAttributeChange(
     newValue,
     namespace,
   );
+  elementImplementation(element).attributeChangedSteps?.(
+    localName,
+    oldValue,
+    newValue,
+    namespace,
+  );
   const document = nodeDocumentImplementation(nodeImplementation(element));
   document.attributeChangedSteps?.(element, localName, namespace);
   document.focusabilityChangedSteps?.(element);

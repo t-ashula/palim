@@ -2,6 +2,8 @@ import type { Document, Element } from "@palim/core";
 import { CSSStyleRule } from "@palim/core";
 
 export type CSSComputedProperty =
+  | "background-color"
+  | "color"
   | "display"
   | "position"
   | "width"
@@ -50,6 +52,8 @@ interface StyleRule {
 }
 
 const INITIAL_STYLE: ComputedStyle = Object.freeze({
+  "background-color": "rgba(0, 0, 0, 0)",
+  color: "rgb(0, 0, 0)",
   display: "inline",
   position: "static",
   width: "auto",
@@ -79,6 +83,7 @@ const INITIAL_STYLE: ComputedStyle = Object.freeze({
 });
 
 const INHERITED_PROPERTIES = new Set<CSSComputedProperty>([
+  "color",
   "writing-mode",
   "font-family",
   "font-size",
@@ -199,6 +204,9 @@ function documentRules(document: Document): readonly StyleRule[] {
   const rules: StyleRule[] = [];
   let order = 0;
   for (const sheet of document.styleSheets) {
+    if (sheet.disabled) {
+      continue;
+    }
     for (const cssRule of sheet.cssRules) {
       if (!(cssRule instanceof CSSStyleRule)) {
         continue;
@@ -238,10 +246,7 @@ function parseDeclarations(source: string): readonly Declaration[] {
     if (colon < 0) {
       continue;
     }
-    const name = part.slice(0, colon).trim().toLowerCase();
-    if (!isComputedProperty(name)) {
-      continue;
-    }
+    const parsedName = part.slice(0, colon).trim().toLowerCase();
     let value = part
       .slice(colon + 1)
       .trim()
@@ -249,6 +254,13 @@ function parseDeclarations(source: string): readonly Declaration[] {
     const important = /\s*!important\s*$/u.test(value);
     if (important) {
       value = value.replace(/\s*!important\s*$/u, "").trim();
+    }
+    const name =
+      parsedName === "background" && isColorValue(value)
+        ? "background-color"
+        : parsedName;
+    if (!isComputedProperty(name)) {
+      continue;
     }
     if (value !== "") {
       declarations.push({ name, value, important });
@@ -327,5 +339,25 @@ function resolveValue(
       ? (parent?.[property] ?? INITIAL_STYLE[property])
       : INITIAL_STYLE[property];
   }
-  return specified;
+  return property === "color" || property === "background-color"
+    ? serializeColor(specified)
+    : specified;
+}
+
+function isColorValue(value: string): boolean {
+  return /^(?:transparent|black|white|red|green|blue|#[0-9a-f]{3}|#[0-9a-f]{6})$/u.test(
+    value,
+  );
+}
+
+function serializeColor(value: string): string {
+  const named: Readonly<Record<string, string>> = {
+    black: "rgb(0, 0, 0)",
+    white: "rgb(255, 255, 255)",
+    red: "rgb(255, 0, 0)",
+    green: "rgb(0, 128, 0)",
+    blue: "rgb(0, 0, 255)",
+    transparent: "rgba(0, 0, 0, 0)",
+  };
+  return named[value] ?? value;
 }

@@ -127,6 +127,9 @@ interface CSSStyleDeclarationTarget {
 let htmlStyleSheetForElement: (
   element: HTMLStyleElement,
 ) => CSSStyleSheet | null = () => null;
+let htmlLinkStyleSheetForElement: (
+  element: HTMLLinkElement,
+) => CSSStyleSheet | null = () => null;
 
 const DIRECT_HTML_ELEMENT_NAMES = new Set([
   "abbr",
@@ -1366,10 +1369,37 @@ export class HTMLBaseElement extends HTMLElement {
 }
 
 export class HTMLLinkElement extends HTMLElement {
-  readonly sheet = null;
   #relList: DOMTokenList | null = null;
   #sizes: DOMTokenList | null = null;
   #blocking: DOMTokenList | null = null;
+  #explicitlyEnabled = false;
+
+  constructor() {
+    super();
+    elementImplementation(this).attributeChangedSteps = (
+      localName,
+      oldValue,
+      newValue,
+      namespace,
+    ) => {
+      if (
+        namespace === null &&
+        localName === "disabled" &&
+        oldValue !== null &&
+        newValue === null
+      ) {
+        this.#explicitlyEnabled = true;
+      }
+    };
+  }
+
+  get sheet(): CSSStyleSheet | null {
+    return htmlLinkStyleSheetForElement(this);
+  }
+
+  get explicitlyEnabled(): boolean {
+    return this.#explicitlyEnabled;
+  }
 
   get href(): string {
     return reflectedURL(this, "href");
@@ -1627,6 +1657,12 @@ export function setHTMLStyleSheetProvider(
   provider: (element: HTMLStyleElement) => CSSStyleSheet | null,
 ): void {
   htmlStyleSheetForElement = provider;
+}
+
+export function setHTMLLinkStyleSheetProvider(
+  provider: (element: HTMLLinkElement) => CSSStyleSheet | null,
+): void {
+  htmlLinkStyleSheetForElement = provider;
 }
 
 export class HTMLBodyElement extends HTMLElement {
