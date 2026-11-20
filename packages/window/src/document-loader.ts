@@ -58,8 +58,9 @@ export interface WindowScripting {
     window: Window,
     resourceLoader: ResourceLoader | null,
   ): WindowScripting;
-  processScript(element: unknown): Promise<void>;
+  processScript(element: unknown): Promise<void> | void;
   processElement(element: unknown): void;
+  processJavaScriptURL(url: string): void;
   waitForPendingScripts(): Promise<void>;
   dispatchEvent(target: EventTarget, event: Event): boolean;
 }
@@ -145,7 +146,7 @@ export class WindowDocumentLoader {
       return await parseHTMLIntoDocumentAsync(
         source,
         this.window.document,
-        async (element) => scripting?.processScript(element),
+        (element) => scripting?.processScript(element),
         (element) => {
           this.#processElement(element);
         },
@@ -212,10 +213,17 @@ export class WindowDocumentLoader {
       }
     };
     const previousParserScriptSteps = implementation.parserScriptSteps;
-    implementation.parserScriptSteps = async (element) => {
-      await previousParserScriptSteps?.(element);
+    implementation.parserScriptSteps = (element) => {
+      const previousResult = previousParserScriptSteps?.(element);
+      if (previousResult !== undefined) {
+        return previousResult.then(() => {
+          if (this.#active) {
+            return this.#scripting?.processScript(element);
+          }
+        });
+      }
       if (this.#active) {
-        await this.#scripting?.processScript(element);
+        return this.#scripting?.processScript(element);
       }
     };
     const previousParserClosedSteps = implementation.parserClosedSteps;
@@ -428,6 +436,11 @@ export class WindowDocumentLoader {
     if (url.href === "about:blank") {
       this.#prepareChildDocument(element, state, url, true);
       await state.loader.loadHTML("", state.scripting);
+      this.#finishIFrameNavigation(element, state, navigation);
+      return;
+    }
+    if (url.protocol === "javascript:") {
+      state.scripting?.processJavaScriptURL(url.href);
       this.#finishIFrameNavigation(element, state, navigation);
       return;
     }

@@ -423,6 +423,7 @@ class TreeBuilder {
   #streamingRunning = false;
   #documentStreamingRunning = false;
   #documentStreamingPending: Promise<void> | null = null;
+  #documentStreamingCloseRequested = false;
   #documentStreamingState: HTMLDocumentParserSession["state"] = "writable";
   readonly #documentStreamingFinished: Promise<Document>;
   readonly #resolveDocumentStreaming: (document: Document) => void;
@@ -622,7 +623,13 @@ class TreeBuilder {
     ) {
       return;
     }
-    this.#tokenizer.close();
+    this.#documentStreamingCloseRequested = true;
+    if (
+      !this.#documentStreamingRunning &&
+      this.#documentStreamingPending === null
+    ) {
+      this.#tokenizer.close();
+    }
     this.#runStreamingDocument();
   }
 
@@ -659,6 +666,9 @@ class TreeBuilder {
             const document = this.#finishDocument();
             this.#documentStreamingState = "closed";
             this.#completeStreamingDocument(document);
+          } else if (this.#documentStreamingCloseRequested) {
+            this.#tokenizer.close();
+            continue;
           }
           return;
         }
@@ -2514,6 +2524,12 @@ class TreeBuilder {
         }
         if (node.localName.toLowerCase() === token.name) {
           this.#stack.length = index;
+          if (
+            node.namespaceURI === SVG_NAMESPACE &&
+            node.localName === "script"
+          ) {
+            this.#processScriptElement(node);
+          }
           return true;
         }
       }
@@ -3203,16 +3219,27 @@ class TreeBuilder {
     if (this.#mode === "after-head" && this.#current() === this.#head) {
       this.#stack.pop();
     }
-    if (element?.namespaceURI !== HTML_NAMESPACE) {
+    if (element === undefined) {
       return;
     }
-    if (element.localName === "style") {
+    if (
+      element.namespaceURI === HTML_NAMESPACE &&
+      element.localName === "style"
+    ) {
       this.#onStyleElement?.(element);
       return;
     }
-    if (element.localName !== "script") {
+    if (
+      element.localName !== "script" ||
+      (element.namespaceURI !== HTML_NAMESPACE &&
+        element.namespaceURI !== SVG_NAMESPACE)
+    ) {
       return;
     }
+    this.#processScriptElement(element);
+  }
+
+  #processScriptElement(element: Element): void {
     const implementation = nodeImplementation(element);
     if (this.#context === null) {
       implementation.scriptAlreadyStarted = false;

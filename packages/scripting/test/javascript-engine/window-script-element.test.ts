@@ -185,6 +185,13 @@ describe("parser-inserted classic scripts", () => {
       resourceLoader: {
         load(url) {
           requests.push(url.href);
+          if (url.href.endsWith("/ignored.js")) {
+            return Promise.resolve({
+              body: Buffer.from(
+                'document.body.setAttribute("data-async", "executed");',
+              ),
+            });
+          }
           return resource.promise;
         },
       },
@@ -215,7 +222,8 @@ describe("parser-inserted classic scripts", () => {
       environment.scriptResults.map((result) =>
         result.type === "execution" ? result.result.type : result.type,
       ),
-    ).toEqual(["normal", "normal"]);
+    ).toEqual(["normal", "normal", "normal"]);
+    expect(document.body?.getAttribute("data-async")).toBe("executed");
     expect(environment.scriptResults[0]?.url).toBe(
       "https://example.test/path/scripts/first.js",
     );

@@ -69,3 +69,4 @@
 - [ADR-0066: CSS namespace](./0066-css-namespace.md)
 - [ADR-0067: ShadowRoot を含む HTML serialization](./0067-shadow-root-html-serialization.md)
 - [ADR-0068: link element の stylesheet state](./0068-linked-stylesheet-state.md)
+- [ADR-0069: 同期 XMLHttpRequest の host 実行](./0069-synchronous-xmlhttprequest-host-execution.md)

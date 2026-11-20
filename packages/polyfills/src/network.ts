@@ -23,6 +23,7 @@ export interface HostNetworkResponse {
 
 export interface HostNetwork {
   request(request: HostNetworkRequest): Promise<HostNetworkResponse>;
+  requestSync?(request: HostNetworkRequest): HostNetworkResponse;
 }
 
 export const hostNetworkService = createHostServiceKey<HostNetwork>("network");

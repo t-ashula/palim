@@ -17,6 +17,11 @@ class RecordingNetwork implements HostNetwork {
     this.requests.push(request);
     return Promise.resolve(this.response);
   }
+
+  requestSync(request: HostNetworkRequest): HostNetworkResponse {
+    this.requests.push(request);
+    return this.response;
+  }
 }
 
 describe("xmlHttpRequestPolyfill", () => {
@@ -144,6 +149,26 @@ describe("xmlHttpRequestPolyfill", () => {
       responseURL: "https://example.test/api",
       header: "value",
     });
+  });
+
+  it("completes synchronous requests before send returns", async () => {
+    const network = new RecordingNetwork(response("response body"));
+    const { window } = await open(
+      {
+        baseURL: "https://example.test/page.html",
+        html: `<body><script>
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", "/", false);
+          xhr.send();
+          document.body.dataset.result = xhr.status + ":" + xhr.responseText;
+        </script></body>`,
+      },
+      { scripting: "enabled", extensions: [xmlHttpRequestPolyfill(network)] },
+    );
+
+    expect(window.document.body?.getAttribute("data-result")).toBe(
+      "200:response body",
+    );
   });
 
   it("creates a scripting-disabled XML Document response", async () => {

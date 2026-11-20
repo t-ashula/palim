@@ -1034,6 +1034,39 @@ class HostFetchNetwork implements HostNetwork {
       unsubscribe();
     }
   }
+
+  requestSync(request: HostNetworkRequest): HostNetworkResponse {
+    const signal = new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT);
+    const state = new Int32Array(signal);
+    const { port1, port2 } = new MessageChannel();
+    const worker = new Worker(
+      new URL("./synchronous-network-worker.js", import.meta.url),
+      {
+        workerData: {
+          signal,
+          port: port2,
+          request: {
+            url: request.url,
+            method: request.method,
+            headers: request.headers,
+            body: request.body,
+          },
+        },
+        transferList: [port2],
+      },
+    );
+    Atomics.wait(state, 0, 0);
+    const message = receiveMessageOnPort(port1)?.message as
+      | { readonly type: "response"; readonly response: HostNetworkResponse }
+      | { readonly type: "error"; readonly error: string }
+      | undefined;
+    void worker.terminate();
+    port1.close();
+    if (message?.type !== "response") {
+      throw new TypeError(message?.error ?? "The network request failed");
+    }
+    return message.response;
+  }
 }
 
 export const defaultHostNetwork: HostNetwork = new HostFetchNetwork(
@@ -1076,3 +1109,8 @@ class FetchCancellation implements HostCancellation {
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
+import {
+  MessageChannel,
+  receiveMessageOnPort,
+  Worker,
+} from "node:worker_threads";

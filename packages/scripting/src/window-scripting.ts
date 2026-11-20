@@ -1,10 +1,13 @@
-import type { Element, Event, EventTarget, Node } from "@palim/core";
+import type { EventTarget, Node } from "@palim/core";
 import {
   documentImplementation,
+  Element,
+  Event,
   HTMLLinkElement,
   HTMLScriptElement,
   HTMLStyleElement,
   nodeImplementation,
+  SVG_NAMESPACE,
   URL,
 } from "@palim/core";
 import type { HostServices, WindowExtension } from "@palim/polyfills";
@@ -38,7 +41,7 @@ export {
 
 export interface ParserInsertedScriptExecutionResult {
   readonly type: "execution";
-  readonly element: HTMLScriptElement;
+  readonly element: Element;
   readonly url: string;
   readonly script: ClassicScript;
   readonly result: EngineResult<EngineValue>;
@@ -144,7 +147,8 @@ export class WindowScriptingEnvironment
   processElement(node: unknown): void {
     if (
       !(node instanceof HTMLStyleElement) &&
-      !(node instanceof HTMLLinkElement)
+      !(node instanceof HTMLLinkElement) &&
+      !(node instanceof HTMLScriptElement)
     ) {
       return;
     }
@@ -168,6 +172,20 @@ export class WindowScriptingEnvironment
         eventType,
         callback.value,
       );
+    }
+  }
+
+  processJavaScriptURL(url: string): void {
+    let source: string;
+    try {
+      source = decodeURIComponent(url.slice("javascript:".length));
+    } catch {
+      source = url.slice("javascript:".length);
+    }
+    const script = this.createClassicScript(source, url);
+    const result = this.runClassicScript(script);
+    if (result.type === "throw") {
+      this.binding.reportException(result.value, url, script.mutedErrors);
     }
   }
 
@@ -197,14 +215,27 @@ export class WindowScriptingEnvironment
     );
   }
 
-  async processScript(element: unknown): Promise<void> {
+  processScript(element: unknown): Promise<void> | void {
     if (
-      !(element instanceof HTMLScriptElement) ||
+      !isScriptElement(element) ||
       nodeImplementation(element).scriptAlreadyStarted ||
-      !isClassic(element)
+      !isClassicScript(element)
     ) {
       return;
     }
+    if (!(element instanceof HTMLScriptElement)) {
+      if (element.textContent === "") {
+        return;
+      }
+      nodeImplementation(element).scriptAlreadyStarted = true;
+      this.#executeScript(
+        element,
+        element.textContent ?? "",
+        this.#baseURL(element).href,
+      );
+      return;
+    }
+    this.processElement(element);
     const source = element.getAttribute("src");
     if (source === null) {
       if (element.text === "") {
@@ -217,12 +248,12 @@ export class WindowScriptingEnvironment
     nodeImplementation(element).scriptAlreadyStarted = true;
     if (element.async || element.defer) {
       this.#pendingResourceLoads.push(
-        this.#loadExternalScriptWithoutExecution(element, source),
+        this.#loadAndExecuteExternalScript(element, source),
       );
       return;
     }
 
-    await this.#loadAndExecuteExternalScript(element, source);
+    return this.#loadAndExecuteExternalScript(element, source);
   }
 
   #processDynamicScript(node: Node): void {
@@ -230,7 +261,7 @@ export class WindowScriptingEnvironment
       !(node instanceof HTMLScriptElement) ||
       nodeImplementation(node).scriptAlreadyStarted ||
       !node.isConnected ||
-      !isClassic(node)
+      !isClassicScript(node)
     ) {
       return;
     }
@@ -301,29 +332,7 @@ export class WindowScriptingEnvironment
       return;
     }
     this.#executeScript(element, sourceText, finalURL.href);
-  }
-
-  async #loadExternalScriptWithoutExecution(
-    element: HTMLScriptElement,
-    source: string,
-  ): Promise<void> {
-    let resourceURL: URL;
-    try {
-      resourceURL = new URL(source, this.#baseURL(element));
-    } catch {
-      return;
-    }
-    try {
-      const loaded = loadResource(
-        this.#resourceLoader,
-        new URL(resourceURL.href),
-      );
-      if (loaded.type === "resource") {
-        await loaded.resource;
-      }
-    } catch {
-      // A deferred script load failure does not abort document loading.
-    }
+    this.dispatchEvent(element, new Event("load"));
   }
 
   #baseURL(element: Element): URL {
@@ -342,7 +351,7 @@ export class WindowScriptingEnvironment
   }
 
   #executeScript(
-    element: HTMLScriptElement,
+    element: Element,
     sourceText: string,
     sourceURL: string,
   ): void {
@@ -379,6 +388,7 @@ export class WindowScriptingEnvironment
     error: ParserInsertedScriptLoadError["error"],
   ): void {
     this.scriptResults.push({ type: "load-error", element, url, error });
+    this.dispatchEvent(element, new Event("error"));
   }
 }
 
@@ -401,8 +411,23 @@ const JAVASCRIPT_MIME_TYPE_ESSENCES = new Set([
   "text/x-javascript",
 ]);
 
-function isClassic(element: HTMLScriptElement): boolean {
-  if (!element.isConnected || element.noModule) {
+function isScriptElement(element: unknown): element is Element {
+  return (
+    element instanceof HTMLScriptElement ||
+    (element instanceof Element &&
+      element.namespaceURI === SVG_NAMESPACE &&
+      element.localName === "script")
+  );
+}
+
+function isClassicScript(element: Element): boolean {
+  if (!element.isConnected) {
+    return false;
+  }
+  if (!(element instanceof HTMLScriptElement)) {
+    return true;
+  }
+  if (element.noModule) {
     return false;
   }
   const typeAttribute = element.getAttribute("type");

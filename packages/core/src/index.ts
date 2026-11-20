@@ -300,7 +300,7 @@ export {
   parseHTML,
   parseHTMLIntoDocumentAsync,
 } from "./html/parser.js";
-export { HTML_NAMESPACE } from "./namespaces.js";
+export { HTML_NAMESPACE, SVG_NAMESPACE } from "./namespaces.js";
 export { OpaqueOrigin, originFromURL } from "./origin.js";
 export type { Origin } from "./origin.js";
 export { parseFormUrlEncoded, URL, URLSearchParams } from "./url/index.js";

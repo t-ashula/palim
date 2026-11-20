@@ -8,6 +8,7 @@ import type {
   DedicatedWorkerExtension,
   HostCancellation,
   HostNetwork,
+  HostNetworkResponse,
   RealmCallable,
   RealmFormDataEntry,
   RealmObject,
@@ -36,6 +37,7 @@ interface XMLHttpRequestState {
   responseType: string;
   responseDocument: RealmObject | null;
   overrideMimeType: string | null;
+  synchronous: boolean;
   sendGeneration: number;
   cancellation: RequestCancellation | null;
 }
@@ -102,6 +104,7 @@ function installXMLHttpRequest(
         responseType: "",
         responseDocument: null,
         overrideMimeType: null,
+        synchronous: false,
         sendGeneration: 0,
         cancellation: null,
       });
@@ -134,6 +137,11 @@ function installXMLHttpRequest(
       xhr.url = url;
       xhr.requestHeaders = new Map();
       xhr.overrideMimeType = null;
+      const asyncValue = args[2];
+      xhr.synchronous =
+        asyncValue !== undefined && !realm.isUndefined(asyncValue)
+          ? !realm.boolean(asyncValue)
+          : false;
       clearResponse(xhr);
       xhr.readyState = 1;
       dispatch(context, xhr, "readystatechange");
@@ -182,71 +190,92 @@ function installXMLHttpRequest(
       const generation = ++xhr.sendGeneration;
       const bodyValue = args[0];
       const body = requestBody(context, xhr, bodyValue);
-      void network
-        .request({
-          url: xhr.url,
-          method: xhr.method,
-          headers: Array.from(xhr.requestHeaders),
-          body: body.bytes,
-          cancellation,
-        })
-        .then(
-          (response) => {
-            context.tasks.enqueue(() => {
-              if (xhr.sendGeneration !== generation || cancellation.aborted) {
-                return realmNormal(realm.primitive(undefined));
-              }
-              xhr.responseURL = response.url;
-              xhr.status = response.status;
-              xhr.statusText = response.statusText;
-              xhr.responseHeaders = response.headers;
-              xhr.responseBytes = response.body;
-              xhr.responseText = decodeUTF8(response.body);
-              const contentType =
-                xhr.overrideMimeType ??
-                response.headers.find(
-                  ([name]) => name.toLowerCase() === "content-type",
-                )?.[1];
-              if (
-                context.environment.hasDocument &&
-                (xhr.responseType === "document" ||
-                  (xhr.responseType === "" && contentType !== undefined))
-              ) {
-                xhr.responseDocument = unwrap(
-                  realm.documentResponse(
-                    response.body,
-                    contentType ?? "",
-                    response.url,
-                  ),
-                );
-              }
-              xhr.readyState = 2;
-              dispatch(context, xhr, "readystatechange");
-              xhr.readyState = 3;
-              dispatch(context, xhr, "readystatechange");
-              xhr.readyState = 4;
-              xhr.cancellation = null;
-              dispatch(context, xhr, "readystatechange");
-              dispatch(context, xhr, "load");
-              dispatch(context, xhr, "loadend");
+      const request = {
+        url: xhr.url,
+        method: xhr.method,
+        headers: Array.from(xhr.requestHeaders),
+        body: body.bytes,
+        cancellation,
+      };
+      if (xhr.synchronous) {
+        if (network.requestSync === undefined) {
+          xhr.cancellation = null;
+          throw new RealmThrown(
+            realm.createDOMException(
+              "Synchronous network requests are not supported",
+              "NotSupportedError",
+            ),
+          );
+        }
+        try {
+          applySynchronousResponse(context, xhr, network.requestSync(request));
+        } catch {
+          clearResponse(xhr);
+          xhr.readyState = 4;
+          xhr.cancellation = null;
+          dispatch(context, xhr, "readystatechange");
+          dispatch(context, xhr, "error");
+          dispatch(context, xhr, "loadend");
+        }
+        return realm.primitive(undefined);
+      }
+      void network.request(request).then(
+        (response) => {
+          context.tasks.enqueue(() => {
+            if (xhr.sendGeneration !== generation || cancellation.aborted) {
               return realmNormal(realm.primitive(undefined));
-            });
-          },
-          () => {
-            context.tasks.enqueue(() => {
-              if (xhr.sendGeneration !== generation || cancellation.aborted) {
-                return realmNormal(realm.primitive(undefined));
-              }
-              clearResponse(xhr);
-              xhr.readyState = 4;
-              xhr.cancellation = null;
-              dispatch(context, xhr, "readystatechange");
-              dispatch(context, xhr, "error");
-              dispatch(context, xhr, "loadend");
+            }
+            xhr.responseURL = response.url;
+            xhr.status = response.status;
+            xhr.statusText = response.statusText;
+            xhr.responseHeaders = response.headers;
+            xhr.responseBytes = response.body;
+            xhr.responseText = decodeUTF8(response.body);
+            const contentType =
+              xhr.overrideMimeType ??
+              response.headers.find(
+                ([name]) => name.toLowerCase() === "content-type",
+              )?.[1];
+            if (
+              context.environment.hasDocument &&
+              (xhr.responseType === "document" ||
+                (xhr.responseType === "" && contentType !== undefined))
+            ) {
+              xhr.responseDocument = unwrap(
+                realm.documentResponse(
+                  response.body,
+                  contentType ?? "",
+                  response.url,
+                ),
+              );
+            }
+            xhr.readyState = 2;
+            dispatch(context, xhr, "readystatechange");
+            xhr.readyState = 3;
+            dispatch(context, xhr, "readystatechange");
+            xhr.readyState = 4;
+            xhr.cancellation = null;
+            dispatch(context, xhr, "readystatechange");
+            dispatch(context, xhr, "load");
+            dispatch(context, xhr, "loadend");
+            return realmNormal(realm.primitive(undefined));
+          });
+        },
+        () => {
+          context.tasks.enqueue(() => {
+            if (xhr.sendGeneration !== generation || cancellation.aborted) {
               return realmNormal(realm.primitive(undefined));
-            });
-          },
-        );
+            }
+            clearResponse(xhr);
+            xhr.readyState = 4;
+            xhr.cancellation = null;
+            dispatch(context, xhr, "readystatechange");
+            dispatch(context, xhr, "error");
+            dispatch(context, xhr, "loadend");
+            return realmNormal(realm.primitive(undefined));
+          });
+        },
+      );
       return realm.primitive(undefined);
     }),
   );
@@ -423,6 +452,28 @@ function clearResponse(xhr: XMLHttpRequestState): void {
   xhr.status = 0;
   xhr.statusText = "";
   xhr.responseDocument = null;
+}
+
+function applySynchronousResponse(
+  context: WindowExtensionContext,
+  xhr: XMLHttpRequestState,
+  response: HostNetworkResponse,
+): void {
+  xhr.responseURL = response.url;
+  xhr.status = response.status;
+  xhr.statusText = response.statusText;
+  xhr.responseHeaders = response.headers;
+  xhr.responseBytes = response.body;
+  xhr.responseText = decodeUTF8(response.body);
+  xhr.readyState = 2;
+  dispatch(context, xhr, "readystatechange");
+  xhr.readyState = 3;
+  dispatch(context, xhr, "readystatechange");
+  xhr.readyState = 4;
+  xhr.cancellation = null;
+  dispatch(context, xhr, "readystatechange");
+  dispatch(context, xhr, "load");
+  dispatch(context, xhr, "loadend");
 }
 
 function requestBody(
