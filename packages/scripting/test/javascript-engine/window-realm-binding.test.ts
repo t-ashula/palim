@@ -36,6 +36,31 @@ function fixture(name: string): string {
 }
 
 describe("WindowRealmBinding", () => {
+  it("exposes Window.onload in the page realm", () => {
+    const window = createWindow();
+    const engine = new Engine262Adapter();
+    const binding = new WindowRealmBinding(engine, window);
+
+    evaluate(
+      engine,
+      binding.realm,
+      `
+        if (onload !== null) throw new Error("onload was not initially null");
+        onload = function (event) {
+          document.documentElement.setAttribute(
+            "data-window-load",
+            [this === window, event.target === window, event.type].join(","),
+          );
+        };
+      `,
+    );
+    window.dispatchEvent(new Event("load"));
+
+    expect(
+      window.document.documentElement?.getAttribute("data-window-load"),
+    ).toBe("true,true,load");
+  });
+
   it("exposes CSS in the page realm", () => {
     const engine = new Engine262Adapter();
     const binding = new WindowRealmBinding(engine, createWindow());

@@ -51,6 +51,7 @@ export class WindowRealmBindingContext {
   readonly url: URLRealmBinding;
   readonly realm: EngineRealm;
   #windowErrorHandler: EngineCallable | null = null;
+  #windowLoadHandler: EngineCallable | null = null;
   readonly #promiseRejectionHandlers = new Map<
     "rejectionhandled" | "unhandledrejection",
     EngineCallable
@@ -130,6 +131,9 @@ export class WindowRealmBindingContext {
       } else if (event instanceof PromiseRejectionEvent) {
         this.invokePromiseRejectionHandler(event);
       }
+    });
+    this.window.addEventListener("load", (event) => {
+      this.invokeWindowLoadHandler(event);
     });
   }
 
@@ -223,6 +227,15 @@ export class WindowRealmBindingContext {
     return this.context.undefined();
   }
 
+  windowLoadHandler(): EngineValue {
+    return this.#windowLoadHandler ?? this.engine.fromPrimitive(null);
+  }
+
+  setWindowLoadHandler(value: EngineValue): EngineResult<EngineValue> {
+    this.#windowLoadHandler = this.engine.asCallable(value);
+    return this.context.undefined();
+  }
+
   promiseRejectionHandler(
     type: "rejectionhandled" | "unhandledrejection",
   ): EngineValue {
@@ -298,6 +311,19 @@ export class WindowRealmBindingContext {
     }
     if (this.engine.toBoolean(result.value) === (errorEvent !== null)) {
       event.preventDefault();
+    }
+  }
+
+  private invokeWindowLoadHandler(event: Event): void {
+    const handler = this.#windowLoadHandler;
+    if (handler === null) {
+      return;
+    }
+    const result = this.context.call(handler, this.globalThis, [
+      this.dom.platformObject(event),
+    ]);
+    if (result.type === "throw") {
+      this.reportException(result.value);
     }
   }
 
