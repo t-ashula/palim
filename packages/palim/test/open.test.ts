@@ -95,6 +95,41 @@ describe("open", () => {
     ).toBe("TypeError: style handler failure");
   });
 
+  it("fires assigned link load handlers for a data URL style sheet", async () => {
+    const context = await open(
+      {
+        html: [
+          "<script>",
+          'const link = document.createElement("link");',
+          'link.rel = "stylesheet";',
+          'link.href = "data:text/css,main%20%7B%20color%3A%20green%20%7D";',
+          'document.documentElement.setAttribute("data-link-onload-type", typeof link.onload);',
+          'link.onload = function(event) { document.documentElement.setAttribute("data-link-load", [this === link, event.target === link, event.type].join(",")); };',
+          'link.onerror = () => document.documentElement.setAttribute("data-link-load", "error");',
+          'link.addEventListener("load", () => document.documentElement.setAttribute("data-link-listener", "load"));',
+          'link.addEventListener("error", () => document.documentElement.setAttribute("data-link-listener", "error"));',
+          "document.head.append(link);",
+          "</script>",
+        ].join(""),
+      },
+      { scripting: "enabled" },
+    );
+
+    expect(
+      context.window.document.documentElement?.getAttribute(
+        "data-link-onload-type",
+      ),
+    ).toBe("object");
+    expect(
+      context.window.document.documentElement?.getAttribute(
+        "data-link-listener",
+      ),
+    ).toBe("load");
+    expect(
+      context.window.document.documentElement?.getAttribute("data-link-load"),
+    ).toBe("true,true,load");
+  });
+
   it("rejects worker extensions when scripting is disabled", async () => {
     const extension = fetchPolyfill();
 

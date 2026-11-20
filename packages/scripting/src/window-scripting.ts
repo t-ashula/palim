@@ -1,6 +1,7 @@
 import type { Element, Event, EventTarget, Node } from "@palim/core";
 import {
   documentImplementation,
+  HTMLLinkElement,
   HTMLScriptElement,
   HTMLStyleElement,
   nodeImplementation,
@@ -141,7 +142,10 @@ export class WindowScriptingEnvironment
   }
 
   processElement(node: unknown): void {
-    if (!(node instanceof HTMLStyleElement)) {
+    if (
+      !(node instanceof HTMLStyleElement) &&
+      !(node instanceof HTMLLinkElement)
+    ) {
       return;
     }
     for (const eventType of ["error", "load"] as const) {

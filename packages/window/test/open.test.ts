@@ -5,6 +5,7 @@ import type { Resource, ResourceLoader } from "../src/index.js";
 import {
   Element,
   HTMLIFrameElement,
+  HTMLLinkElement,
   HTMLStyleElement,
   open,
   WindowDocumentLoader,
@@ -136,6 +137,107 @@ describe("open", () => {
     context.window.document.body?.append(style);
 
     await failed;
+  });
+
+  it("fires link load after a style sheet resource loads", async () => {
+    const loadedURLs: string[] = [];
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        loadedURLs.push(url.href);
+        return Promise.resolve(cssResource("main { color: green }", url.href));
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://example.test/main.css";
+    let synchronous = true;
+    const loaded = new Promise<void>((resolve) => {
+      link.addEventListener("load", () => {
+        expect(synchronous).toBe(false);
+        resolve();
+      });
+    });
+
+    context.window.document.head?.append(link);
+    synchronous = false;
+    await loaded;
+
+    expect(loadedURLs).toEqual(["https://example.test/main.css"]);
+  });
+
+  it("fires link error when a style sheet resource fails", async () => {
+    const context = await openWithResourceLoader("<body></body>", {
+      load() {
+        return Promise.reject(new Error("offline"));
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://example.test/failure.css";
+    const failed = new Promise<void>((resolve) => {
+      link.addEventListener("error", () => { resolve(); }, { once: true });
+    });
+
+    context.window.document.head?.append(link);
+
+    await failed;
+  });
+
+  it("ignores a link result after the element is disconnected", async () => {
+    const completions: ((resource: Resource) => void)[] = [];
+    const context = await openWithResourceLoader("<body></body>", {
+      load() {
+        return new Promise<Resource>((resolve) => completions.push(resolve));
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://example.test/main.css";
+    const events: string[] = [];
+    link.addEventListener("load", () => events.push("load"));
+    link.addEventListener("error", () => events.push("error"));
+
+    context.window.document.head?.append(link);
+    link.remove();
+    completions[0]?.(cssResource(""));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(events).toEqual([]);
+  });
+
+  it("only fires for the latest link href", async () => {
+    const completions = new Map<string, (resource: Resource) => void>();
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        return new Promise<Resource>((resolve) => {
+          completions.set(url.href, resolve);
+        });
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://example.test/first.css";
+    const events: string[] = [];
+    const loaded = new Promise<void>((resolve) => {
+      link.addEventListener("load", () => {
+        events.push("load");
+        resolve();
+      });
+    });
+    context.window.document.head?.append(link);
+    link.href = "https://example.test/second.css";
+
+    completions.get("https://example.test/first.css")?.(cssResource(""));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(events).toEqual([]);
+
+    completions.get("https://example.test/second.css")?.(cssResource(""));
+    await loaded;
+    expect(events).toEqual(["load"]);
   });
 
   it("ignores an import result after the style is disconnected", async () => {

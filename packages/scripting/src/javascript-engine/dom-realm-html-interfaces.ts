@@ -1084,6 +1084,35 @@ export function installHTMLLinkElementMembers(
         : normal(binding.wrap(link[name]));
     });
   }
+  for (const eventType of STYLE_EVENT_HANDLER_NAMES) {
+    const property = `on${eventType}`;
+    binding.attribute(
+      binding.htmlLinkElementPrototype,
+      property,
+      (thisValue) => {
+        const link = binding.htmlLinkElement(thisValue);
+        return link === null
+          ? binding.typeError(
+              `Invalid HTMLLinkElement receiver for ${property}`,
+            )
+          : normal(binding.eventHandlerAttribute(link, eventType));
+      },
+      (thisValue, argumentsList) => {
+        const link = binding.htmlLinkElement(thisValue);
+        if (link === null) {
+          return binding.typeError(
+            `Invalid HTMLLinkElement receiver for ${property}`,
+          );
+        }
+        binding.setEventHandlerAttribute(
+          link,
+          eventType,
+          argumentsList[0] ?? binding.engine.fromPrimitive(undefined),
+        );
+        return binding.undefined();
+      },
+    );
+  }
 }
 
 export function installHTMLOutputElementMembers(

@@ -6,6 +6,7 @@ import {
   documentImplementation,
   Event,
   HTMLIFrameElement,
+  HTMLLinkElement,
   HTMLScriptElement,
   HTMLStyleElement,
   importRulesForStyleSheet,
@@ -76,11 +77,20 @@ interface StyleElementState {
   key?: string;
 }
 
+interface LinkElementState {
+  generation: number;
+  key?: string;
+}
+
 export class WindowDocumentLoader {
   readonly window: Window;
   readonly resourceLoader: ResourceLoader | null;
   readonly #pendingResourceLoads: Promise<void>[] = [];
   readonly #iframeStates = new Map<HTMLIFrameElement, IFrameState>();
+  readonly #linkElementStates = new WeakMap<
+    HTMLLinkElement,
+    LinkElementState
+  >();
   readonly #styleElementStates = new WeakMap<
     HTMLStyleElement,
     StyleElementState
@@ -231,6 +241,9 @@ export class WindowDocumentLoader {
       if (this.#active && node instanceof HTMLIFrameElement) {
         this.#connectIFrame(node);
       }
+      if (this.#active && node instanceof HTMLLinkElement) {
+        this.#processLinkElement(node);
+      }
     };
 
     const previousRemovingSteps = implementation.removingSteps;
@@ -241,6 +254,9 @@ export class WindowDocumentLoader {
       }
       if (this.#active && node instanceof HTMLStyleElement) {
         this.#invalidateStyleElement(node);
+      }
+      if (this.#active && node instanceof HTMLLinkElement) {
+        this.#invalidateLinkElement(node);
       }
     };
 
@@ -268,6 +284,17 @@ export class WindowDocumentLoader {
           this.#queueIFrameNavigation(element, state, false);
         }
       }
+      if (
+        this.#active &&
+        namespace === null &&
+        element instanceof HTMLLinkElement &&
+        element.isConnected &&
+        (localName === "href" ||
+          localName === "rel" ||
+          localName === "disabled")
+      ) {
+        this.#processLinkElement(element);
+      }
     };
   }
 
@@ -282,6 +309,9 @@ export class WindowDocumentLoader {
       previousPostConnectionSteps?.(node);
       if (this.#active && node instanceof HTMLStyleElement) {
         this.#processStyleElement(node, this.#loadingHTML);
+      }
+      if (this.#active && node instanceof HTMLLinkElement) {
+        this.#processLinkElement(node);
       }
     };
   }
@@ -521,6 +551,10 @@ export class WindowDocumentLoader {
       this.#processStyleElement(element);
       return;
     }
+    if (element instanceof HTMLLinkElement && isStylesheetLink(element)) {
+      this.#processLinkElement(element);
+      return;
+    }
     for (const value of resourceURLs(element)) {
       this.#pendingResourceLoads.push(this.#loadResource(element, value));
     }
@@ -693,6 +727,65 @@ export class WindowDocumentLoader {
     return generation;
   }
 
+  #processLinkElement(element: HTMLLinkElement): void {
+    const key = stylesheetLinkKey(element);
+    if (!element.isConnected || key === null) {
+      this.#invalidateLinkElement(element);
+      return;
+    }
+    const current = this.#linkElementStates.get(element);
+    if (current?.key === key) {
+      return;
+    }
+    const generation = (current?.generation ?? 0) + 1;
+    this.#linkElementStates.set(element, { generation, key });
+    this.#pendingResourceLoads.push(
+      this.#loadStylesheetLink(element, generation, key),
+    );
+  }
+
+  async #loadStylesheetLink(
+    element: HTMLLinkElement,
+    generation: number,
+    key: string,
+  ): Promise<void> {
+    let eventType = "load";
+    try {
+      const href = element.getAttribute("href");
+      if (href === null || href === "") {
+        throw new Error("The style sheet URL is missing");
+      }
+      const resourceURL = new URL(href, baseURL(element));
+      const loaded = loadResource(this.resourceLoader, resourceURL);
+      if (loaded.type !== "resource") {
+        throw new Error("The style sheet could not be loaded");
+      }
+      const resource = await loaded.resource;
+      if (!(resource.body instanceof Uint8Array)) {
+        throw new Error("The style sheet has no byte body");
+      }
+    } catch {
+      eventType = "error";
+    }
+    const state = this.#linkElementStates.get(element);
+    if (
+      this.#active &&
+      element.isConnected &&
+      element.ownerDocument === this.window.document &&
+      state?.generation === generation &&
+      stylesheetLinkKey(element) === key
+    ) {
+      this.#dispatchEvent(element, new Event(eventType));
+    }
+  }
+
+  #invalidateLinkElement(element: HTMLLinkElement): number {
+    const generation =
+      (this.#linkElementStates.get(element)?.generation ?? 0) + 1;
+    this.#linkElementStates.set(element, { generation });
+    return generation;
+  }
+
   async #loadResource(element: Element, value: string): Promise<void> {
     if (this.resourceLoader === null) {
       return;
@@ -787,6 +880,26 @@ function resourceURLs(element: Element): string[] {
     default:
       return [];
   }
+}
+
+function isStylesheetLink(element: HTMLLinkElement): boolean {
+  return (element.getAttribute("rel") ?? "")
+    .toLowerCase()
+    .split(/[\t\n\f\r ]+/u)
+    .includes("stylesheet");
+}
+
+function stylesheetLinkKey(element: HTMLLinkElement): string | null {
+  const href = element.getAttribute("href");
+  if (
+    !isStylesheetLink(element) ||
+    element.disabled ||
+    href === null ||
+    href === ""
+  ) {
+    return null;
+  }
+  return `${baseURL(element).href}\u0000${href}`;
 }
 
 function resourceAttribute(element: Element, attribute: string): string[] {
