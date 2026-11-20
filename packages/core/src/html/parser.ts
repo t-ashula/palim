@@ -30,6 +30,7 @@ import {
   documentIsQuirks,
   insertNodeBefore,
   markDeclarativeNullRegistryShadowRoot,
+  markDeclarativeShadowRoot,
   removeNode,
   setAttributes,
   setDocumentParseErrors,
@@ -1230,6 +1231,7 @@ class TreeBuilder {
             const shadowRoot = declarativeHost.attachShadow({
               mode: shadowRootMode,
               delegatesFocus: template.hasAttribute("shadowrootdelegatesfocus"),
+              serializable: template.hasAttribute("shadowrootserializable"),
               clonable: template.hasAttribute("shadowrootclonable"),
               ...(template.hasAttribute("shadowrootcustomelementregistry")
                 ? { customElementRegistry: null }
@@ -1238,6 +1240,7 @@ class TreeBuilder {
             if (template.hasAttribute("shadowrootcustomelementregistry")) {
               markDeclarativeNullRegistryShadowRoot(shadowRoot);
             }
+            markDeclarativeShadowRoot(shadowRoot);
             setShadowRootAvailableToElementInternals(shadowRoot);
             setTemplateContents(template, shadowRoot);
             removeNode(template);

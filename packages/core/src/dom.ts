@@ -70,6 +70,7 @@ export {
 export type {
   AttributeData,
   ElementCreationOptions,
+  GetHTMLOptions,
   GetRootNodeOptions,
   HTMLParsingOptions,
   HTMLWritableStream,

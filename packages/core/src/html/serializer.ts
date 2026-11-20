@@ -1,14 +1,24 @@
-import { customElementIsValue } from "../dom/custom-elements.js";
+import {
+  customElementIsValue,
+  customElementRegistryForNode,
+} from "../dom/custom-elements.js";
 import type {
   Attr,
   CharacterData,
   DocumentFragment,
   DocumentType,
   Element,
+  GetHTMLOptions,
   Node,
   ProcessingInstruction,
+  ShadowRoot,
 } from "../dom/nodes.js";
-import { attributeNodes, childNodes, templateContents } from "../dom/nodes.js";
+import {
+  attachedShadowRoot,
+  attributeNodes,
+  childNodes,
+  templateContents,
+} from "../dom/nodes.js";
 import {
   HTML_NAMESPACE,
   MATHML_NAMESPACE,
@@ -114,7 +124,7 @@ function attributeName(attribute: Attr): string {
   }
 }
 
-function serializeElement(element: Element): string {
+function serializeElement(element: Element, options: GetHTMLOptions): string {
   const name = elementName(element);
   let result = `<${name}`;
   const isValue = customElementIsValue(element);
@@ -128,7 +138,7 @@ function serializeElement(element: Element): string {
   if (serializesAsVoid(element)) {
     return result;
   }
-  return `${result}${serializeHTMLFragment(element)}</${name}>`;
+  return `${result}${serializeHTMLFragment(element, options)}</${name}>`;
 }
 
 function serializeText(text: CharacterData): string {
@@ -143,10 +153,10 @@ function serializeText(text: CharacterData): string {
   return escape(text.data, false);
 }
 
-function serializeNode(node: Node): string {
+function serializeNode(node: Node, options: GetHTMLOptions): string {
   switch (node.nodeType) {
     case ELEMENT_NODE:
-      return serializeElement(node as Element);
+      return serializeElement(node as Element, options);
     case TEXT_NODE:
       return serializeText(node as CharacterData);
     case COMMENT_NODE:
@@ -162,8 +172,46 @@ function serializeNode(node: Node): string {
   }
 }
 
+function includesShadowRoot(
+  shadowRoot: ShadowRoot,
+  options: GetHTMLOptions,
+): boolean {
+  return (
+    options.shadowRoots?.includes(shadowRoot) === true ||
+    (options.serializableShadowRoots === true && shadowRoot.serializable)
+  );
+}
+
+function serializeShadowRoot(
+  shadowRoot: ShadowRoot,
+  options: GetHTMLOptions,
+): string {
+  const documentRegistry =
+    shadowRoot.ownerDocument === null
+      ? null
+      : customElementRegistryForNode(shadowRoot.ownerDocument);
+  const shadowRootRegistry = customElementRegistryForNode(shadowRoot);
+  const serializesCustomElementRegistry =
+    shadowRootRegistry?.scoped === true ||
+    shadowRootRegistry !== documentRegistry;
+  const attributes = [
+    `shadowrootmode="${shadowRoot.mode}"`,
+    ...(shadowRoot.delegatesFocus ? ['shadowrootdelegatesfocus=""'] : []),
+    ...(shadowRoot.serializable ? ['shadowrootserializable=""'] : []),
+    ...(shadowRoot.clonable ? ['shadowrootclonable=""'] : []),
+    ...(serializesCustomElementRegistry
+      ? ['shadowrootcustomelementregistry=""']
+      : []),
+  ];
+  return `<template ${attributes.join(" ")}>${serializeHTMLFragment(
+    shadowRoot,
+    options,
+  )}</template>`;
+}
+
 export function serializeHTMLFragment(
   fragment: Element | DocumentFragment,
+  options: GetHTMLOptions = {},
 ): string {
   if (fragment.nodeType === ELEMENT_NODE) {
     const element = fragment as Element;
@@ -175,12 +223,21 @@ export function serializeHTMLFragment(
       isHTMLElement(element, "template") && contents !== null
         ? contents
         : element;
-    return childNodes(node).map(serializeNode).join("");
+    const shadowRoot = attachedShadowRoot(element);
+    const serializedShadowRoot =
+      shadowRoot !== null && includesShadowRoot(shadowRoot, options)
+        ? serializeShadowRoot(shadowRoot, options)
+        : "";
+    return `${serializedShadowRoot}${childNodes(node)
+      .map((child) => serializeNode(child, options))
+      .join("")}`;
   }
   const node = fragment;
-  return childNodes(node).map(serializeNode).join("");
+  return childNodes(node)
+    .map((child) => serializeNode(child, options))
+    .join("");
 }
 
 export function serializeHTMLElement(element: Element): string {
-  return serializeElement(element);
+  return serializeElement(element, {});
 }

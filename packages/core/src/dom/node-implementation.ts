@@ -161,11 +161,14 @@ export class ElementImplementation extends NodeImplementation {
 }
 
 export class ShadowRootImplementation extends NodeImplementation {
+  declarative = false;
+
   constructor(
     document: DocumentImplementation,
     readonly host: ElementImplementation,
     readonly mode: "open" | "closed",
     readonly delegatesFocus: boolean,
+    readonly serializable: boolean,
     readonly clonable: boolean,
     public availableToElementInternals = false,
   ) {

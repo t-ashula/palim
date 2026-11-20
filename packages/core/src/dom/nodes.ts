@@ -301,8 +301,14 @@ export interface GetRootNodeOptions {
 export interface ShadowRootInit {
   readonly mode: "open" | "closed";
   readonly delegatesFocus?: boolean;
+  readonly serializable?: boolean;
   readonly clonable?: boolean;
   readonly customElementRegistry?: CustomElementRegistry | null;
+}
+
+export interface GetHTMLOptions {
+  readonly serializableShadowRoots?: boolean;
+  readonly shadowRoots?: readonly ShadowRoot[];
 }
 
 type CreateElementArguments = [
@@ -2120,14 +2126,26 @@ export class Element extends Node {
   attachShadow(init: ShadowRootInit): ShadowRoot {
     requireArguments(arguments.length, 1);
     const implementation = elementImplementation(this);
-    if (
-      implementation.namespaceURI !== HTML_NAMESPACE ||
-      implementation.shadowRoot !== null
-    ) {
+    if (implementation.namespaceURI !== HTML_NAMESPACE) {
       throw new DOMException(
         "A shadow root cannot be attached to this element",
         "NotSupportedError",
       );
+    }
+    if (implementation.shadowRoot !== null) {
+      const existing = implementation.shadowRoot;
+      if (!existing.declarative || existing.mode !== init.mode) {
+        throw new DOMException(
+          "A shadow root cannot be attached to this element",
+          "NotSupportedError",
+        );
+      }
+      existing.declarative = false;
+      const shadowRoot = nodeInterface(existing) as ShadowRoot;
+      while (shadowRoot.firstChild !== null) {
+        shadowRoot.removeChild(shadowRoot.firstChild);
+      }
+      return shadowRoot;
     }
     const document = this.ownerDocument;
     if (document === null) {
@@ -2139,6 +2157,7 @@ export class Element extends Node {
         implementation,
         init.mode,
         Boolean(init.delegatesFocus),
+        Boolean(init.serializable),
         Boolean(init.clonable),
         customElementDefinitionForElement(this) !== null,
       ),
@@ -2356,6 +2375,10 @@ export class Element extends Node {
       target.removeChild(target.firstChild);
     }
     target.appendChild(fragment);
+  }
+
+  getHTML(options: GetHTMLOptions = {}): string {
+    return serializeHTMLFragment(this, options);
   }
 
   get outerHTML(): string {
@@ -3539,6 +3562,10 @@ export class ShadowRoot extends DocumentFragment {
     return shadowRootImplementation(this).clonable;
   }
 
+  get serializable(): boolean {
+    return shadowRootImplementation(this).serializable;
+  }
+
   get activeElement(): Element | null {
     const document = this.ownerDocument;
     if (document === null) {
@@ -3570,6 +3597,10 @@ export class ShadowRoot extends DocumentFragment {
       this.removeChild(this.firstChild);
     }
     this.appendChild(fragment);
+  }
+
+  getHTML(options: GetHTMLOptions = {}): string {
+    return serializeHTMLFragment(this, options);
   }
 
   setHTML(html: string, options: HTMLParsingOptions = {}): void {
@@ -3629,10 +3660,21 @@ export function setShadowRootAvailableToElementInternals(
   shadowRootImplementation(shadowRoot).availableToElementInternals = true;
 }
 
+export function markDeclarativeShadowRoot(shadowRoot: ShadowRoot): void {
+  shadowRootImplementation(shadowRoot).declarative = true;
+}
+
 export function markDeclarativeNullRegistryShadowRoot(
   shadowRoot: ShadowRoot,
 ): void {
   DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS.add(shadowRoot);
+}
+
+export function attachedShadowRoot(element: Element): ShadowRoot | null {
+  const implementation = elementImplementation(element).shadowRoot;
+  return implementation === null
+    ? null
+    : (nodeInterface(implementation) as ShadowRoot);
 }
 
 export function shadowRootForElementInternals(
@@ -3997,6 +4039,7 @@ export function cloneNodeIntoDocument(
       const copyShadowRoot = copy.attachShadow({
         mode: sourceShadow.mode,
         delegatesFocus: sourceShadow.delegatesFocus,
+        serializable: sourceShadow.serializable,
         clonable: true,
         ...(sourceShadowRegistry === undefined && shadowRegistry === null
           ? {}

@@ -1,10 +1,102 @@
-import type { CustomElementRegistry } from "@palim/core";
+import type {
+  CustomElementRegistry,
+  GetHTMLOptions,
+  ShadowRoot,
+} from "@palim/core";
 import { DocumentType, Text } from "@palim/core";
 
-import type { EngineResult, EngineValue } from "./adapter.js";
+import type { EngineObject, EngineResult, EngineValue } from "./adapter.js";
 import { normal, thrown } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 import { createRealmHTMLWritableStream } from "./dom-realm-html-streaming-interface.js";
+
+function shadowRootSequenceMember(
+  binding: DOMRealmBindingContext,
+  object: EngineObject,
+): EngineResult<readonly ShadowRoot[] | undefined> {
+  const value = binding.engine.get(binding.realm, object, "shadowRoots");
+  if (value.type === "throw") {
+    return thrown(value.value);
+  }
+  if (binding.engine.isUndefined(value.value)) {
+    return normal(undefined);
+  }
+  const sequence = binding.engine.asObject(value.value);
+  if (sequence === null) {
+    return thrown(
+      binding.engine.createTypeError(
+        binding.realm,
+        "shadowRoots must be a sequence",
+      ),
+    );
+  }
+  const values = binding.context.iterableValues(sequence);
+  if (values.type === "throw") {
+    return thrown(values.value);
+  }
+  if (values.value === null) {
+    return thrown(
+      binding.engine.createTypeError(
+        binding.realm,
+        "shadowRoots must be iterable",
+      ),
+    );
+  }
+  const shadowRoots: ShadowRoot[] = [];
+  for (const item of values.value) {
+    const shadowRoot = binding.shadowRoot(item);
+    if (shadowRoot === null) {
+      return thrown(
+        binding.engine.createTypeError(
+          binding.realm,
+          "shadowRoots entries must be ShadowRoot objects",
+        ),
+      );
+    }
+    shadowRoots.push(shadowRoot);
+  }
+  return normal(shadowRoots);
+}
+
+function getHTMLOptions(
+  binding: DOMRealmBindingContext,
+  value: EngineValue | undefined,
+): EngineResult<GetHTMLOptions> {
+  if (
+    value === undefined ||
+    binding.engine.isUndefined(value) ||
+    binding.engine.isNull(value)
+  ) {
+    return normal({});
+  }
+  const object = binding.engine.asObject(value);
+  if (object === null) {
+    return thrown(
+      binding.engine.createTypeError(
+        binding.realm,
+        "GetHTMLOptions must be an object",
+      ),
+    );
+  }
+  const serializableValue = binding.engine.get(
+    binding.realm,
+    object,
+    "serializableShadowRoots",
+  );
+  if (serializableValue.type === "throw") {
+    return thrown(serializableValue.value);
+  }
+  const shadowRoots = shadowRootSequenceMember(binding, object);
+  if (shadowRoots.type === "throw") {
+    return shadowRoots;
+  }
+  return normal({
+    serializableShadowRoots: binding.engine.toBoolean(serializableValue.value),
+    ...(shadowRoots.value === undefined
+      ? {}
+      : { shadowRoots: shadowRoots.value }),
+  });
+}
 
 export function installNodeMembers(binding: DOMRealmBindingContext): void {
   binding.attribute(binding.nodePrototype, "nodeType", (thisValue) => {
@@ -775,6 +867,15 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
         return clonableValue;
       }
       const clonable = binding.engine.toBoolean(clonableValue.value);
+      const serializableValue = binding.engine.get(
+        binding.realm,
+        init,
+        "serializable",
+      );
+      if (serializableValue.type === "throw") {
+        return serializableValue;
+      }
+      const serializable = binding.engine.toBoolean(serializableValue.value);
       const registryValue = binding.engine.get(
         binding.realm,
         init,
@@ -807,6 +908,7 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
             element.attachShadow({
               mode: shadowMode,
               delegatesFocus,
+              serializable,
               clonable,
               ...(customElementRegistry === undefined
                 ? {}
@@ -966,6 +1068,23 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
         element.innerHTML = value.value;
         return binding.undefined();
       });
+    },
+  );
+  binding.method(
+    binding.elementPrototype,
+    "getHTML",
+    0,
+    (thisValue, argumentsList) => {
+      const element = binding.element(thisValue);
+      if (element === null) {
+        return binding.typeError("Invalid Element receiver");
+      }
+      const options = getHTMLOptions(binding, argumentsList[0]);
+      return options.type === "throw"
+        ? options
+        : binding.domOperationResult(() =>
+            binding.primitive(element.getHTML(options.value)),
+          );
     },
   );
   binding.attribute(
@@ -2459,6 +2578,16 @@ export function installDocumentFragmentMembers(
       ? binding.typeError("Invalid ShadowRoot receiver")
       : binding.primitive(shadowRoot.clonable);
   });
+  binding.attribute(
+    binding.shadowRootPrototype,
+    "serializable",
+    (thisValue) => {
+      const shadowRoot = binding.shadowRoot(thisValue);
+      return shadowRoot === null
+        ? binding.typeError("Invalid ShadowRoot receiver")
+        : binding.primitive(shadowRoot.serializable);
+    },
+  );
   binding.attribute(binding.shadowRootPrototype, "mode", (thisValue) => {
     const shadowRoot = binding.shadowRoot(thisValue);
     return shadowRoot === null
@@ -2499,6 +2628,23 @@ export function installDocumentFragmentMembers(
         shadowRoot.innerHTML = value.value;
         return binding.undefined();
       });
+    },
+  );
+  binding.method(
+    binding.shadowRootPrototype,
+    "getHTML",
+    0,
+    (thisValue, argumentsList) => {
+      const shadowRoot = binding.shadowRoot(thisValue);
+      if (shadowRoot === null) {
+        return binding.typeError("Invalid ShadowRoot receiver");
+      }
+      const options = getHTMLOptions(binding, argumentsList[0]);
+      return options.type === "throw"
+        ? options
+        : binding.domOperationResult(() =>
+            binding.primitive(shadowRoot.getHTML(options.value)),
+          );
     },
   );
   for (const [name, unsafe] of [

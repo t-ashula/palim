@@ -188,6 +188,7 @@ export type {
   EventListenerObject,
   FocusEventInit,
   MouseEventInit,
+  GetHTMLOptions,
   GetRootNodeOptions,
   HTMLParsingOptions,
   HTMLWritableStream,

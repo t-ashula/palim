@@ -62,6 +62,43 @@ describe("ShadowRoot", () => {
     expect(clone.shadowRoot?.firstElementChild?.localName).toBe("span");
   });
 
+  it("preserves serializable state from parsing through cloning", () => {
+    const document = Document.parseHTMLUnsafe(
+      '<div><template shadowrootmode="open" shadowrootserializable shadowrootclonable><span></span></template></div>',
+    );
+    const host = document.querySelector("div");
+    if (host === null) {
+      throw new Error("missing shadow host");
+    }
+    const clone = host.cloneNode(true);
+    if (!(clone instanceof Element)) {
+      throw new Error("shadow host clone is not an Element");
+    }
+
+    expect(host.shadowRoot?.serializable).toBe(true);
+    expect(clone.shadowRoot?.serializable).toBe(true);
+    expect(clone.getHTML({ serializableShadowRoots: true })).toBe(
+      '<template shadowrootmode="open" shadowrootserializable="" shadowrootclonable=""><span></span></template>',
+    );
+  });
+
+  it("returns and clears a declarative shadow root on attachShadow", () => {
+    const document = Document.parseHTMLUnsafe(
+      '<div><template shadowrootmode="closed" shadowrootserializable><span></span></template></div>',
+    );
+    const host = document.querySelector("div");
+    if (host === null) {
+      throw new Error("missing shadow host");
+    }
+
+    const shadowRoot = host.attachShadow({ mode: "closed" });
+
+    expect(shadowRoot.mode).toBe("closed");
+    expect(shadowRoot.serializable).toBe(true);
+    expect(shadowRoot.firstChild).toBeNull();
+    expect(() => host.attachShadow({ mode: "closed" })).toThrow();
+  });
+
   it("sets a null registry on a declarative shadow root that requests one", () => {
     const document = Document.parseHTMLUnsafe(
       [

@@ -113,4 +113,37 @@ describe("HTML fragment serialization", () => {
 
     expect(target.outerHTML).toBe('<section id="target"><p>text</p></section>');
   });
+
+  it("serializes an explicitly selected shadow root before light children", () => {
+    const document = parse();
+    const host = document.createElement("div");
+    host.append(document.createElement("span"));
+    const shadowRoot = host.attachShadow({
+      mode: "closed",
+      delegatesFocus: true,
+      clonable: true,
+    });
+    shadowRoot.append(document.createElement("slot"));
+
+    expect(host.innerHTML).toBe("<span></span>");
+    expect(host.getHTML({ shadowRoots: [shadowRoot] })).toBe(
+      '<template shadowrootmode="closed" shadowrootdelegatesfocus="" shadowrootclonable=""><slot></slot></template><span></span>',
+    );
+  });
+
+  it("serializes nested roots selected by their serializable state", () => {
+    const document = parse();
+    const host = document.createElement("div");
+    const root = host.attachShadow({ mode: "open", serializable: true });
+    const nestedHost = document.createElement("section");
+    root.append(nestedHost);
+    nestedHost
+      .attachShadow({ mode: "open", serializable: true })
+      .append(document.createElement("p"));
+
+    expect(host.getHTML()).toBe("");
+    expect(host.getHTML({ serializableShadowRoots: true })).toBe(
+      '<template shadowrootmode="open" shadowrootserializable=""><section><template shadowrootmode="open" shadowrootserializable=""><p></p></template></section></template>',
+    );
+  });
 });
