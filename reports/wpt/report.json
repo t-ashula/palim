@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261120t063621669z-2165021",
+    "id": "20261120t134432258z-3471099",
     "state": "completed",
     "palim": {
-      "revision": "ba4c52db3e5de081b38b6d990bf30418d3b51c21",
+      "revision": "439a8f8f555bf1c082c851562fd83df2ac77d5df",
       "dirty": false,
-      "imageId": "sha256:2a6f68b5ab554e4b188df0ec0a585cd9a34918aca0a348f7e72f76521b861f22"
+      "imageId": "sha256:b1b1177b447e2413a3108113dd4a24912a0a4b30150560149028504d55bd57b5"
     },
-    "lastAttemptSequence": 2239,
-    "snapshotAt": "2026-11-20T07:23:55.503Z",
+    "lastAttemptSequence": 2230,
+    "snapshotAt": "2026-11-20T14:35:52.825Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1182,
-    "fail": 637,
+    "pass": 1213,
+    "fail": 616,
     "skip": 248,
-    "error": 50,
-    "timeout": 112,
+    "error": 44,
+    "timeout": 108,
     "pending": 0
   },
   "areas": [
@@ -78,10 +78,10 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 52,
-        "fail": 200,
+        "pass": 63,
+        "fail": 194,
         "skip": 0,
-        "error": 12,
+        "error": 7,
         "timeout": 9,
         "pending": 0
       }
@@ -104,11 +104,11 @@
       "totals": {
         "total": 214,
         "executed": 214,
-        "pass": 52,
-        "fail": 53,
+        "pass": 54,
+        "fail": 50,
         "skip": 101,
         "error": 2,
-        "timeout": 6,
+        "timeout": 7,
         "pending": 0
       }
     },
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 325,
-        "fail": 59,
+        "pass": 326,
+        "fail": 58,
         "skip": 5,
         "error": 1,
         "timeout": 25,
@@ -143,11 +143,11 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 37,
+        "pass": 38,
         "fail": 23,
         "skip": 3,
         "error": 2,
-        "timeout": 4,
+        "timeout": 3,
         "pending": 0
       }
     },
@@ -169,11 +169,11 @@
       "totals": {
         "total": 96,
         "executed": 96,
-        "pass": 44,
+        "pass": 48,
         "fail": 40,
         "skip": 0,
         "error": 2,
-        "timeout": 10,
+        "timeout": 6,
         "pending": 0
       }
     },
@@ -195,8 +195,8 @@
       "totals": {
         "total": 70,
         "executed": 70,
-        "pass": 22,
-        "fail": 33,
+        "pass": 23,
+        "fail": 32,
         "skip": 1,
         "error": 12,
         "timeout": 2,
@@ -247,10 +247,10 @@
       "totals": {
         "total": 317,
         "executed": 317,
-        "pass": 76,
-        "fail": 71,
+        "pass": 86,
+        "fail": 62,
         "skip": 132,
-        "error": 6,
+        "error": 5,
         "timeout": 32,
         "pending": 0
       }
@@ -260,11 +260,11 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 57,
+        "pass": 58,
         "fail": 6,
         "skip": 0,
         "error": 0,
-        "timeout": 1,
+        "timeout": 0,
         "pending": 0
       }
     },
@@ -274,10 +274,10 @@
         "total": 79,
         "executed": 79,
         "pass": 72,
-        "fail": 6,
+        "fail": 5,
         "skip": 0,
         "error": 0,
-        "timeout": 1,
+        "timeout": 2,
         "pending": 0
       }
     },
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 83013,
-    "pass": 67760,
-    "fail": 14833,
+    "total": 84931,
+    "pass": 76801,
+    "fail": 7720,
     "skip": 248,
-    "error": 60,
-    "timeout": 112
+    "error": 54,
+    "timeout": 108
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1179,
-      "fail": 584,
+      "pass": 1210,
+      "fail": 564,
       "skip": 209,
-      "error": 48,
-      "timeout": 86,
+      "error": 42,
+      "timeout": 81,
       "pending": 0
     },
     "areas": [
@@ -346,10 +346,10 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 51,
-          "fail": 192,
+          "pass": 62,
+          "fail": 186,
           "skip": 0,
-          "error": 12,
+          "error": 7,
           "timeout": 9,
           "pending": 0
         }
@@ -372,11 +372,11 @@
         "totals": {
           "total": 211,
           "executed": 211,
-          "pass": 52,
-          "fail": 52,
+          "pass": 54,
+          "fail": 49,
           "skip": 99,
           "error": 2,
-          "timeout": 6,
+          "timeout": 7,
           "pending": 0
         }
       },
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 325,
-          "fail": 59,
+          "pass": 326,
+          "fail": 58,
           "skip": 5,
           "error": 1,
           "timeout": 25,
@@ -411,11 +411,11 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 37,
+          "pass": 38,
           "fail": 3,
           "skip": 0,
           "error": 2,
-          "timeout": 4,
+          "timeout": 3,
           "pending": 0
         }
       },
@@ -437,11 +437,11 @@
         "totals": {
           "total": 94,
           "executed": 94,
-          "pass": 44,
+          "pass": 48,
           "fail": 38,
           "skip": 0,
           "error": 2,
-          "timeout": 10,
+          "timeout": 6,
           "pending": 0
         }
       },
@@ -463,8 +463,8 @@
         "totals": {
           "total": 70,
           "executed": 70,
-          "pass": 22,
-          "fail": 33,
+          "pass": 23,
+          "fail": 32,
           "skip": 1,
           "error": 12,
           "timeout": 2,
@@ -515,11 +515,11 @@
         "totals": {
           "total": 242,
           "executed": 242,
-          "pass": 75,
-          "fail": 54,
+          "pass": 85,
+          "fail": 46,
           "skip": 100,
-          "error": 6,
-          "timeout": 7,
+          "error": 5,
+          "timeout": 6,
           "pending": 0
         }
       },
@@ -528,11 +528,11 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 57,
+          "pass": 58,
           "fail": 6,
           "skip": 0,
           "error": 0,
-          "timeout": 1,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -542,10 +542,10 @@
           "total": 79,
           "executed": 79,
           "pass": 72,
-          "fail": 6,
+          "fail": 5,
           "skip": 0,
           "error": 0,
-          "timeout": 1,
+          "timeout": 2,
           "pending": 0
         }
       },
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 82554,
-      "pass": 67705,
-      "fail": 14496,
+      "total": 84483,
+      "pass": 76745,
+      "fail": 7396,
       "skip": 209,
-      "error": 58,
-      "timeout": 86
+      "error": 52,
+      "timeout": 81
     },
     "nonPassingTests": [
       {
@@ -608,7 +608,7 @@
       {
         "url": "/css/cssom/CSSGroupingRule-insertRule-computed.html",
         "status": "fail",
-        "message": "assert_equals: The initial color should be blue expected \"rgb(0, 0, 255)\" but got \"\""
+        "message": "assert_equals: The initial color should be blue expected \"rgb(0, 0, 255)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSGroupingRule-insertRule.html",
@@ -708,22 +708,22 @@
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-cssRules.html",
         "status": "fail",
-        "message": "assert_equals: Sheet should apply expected \"rgb(0, 255, 0)\" but got \"\""
+        "message": "assert_equals: Sheet should apply expected \"rgb(0, 255, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html",
-        "status": "error",
-        "message": "SyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html:1:1\n<!doctype html>\n^\nSyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html:1:1\n<!doctype html>\n^\nReferenceError: \"test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html:2:1"
+        "status": "fail",
+        "message": "assert_equals: Should insert the sheet at the right position and not crash expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-duplicate.html",
-        "status": "error",
-        "message": "SyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-duplicate.html:1:1\n<!doctype html>\n^\nSyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-duplicate.html:1:1\n<!doctype html>\n^\nReferenceError: \"test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-duplicate.html:21:1"
+        "status": "fail",
+        "message": "assert_equals: duplicate stylesheet should take right position in the cascade expected (string) \"1\" but got (undefined) undefined"
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-invalidation.html",
         "status": "fail",
-        "message": "assert_equals: Sheet should apply expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: Sheet should apply expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-replace-cssRules.html",
@@ -732,18 +732,13 @@
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html",
-        "status": "error",
-        "message": "SyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html:1:1\n<!doctype html>\n^\nSyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html:1:1\n<!doctype html>\n^\nReferenceError: \"promise_test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html:3:1"
+        "status": "fail",
+        "message": "assert_equals: precondition expected \"rgb(0, 255, 0)\" but got \"lime\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable.html",
-        "status": "error",
-        "message": "SyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable.html:1:1\n<!DOCTYPE html>\n^\nSyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable.html:1:1\n<!DOCTYPE html>\n^\nReferenceError: \"test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable.html:26:1\nReferenceError: \"test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-constructable.html:9:1"
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-insertRule-computed.html",
         "status": "fail",
-        "message": "assert_equals: Initial style of #one should be red expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/css/cssom/CSSStyleSheet-modify-after-removal.html",
@@ -752,43 +747,13 @@
       },
       {
         "url": "/css/cssom/CSSStyleSheet-template-adoption.html",
-        "status": "error",
-        "message": "SyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-template-adoption.html:1:1\n<!doctype html>\n^\nSyntaxError: Unexpected token\nhttp://web-platform.test:8000/css/cssom/CSSStyleSheet-template-adoption.html:1:1\n<!doctype html>\n^\nReferenceError: \"test\" is not defined\n    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-template-adoption.html:2:1"
+        "status": "fail",
+        "message": "assert_equals: Sheet should apply expected \"rgb(0, 0, 255)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet.html",
         "status": "fail",
         "message": "assert_equals: [SameObject] cssRules attribute after insertRule function expected (number) 1 but got (undefined) undefined"
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-001.html",
-        "status": "fail",
-        "message": "assert_equals: expected 1 but got 0"
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-002.html",
-        "status": "fail",
-        "message": "assert_equals: expected 1 but got 0"
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-003.html",
-        "status": "fail",
-        "message": "assert_equals: expected 1 but got 0"
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-004.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-005.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-007.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/HTMLLinkElement-load-event.html",
@@ -813,17 +778,17 @@
       {
         "url": "/css/cssom/adoptedstylesheets-cascade-order.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/adoptedstylesheets-modify-array-and-sheet.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/adoptedstylesheets-observablearray-removal.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/adoptedstylesheets-observablearray.html",
@@ -926,11 +891,6 @@
         "message": "Cannot convert undefined to object"
       },
       {
-        "url": "/css/cssom/cssimportrule-sheet-identity.html",
-        "status": "fail",
-        "message": "assert_not_equals: got disallowed value undefined"
-      },
-      {
         "url": "/css/cssom/cssimportrule.html",
         "status": "fail",
         "message": "assert_equals: expected (number) 5 but got (undefined) undefined"
@@ -953,7 +913,7 @@
       {
         "url": "/css/cssom/cssom-getPropertyValue-common-checks.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [] length 0, got [[\"background-color\", \"\"], [\"color\", \"\"], [\"float\", \"\"], [\"visibility\", \"\"]] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [] length 0, got [[\"background-color\", \"rgba(0, 0, 0, 0)\"], [\"color\", \"rgb(0, 0, 0)\"], [\"float\", \"\"], [\"visibility\", \"\"]] length 4"
       },
       {
         "url": "/css/cssom/cssom-pagerule.html",
@@ -1068,12 +1028,12 @@
       {
         "url": "/css/cssom/getComputedStyle-animations-replaced-into-ib-split.html",
         "status": "fail",
-        "message": "assert_equals: Should take color from the animation expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_equals: Should take color from the animation expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-basic.html",
         "status": "fail",
-        "message": "assert_equals: Computed CSS text is empty string. expected \"\" but got \"display: block; position: static; width: auto; height: auto; min-width: auto; min-height: auto; max-width: none; max-height: none; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px; box-sizing: content-box; writing-mode: horizontal-tb; font-family: palim monospace; font-size: 16px; line-height: normal; white-space: normal;\""
+        "message": "assert_equals: Computed CSS text is empty string. expected \"\" but got \"background-color: rgba(0, 0, 0, 0); color: rgb(0, 0, 0); display: block; position: static; width: auto; height: auto; min-width: auto; min-height: auto; max-width: none; max-height: none; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px; box-sizing: content-box; writing-mode: horizontal-tb; font-family: palim monospace; font-size: 16px; line-height: normal; white-space: normal;\""
       },
       {
         "url": "/css/cssom/getComputedStyle-calc.html",
@@ -1088,27 +1048,27 @@
       {
         "url": "/css/cssom/getComputedStyle-display-none-001.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-display-none-002.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-display-none-003.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 255, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-display-none-shadow-invalidation.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-dynamic-subdoc.html",
         "status": "fail",
-        "message": "assert_equals: Initial color should be red expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: style should have been updated to account for media query changes expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-insets-absolute-roundtrip.html",
@@ -1188,7 +1148,7 @@
       {
         "url": "/css/cssom/getComputedStyle-live.html",
         "status": "fail",
-        "message": "assert_equals: before expected \"rgba(0, 0, 0, 0)\" but got \"\""
+        "message": "assert_equals: after expected \"rgb(255, 0, 0)\" but got \"rgba(0, 0, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-logical-enumeration.html",
@@ -1226,11 +1186,6 @@
         "message": "assert_equals: expected (string) \"321px\" but got (undefined) undefined"
       },
       {
-        "url": "/css/cssom/getComputedStyle-pseudo-class.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(127, 255, 212)\" but got \"\""
-      },
-      {
         "url": "/css/cssom/getComputedStyle-pseudo-picker-icon.html",
         "status": "fail",
         "message": "assert_equals: expected (string) \"321px\" but got (undefined) undefined"
@@ -1243,12 +1198,12 @@
       {
         "url": "/css/cssom/getComputedStyle-pseudo-shadow.html",
         "status": "fail",
-        "message": "assert_equals: expected 0 but got 26"
+        "message": "assert_equals: expected 0 but got 28"
       },
       {
         "url": "/css/cssom/getComputedStyle-pseudo-with-argument.html",
         "status": "fail",
-        "message": "assert_equals: expected 0 but got 26"
+        "message": "assert_equals: expected 0 but got 28"
       },
       {
         "url": "/css/cssom/getComputedStyle-pseudo.html",
@@ -1258,7 +1213,7 @@
       {
         "url": "/css/cssom/getComputedStyle-resolved-colors.html",
         "status": "fail",
-        "message": "assert_regexp_match: expected object \"/^rgb[a]?\\(/\" but got \"\""
+        "message": "assert_regexp_match: expected object \"/^rgb[a]?\\(/\" but got \"menu\""
       },
       {
         "url": "/css/cssom/getComputedStyle-resolved-min-max-clamping.html",
@@ -1288,7 +1243,7 @@
       {
         "url": "/css/cssom/getComputedStyle-shadow-host.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/getComputedStyle-shadow-inherit.html",
@@ -1348,7 +1303,7 @@
       {
         "url": "/css/cssom/insertRule-charset-no-index.html",
         "status": "fail",
-        "message": "Cannot convert undefined to object"
+        "message": "Cannot convert null to object"
       },
       {
         "url": "/css/cssom/insertRule-font-face.html",
@@ -1374,11 +1329,6 @@
         "url": "/css/cssom/insertRule-no-index.html",
         "status": "fail",
         "message": "assert_equals: expected \"p { color: green; }\" but got \"/* An initial style rule to test where the new rule is inserted relative to this one */\\n        nosuchelement { color: red; }\""
-      },
-      {
-        "url": "/css/cssom/insertRule-syntax-error-01.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
       },
       {
         "url": "/css/cssom/invalid-pseudo-elements.html",
@@ -1413,12 +1363,7 @@
       {
         "url": "/css/cssom/preferred-stylesheet-order.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/preferred-stylesheet-reversed-order.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/property-accessors.html",
@@ -1443,7 +1388,7 @@
       {
         "url": "/css/cssom/selectorText-modification-restyle-002.html",
         "status": "fail",
-        "message": "assert_equals: Color should initial be red. expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: Color should initial be red. expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/serialize-all-longhands.html",
@@ -1478,7 +1423,7 @@
       {
         "url": "/css/cssom/set-selector-text-attachment.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/setproperty-custom-property-override-important.html",
@@ -1503,7 +1448,7 @@
       {
         "url": "/css/cssom/style-attr-update-across-documents.html",
         "status": "fail",
-        "message": "assert_equals: The new <div>'s background-color is blue expected \"rgb(0, 0, 255)\" but got \"\""
+        "message": "assert_equals: The new <div>'s background-color is green expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 255)\""
       },
       {
         "url": "/css/cssom/style-background-position-longhands.html",
@@ -1543,7 +1488,7 @@
       {
         "url": "/css/cssom/style-color-values.html",
         "status": "fail",
-        "message": "assert_true: Initial color is in rgb() format. expected true got false"
+        "message": "assert_equals: Specified value for system color keyword is lower cased. expected \"canvastext\" but got \"\""
       },
       {
         "url": "/css/cssom/style-color.html",
@@ -1563,7 +1508,7 @@
       {
         "url": "/css/cssom/style-element-insertion-removal-computed.html",
         "status": "fail",
-        "message": "assert_equals: The initial color should be black expected \"rgb(0, 0, 0)\" but got \"\""
+        "message": "assert_equals: The computed color should be red expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/style-font-shorthand.html",
@@ -1593,7 +1538,7 @@
       {
         "url": "/css/cssom/style-sheet-interfaces-001.html",
         "status": "fail",
-        "message": "assert_idl_attribute: property \"sheet\" not found in prototype chain"
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/css/cssom/style-width-calc-vh-vw.html",
@@ -1608,12 +1553,12 @@
       {
         "url": "/css/cssom/stylesheet-same-origin.sub.html",
         "status": "fail",
-        "message": "assert_throws_dom: stylesheet.cssRules should throw SecurityError. function \"function () {\n                    sheet.cssRules;\n                }\" threw object \"TypeError: Cannot convert undefined to object\" that is not a DOMException SecurityError: property \"code\" is equal to undefined, expected 18"
+        "message": "assert_throws_dom: stylesheet.cssRules should throw SecurityError. function \"function () {\n                    sheet.cssRules;\n                }\" threw object \"TypeError: Cannot convert null to object\" that is not a DOMException SecurityError: property \"code\" is equal to undefined, expected 18"
       },
       {
         "url": "/css/cssom/stylesheet-title.html",
         "status": "fail",
-        "message": "assert_equals: Preferred style should apply expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_equals: Preferred style should apply expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
       },
       {
         "url": "/css/cssom/stylesheets-in-non-rendered-document.html",
@@ -1623,12 +1568,12 @@
       {
         "url": "/css/cssom/system-color-inherit.html",
         "status": "fail",
-        "message": "assert_equals: Parent has blue color expected \"rgb(0, 0, 255)\" but got \"\""
+        "message": "assert_equals: Dynamic override works correctly expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 255)\""
       },
       {
         "url": "/css/cssom/system-color-lowercase.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgba(0, 0, 0, 0)\" but got \"\""
+        "message": "assert_not_equals: got disallowed value \"rgba(0, 0, 0, 0)\""
       },
       {
         "url": "/css/cssom/ttwf-cssom-doc-ext-load-count.html",
@@ -1723,7 +1668,7 @@
       {
         "url": "/custom-elements/form-associated/ElementInternals-labels.html",
         "status": "fail",
-        "message": "container.querySelector('label').click is not a function. (In \"container.querySelector('label').click()\", it is undefined)"
+        "message": "assert_equals: expected 1 but got 0"
       },
       {
         "url": "/custom-elements/form-associated/ElementInternals-setFormValue.html",
@@ -1733,7 +1678,7 @@
       {
         "url": "/custom-elements/form-associated/ElementInternals-validation.html",
         "status": "fail",
-        "message": "container.querySelector('input[type=submit]').click is not a function. (In \"container.querySelector('input[type=submit]').click()\", it is undefined)"
+        "message": "assert_equals: expected 3 but got 2"
       },
       {
         "url": "/custom-elements/form-associated/form-associated-callback.html",
@@ -1753,7 +1698,7 @@
       {
         "url": "/custom-elements/form-associated/form-reset-callback.html",
         "status": "fail",
-        "message": "resetButton.click is not a function. (In \"resetButton.click()\", it is undefined)"
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/custom-elements/form-associated/label-delegatesFocus.html",
@@ -2058,7 +2003,7 @@
       {
         "url": "/custom-elements/registries/template.window.html",
         "status": "fail",
-        "message": "div.getHTML is not a function. (In \"div.getHTML({ serializableShadowRoots: true })\", it is undefined)"
+        "message": "assert_equals: expected object \"[object Object]\" but got object \"[object Object]\""
       },
       {
         "url": "/custom-elements/registries/valid-custom-element-names.html",
@@ -2158,7 +2103,7 @@
       {
         "url": "/dom/events/Event-dispatch-detached-input-and-change.html",
         "status": "fail",
-        "message": "input.click is not a function. (In \"input.click()\", it is undefined)"
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/dom/events/Event-dispatch-multiple-cancelBubble.html",
@@ -2261,11 +2206,6 @@
         "message": "assert_true: removeEventListener doesn't support the capture option expected true got false"
       },
       {
-        "url": "/dom/events/EventTarget-add-listener-platform-object.html",
-        "status": "fail",
-        "message": "TypeError: customElement.click is not a function. (In \"customElement.click()\", it is undefined)"
-      },
-      {
         "url": "/dom/events/EventTarget-constructible.any.html",
         "status": "fail",
         "message": "target.on is not a function. (In \"target.on(\"foo\", listener)\", it is undefined)"
@@ -2291,14 +2231,9 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/dom/events/element-click.html",
-        "status": "fail",
-        "message": "button.click is not a function. (In \"button.click()\", it is undefined)"
-      },
-      {
         "url": "/dom/events/event-disabled-dynamic.html",
-        "status": "fail",
-        "message": "e.click is not a function. (In \"e.click()\", it is undefined)"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/event-global-event-targets.html",
@@ -2373,7 +2308,7 @@
       {
         "url": "/dom/events/label-default-action.html",
         "status": "fail",
-        "message": "button.click is not a function. (In \"button.click()\", it is undefined)"
+        "message": "assert_false: expected false got undefined"
       },
       {
         "url": "/dom/events/mouse-event-retarget.html",
@@ -2608,7 +2543,7 @@
       {
         "url": "/dom/events/preventDefault-during-activation-behavior.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: button.click is not a function. (In \"button.click()\", it is undefined)\""
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/dom/events/relatedTarget.window.html",
@@ -3253,7 +3188,7 @@
       {
         "url": "/dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_not_equals: old parent got disallowed value \"rgb(0, 128, 0)\""
       },
       {
         "url": "/dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html",
@@ -3276,11 +3211,6 @@
         "message": "assert_false: checking the moved radio unchecks the shadow root's radio expected false got true"
       },
       {
-        "url": "/dom/nodes/moveBefore/moveBefore-selector-matching.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
-      },
-      {
         "url": "/dom/nodes/moveBefore/moveBefore-shadow-inside.html",
         "status": "fail",
         "message": "assert_equals: expected 300 but got 0"
@@ -3288,12 +3218,12 @@
       {
         "url": "/dom/nodes/moveBefore/moveBefore-shadow-root.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 0, 255)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 0, 255)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/dom/nodes/moveBefore/moveBefore-size-query.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/dom/nodes/moveBefore/nonce.html",
@@ -3318,7 +3248,7 @@
       {
         "url": "/dom/nodes/moveBefore/preserve-render-blocking-style.html",
         "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"\""
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgba(0, 0, 0, 0)\""
       },
       {
         "url": "/dom/nodes/moveBefore/relevant-mutations.html",
@@ -3343,7 +3273,7 @@
       {
         "url": "/dom/nodes/moveBefore/stylesheet-cascade-order.html",
         "status": "fail",
-        "message": "assert_equals: the second stylesheet initially wins expected \"rgb(0, 0, 255)\" but got \"\""
+        "message": "assert_equals: moving the blue stylesheet first makes purple win expected \"rgb(128, 0, 128)\" but got \"rgb(0, 0, 255)\""
       },
       {
         "url": "/dom/nodes/moveBefore/stylesheet-no-refetch.html",
@@ -3426,11 +3356,6 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/dom/ranges/Range-surroundContents.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/domparsing/DOMParser-parseFromString-url-base-pushstate.html",
         "status": "error",
         "message": "ReferenceError: \"history\" is not defined"
@@ -3464,26 +3389,6 @@
         "url": "/domparsing/all-stream-methods-with-trusted-types-no-policy.html",
         "status": "fail",
         "message": "assert_throws_js: function \"() => d[method]()\" did not throw"
-      },
-      {
-        "url": "/domparsing/createContextualFragment-xhtml.xhtml",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/domparsing/createContextualFragment.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/domparsing/domparser-spurious-attributes.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/domparsing/html-unsafe-external-scripts-async.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
       },
       {
         "url": "/domparsing/innerhtml-05.xhtml",
@@ -3684,11 +3589,6 @@
         "url": "/html/dom/documents/dom-tree-accessors/Document.currentScript.html",
         "status": "timeout",
         "message": "b'SyntaxError: Unexpected token\\nhttp://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:2\\n{\\n ^\\nReferenceError: \"undefinedfn\" is not defined\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:1\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:18:29\\nError: The tokenizer input stream is closed\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:2:102'"
-      },
-      {
-        "url": "/html/dom/elements/elements-in-the-dom/click-in-progress-flag.html",
-        "status": "fail",
-        "message": "div.click is not a function. (In \"div.click()\", it is undefined)"
       },
       {
         "url": "/html/dom/elements/global-attributes/cdata-dir_auto.html",
@@ -4213,7 +4113,7 @@
       {
         "url": "/sanitizer-api/sethtml-with-declarative-shadow-root.html",
         "status": "fail",
-        "message": "assert_equals: expected (boolean) false but got (undefined) undefined"
+        "message": "assert_equals: expected (object) null but got (undefined) undefined"
       },
       {
         "url": "/sanitizer-api/sethtml-with-trustedhtml-createParserOptions.html",
@@ -4328,7 +4228,7 @@
       {
         "url": "/shadow-dom/Slottable-mixin.html",
         "status": "fail",
-        "message": "assert_true: assignedSlot must be defined on Element.prototype expected true got false"
+        "message": "assert_equals: assignedSlot on an element must return null if the slot is inside a closed shadow tree. expected null but got Element node <slot></slot>"
       },
       {
         "url": "/shadow-dom/attachShadow-with-ShadowRoot.html",
@@ -4338,12 +4238,12 @@
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-attachment.html",
         "status": "fail",
-        "message": "A shadow root cannot be attached to this element"
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-basic.html",
         "status": "fail",
-        "message": "assert_equals: expected (object) Element node <slot id=\"s1\" name=\"slot1\"></slot> but got (undefined) undefined"
+        "message": "assert_equals: Case insensitive expected \"open\" but got \"OpEn\""
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-opt-in.html",
@@ -4351,24 +4251,14 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/shadow-dom/declarative/declarative-shadow-dom-repeats-slot-assignment.html",
+        "url": "/shadow-dom/declarative/declarative-shadow-dom-repeats-2.html",
         "status": "fail",
-        "message": "assert_equals: slotAssignment should be \"manual\" from declarative attribute expected (string) \"manual\" but got (undefined) undefined"
-      },
-      {
-        "url": "/shadow-dom/declarative/declarative-shadow-dom-repeats.html",
-        "status": "fail",
-        "message": "A shadow root cannot be attached to this element"
-      },
-      {
-        "url": "/shadow-dom/declarative/declarative-shadow-dom-serialization.html",
-        "status": "fail",
-        "message": "a.getHTML is not a function. (In \"a.getHTML({ serializableShadowRoots: true })\", it is undefined)"
+        "message": "assert_equals: expected \"1\" but got \"3\""
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-slot-assignment-serialization.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"manual\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"<template shadowrootmode=\\\"open\\\" shadowrootserializable=\\\"\\\" shadowrootslotassignment=\\\"manual\\\"></template>\" but got \"<template shadowrootmode=\\\"open\\\" shadowrootserializable=\\\"\\\"></template>\""
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-slot-assignment.html",
@@ -4384,11 +4274,6 @@
         "url": "/shadow-dom/declarative/declarative-with-disabled-shadow.html",
         "status": "fail",
         "message": "assert_true: Declarative shadow attach should fail, since shadow-disabled is true expected true got false"
-      },
-      {
-        "url": "/shadow-dom/declarative/gethtml-ordering.html",
-        "status": "error",
-        "message": "TypeError: host.getHTML is not a function. (In \"host.getHTML({shadowRoots: [host.shadowRoot]})\", it is undefined)"
       },
       {
         "url": "/shadow-dom/declarative/gethtml.html",
@@ -4419,11 +4304,6 @@
         "url": "/shadow-dom/dragleave-related-target.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/event-composed.html",
-        "status": "fail",
-        "message": "target.click is not a function. (In \"target.click()\", it is undefined)"
       },
       {
         "url": "/shadow-dom/event-post-dispatch.html",
@@ -4911,29 +4791,14 @@
         "message": "assert_equals: expected (object) Element node <form id=\"form\">form</form> but got (undefined) undefined"
       },
       {
-        "url": "/shadow-dom/imperative-slot-api-cross-shadow-root.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: slotA.assign is not a function. (In \"slotA.assign(nodeN)\", it is undefined)\""
-      },
-      {
-        "url": "/shadow-dom/imperative-slot-api-disconnected.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: slot1.assign is not a function. (In \"slot1.assign(div)\", it is undefined)\""
-      },
-      {
         "url": "/shadow-dom/imperative-slot-api-slotchange.html",
         "status": "fail",
-        "message": "tTree.s1.assign is not a function. (In \"tTree.s1.assign(tTree.c1)\", it is undefined)"
-      },
-      {
-        "url": "/shadow-dom/imperative-slot-api.html",
-        "status": "fail",
-        "message": "assert_equals: slotAssignment should return \"manual\" expected (string) \"manual\" but got (undefined) undefined"
+        "message": "assert_equals: expected 0 but got 1"
       },
       {
         "url": "/shadow-dom/imperative-slot-fallback-clear.html",
         "status": "fail",
-        "message": "slot.assign is not a function. (In \"slot.assign(host.firstChild)\", it is undefined)"
+        "message": "assert_equals: Fallback content should not be rendered expected (number) 0 but got (undefined) undefined"
       },
       {
         "url": "/shadow-dom/imperative-slot-initial-fallback.html",
@@ -4951,11 +4816,6 @@
         "message": "assert_false: expected false got undefined"
       },
       {
-        "url": "/shadow-dom/inserting-fragment-under-shadow-host.html",
-        "status": "timeout",
-        "message": "b'at <anonymous> (http://web-platform.test:8000/shadow-dom/inserting-fragment-under-shadow-host.html:15:25)'"
-      },
-      {
         "url": "/shadow-dom/leaktests/html-collection.html",
         "status": "fail",
         "message": "Cannot convert undefined to object"
@@ -4969,11 +4829,6 @@
         "url": "/shadow-dom/leaktests/window-frames.html",
         "status": "fail",
         "message": "assert_equals: window.frames should return only frames in document. expected (number) 1 but got (undefined) undefined"
-      },
-      {
-        "url": "/shadow-dom/manual-slot-assignment-with-details.html",
-        "status": "fail",
-        "message": "slot.assign is not a function. (In \"slot.assign(child)\", it is undefined)"
       },
       {
         "url": "/shadow-dom/offsetParent-across-shadow-boundaries.html",
@@ -5016,11 +4871,6 @@
         "message": "assert_array_equals: expected property 0 to be Element node <slot id=\"slot\"><div id=\"fallback\">This is fallback conte... but got Element node <div id=\"fallback\">This is fallback content</div> (expected array [Element node <slot id=\"slot\"><div id=\"fallback\">This is fallback conte...] got [Element node <div id=\"fallback\">This is fallback content</div>])"
       },
       {
-        "url": "/shadow-dom/slots-fallback.html",
-        "status": "fail",
-        "message": "assert_equals: expected (object) null but got (undefined) undefined"
-      },
-      {
         "url": "/shadow-dom/slots-outside-shadow-dom.html",
         "status": "fail",
         "message": "assert_array_equals: expected property 0 to be Element node <slot>foo</slot> but got Text node \"foo\" (expected array [Element node <slot>foo</slot>] got [Text node \"foo\"])"
@@ -5028,7 +4878,7 @@
       {
         "url": "/shadow-dom/slots.html",
         "status": "fail",
-        "message": "assert_equals: expected (object) Element node <slot id=\"s1\" name=\"slot1\"></slot> but got (undefined) undefined"
+        "message": "assert_equals: expected null but got Element node <slot id=\"s1\" name=\"slot1\"></slot>"
       },
       {
         "url": "/shadow-dom/touch-event-retargeting-leak.html",
@@ -5068,7 +4918,7 @@
       {
         "url": "/shadow-dom/untriaged/html-elements-in-shadow-trees/inert-html-elements/test-001.html",
         "status": "fail",
-        "message": "link.click is not a function. (In \"link.click()\", it is undefined)"
+        "message": "assert_equals: base html element ih a shadow tree must beahve like inert one expected null but got object \"[object Object]\""
       },
       {
         "url": "/shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/dom-tree-accessors-001.html",
@@ -5114,11 +4964,6 @@
         "url": "/shadow-dom/wheel-event-related-target.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
-        "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
@@ -5177,8 +5022,8 @@
       },
       {
         "url": "/url/javascript-urls.window.html",
-        "status": "fail",
-        "message": "anchor.click is not a function. (In \"anchor.click()\", it is undefined)"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/url/percent-encoding.window.html",
@@ -5227,10 +5072,10 @@
       "total": 123,
       "executed": 123,
       "pass": 3,
-      "fail": 53,
+      "fail": 52,
       "skip": 39,
       "error": 2,
-      "timeout": 26,
+      "timeout": 27,
       "pending": 0
     },
     "areas": [
@@ -5422,10 +5267,10 @@
           "total": 75,
           "executed": 75,
           "pass": 1,
-          "fail": 17,
+          "fail": 16,
           "skip": 32,
           "error": 0,
-          "timeout": 25,
+          "timeout": 26,
           "pending": 0
         }
       },
@@ -5483,12 +5328,12 @@
       }
     ],
     "subtests": {
-      "total": 459,
-      "pass": 55,
-      "fail": 337,
+      "total": 448,
+      "pass": 56,
+      "fail": 324,
       "skip": 39,
       "error": 2,
-      "timeout": 26
+      "timeout": 27
     },
     "nonPassingTests": [
       {
@@ -5569,7 +5414,7 @@
       {
         "url": "/dom/events/Event-dispatch-click.tentative.html",
         "status": "fail",
-        "message": "label.click is not a function. (In \"label.click()\", it is undefined)"
+        "message": "assert_false: expected false got undefined"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-after-sequence-of-scrolls.tentative.html",
@@ -5909,7 +5754,7 @@
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-serialization.html",
         "status": "fail",
-        "message": "host.getHTML is not a function. (In \"host.getHTML(opts)\", it is undefined)"
+        "message": "assert_true: Serialized markup must contain shadowrootadoptedstylesheets=\"foo\". Got: <template shadowrootmode=\"open\" shadowrootserializable=\"\">\n    <span>basic</span>\n  </template>\n  \n expected true got false"
       },
       {
         "url": "/shadow-dom/focus-navigation/menu/tentative/focus-menu-elements.html",
@@ -6028,8 +5873,8 @@
       },
       {
         "url": "/shadow-dom/reference-target/tentative/event-path.html",
-        "status": "fail",
-        "message": "button.click is not a function. (In \"button.click()\", it is undefined)"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/form.html",
@@ -6039,7 +5884,7 @@
       {
         "url": "/shadow-dom/reference-target/tentative/gethtml-serialization.html",
         "status": "fail",
-        "message": "host.getHTML is not a function. (In \"host.getHTML({shadowRoots: [host.shadowRoot]})\", it is undefined)"
+        "message": "assert_equals: expected \"<template shadowrootmode=\\\"open\\\" shadowrootdelegatesfocus=\\\"\\\" shadowrootserializable=\\\"\\\" shadowrootclonable=\\\"\\\" shadowrootreferencetarget=\\\"target\\\"><span id=\\\"target\\\"></span></template>\" but got \"<template shadowrootmode=\\\"open\\\" shadowrootdelegatesfocus=\\\"\\\" shadowrootserializable=\\\"\\\" shadowrootclonable=\\\"\\\"><span id=\\\"target\\\"></span></template>\""
       },
       {
         "url": "/shadow-dom/reference-target/tentative/interestfor.tentative.html",

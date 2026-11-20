@@ -62,7 +62,8 @@
 - [ ] event retargeting
 - [ ] `cancelBubble` / propagation flag / event phase の dispatch 前後と redispatch時の状態
 - [ ] default action
-- [ ] element の `click()` と activation behavior
+- [x] `HTMLElement.click()` の page realm 公開、click-in-progress flag、disabled control の抑止、synthetic `MouseEvent` 配送
+- [ ] checkbox / radio、label、submit / reset、navigation の activation behavior
 - [ ] `window.event` / `isTrusted` / high-resolution `timeStamp`
 - [ ] UI event / mouse event / pointer event / keyboard event
 - [ ] form・media・dialog・popover の仕様イベント
@@ -73,13 +74,14 @@
 ## Component model
 
 - [ ] shadow root の attach 条件、mode、host、clonable / serializable state
-- [ ] slot assignment、manual slotting、`Element.slot`、`HTMLSlotElement.assign()`、`slotchange`
+- [ ] slot assignment の closed root からの非公開化、declarative attribute reflection / serialization、tree mutation、および observable な割り当て変更だけを tree order で通知する `slotchange`
 - [ ] custom element reaction stack / backup queue、nested reaction の順序、adopted callback
 - [ ] customized built-in element の `is` value を使った `HTMLElement.attachInternals()` の拒否条件
 - [ ] `ElementInternals.states` と custom state set
 - [ ] `ElementInternals` の ARIA reflection
 - [ ] form-associated custom element の labels、form value、validity、disabled state と各 lifecycle callback
-- [ ] shadow root を含む serialization と `getHTML()`
+- [x] 選択した shadow root を含む serialization と `Element.getHTML()` / `ShadowRoot.getHTML()`
+- [ ] declarative Shadow DOM の adopted stylesheet と reference target の state、reflection、serialization
 
 ## Window and platform services
 
