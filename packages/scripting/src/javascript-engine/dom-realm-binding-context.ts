@@ -108,6 +108,7 @@ import {
   traversalAbrupt,
   traversalNormal,
   upgradeCustomElements,
+  ValidityState,
   XMLDocument,
 } from "@palim/core";
 
@@ -323,6 +324,7 @@ export class DOMRealmBindingContext {
   readonly xmlSerializerPrototype: EngineObject;
   readonly sanitizerPrototype: EngineObject;
   readonly elementInternalsPrototype: EngineObject;
+  readonly validityStatePrototype: EngineObject;
   readonly writableStreamPrototype: EngineObject;
   readonly writableStreamDefaultWriterPrototype: EngineObject;
   readonly xmlDocumentPrototype: EngineObject;
@@ -539,6 +541,10 @@ export class DOMRealmBindingContext {
       objectPrototype,
     );
     this.elementInternalsPrototype = this.engine.createObject(
+      this.realm,
+      objectPrototype,
+    );
+    this.validityStatePrototype = this.engine.createObject(
       this.realm,
       objectPrototype,
     );
@@ -991,6 +997,9 @@ export class DOMRealmBindingContext {
     const formAssociated = this.engine.toBoolean(formAssociatedValue.value);
     let formAssociatedCallback:
       ((element: Element, form: Element | null) => void) | null = null;
+    let formResetCallback: ((element: Element) => void) | null = null;
+    let formDisabledCallback:
+      ((element: Element, disabled: boolean) => void) | null = null;
     if (formAssociated) {
       const callbackValue = this.engine.get(
         this.realm,
@@ -1020,15 +1029,40 @@ export class DOMRealmBindingContext {
           ]);
         };
       }
-      for (const callbackName of [
-        "formResetCallback",
+      const convertedFormResetCallback = callback("formResetCallback");
+      if (convertedFormResetCallback.type === "throw") {
+        return convertedFormResetCallback;
+      }
+      formResetCallback = convertedFormResetCallback.value;
+      const formDisabledCallbackValue = this.engine.get(
+        this.realm,
+        prototype,
         "formDisabledCallback",
-        "formStateRestoreCallback",
-      ] as const) {
-        const formCallback = callback(callbackName);
-        if (formCallback.type === "throw") {
-          return formCallback;
+      );
+      if (formDisabledCallbackValue.type === "throw") {
+        return formDisabledCallbackValue;
+      }
+      if (!this.engine.isUndefined(formDisabledCallbackValue.value)) {
+        const callable = this.engine.asCallable(
+          formDisabledCallbackValue.value,
+        );
+        if (callable === null) {
+          return thrown(
+            this.engine.createTypeError(
+              this.realm,
+              "formDisabledCallback is not callable",
+            ),
+          );
         }
+        const record = this.reportingCallback(callable);
+        if (record.type === "throw") {
+          return record;
+        }
+        formDisabledCallback = (element, disabled) => {
+          this.context.invokeCallback(record.value, this.wrap(element), [
+            this.engine.fromPrimitive(disabled),
+          ]);
+        };
       }
     }
     try {
@@ -1096,6 +1130,8 @@ export class DOMRealmBindingContext {
         adoptedCallback,
         formAssociated,
         formAssociatedCallback,
+        formDisabledCallback,
+        formResetCallback,
         disabledFeatures: disabledFeatures.value,
         observedAttributes,
         attributeChangedCallback,
@@ -2277,6 +2313,9 @@ export class DOMRealmBindingContext {
     }
     if (interfaceObject instanceof ElementInternals) {
       return this.elementInternalsPrototype;
+    }
+    if (interfaceObject instanceof ValidityState) {
+      return this.validityStatePrototype;
     }
     if (interfaceObject instanceof HTMLElement) {
       return (

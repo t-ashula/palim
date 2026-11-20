@@ -72,6 +72,13 @@ describe("WindowRealmBinding", () => {
     evaluate(engine, binding.realm, fixture("blob-file.js"));
   });
 
+  it("constructs FormData from form-associated custom elements", () => {
+    const engine = new Engine262Adapter();
+    const binding = new WindowRealmBinding(engine, createWindow());
+
+    evaluate(engine, binding.realm, fixture("form-associated-form-data.js"));
+  });
+
   it("exposes Element geometry in the page realm", () => {
     const window = createWindow({ viewport: { width: 640, height: 480 } });
     updateDocumentLayout(window.document, windowViewport(window));

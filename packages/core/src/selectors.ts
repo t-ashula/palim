@@ -1568,22 +1568,36 @@ function isLink(element: Element): boolean {
   );
 }
 
+let customElementDisabledState: (element: Element) => boolean | null = () =>
+  null;
+
+export function setCustomElementDisabledStateProvider(
+  provider: (element: Element) => boolean | null,
+): void {
+  customElementDisabledState = provider;
+}
+
 function supportsDisabled(element: Element): boolean {
   return (
-    element.namespaceURI === HTML_NAMESPACE &&
-    [
-      "button",
-      "fieldset",
-      "input",
-      "optgroup",
-      "option",
-      "select",
-      "textarea",
-    ].includes(asciiLower(element.localName))
+    customElementDisabledState(element) !== null ||
+    (element.namespaceURI === HTML_NAMESPACE &&
+      [
+        "button",
+        "fieldset",
+        "input",
+        "optgroup",
+        "option",
+        "select",
+        "textarea",
+      ].includes(asciiLower(element.localName)))
   );
 }
 
 function isDisabled(element: Element): boolean {
+  const customState = customElementDisabledState(element);
+  if (customState !== null) {
+    return customState;
+  }
   if (hasAttribute(element, "disabled")) {
     return true;
   }

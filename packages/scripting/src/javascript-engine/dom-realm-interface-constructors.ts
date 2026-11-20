@@ -278,6 +278,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
     "ElementInternals",
     binding.elementInternalsPrototype,
   );
+  binding.installInterface("ValidityState", binding.validityStatePrototype);
   binding.engine.initializeDataProperty(
     binding.engine.globalObject(binding.realm),
     "customElements",

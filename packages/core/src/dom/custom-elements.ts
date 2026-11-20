@@ -1,5 +1,6 @@
 import type { CallbackResult } from "../callback-result.js";
 import { DOMException } from "../dom-exception.js";
+import { setCustomElementDisabledStateProvider } from "../selectors.js";
 import type { Node } from "./nodes.js";
 import {
   Document,
@@ -29,6 +30,11 @@ export interface CustomElementDefinition {
   readonly formAssociated?: boolean;
   readonly formAssociatedCallback?:
     ((element: Element, form: Element | null) => void) | null;
+  readonly formResetCallback?: ((element: Element) => void) | null;
+  readonly formDisabledCallback?:
+    ((element: Element, disabled: boolean) => void) | null;
+  readonly formStateRestoreCallback?:
+    ((element: Element, state: unknown, mode: string) => void) | null;
   readonly disabledFeatures?: readonly string[];
   readonly observedAttributes: readonly string[];
   readonly attributeChangedCallback:
@@ -67,9 +73,11 @@ const BACKUP_ELEMENT_QUEUES = new WeakMap<
 >();
 const QUEUED_BACKUP_REACTIONS = new WeakSet<CustomElementReactionScheduler>();
 const FORM_OWNERS = new WeakMap<Element, Element>();
+const FORM_DISABLED_STATES = new WeakMap<Element, boolean>();
 const REACTIONS_STACK: Element[][] = [];
 let formOwnerForCustomElement: (element: Element) => Element | null = () =>
   null;
+let disabledForCustomElement: (element: Element) => boolean = () => false;
 export class CustomElementRegistry {
   readonly #definitions = new Map<string, CustomElementDefinition>();
   readonly #initializedRoots = new Set<Node>();
@@ -371,6 +379,9 @@ export function enqueueCustomElementAttributeChangedReaction(
   if (UPGRADING_CUSTOM_ELEMENTS.has(element)) {
     return;
   }
+  if (localName === "disabled" && element.ownerDocument !== null) {
+    updateFormAssociatedCustomElements(element.ownerDocument);
+  }
   if (localName === "form") {
     updateFormAssociatedCustomElement(element);
   } else if (localName === "id" && element.ownerDocument !== null) {
@@ -399,13 +410,13 @@ export function enqueueCustomElementConnectedReaction(element: Element): void {
   if (UPGRADING_CUSTOM_ELEMENTS.has(element)) {
     return;
   }
-  updateFormAssociatedCustomElement(element);
   const callback = CUSTOM_ELEMENT_DEFINITIONS.get(element)?.connectedCallback;
   if (callback !== null && callback !== undefined) {
     enqueueReaction(element, () => {
       callback(element);
     });
   }
+  updateFormAssociatedCustomElement(element);
 }
 
 export function enqueueCustomElementDisconnectedReaction(
@@ -414,7 +425,6 @@ export function enqueueCustomElementDisconnectedReaction(
   if (UPGRADING_CUSTOM_ELEMENTS.has(element)) {
     return;
   }
-  updateFormAssociatedCustomElement(element);
   const callback =
     CUSTOM_ELEMENT_DEFINITIONS.get(element)?.disconnectedCallback;
   if (callback !== null && callback !== undefined) {
@@ -422,6 +432,7 @@ export function enqueueCustomElementDisconnectedReaction(
       callback(element);
     });
   }
+  updateFormAssociatedCustomElement(element);
 }
 
 export function enqueueCustomElementAdoptedReaction(
@@ -446,6 +457,15 @@ export function setFormAssociatedCustomElementOwnerProvider(
   formOwnerForCustomElement = provider;
 }
 
+export function setFormAssociatedCustomElementDisabledProvider(
+  provider: (element: Element) => boolean,
+): void {
+  disabledForCustomElement = provider;
+  setCustomElementDisabledStateProvider((element) =>
+    isFormAssociatedCustomElement(element) ? provider(element) : null,
+  );
+}
+
 export function isFormAssociatedCustomElement(element: Element): boolean {
   return (
     CUSTOM_ELEMENTS.has(element) &&
@@ -457,6 +477,15 @@ export function formAssociatedCustomElementOwner(
   element: Element,
 ): Element | null {
   return FORM_OWNERS.get(element) ?? null;
+}
+
+export function enqueueFormResetCallback(element: Element): void {
+  const callback = CUSTOM_ELEMENT_DEFINITIONS.get(element)?.formResetCallback;
+  if (callback != null) {
+    enqueueReaction(element, () => {
+      callback(element);
+    });
+  }
 }
 
 export function updateFormAssociatedCustomElements(root: Node): void {
@@ -472,17 +501,31 @@ function updateFormAssociatedCustomElement(element: Element): void {
   }
   const previous = FORM_OWNERS.get(element) ?? null;
   const current = formOwnerForCustomElement(element);
-  if (previous === current) {
-    return;
+  if (previous !== current) {
+    if (current === null) {
+      FORM_OWNERS.delete(element);
+    } else {
+      FORM_OWNERS.set(element, current);
+    }
+    if (definition.formAssociatedCallback != null) {
+      enqueueReaction(element, () => {
+        definition.formAssociatedCallback?.(element, current);
+      });
+    }
   }
-  if (current === null) {
-    FORM_OWNERS.delete(element);
-  } else {
-    FORM_OWNERS.set(element, current);
-  }
-  if (definition.formAssociatedCallback != null) {
+  updateFormAssociatedCustomElementDisabledState(element, definition);
+}
+
+function updateFormAssociatedCustomElementDisabledState(
+  element: Element,
+  definition: CustomElementDefinition,
+): void {
+  const previous = FORM_DISABLED_STATES.get(element) ?? false;
+  const current = disabledForCustomElement(element);
+  FORM_DISABLED_STATES.set(element, current);
+  if (previous !== current && definition.formDisabledCallback != null) {
     enqueueReaction(element, () => {
-      definition.formAssociatedCallback?.(element, current);
+      definition.formDisabledCallback?.(element, current);
     });
   }
 }

@@ -28,11 +28,13 @@ import {
   customElementConstructionFailed,
   customElementDefinitionForElement,
   customElementRegistryForNode,
+  enqueueFormResetCallback,
   formAssociatedCustomElementOwner,
   isFormAssociatedCustomElement,
   setCustomElementIsValue,
   setCustomElementRegistryForNode,
   setFailedCustomElement,
+  setFormAssociatedCustomElementDisabledProvider,
   setFormAssociatedCustomElementOwnerProvider,
 } from "./dom/custom-elements.js";
 import { EventTargetImplementation } from "./dom/event-implementation.js";
@@ -51,6 +53,7 @@ import {
   createText,
   setDocumentElementFactory,
   setTemplateContents,
+  shadowIncludingInclusiveDescendantNodes,
   shadowRootForElementInternals,
   templateContentsDocument,
 } from "./dom/nodes.js";
@@ -906,10 +909,26 @@ export class HTMLElement extends Element {
 }
 
 const ATTACHED_INTERNALS = new WeakMap<HTMLElement, ElementInternals>();
+const ELEMENT_INTERNALS_FORM_VALUES = new WeakMap<ElementInternals, unknown>();
+const ELEMENT_INTERNALS_FORM_STATES = new WeakMap<ElementInternals, unknown>();
 
 export class ElementInternals {
+  readonly #validation: ValidationState;
+
   constructor(readonly target: HTMLElement) {
     bindDOMInterface(this, this);
+    this.#validation = new ValidationState(target);
+  }
+
+  #requireFormAssociated(): void {
+    if (
+      customElementDefinitionForElement(this.target)?.formAssociated !== true
+    ) {
+      throw new DOMException(
+        "The target is not a form-associated custom element",
+        "NotSupportedError",
+      );
+    }
   }
 
   get shadowRoot(): ShadowRoot | null {
@@ -917,8 +936,69 @@ export class ElementInternals {
   }
 
   get form(): HTMLFormElement | null {
+    this.#requireFormAssociated();
     const owner = formAssociatedCustomElementOwner(this.target);
     return owner instanceof HTMLFormElement ? owner : null;
+  }
+
+  get labels(): NodeList<HTMLLabelElement> {
+    this.#requireFormAssociated();
+    return labelsFor(this.target);
+  }
+
+  get willValidate(): boolean {
+    this.#requireFormAssociated();
+    return !barredFromConstraintValidation(this.target);
+  }
+
+  get validity(): ValidityState {
+    this.#requireFormAssociated();
+    return this.#validation.validity;
+  }
+
+  get validationMessage(): string {
+    this.#requireFormAssociated();
+    return this.#validation.message;
+  }
+
+  setFormValue(value: unknown, state: unknown = value): void {
+    this.#requireFormAssociated();
+    ELEMENT_INTERNALS_FORM_VALUES.set(this, value);
+    ELEMENT_INTERNALS_FORM_STATES.set(this, state);
+  }
+
+  setValidity(
+    flags: Partial<Record<ValidityFlag, boolean>>,
+    message = "",
+    anchor: HTMLElement | null = null,
+  ): void {
+    this.#requireFormAssociated();
+    if (Object.values(flags).some(Boolean) && arguments.length < 2) {
+      throw new TypeError("A validation message is required");
+    }
+    if (
+      anchor !== null &&
+      !shadowIncludingInclusiveDescendantNodes(this.target).includes(anchor)
+    ) {
+      throw new DOMException("The anchor is not a descendant", "NotFoundError");
+    }
+    this.#validation.setValidity(
+      flags,
+      domString(message).replace(/\r\n?|\n/gu, "\n"),
+    );
+  }
+
+  checkValidity(): boolean {
+    this.#requireFormAssociated();
+    if (!this.willValidate || this.#validation.valid) {
+      return true;
+    }
+    this.target.dispatchEvent(new Event("invalid", { cancelable: true }));
+    return false;
+  }
+
+  reportValidity(): boolean {
+    return this.checkValidity();
   }
 }
 
@@ -3290,27 +3370,51 @@ export class ValidityState {
       throw new TypeError("Illegal constructor");
     }
     this.#validation = validation;
+    bindDOMInterface(this, this);
   }
 
   get valueMissing(): boolean {
     return this.#validation.valueMissing;
   }
 
-  readonly typeMismatch = false;
-  readonly patternMismatch = false;
-  readonly tooLong = false;
-  readonly tooShort = false;
-  readonly rangeUnderflow = false;
-  readonly rangeOverflow = false;
-  readonly stepMismatch = false;
-  readonly badInput = false;
+  get typeMismatch(): boolean {
+    return this.#validation.flag("typeMismatch");
+  }
+
+  get patternMismatch(): boolean {
+    return this.#validation.flag("patternMismatch");
+  }
+
+  get tooLong(): boolean {
+    return this.#validation.flag("tooLong");
+  }
+
+  get tooShort(): boolean {
+    return this.#validation.flag("tooShort");
+  }
+
+  get rangeUnderflow(): boolean {
+    return this.#validation.flag("rangeUnderflow");
+  }
+
+  get rangeOverflow(): boolean {
+    return this.#validation.flag("rangeOverflow");
+  }
+
+  get stepMismatch(): boolean {
+    return this.#validation.flag("stepMismatch");
+  }
+
+  get badInput(): boolean {
+    return this.#validation.flag("badInput");
+  }
 
   get customError(): boolean {
-    return this.#validation.message !== "";
+    return this.#validation.flag("customError");
   }
 
   get valid(): boolean {
-    return !this.valueMissing && !this.customError;
+    return !VALIDITY_FLAGS.some((name) => this.#validation.flag(name));
   }
 }
 
@@ -3318,6 +3422,7 @@ class ValidationState {
   readonly validity: ValidityState;
   readonly element: HTMLElement;
   message = "";
+  #flags: Readonly<Record<ValidityFlag, boolean>> | null = null;
 
   constructor(element: HTMLElement) {
     this.element = element;
@@ -3325,6 +3430,9 @@ class ValidationState {
   }
 
   get valueMissing(): boolean {
+    if (this.#flags !== null) {
+      return this.#flags.valueMissing;
+    }
     return (
       this.element.hasAttribute("required") &&
       "value" in this.element &&
@@ -3335,7 +3443,39 @@ class ValidationState {
   get valid(): boolean {
     return this.validity.valid;
   }
+
+  flag(name: ValidityFlag): boolean {
+    if (this.#flags !== null) {
+      return this.#flags[name];
+    }
+    return name === "customError" ? this.message !== "" : false;
+  }
+
+  setValidity(
+    flags: Partial<Record<ValidityFlag, boolean>>,
+    message: string,
+  ): void {
+    this.#flags = Object.fromEntries(
+      VALIDITY_FLAGS.map((name) => [name, flags[name] === true]),
+    ) as Record<ValidityFlag, boolean>;
+    this.message = Object.values(this.#flags).some(Boolean) ? message : "";
+  }
 }
+
+const VALIDITY_FLAGS = [
+  "valueMissing",
+  "typeMismatch",
+  "patternMismatch",
+  "tooLong",
+  "tooShort",
+  "rangeUnderflow",
+  "rangeOverflow",
+  "stepMismatch",
+  "badInput",
+  "customError",
+] as const;
+
+export type ValidityFlag = (typeof VALIDITY_FLAGS)[number];
 
 export class RadioNodeList extends NodeList<Element> {
   get value(): string {
@@ -3533,11 +3673,7 @@ export class HTMLFormElement extends HTMLElement {
   }
 
   checkValidity(): boolean {
-    return [...this.elements].every((element) =>
-      "checkValidity" in element
-        ? (element as Element & { checkValidity(): boolean }).checkValidity()
-        : true,
-    );
+    return [...this.elements].every(formControlCheckValidity);
   }
 
   reportValidity(): boolean {
@@ -4335,6 +4471,13 @@ export class HTMLOutputElement extends HTMLElement {
   #defaultValue: string | null = null;
   #validation = new ValidationState(this);
 
+  constructor() {
+    super();
+    FORM_CONTROL_RESETTERS.set(this, () => {
+      replaceText(this, this.defaultValue);
+    });
+  }
+
   declare name: string;
 
   get htmlFor(): DOMTokenList {
@@ -4361,6 +4504,7 @@ export class HTMLOutputElement extends HTMLElement {
   }
 
   set value(value: string) {
+    this.#defaultValue ??= this.textContent ?? "";
     replaceText(this, domString(value));
   }
 
@@ -6423,8 +6567,8 @@ const INPUT_TYPES = new Set([
 
 function formOwner(element: HTMLElement): HTMLFormElement | null {
   const formId = element.getAttribute("form");
-  if (formId !== null && element.ownerDocument !== null) {
-    const referenced = descendants(element.ownerDocument).find(
+  if (formId !== null) {
+    const referenced = descendants(element.getRootNode()).find(
       (candidate) => candidate.getAttribute("id") === formId,
     );
     return referenced instanceof HTMLFormElement ? referenced : null;
@@ -6456,6 +6600,47 @@ function formControls(root: HTMLFormElement): Element[] {
   );
 }
 
+export function formDataEntries(
+  form: HTMLFormElement,
+): readonly (readonly [string, unknown])[] {
+  const entries: (readonly [string, unknown])[] = [];
+  for (const control of formControls(form)) {
+    if (!(control instanceof HTMLElement)) {
+      continue;
+    }
+    const name = control.getAttribute("name") ?? "";
+    if (name === "" || disabledFormAssociatedCustomElement(control)) {
+      continue;
+    }
+    if (isFormAssociatedCustomElement(control)) {
+      const internals = ATTACHED_INTERNALS.get(control);
+      const value =
+        internals === undefined
+          ? null
+          : (ELEMENT_INTERNALS_FORM_VALUES.get(internals) ?? null);
+      if (value !== null) {
+        entries.push([name, value]);
+      }
+      continue;
+    }
+    if (control instanceof HTMLInputElement) {
+      if (
+        ["button", "image", "reset", "submit"].includes(control.type) ||
+        (["checkbox", "radio"].includes(control.type) && !control.checked)
+      ) {
+        continue;
+      }
+      entries.push([name, control.value]);
+    } else if (
+      control instanceof HTMLSelectElement ||
+      control instanceof HTMLTextAreaElement
+    ) {
+      entries.push([name, control.value]);
+    }
+  }
+  return entries;
+}
+
 function fieldSetControls(root: HTMLFieldSetElement): Element[] {
   return descendants(root).filter(isFormControl);
 }
@@ -6464,15 +6649,78 @@ setFormAssociatedCustomElementOwnerProvider((element) =>
   element instanceof HTMLElement ? formOwner(element) : null,
 );
 
+setFormAssociatedCustomElementDisabledProvider((element) =>
+  element instanceof HTMLElement
+    ? disabledFormAssociatedCustomElement(element)
+    : false,
+);
+
 function resetFormControl(element: Element): void {
   if (
     element instanceof HTMLInputElement ||
+    element instanceof HTMLOutputElement ||
     element instanceof HTMLTextAreaElement
   ) {
     FORM_CONTROL_RESETTERS.get(element)?.();
   } else if (element instanceof HTMLOptionElement) {
     FORM_CONTROL_RESETTERS.get(element)?.();
+  } else if (isFormAssociatedCustomElement(element)) {
+    enqueueFormResetCallback(element);
   }
+}
+
+function formControlCheckValidity(element: Element): boolean {
+  if (
+    isFormAssociatedCustomElement(element) &&
+    element instanceof HTMLElement
+  ) {
+    return ATTACHED_INTERNALS.get(element)?.checkValidity() ?? true;
+  }
+  return "checkValidity" in element
+    ? (element as Element & { checkValidity(): boolean }).checkValidity()
+    : true;
+}
+
+function barredFromConstraintValidation(element: HTMLElement): boolean {
+  if (
+    disabledFormAssociatedCustomElement(element) ||
+    element.hasAttribute("readonly")
+  ) {
+    return true;
+  }
+  for (
+    let ancestor = element.parentElement;
+    ancestor !== null;
+    ancestor = ancestor.parentElement
+  ) {
+    if (ancestor.localName === "datalist") {
+      return true;
+    }
+  }
+  return false;
+}
+
+function disabledFormAssociatedCustomElement(element: HTMLElement): boolean {
+  if (element.hasAttribute("disabled")) {
+    return true;
+  }
+  for (
+    let ancestor = element.parentElement;
+    ancestor !== null;
+    ancestor = ancestor.parentElement
+  ) {
+    if (!(ancestor instanceof HTMLFieldSetElement) || !ancestor.disabled) {
+      continue;
+    }
+    const firstLegend = childNodes(ancestor).find(
+      (child): child is Element =>
+        child instanceof Element && child.localName === "legend",
+    );
+    if (!firstLegend?.contains(element)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function isLabelableElement(element: Element): element is HTMLElement {
@@ -6483,7 +6731,8 @@ function isLabelableElement(element: Element): element is HTMLElement {
     element instanceof HTMLOutputElement ||
     element instanceof HTMLProgressElement ||
     element instanceof HTMLSelectElement ||
-    element instanceof HTMLTextAreaElement
+    element instanceof HTMLTextAreaElement ||
+    isFormAssociatedCustomElement(element)
   );
 }
 

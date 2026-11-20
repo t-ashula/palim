@@ -18,17 +18,24 @@ interface InstallationState {
   readonly realm: EngineRealm;
   readonly context: RealmBindingContext;
   readonly domain: FormDataRealmBindingContext;
+  readonly entriesFromForm: (
+    value: EngineValue,
+  ) => Iterable<readonly [string, FormDataEntryValue]> | null;
 }
 
 export function installFormDataInterface(
   context: RealmBindingContext,
   domain: FormDataRealmBindingContext,
+  entriesFromForm: (
+    value: EngineValue,
+  ) => Iterable<readonly [string, FormDataEntryValue]> | null = () => null,
 ): void {
   const state = {
     engine: context.engine,
     realm: context.realm,
     context,
     domain,
+    entriesFromForm,
   };
   installInterface(state);
   installMembers(state);
@@ -43,9 +50,10 @@ function installInterface(state: InstallationState): void {
     (_thisValue, argumentsList) => {
       const form = argumentsList[0];
       if (form !== undefined && !state.engine.isUndefined(form)) {
-        return state.context.typeError(
-          "Constructing FormData from a form is not supported",
-        );
+        const entries = state.entriesFromForm(form);
+        return entries === null
+          ? state.context.typeError("FormData argument is not a form")
+          : normal(state.domain.create(entries));
       }
       return normal(state.domain.create());
     },

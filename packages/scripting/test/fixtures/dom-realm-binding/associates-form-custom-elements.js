@@ -14,6 +14,8 @@ class FormControl extends HTMLElement {
     super();
     this.internals = this.attachInternals();
     this.formHistory = [];
+    this.disabledHistory = [];
+    this.resetCount = 0;
     if (this === inside && fieldset.elements.length !== 0) {
       throw new Error("pre-customized element was listed during construction");
     }
@@ -21,6 +23,14 @@ class FormControl extends HTMLElement {
 
   formAssociatedCallback(owner) {
     this.formHistory.push(owner);
+  }
+
+  formDisabledCallback(disabled) {
+    this.disabledHistory.push(disabled);
+  }
+
+  formResetCallback() {
+    this.resetCount += 1;
   }
 }
 
@@ -58,4 +68,28 @@ if (
   external.formHistory[1] !== null
 ) {
   throw new Error("form owner removal was not reflected");
+}
+
+fieldset.disabled = true;
+fieldset.disabled = false;
+if (
+  inside.disabledHistory.length !== 2 ||
+  inside.disabledHistory[0] !== true ||
+  inside.disabledHistory[1] !== false
+) {
+  throw new Error("fieldset disabled state was not reflected");
+}
+
+inside.internals.setValidity({ valueMissing: true }, "required");
+if (form.checkValidity() !== false) {
+  throw new Error("custom element validity was not reflected by the form");
+}
+inside.internals.setValidity({});
+if (form.checkValidity() !== true) {
+  throw new Error("cleared custom element validity was not reflected");
+}
+
+form.reset();
+if (inside.resetCount !== 1) {
+  throw new Error("form reset callback was not invoked synchronously");
 }

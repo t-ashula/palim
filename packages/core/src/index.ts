@@ -179,6 +179,7 @@ export {
   VideoTrackList,
 } from "./public-html-interfaces.js";
 export type { EventHandler } from "./public-html-interfaces.js";
+export { formDataEntries } from "./html-elements.js";
 
 export { callbackFailure, callbackSuccess } from "./callback-result.js";
 export { implementationFor, interfaceFor } from "./dom/binding.js";

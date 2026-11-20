@@ -15,11 +15,13 @@ import {
   HTMLFormElement,
   HTMLIFrameElement,
   HTMLImageElement,
+  HTMLLabelElement,
   HTMLObjectElement,
   HTMLScriptElement,
   HTMLSlotElement,
   HTMLStyleElement,
   setHTMLReflectedIDLAttributeValue,
+  ValidityState,
   WINDOW_EVENT_HANDLER_NAMES,
 } from "@palim/core";
 
@@ -402,22 +404,150 @@ export function installHTMLStyleElementMembers(
 export function installElementInternalsMembers(
   binding: DOMRealmBindingContext,
 ): void {
-  binding.attribute(binding.elementInternalsPrototype, "form", (thisValue) => {
-    const internals = binding.elementInternals(thisValue);
-    return internals === null
-      ? binding.typeError("Invalid ElementInternals receiver")
-      : binding.platformValue(internals.form);
-  });
-  binding.attribute(
-    binding.elementInternalsPrototype,
-    "shadowRoot",
-    (thisValue) => {
+  const prototype = binding.elementInternalsPrototype;
+  for (const name of ["form", "labels", "validity"] as const) {
+    binding.attribute(prototype, name, (thisValue) => {
       const internals = binding.elementInternals(thisValue);
       return internals === null
         ? binding.typeError("Invalid ElementInternals receiver")
-        : binding.platformValue(internals.shadowRoot);
-    },
-  );
+        : binding.domOperationResult(() =>
+            binding.platformValue(internals[name]),
+          );
+    });
+  }
+  for (const name of ["willValidate", "validationMessage"] as const) {
+    binding.attribute(prototype, name, (thisValue) => {
+      const internals = binding.elementInternals(thisValue);
+      return internals === null
+        ? binding.typeError("Invalid ElementInternals receiver")
+        : binding.domOperationResult(() => binding.primitive(internals[name]));
+    });
+  }
+  binding.attribute(prototype, "shadowRoot", (thisValue) => {
+    const internals = binding.elementInternals(thisValue);
+    return internals === null
+      ? binding.typeError("Invalid ElementInternals receiver")
+      : binding.platformValue(internals.shadowRoot);
+  });
+  binding.method(prototype, "setFormValue", 1, (thisValue, argumentsList) => {
+    const internals = binding.elementInternals(thisValue);
+    if (internals === null) {
+      return binding.typeError("Invalid ElementInternals receiver");
+    }
+    const valueArgument = argumentsList[0];
+    if (valueArgument === undefined) {
+      return binding.typeError("setFormValue requires a value");
+    }
+    const convert = (value: EngineValue): EngineResult<unknown> => {
+      if (binding.engine.isNull(value) || binding.engine.isUndefined(value)) {
+        return normal(null);
+      }
+      const interfaceObject = binding.interfaceObject(value);
+      if (interfaceObject !== null) {
+        return normal(interfaceObject);
+      }
+      return binding.stringArgument([value], 0, "setFormValue");
+    };
+    const value = convert(valueArgument);
+    if (value.type === "throw") {
+      return value;
+    }
+    const stateValue = argumentsList[1];
+    const state = stateValue === undefined ? value : convert(stateValue);
+    if (state.type === "throw") {
+      return state;
+    }
+    return binding.domOperationResult(() => {
+      internals.setFormValue(value.value, state.value);
+      return binding.undefined();
+    });
+  });
+  binding.method(prototype, "setValidity", 1, (thisValue, argumentsList) => {
+    const internals = binding.elementInternals(thisValue);
+    if (internals === null) {
+      return binding.typeError("Invalid ElementInternals receiver");
+    }
+    const flagsValue = argumentsList[0];
+    const flagsObject =
+      flagsValue === undefined ? null : binding.engine.asObject(flagsValue);
+    if (flagsObject === null) {
+      return binding.typeError("setValidity requires a validity dictionary");
+    }
+    const flags: Record<string, boolean> = {};
+    for (const name of [
+      "valueMissing",
+      "typeMismatch",
+      "patternMismatch",
+      "tooLong",
+      "tooShort",
+      "rangeUnderflow",
+      "rangeOverflow",
+      "stepMismatch",
+      "badInput",
+      "customError",
+    ] as const) {
+      const value = binding.engine.get(binding.realm, flagsObject, name);
+      if (value.type === "throw") {
+        return value;
+      }
+      flags[name] = binding.engine.toBoolean(value.value);
+    }
+    const message = binding.optionalStringArgument(argumentsList[1], "");
+    if (message.type === "throw") {
+      return message;
+    }
+    const anchorValue = argumentsList[2];
+    const anchor =
+      anchorValue === undefined || binding.engine.isNull(anchorValue)
+        ? null
+        : binding.htmlElement(anchorValue);
+    if (
+      anchorValue !== undefined &&
+      !binding.engine.isNull(anchorValue) &&
+      anchor === null
+    ) {
+      return binding.typeError("Validity anchor must be an HTMLElement");
+    }
+    if (argumentsList[1] === undefined && Object.values(flags).some(Boolean)) {
+      return binding.typeError(
+        "setValidity requires a validation message when a flag is true",
+      );
+    }
+    return binding.domOperationResult(() => {
+      internals.setValidity(flags, message.value, anchor);
+      return binding.undefined();
+    });
+  });
+  for (const name of ["checkValidity", "reportValidity"] as const) {
+    binding.method(prototype, name, 0, (thisValue) => {
+      const internals = binding.elementInternals(thisValue);
+      return internals === null
+        ? binding.typeError("Invalid ElementInternals receiver")
+        : binding.domOperationResult(() =>
+            binding.primitive(internals[name]()),
+          );
+    });
+  }
+  for (const name of [
+    "valueMissing",
+    "typeMismatch",
+    "patternMismatch",
+    "tooLong",
+    "tooShort",
+    "rangeUnderflow",
+    "rangeOverflow",
+    "stepMismatch",
+    "badInput",
+    "customError",
+    "valid",
+  ] as const) {
+    binding.attribute(binding.validityStatePrototype, name, (thisValue) => {
+      const validity = binding.interfaceObject(thisValue);
+      return validity === null || !(validity instanceof ValidityState)
+        ? binding.typeError("Invalid ValidityState receiver")
+        : binding.primitive(validity[name]);
+    });
+  }
 }
 
 export function installDocumentNamedElementMembers(
@@ -467,6 +597,36 @@ export function installFormElementMembers(
       return !(element instanceof constructor)
         ? binding.typeError(`Invalid ${constructor.name} receiver`)
         : binding.platformValue(element.elements);
+    });
+  }
+  const formPrototype = binding.htmlElementInterfacePrototype(HTMLFormElement);
+  for (const name of [
+    "submit",
+    "reset",
+    "checkValidity",
+    "reportValidity",
+  ] as const) {
+    binding.method(formPrototype, name, 0, (thisValue) => {
+      const element = binding.htmlElement(thisValue);
+      if (!(element instanceof HTMLFormElement)) {
+        return binding.typeError("Invalid HTMLFormElement receiver");
+      }
+      return binding.domOperationResult(() => {
+        const result = element[name]();
+        return result === undefined
+          ? binding.undefined()
+          : binding.primitive(result);
+      });
+    });
+  }
+  const labelPrototype =
+    binding.htmlElementInterfacePrototype(HTMLLabelElement);
+  for (const name of ["control", "form"] as const) {
+    binding.attribute(labelPrototype, name, (thisValue) => {
+      const element = binding.htmlElement(thisValue);
+      return !(element instanceof HTMLLabelElement)
+        ? binding.typeError("Invalid HTMLLabelElement receiver")
+        : binding.platformValue(element[name]);
     });
   }
 }
@@ -939,6 +1099,30 @@ export function installHTMLOutputElementMembers(
         : normal(binding.wrap(output.htmlFor));
     },
   );
+  for (const name of ["defaultValue", "value"] as const) {
+    binding.attribute(
+      binding.htmlOutputElementPrototype,
+      name,
+      (thisValue) => {
+        const output = binding.htmlOutputElement(thisValue);
+        return output === null
+          ? binding.typeError("Invalid HTMLOutputElement receiver")
+          : binding.primitive(output[name]);
+      },
+      (thisValue, argumentsList) => {
+        const output = binding.htmlOutputElement(thisValue);
+        if (output === null) {
+          return binding.typeError("Invalid HTMLOutputElement receiver");
+        }
+        const value = binding.stringArgument(argumentsList, 0, name);
+        if (value.type === "throw") {
+          return value;
+        }
+        output[name] = value.value;
+        return binding.undefined();
+      },
+    );
+  }
 }
 
 export function installHTMLTableElementMembers(

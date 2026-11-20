@@ -58,6 +58,7 @@ import {
   enqueueCustomElementDisconnectedReaction,
   enqueueCustomElementMoveReaction,
   setCustomElementRegistryForNode,
+  updateFormAssociatedCustomElements,
   upgradeCustomElements,
 } from "./custom-elements.js";
 import { createLegacyEvent, Event, EventTarget } from "./events.js";
@@ -773,6 +774,9 @@ export function removeNode(node: Node, suppressObservers = false): void {
   }
   for (const element of disconnectedCustomElements) {
     enqueueCustomElementDisconnectedReaction(element);
+  }
+  if (!suppressObservers) {
+    updateFormAssociatedCustomElements(nodeInterface(document));
   }
   document.childrenChangedSteps?.(oldParent);
 }
@@ -5252,6 +5256,9 @@ function insertNodes(
       }
     }
   }
+  updateFormAssociatedCustomElements(
+    nodeInterface(documentImplementationValue),
+  );
 }
 
 export function shadowIncludingInclusiveDescendantNodes(node: Node): Node[] {
@@ -5420,6 +5427,7 @@ function moveNodeBefore(
       enqueueCustomElementMoveReaction(element);
     }
   }
+  updateFormAssociatedCustomElements(node.ownerDocument ?? node);
 }
 
 function hasFollowingDocumentType(node: Node | null): boolean {

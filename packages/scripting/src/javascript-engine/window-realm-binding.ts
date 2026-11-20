@@ -1,3 +1,4 @@
+import { formDataEntries, HTMLFormElement } from "@palim/core";
 import type { RealmFormDataEntry } from "@palim/polyfills";
 import type { Window } from "@palim/window";
 import { blobBytes, File } from "@palim/window";
@@ -37,7 +38,19 @@ export class WindowRealmBinding {
   ) {
     this.#binding = new WindowRealmBindingContext(engine, window, runtime);
     installBlobInterfaces(this.#binding.context, this.#binding.blobs);
-    installFormDataInterface(this.#binding.context, this.#binding.formData);
+    installFormDataInterface(
+      this.#binding.context,
+      this.#binding.formData,
+      (value) => {
+        const form = this.#binding.dom.interfaceObject(value);
+        if (!(form instanceof HTMLFormElement)) {
+          return null;
+        }
+        return formDataEntries(form).flatMap(([name, entry]) =>
+          typeof entry === "string" ? [[name, entry] as const] : [],
+        );
+      },
+    );
     installCSS(this.#binding);
     installTrustedTypesInterfaces(this.#binding);
     installWindowInterface(this.#binding);
