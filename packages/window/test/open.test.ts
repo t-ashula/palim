@@ -1,10 +1,39 @@
 import { createWindowExtension } from "@palim/polyfills";
 import { describe, expect, it, vi } from "vitest";
 
-import { Element, HTMLIFrameElement, open } from "../src/index.js";
+import {
+  Element,
+  HTMLIFrameElement,
+  HTMLStyleElement,
+  open,
+} from "../src/index.js";
 import { assertElement } from "./helper/assertions.js";
 
 describe("open", () => {
+  it("fires load after a style element is connected", async () => {
+    const context = await open({ html: "<body></body>" });
+    const style = context.window.document.createElement("style");
+    assertElement(style, HTMLStyleElement);
+    style.textContent = "main { color: green }";
+    const loaded = new Promise<void>((resolve) => {
+      style.addEventListener(
+        "load",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+
+    const body = context.window.document.body;
+    if (body === null) {
+      throw new TypeError("Missing body fixture");
+    }
+    body.append(style);
+    expect(style.isConnected).toBe(true);
+    await loaded;
+  });
+
   it("provides element geometry without scripting", async () => {
     const context = await open({
       html: [

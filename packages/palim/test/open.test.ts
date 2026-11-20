@@ -23,6 +23,47 @@ async function waitFor(predicate: () => boolean): Promise<void> {
 }
 
 describe("open", () => {
+  it("fires style load events after following scripts and before window load", async () => {
+    const context = await open(
+      {
+        html: [
+          "<script>globalThis.styleLoads = 0; globalThis.styleListenerLoads = 0;</script>",
+          '<style id="first" onload="++globalThis.styleLoads"></style>',
+          '<style id="second" onload="++globalThis.styleLoads">main { color: green }</style>',
+          '<style id="third" onload="++globalThis.styleLoads">main { color: green }</style>',
+          "<script>",
+          "document.documentElement.setAttribute('data-style-loads-before', String(globalThis.styleLoads));",
+          "for (const id of ['first', 'second', 'third']) {",
+          "  const style = document.getElementById(id);",
+          "  style.addEventListener('load', () => ++globalThis.styleListenerLoads);",
+          "}",
+          "document.documentElement.setAttribute('data-style-onload-type', typeof document.getElementById('first').onload);",
+          "window.addEventListener('load', () => {",
+          "  document.documentElement.setAttribute('data-style-loads-at-window-load', String(globalThis.styleLoads));",
+          "  document.documentElement.setAttribute('data-style-listener-loads-at-window-load', String(globalThis.styleListenerLoads));",
+          "});",
+          "</script>",
+        ].join(""),
+      },
+      { scripting: "enabled" },
+    );
+    const documentElement = context.window.document.documentElement;
+    if (documentElement === null) {
+      throw new TypeError("Missing document element");
+    }
+
+    expect(
+      documentElement.getAttribute("data-style-listener-loads-at-window-load"),
+    ).toBe("3");
+    expect(documentElement.getAttribute("data-style-onload-type")).toBe(
+      "function",
+    );
+    expect(documentElement.getAttribute("data-style-loads-before")).toBe("0");
+    expect(
+      documentElement.getAttribute("data-style-loads-at-window-load"),
+    ).toBe("3");
+  });
+
   it("rejects worker extensions when scripting is disabled", async () => {
     const extension = fetchPolyfill();
 

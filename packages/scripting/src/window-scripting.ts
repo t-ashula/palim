@@ -2,6 +2,7 @@ import type { Element, Event, EventTarget, Node } from "@palim/core";
 import {
   documentImplementation,
   HTMLScriptElement,
+  HTMLStyleElement,
   nodeImplementation,
   URL,
 } from "@palim/core";
@@ -134,8 +135,36 @@ export class WindowScriptingEnvironment
     const previousPostConnectionSteps = implementation.postConnectionSteps;
     implementation.postConnectionSteps = (node) => {
       previousPostConnectionSteps?.(node);
+      this.processElement(node);
       this.#processDynamicScript(node);
     };
+  }
+
+  processElement(node: unknown): void {
+    if (!(node instanceof HTMLStyleElement)) {
+      return;
+    }
+    for (const eventType of ["error", "load"] as const) {
+      const source = node.getAttribute(`on${eventType}`);
+      if (source === null) {
+        continue;
+      }
+      const callback = this.eventLoop.runScript(this.settings, () =>
+        this.engine.evaluate(
+          this.settings.realm,
+          `(function (event) {\n${source}\n})`,
+        ),
+      );
+      if (callback.type === "throw") {
+        this.settings.reportException(callback.value);
+        continue;
+      }
+      this.binding.dom.setEventHandlerAttribute(
+        node,
+        eventType,
+        callback.value,
+      );
+    }
   }
 
   async waitForPendingScripts(): Promise<void> {

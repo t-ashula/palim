@@ -37,6 +37,8 @@ const BODY_WINDOW_EVENT_HANDLER_NAMES = [
   "scroll",
 ] as const;
 
+const STYLE_EVENT_HANDLER_NAMES = ["error", "load"] as const;
+
 export function installForeignAnchorMembers(
   binding: DOMRealmBindingContext,
 ): void {
@@ -65,6 +67,37 @@ export function installHTMLElementMembers(
           );
     },
   );
+  const stylePrototype =
+    binding.htmlElementInterfacePrototype(HTMLStyleElement);
+  for (const eventType of STYLE_EVENT_HANDLER_NAMES) {
+    const property = `on${eventType}`;
+    binding.attribute(
+      stylePrototype,
+      property,
+      (thisValue) => {
+        const element = binding.htmlElement(thisValue);
+        return !(element instanceof HTMLStyleElement)
+          ? binding.typeError(
+              `Invalid HTMLStyleElement receiver for ${property}`,
+            )
+          : normal(binding.eventHandlerAttribute(element, eventType));
+      },
+      (thisValue, argumentsList) => {
+        const element = binding.htmlElement(thisValue);
+        if (!(element instanceof HTMLStyleElement)) {
+          return binding.typeError(
+            `Invalid HTMLStyleElement receiver for ${property}`,
+          );
+        }
+        binding.setEventHandlerAttribute(
+          element,
+          eventType,
+          argumentsList[0] ?? binding.engine.fromPrimitive(undefined),
+        );
+        return binding.undefined();
+      },
+    );
+  }
   const bodyPrototype = binding.htmlElementInterfacePrototype(HTMLBodyElement);
   for (const eventType of BODY_WINDOW_EVENT_HANDLER_NAMES) {
     const property = `on${eventType}`;

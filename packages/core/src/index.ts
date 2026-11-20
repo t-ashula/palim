@@ -13,6 +13,7 @@ export {
   CSSRuleList,
   CSSStyleRule,
   CSSStyleSheet,
+  containsTopLevelImportRule,
   MediaList,
   StyleSheetList,
 } from "./cssom.js";

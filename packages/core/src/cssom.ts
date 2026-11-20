@@ -1,3 +1,4 @@
+import { tokenizeCSS } from "./css-syntax.js";
 import { bindDOMInterface } from "./dom/binding.js";
 import type { Document, Element, ShadowRoot } from "./dom/nodes.js";
 import { setStyleSheetsProvider } from "./dom/nodes.js";
@@ -10,6 +11,24 @@ import {
 
 const STYLE_SHEETS = new WeakMap<Element, CSSStyleSheet>();
 const STYLE_SHEET_LISTS = new WeakMap<Document | ShadowRoot, StyleSheetList>();
+
+export function containsTopLevelImportRule(source: string): boolean {
+  let blockDepth = 0;
+  for (const token of tokenizeCSS(source)) {
+    if (token.type === "open-curly") {
+      blockDepth += 1;
+    } else if (token.type === "close-curly") {
+      blockDepth = Math.max(0, blockDepth - 1);
+    } else if (
+      blockDepth === 0 &&
+      token.type === "at-keyword" &&
+      token.value.toLowerCase() === "import"
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
 
 export class CSSRule {
   static readonly STYLE_RULE = 1;

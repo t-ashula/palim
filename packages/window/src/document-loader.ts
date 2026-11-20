@@ -1,11 +1,13 @@
 import type { Document, Element, EventTarget } from "@palim/core";
 import {
+  containsTopLevelImportRule,
   createHTMLDocumentWithContentType,
   descendantElements,
   documentImplementation,
   Event,
   HTMLIFrameElement,
   HTMLScriptElement,
+  HTMLStyleElement,
   originFromURL,
   parseHTMLIntoDocumentAsync,
   parseXML,
@@ -23,6 +25,7 @@ import {
   createWindowForDocument,
   detachWindow,
   replaceWindowDocument,
+  scheduleWindowTimeout,
   windowViewport,
 } from "./window.js";
 
@@ -52,6 +55,7 @@ export interface WindowScripting {
     resourceLoader: ResourceLoader | null,
   ): WindowScripting;
   processScript(element: unknown): Promise<void>;
+  processElement(element: unknown): void;
   waitForPendingScripts(): Promise<void>;
   dispatchEvent(target: EventTarget, event: Event): boolean;
 }
@@ -66,11 +70,20 @@ interface IFrameState {
   navigation: number;
 }
 
+interface StyleElementState {
+  generation: number;
+}
+
 export class WindowDocumentLoader {
   readonly window: Window;
   readonly resourceLoader: ResourceLoader | null;
   readonly #pendingResourceLoads: Promise<void>[] = [];
   readonly #iframeStates = new Map<HTMLIFrameElement, IFrameState>();
+  readonly #styleElementStates = new WeakMap<
+    HTMLStyleElement,
+    StyleElementState
+  >();
+  readonly #parserStyleElements = new Set<HTMLStyleElement>();
   readonly #options: WindowDocumentOptions;
   readonly #frameElement: Element | undefined;
   readonly #parentLoader: WindowDocumentLoader | undefined;
@@ -162,6 +175,7 @@ export class WindowDocumentLoader {
       previousParserOpenedSteps?.();
       if (this.#active) {
         this.#pendingResourceLoads.length = 0;
+        this.#parserStyleElements.clear();
       }
     };
     const previousParserElementSteps = implementation.parserElementSteps;
@@ -182,6 +196,10 @@ export class WindowDocumentLoader {
     implementation.parserClosedSteps = async () => {
       await previousParserClosedSteps?.();
       if (this.#active) {
+        for (const element of this.#parserStyleElements) {
+          this.#processStyleElement(element, true);
+        }
+        this.#parserStyleElements.clear();
         await this.#finish(this.#scripting);
         if (!this.#loadingHTML && this.#frameElement !== undefined) {
           if (this.#parentLoader !== undefined) {
@@ -198,6 +216,8 @@ export class WindowDocumentLoader {
       previousPostConnectionSteps?.(node);
       if (this.#active && node instanceof HTMLIFrameElement) {
         this.#connectIFrame(node);
+      } else if (this.#active && node instanceof HTMLStyleElement) {
+        this.#processStyleElement(node);
       }
     };
 
@@ -206,6 +226,17 @@ export class WindowDocumentLoader {
       previousRemovingSteps?.(node, isSubtreeRoot, oldAncestor);
       if (this.#active && node instanceof HTMLIFrameElement) {
         this.#disconnectIFrame(node);
+      }
+      if (this.#active && node instanceof HTMLStyleElement) {
+        this.#invalidateStyleElement(node);
+      }
+    };
+
+    const previousChildrenChangedSteps = implementation.childrenChangedSteps;
+    implementation.childrenChangedSteps = (node) => {
+      previousChildrenChangedSteps?.(node);
+      if (this.#active && node instanceof HTMLStyleElement) {
+        this.#processStyleElement(node);
       }
     };
 
@@ -452,15 +483,73 @@ export class WindowDocumentLoader {
   }
 
   #processElement(element: Element): void {
+    this.#scripting?.processElement(element);
     if (element instanceof HTMLIFrameElement) {
       if (element.isConnected) {
         this.#connectIFrame(element);
       }
       return;
     }
+    if (element instanceof HTMLStyleElement) {
+      if (this.#loadingHTML) {
+        this.#parserStyleElements.add(element);
+      }
+      this.#processStyleElement(element);
+      return;
+    }
     for (const value of resourceURLs(element)) {
       this.#pendingResourceLoads.push(this.#loadResource(element, value));
     }
+  }
+
+  #processStyleElement(
+    element: HTMLStyleElement,
+    processDuringParsing = false,
+  ): void {
+    if (this.#loadingHTML && !processDuringParsing) {
+      this.#invalidateStyleElement(element);
+      return;
+    }
+    if (!element.isConnected) {
+      this.#invalidateStyleElement(element);
+      return;
+    }
+    const type = element.getAttribute("type");
+    if (type !== null && type !== "" && type.toLowerCase() !== "text/css") {
+      this.#invalidateStyleElement(element);
+      return;
+    }
+    if (containsTopLevelImportRule(element.textContent ?? "")) {
+      this.#invalidateStyleElement(element);
+      return;
+    }
+    const generation = this.#invalidateStyleElement(element);
+    const loading = new Promise<void>((resolve) => {
+      scheduleWindowTimeout(
+        this.window,
+        () => {
+          const state = this.#styleElementStates.get(element);
+          if (
+            this.#active &&
+            element.isConnected &&
+            element.ownerDocument === this.window.document &&
+            state?.generation === generation
+          ) {
+            this.#dispatchEvent(element, new Event("load"));
+          }
+          resolve();
+        },
+        0,
+      );
+    });
+    this.#pendingResourceLoads.push(loading);
+  }
+
+  #invalidateStyleElement(element: HTMLStyleElement): number {
+    const generation =
+      (this.#styleElementStates.get(element)?.generation ?? 0) + 1;
+    this.#styleElementStates.set(element, { generation });
+    return generation;
   }
 
   async #loadResource(element: Element, value: string): Promise<void> {

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import {
+  containsTopLevelImportRule,
   CSSConditionRule,
   CSSGroupingRule,
   CSSMediaRule,
@@ -10,6 +11,22 @@ import {
   CSSStyleSheet,
   MediaList,
 } from "../src/cssom.js";
+
+describe("containsTopLevelImportRule", () => {
+  test("recognizes only top-level import rules", () => {
+    expect(containsTopLevelImportRule('@import "sheet.css";')).toBe(true);
+    expect(containsTopLevelImportRule("@IMPORT url(sheet.css);")).toBe(true);
+    expect(containsTopLevelImportRule('/* @import "ignored.css"; */')).toBe(
+      false,
+    );
+    expect(
+      containsTopLevelImportRule('a::before { content: "@import"; }'),
+    ).toBe(false);
+    expect(
+      containsTopLevelImportRule("@media screen { @import url(x); }"),
+    ).toBe(false);
+  });
+});
 
 describe("CSSRule", () => {
   test("returns the rule text and common rule metadata", () => {

@@ -111,6 +111,14 @@ export class DOMRealmBinding {
     this.#context.setEventHandler(target, handler);
   }
 
+  setEventHandlerAttribute(
+    target: EventTarget,
+    type: string,
+    value: EngineValue,
+  ): void {
+    this.#context.setEventHandlerAttribute(target, type, value);
+  }
+
   dispatchEvent(target: EventTarget, event: Event): boolean {
     return this.#context.dispatchEvent(target, event);
   }

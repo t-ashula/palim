@@ -272,6 +272,10 @@ export class DOMRealmBindingContext {
     Map<EngineObject, (event: Event) => void>
   >();
   readonly eventHandlers = new WeakMap<EventTarget, (event: Event) => void>();
+  readonly eventHandlerAttributes = new WeakMap<
+    EventTarget,
+    Map<string, EngineValue>
+  >();
   mutationObserverMicrotaskScheduler: MutationObserverMicrotaskScheduler = (
     callback,
   ) => {
@@ -3229,6 +3233,30 @@ export class DOMRealmBindingContext {
     this.eventHandlers.set(target, handler);
   }
 
+  eventHandlerAttribute(target: EventTarget, type: string): EngineValue {
+    return (
+      this.eventHandlerAttributes.get(target)?.get(type) ??
+      this.engine.fromPrimitive(null)
+    );
+  }
+
+  setEventHandlerAttribute(
+    target: EventTarget,
+    type: string,
+    value: EngineValue,
+  ): void {
+    let handlers = this.eventHandlerAttributes.get(target);
+    if (handlers === undefined) {
+      handlers = new Map();
+      this.eventHandlerAttributes.set(target, handlers);
+    }
+    if (this.engine.asCallable(value) === null) {
+      handlers.delete(type);
+    } else {
+      handlers.set(type, value);
+    }
+  }
+
   dispatchEvent(target: EventTarget, event: Event): boolean {
     const handler = this.eventHandlers.get(target);
     if (handler !== undefined) {
@@ -3242,16 +3270,23 @@ export class DOMRealmBindingContext {
       if (typeof coreHandler === "function") {
         Reflect.apply(coreHandler, target, [dispatchedEvent]);
       }
-      const callback = this.engine.get(
-        this.realm,
-        this.wrap(target),
-        `on${dispatchedEvent.type}`,
-      );
-      if (callback.type === "throw") {
-        this.reportException(callback.value);
-        return;
+      const callback = this.eventHandlerAttributes
+        .get(target)
+        ?.get(dispatchedEvent.type);
+      let callbackValue = callback;
+      if (callbackValue === undefined) {
+        const property = this.engine.get(
+          this.realm,
+          this.wrap(target),
+          `on${dispatchedEvent.type}`,
+        );
+        if (property.type === "throw") {
+          this.reportException(property.value);
+          return;
+        }
+        callbackValue = property.value;
       }
-      const callable = this.engine.asCallable(callback.value);
+      const callable = this.engine.asCallable(callbackValue);
       if (callable === null) {
         return;
       }
