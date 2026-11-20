@@ -23,6 +23,10 @@ export {
   StyleSheetList,
 } from "./cssom.js";
 export { CSS } from "./css.js";
+export {
+  cssPropertyIDLName,
+  STANDARD_CSS_PROPERTIES,
+} from "./css-properties.js";
 
 export {
   AbortController,

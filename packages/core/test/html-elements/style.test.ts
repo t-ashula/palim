@@ -72,4 +72,41 @@ describe("HTMLElement style", () => {
     style.cssText = "";
     expect(element.getAttribute("style")).toBe("");
   });
+
+  it("exposes registered standard properties through IDL names", () => {
+    const element = styledElement();
+    const style = element.style as unknown as Record<string, string>;
+
+    style.borderTopColor = "red";
+    style.zIndex = "10";
+
+    expect(element.style.getPropertyValue("border-top-color")).toBe("red");
+    expect(element.style.getPropertyValue("z-index")).toBe("10");
+    expect(element.getAttribute("style")).toBe(
+      "border-top-color: red; z-index: 10;",
+    );
+  });
+
+  it("expands and serializes four-side shorthands", () => {
+    const element = styledElement("padding: 1px 2px 3px; margin: 4px");
+
+    expect(element.style.getPropertyValue("padding-top")).toBe("1px");
+    expect(element.style.getPropertyValue("padding-right")).toBe("2px");
+    expect(element.style.getPropertyValue("padding-bottom")).toBe("3px");
+    expect(element.style.getPropertyValue("padding-left")).toBe("2px");
+    expect(element.style.getPropertyValue("padding")).toBe("1px 2px 3px");
+    expect(element.style.getPropertyValue("margin")).toBe("4px");
+
+    expect(element.style.removeProperty("padding")).toBe("1px 2px 3px");
+    expect(element.style.getPropertyValue("padding-left")).toBe("");
+  });
+
+  it("preserves custom property case and ignores invalid priority", () => {
+    const element = styledElement("--Theme: dark; --theme: light");
+
+    expect(element.style.getPropertyValue("--Theme")).toBe("dark");
+    expect(element.style.getPropertyValue("--theme")).toBe("light");
+    element.style.setProperty("color", "red", "urgent");
+    expect(element.style.color).toBe("");
+  });
 });

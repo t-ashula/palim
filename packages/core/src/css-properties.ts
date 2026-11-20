@@ -2,21 +2,232 @@ import type { CSSToken } from "./css-syntax.js";
 import { tokenizeCSS } from "./css-syntax.js";
 import { asciiLowercase } from "./dom/conversions.js";
 
-const SUPPORTED_PROPERTIES = new Set([
+export const STANDARD_CSS_PROPERTIES = [
+  "all",
+  "alignment-baseline",
+  "background",
+  "background-attachment",
   "background-color",
+  "background-image",
+  "background-position",
+  "background-repeat",
+  "border",
+  "border-collapse",
+  "border-bottom",
+  "border-bottom-color",
+  "border-bottom-left-radius",
+  "border-bottom-right-radius",
+  "border-bottom-style",
+  "border-bottom-width",
+  "border-color",
+  "border-left",
+  "border-left-color",
+  "border-left-style",
+  "border-left-width",
+  "border-radius",
+  "border-right",
+  "border-right-color",
+  "border-right-style",
+  "border-right-width",
+  "border-spacing",
+  "border-style",
+  "border-top",
+  "border-top-color",
+  "border-top-left-radius",
+  "border-top-right-radius",
+  "border-top-style",
+  "border-top-width",
+  "border-width",
+  "bottom",
+  "caption-side",
+  "clear",
+  "clip",
   "color",
+  "content",
+  "counter-increment",
+  "counter-reset",
+  "cursor",
+  "direction",
   "display",
+  "empty-cells",
   "float",
   "font",
+  "font-family",
   "font-size",
+  "font-style",
+  "font-variant",
+  "font-weight",
+  "height",
+  "left",
+  "letter-spacing",
+  "line-height",
+  "list-style",
+  "list-style-image",
+  "list-style-position",
+  "list-style-type",
   "margin",
   "margin-bottom",
   "margin-left",
   "margin-right",
   "margin-top",
+  "max-height",
+  "max-width",
+  "min-height",
+  "min-width",
+  "opacity",
+  "orphans",
+  "outline",
+  "outline-color",
+  "outline-style",
+  "outline-width",
+  "overflow",
+  "overflow-x",
+  "overflow-y",
+  "page-break-after",
+  "page-break-before",
+  "page-break-inside",
+  "padding",
+  "padding-block",
+  "padding-block-end",
+  "padding-block-start",
+  "padding-bottom",
+  "padding-inline",
+  "padding-inline-end",
+  "padding-inline-start",
+  "padding-left",
+  "padding-right",
+  "padding-top",
+  "position",
+  "right",
+  "src",
+  "table-layout",
+  "text-align",
+  "text-decoration",
+  "text-indent",
+  "text-transform",
+  "top",
+  "unicode-bidi",
+  "unicode-range",
+  "vertical-align",
   "visibility",
+  "white-space",
   "width",
+  "widows",
+  "word-spacing",
+  "z-index",
+] as const;
+const SUPPORTED_PROPERTIES = new Set<string>(STANDARD_CSS_PROPERTIES);
+
+const FOUR_SIDE_SHORTHANDS = new Map<string, readonly string[]>([
+  ["margin", ["margin-top", "margin-right", "margin-bottom", "margin-left"]],
+  [
+    "padding",
+    ["padding-top", "padding-right", "padding-bottom", "padding-left"],
+  ],
+  [
+    "border-color",
+    [
+      "border-top-color",
+      "border-right-color",
+      "border-bottom-color",
+      "border-left-color",
+    ],
+  ],
+  [
+    "border-style",
+    [
+      "border-top-style",
+      "border-right-style",
+      "border-bottom-style",
+      "border-left-style",
+    ],
+  ],
+  [
+    "border-width",
+    [
+      "border-top-width",
+      "border-right-width",
+      "border-bottom-width",
+      "border-left-width",
+    ],
+  ],
 ]);
+export const CSS_FOUR_SIDE_SHORTHANDS = [...FOUR_SIDE_SHORTHANDS.keys()];
+
+export function cssShorthandLonghands(name: string): readonly string[] | null {
+  return FOUR_SIDE_SHORTHANDS.get(name) ?? null;
+}
+
+export function expandFourSideShorthand(
+  value: string,
+): readonly string[] | null {
+  const components = splitTopLevelWhitespace(tokenizeCSS(value));
+  if (components.length < 1 || components.length > 4) {
+    return null;
+  }
+  const values = components.map((tokens) =>
+    tokens.map((token) => token.raw).join(""),
+  );
+  const [top, second = top, third = top, fourth = second] = values;
+  return [top ?? "", second ?? "", third ?? "", fourth ?? ""];
+}
+
+export function serializeFourSideShorthand(
+  values: readonly string[],
+): string | null {
+  if (values.length !== 4) {
+    return null;
+  }
+  const top = values[0] ?? "";
+  const right = values[1] ?? "";
+  const bottom = values[2] ?? "";
+  const left = values[3] ?? "";
+  if (left !== right) {
+    return `${top} ${right} ${bottom} ${left}`;
+  }
+  if (bottom !== top) {
+    return `${top} ${right} ${bottom}`;
+  }
+  return right === top ? top : `${top} ${right}`;
+}
+
+function splitTopLevelWhitespace(tokens: readonly CSSToken[]): CSSToken[][] {
+  const result: CSSToken[][] = [];
+  let current: CSSToken[] = [];
+  const stack: string[] = [];
+  for (const token of trimWhitespace(tokens)) {
+    if (token.type === "whitespace" && stack.length === 0) {
+      if (current.length > 0) {
+        result.push(current);
+        current = [];
+      }
+      continue;
+    }
+    if (token.type === "function" || token.type === "open-paren") {
+      stack.push("close-paren");
+    } else if (token.type === "open-square") {
+      stack.push("close-square");
+    } else if (token.type === "open-curly") {
+      stack.push("close-curly");
+    } else if (token.type === stack.at(-1)) {
+      stack.pop();
+    }
+    current.push(token);
+  }
+  if (current.length > 0) {
+    result.push(current);
+  }
+  return result;
+}
+
+export function cssPropertyIDLName(name: string): string {
+  if (name === "float") {
+    return "cssFloat";
+  }
+  return name.replaceAll(/-([a-z])/gu, (_match, letter: string) =>
+    letter.toUpperCase(),
+  );
+}
 const BASIC_COLOR_KEYWORDS = new Set([
   "aqua",
   "black",
@@ -103,7 +314,10 @@ export function parseCSSDeclarationValue(
       tokens = trimWhitespace(tokens.slice(0, last));
     }
   }
-  const value = tokens.map((token) => token.raw).join("");
+  const value =
+    name.startsWith("--") && tokens.length === 0 && sourceTokens.length > 0
+      ? " "
+      : tokens.map((token) => token.raw).join("");
   return isValidCSSPropertyValue(name, tokens, value)
     ? { value, important }
     : null;
@@ -199,8 +413,13 @@ export function isValidCSSPropertyValue(
   if (name === "font-size") {
     return validFontSize(significant);
   }
-  if (name === "font") {
-    return false;
+  if (name === "z-index") {
+    return (
+      significant.length === 1 &&
+      (significant[0]?.type === "number" ||
+        (significant[0]?.type === "ident" &&
+          asciiLowercase(significant[0].value) === "auto"))
+    );
   }
   if (name === "width" && significant[0]?.type === "function") {
     return true;
@@ -213,11 +432,11 @@ export function isValidCSSPropertyValue(
       significant.every(validLength)
     );
   }
-  if (keywords.some((keyword) => keyword === null)) {
-    return false;
-  }
-  const values = keywords as string[];
   if (name === "visibility") {
+    if (keywords.some((keyword) => keyword === null)) {
+      return false;
+    }
+    const values = keywords as string[];
     return (
       values.length === 1 &&
       ["visible", "hidden", "force-hidden", "collapse"].includes(
@@ -226,6 +445,10 @@ export function isValidCSSPropertyValue(
     );
   }
   if (name === "float") {
+    if (keywords.some((keyword) => keyword === null)) {
+      return false;
+    }
+    const values = keywords as string[];
     return (
       values.length === 1 &&
       ["left", "right", "none", "inline-start", "inline-end"].includes(
@@ -233,7 +456,12 @@ export function isValidCSSPropertyValue(
       )
     );
   }
-  return validDisplay(values);
+  if (name === "display") {
+    return keywords.some((keyword) => keyword === null)
+      ? false
+      : validDisplay(keywords as string[]);
+  }
+  return true;
 }
 
 function validLength(token: CSSToken): boolean {
@@ -275,6 +503,23 @@ function validColor(tokens: readonly CSSToken[]): boolean {
     return false;
   }
   const token = tokens[0];
+  if (
+    token?.type === "function" &&
+    [
+      "rgb",
+      "rgba",
+      "hsl",
+      "hsla",
+      "hwb",
+      "lab",
+      "lch",
+      "oklab",
+      "oklch",
+      "color",
+    ].includes(asciiLowercase(token.value))
+  ) {
+    return true;
+  }
   if (token?.type === "ident") {
     const keyword = asciiLowercase(token.value);
     return (

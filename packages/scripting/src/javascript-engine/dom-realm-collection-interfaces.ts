@@ -1,3 +1,5 @@
+import { cssPropertyIDLName, STANDARD_CSS_PROPERTIES } from "@palim/core";
+
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 
 const DATA_PROPERTY = {
@@ -416,6 +418,23 @@ export function installDOMTokenListMembers(
 export function installCSSStyleDeclarationMembers(
   binding: DOMRealmBindingContext,
 ): void {
+  const array = binding.engine.createArray(binding.realm, []);
+  const iterator = binding.engine.get(
+    binding.realm,
+    array,
+    binding.engine.wellKnownSymbol("iterator"),
+  );
+  if (iterator.type === "throw") {
+    throw new TypeError(
+      binding.engine.exceptionMessage(binding.realm, iterator.value),
+    );
+  }
+  binding.engine.initializeDataProperty(
+    binding.cssStyleDeclarationPrototype,
+    binding.engine.wellKnownSymbol("iterator"),
+    iterator.value,
+    DATA_PROPERTY,
+  );
   binding.attribute(
     binding.cssStyleDeclarationPrototype,
     "cssText",
@@ -516,11 +535,23 @@ export function installCSSStyleDeclarationMembers(
       if (property.type === "throw") {
         return property;
       }
+      const argument = argumentsList[1];
+      if (argument !== undefined && binding.engine.isNull(argument)) {
+        return binding.domOperationResult(() => {
+          style.setProperty(property.value, "");
+          return binding.undefined();
+        });
+      }
       const value = binding.stringArgument(argumentsList, 1, "setProperty");
       if (value.type === "throw") {
         return value;
       }
-      const priority = binding.optionalStringArgument(argumentsList[2], "");
+      const priorityArgument = argumentsList[2];
+      const priority =
+        priorityArgument === undefined ||
+        binding.engine.isNull(priorityArgument)
+          ? { type: "normal" as const, value: "" }
+          : binding.optionalStringArgument(priorityArgument, "");
       if (priority.type === "throw") {
         return priority;
       }
@@ -556,15 +587,12 @@ export function installCSSStyleDeclarationMembers(
 export function installCSSStylePropertiesMembers(
   binding: DOMRealmBindingContext,
 ): void {
-  for (const name of [
-    "backgroundColor",
-    "color",
-    "cssFloat",
-    "float",
-    "display",
-    "fontSize",
-    "visibility",
-  ] as const) {
+  for (const [property, name] of [
+    ...STANDARD_CSS_PROPERTIES.map(
+      (property) => [property, cssPropertyIDLName(property)] as const,
+    ),
+    ["float", "float"] as const,
+  ]) {
     binding.attribute(
       binding.cssStylePropertiesPrototype,
       name,
@@ -572,7 +600,7 @@ export function installCSSStylePropertiesMembers(
         const style = binding.cssStyleProperties(thisValue);
         return style === null
           ? binding.typeError("Invalid CSSStyleProperties receiver")
-          : binding.primitive(style[name]);
+          : binding.primitive(style.getPropertyValue(property));
       },
       (thisValue, argumentsList) => {
         const style = binding.cssStyleProperties(thisValue);
@@ -581,15 +609,19 @@ export function installCSSStylePropertiesMembers(
         }
         const argument = argumentsList[0];
         if (argument !== undefined && binding.engine.isNull(argument)) {
-          style[name] = "";
-          return binding.undefined();
+          return binding.domOperationResult(() => {
+            style.setProperty(property, "");
+            return binding.undefined();
+          });
         }
         const value = binding.stringArgument(argumentsList, 0, name);
         if (value.type === "throw") {
           return value;
         }
-        style[name] = value.value;
-        return binding.undefined();
+        return binding.domOperationResult(() => {
+          style.setProperty(property, value.value);
+          return binding.undefined();
+        });
       },
     );
   }

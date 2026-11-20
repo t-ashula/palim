@@ -51,12 +51,16 @@ if (
 style.cssText = "";
 style.setProperty("display", "none", "important");
 style.visibility = "hidden";
+style.borderTopColor = "red";
 if (
-  style.length !== 2 ||
+  style.length !== 3 ||
   style[0] !== "display" ||
   style.item(1) !== "visibility" ||
+  style[2] !== "border-top-color" ||
+  [...style].join(",") !== "display,visibility,border-top-color" ||
   style.getPropertyValue("display") !== "none" ||
   style.getPropertyPriority("display") !== "important" ||
+  style.borderTopColor !== "red" ||
   style.float !== ""
 ) {
   throw new Error("style declaration binding is invalid");
