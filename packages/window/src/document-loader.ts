@@ -1,13 +1,14 @@
 import type { Document, Element, EventTarget } from "@palim/core";
 import {
-  containsTopLevelImportRule,
   createHTMLDocumentWithContentType,
+  CSSStyleSheet,
   descendantElements,
   documentImplementation,
   Event,
   HTMLIFrameElement,
   HTMLScriptElement,
   HTMLStyleElement,
+  importRulesForStyleSheet,
   originFromURL,
   parseHTMLIntoDocumentAsync,
   parseXML,
@@ -90,6 +91,7 @@ export class WindowDocumentLoader {
   #scripting: WindowScripting | null = null;
   #loadingHTML = false;
   #active = true;
+  #scriptingHooksInstalled = false;
 
   constructor(
     options: WindowDocumentOptions = {},
@@ -122,6 +124,7 @@ export class WindowDocumentLoader {
     scripting: WindowScripting | null,
   ): Promise<Document> {
     this.#scripting = scripting;
+    this.#installScriptingDocumentHooks();
     this.#pendingResourceLoads.length = 0;
     this.#loadingHTML = true;
     try {
@@ -142,6 +145,7 @@ export class WindowDocumentLoader {
     scripting: WindowScripting | null,
   ): Promise<Document> {
     this.#scripting = scripting;
+    this.#installScriptingDocumentHooks();
     this.#pendingResourceLoads.length = 0;
     const document = this.window.document;
     for (const element of descendantElements(document)) {
@@ -216,8 +220,6 @@ export class WindowDocumentLoader {
       previousPostConnectionSteps?.(node);
       if (this.#active && node instanceof HTMLIFrameElement) {
         this.#connectIFrame(node);
-      } else if (this.#active && node instanceof HTMLStyleElement) {
-        this.#processStyleElement(node);
       }
     };
 
@@ -255,6 +257,21 @@ export class WindowDocumentLoader {
         if (state !== undefined) {
           this.#queueIFrameNavigation(element, state, false);
         }
+      }
+    };
+  }
+
+  #installScriptingDocumentHooks(): void {
+    if (this.#scriptingHooksInstalled) {
+      return;
+    }
+    this.#scriptingHooksInstalled = true;
+    const implementation = documentImplementation(this.window.document);
+    const previousPostConnectionSteps = implementation.postConnectionSteps;
+    implementation.postConnectionSteps = (node) => {
+      previousPostConnectionSteps?.(node);
+      if (this.#active && node instanceof HTMLStyleElement) {
+        this.#processStyleElement(node, this.#loadingHTML);
       }
     };
   }
@@ -519,8 +536,16 @@ export class WindowDocumentLoader {
       this.#invalidateStyleElement(element);
       return;
     }
-    if (containsTopLevelImportRule(element.textContent ?? "")) {
+    const sheet = element.sheet;
+    if (sheet === null) {
       this.#invalidateStyleElement(element);
+      return;
+    }
+    const importRules = importRulesForStyleSheet(sheet);
+    if (importRules.length > 0) {
+      const generation = this.#invalidateStyleElement(element);
+      const loading = this.#loadStyleImports(element, generation, importRules);
+      this.#pendingResourceLoads.push(loading);
       return;
     }
     const generation = this.#invalidateStyleElement(element);
@@ -543,6 +568,55 @@ export class WindowDocumentLoader {
       );
     });
     this.#pendingResourceLoads.push(loading);
+  }
+
+  async #loadStyleImports(
+    element: HTMLStyleElement,
+    generation: number,
+    importRules: ReturnType<typeof importRulesForStyleSheet>,
+  ): Promise<void> {
+    let eventType = "load";
+    try {
+      await Promise.all(
+        importRules.map(async (rule) => {
+          const resourceURL = new URL(
+            rule.href,
+            rule.parentStyleSheet?.baseURL ?? element.baseURI,
+          );
+          const loaded = loadResource(this.resourceLoader, resourceURL);
+          if (loaded.type !== "resource") {
+            throw new Error("The imported style sheet could not be loaded");
+          }
+          const resource = await loaded.resource;
+          if (!(resource.body instanceof Uint8Array)) {
+            throw new Error("The imported style sheet has no byte body");
+          }
+          const finalURL =
+            resource.url === undefined
+              ? resourceURL
+              : new URL(resource.url, resourceURL);
+          const importedSheet = new CSSStyleSheet(null, null, finalURL.href);
+          const decoded = decodeHTMLBytes(resource.body, {
+            ...(resource.encoding === undefined
+              ? {}
+              : { transportEncoding: resource.encoding }),
+          });
+          importedSheet.replaceSync(decoded.text);
+          rule.setLoadedStyleSheet(importedSheet);
+        }),
+      );
+    } catch {
+      eventType = "error";
+    }
+    const state = this.#styleElementStates.get(element);
+    if (
+      this.#active &&
+      element.isConnected &&
+      element.ownerDocument === this.window.document &&
+      state?.generation === generation
+    ) {
+      this.#dispatchEvent(element, new Event(eventType));
+    }
   }
 
   #invalidateStyleElement(element: HTMLStyleElement): number {

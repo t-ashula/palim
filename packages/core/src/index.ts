@@ -9,11 +9,13 @@ export {
   CSSRule,
   CSSConditionRule,
   CSSGroupingRule,
+  CSSImportRule,
   CSSMediaRule,
   CSSRuleList,
   CSSStyleRule,
   CSSStyleSheet,
   containsTopLevelImportRule,
+  importRulesForStyleSheet,
   MediaList,
   StyleSheetList,
 } from "./cssom.js";

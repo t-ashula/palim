@@ -34,6 +34,31 @@ describe("open", () => {
     await loaded;
   });
 
+  it("loads imported style sheets before firing style load", async () => {
+    const fetchMock = vi.fn(() =>
+      Promise.resolve(
+        new Response("main { color: green }", {
+          headers: { "content-type": "text/css" },
+        }),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    try {
+      const context = await open({
+        html: '<style>@import url("https://example.test/import.css") layer(theme) screen;</style>',
+      });
+      const style = context.window.document.querySelector("style");
+      assertElement(style, HTMLStyleElement);
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(style.sheet?.cssRules.length).toBe(1);
+      expect(style.sheet?.cssRules.item(0)?.type).toBe(3);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("provides element geometry without scripting", async () => {
     const context = await open({
       html: [

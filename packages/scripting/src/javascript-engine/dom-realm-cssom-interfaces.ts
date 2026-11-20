@@ -1,6 +1,7 @@
 import {
   CSSConditionRule,
   CSSGroupingRule,
+  CSSImportRule,
   CSSMediaRule,
   CSSRule,
   CSSRuleList,
@@ -247,6 +248,36 @@ function installRuleMembers(binding: DOMRealmBindingContext): void {
       ? binding.typeError("Invalid CSSStyleRule receiver")
       : normal(binding.wrap(rule.style));
   });
+  binding.attribute(binding.cssImportRulePrototype, "href", (thisValue) => {
+    const rule = cssImportRule(binding, thisValue);
+    return rule === null
+      ? binding.typeError("Invalid CSSImportRule receiver")
+      : binding.primitive(rule.href);
+  });
+  binding.attribute(binding.cssImportRulePrototype, "media", (thisValue) => {
+    const rule = cssImportRule(binding, thisValue);
+    return rule === null
+      ? binding.typeError("Invalid CSSImportRule receiver")
+      : normal(binding.wrap(rule.media));
+  });
+  binding.attribute(
+    binding.cssImportRulePrototype,
+    "styleSheet",
+    (thisValue) => {
+      const rule = cssImportRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSImportRule receiver")
+        : binding.platformValue(rule.styleSheet);
+    },
+  );
+  for (const name of ["layerName", "supportsText"] as const) {
+    binding.attribute(binding.cssImportRulePrototype, name, (thisValue) => {
+      const rule = cssImportRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSImportRule receiver")
+        : binding.primitive(rule[name]);
+    });
+  }
 }
 
 function installRuleListMembers(binding: DOMRealmBindingContext): void {
@@ -486,6 +517,14 @@ function cssMediaRule(
 ): CSSMediaRule | null {
   const object = binding.interfaceObject(value);
   return object instanceof CSSMediaRule ? object : null;
+}
+
+function cssImportRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSImportRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSImportRule ? object : null;
 }
 
 function cssStyleRule(

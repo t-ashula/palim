@@ -32,9 +32,11 @@ export function containsTopLevelImportRule(source: string): boolean {
 
 export class CSSRule {
   static readonly STYLE_RULE = 1;
+  static readonly IMPORT_RULE = 3;
   static readonly MEDIA_RULE = 4;
 
   readonly STYLE_RULE = 1;
+  readonly IMPORT_RULE = 3;
   readonly MEDIA_RULE = 4;
   readonly parentRule: CSSRule | null = null;
   readonly type: number = CSSRule.STYLE_RULE;
@@ -65,6 +67,59 @@ export class CSSRule {
 
   detachFromStyleSheet(): void {
     this.#parentStyleSheet = null;
+  }
+}
+
+export class CSSImportRule extends CSSRule {
+  override readonly type = CSSRule.IMPORT_RULE;
+  readonly media: MediaList;
+  #mediaText: string;
+  #styleSheet: CSSStyleSheet | null = null;
+
+  constructor(
+    readonly href: string,
+    mediaText: string,
+    readonly layerName: string | null,
+    readonly supportsText: string | null,
+    parentStyleSheet: CSSStyleSheet,
+  ) {
+    super("", parentStyleSheet);
+    this.#mediaText = serializeMediaQueryList(parseMediaQueryList(mediaText));
+    this.media = new MediaList(
+      () => this.#mediaText,
+      (value) => {
+        this.#mediaText = value;
+        this.parentStyleSheet?.ruleChanged(this);
+      },
+    );
+  }
+
+  get styleSheet(): CSSStyleSheet | null {
+    return this.#styleSheet;
+  }
+
+  setLoadedStyleSheet(sheet: CSSStyleSheet | null): void {
+    this.#styleSheet = sheet;
+  }
+
+  override get cssText(): string {
+    const modifiers = [
+      this.layerName === null
+        ? ""
+        : this.layerName === ""
+          ? "layer"
+          : `layer(${this.layerName})`,
+      this.supportsText === null ? "" : `supports(${this.supportsText})`,
+      this.media.mediaText,
+    ].filter((value) => value !== "");
+    const escapedURL = this.href.replace(/(["\\])/gu, "\\$1");
+    return `@import url("${escapedURL}")${modifiers.length === 0 ? "" : ` ${modifiers.join(" ")}`};`;
+  }
+
+  override set cssText(value: string) {
+    if (value === this.cssText) {
+      return;
+    }
   }
 }
 
@@ -525,6 +580,14 @@ export function styleSheetForElement(element: Element): CSSStyleSheet | null {
   return sheet;
 }
 
+export function importRulesForStyleSheet(
+  sheet: CSSStyleSheet,
+): readonly CSSImportRule[] {
+  return Array.from(sheet.cssRules).filter(
+    (rule): rule is CSSImportRule => rule instanceof CSSImportRule,
+  );
+}
+
 export function styleSheetsForRoot(
   root: Document | ShadowRoot,
 ): StyleSheetList {
@@ -644,6 +707,9 @@ function createRule(
   sheet: CSSStyleSheet | null,
   parentRule: CSSRule | null = null,
 ): CSSRule | null {
+  if (sheet !== null && /^@import\b/iu.test(source)) {
+    return parseImportRule(source, sheet);
+  }
   if (/^@media\b/iu.test(source) && hasBalancedBlock(source)) {
     const openingBrace = source.indexOf("{");
     return new CSSMediaRule(
@@ -660,6 +726,129 @@ function createRule(
   return parsed === null
     ? null
     : new CSSStyleRule(parsed.selector, parsed.declarations, sheet, parentRule);
+}
+
+function parseImportRule(
+  source: string,
+  sheet: CSSStyleSheet,
+): CSSImportRule | null {
+  const prelude = source
+    .replace(/^@import\s*/iu, "")
+    .replace(/;\s*$/u, "")
+    .trim();
+  const url = consumeImportURL(prelude);
+  if (url === null) {
+    return null;
+  }
+  let modifiers = prelude.slice(url.end).trim();
+  let layerName: string | null = null;
+  let invalidLayer = false;
+  if (/^layer(?:\s|$)/iu.test(modifiers)) {
+    layerName = "";
+    modifiers = modifiers.slice("layer".length).trim();
+  } else if (/^layer\(/iu.test(modifiers)) {
+    const layer = consumeFunction(modifiers, "layer");
+    const name = layer?.value.trim() ?? "";
+    if (
+      layer !== null &&
+      /^[-_a-z][-_a-z0-9]*(?:\.[-_a-z][-_a-z0-9]*)*$/iu.test(name)
+    ) {
+      layerName = name;
+      modifiers = modifiers.slice(layer.end).trim();
+    } else if (layer !== null) {
+      invalidLayer = true;
+      modifiers = modifiers.slice(layer.end).trim();
+    }
+  }
+  let supportsText: string | null = null;
+  if (invalidLayer) {
+    const comma = modifiers.indexOf(",");
+    modifiers = `not all${comma < 0 ? "" : modifiers.slice(comma)}`;
+  } else if (/^supports\(/iu.test(modifiers)) {
+    const supports = consumeFunction(modifiers, "supports");
+    if (supports !== null && supports.value.trim() !== "") {
+      supportsText = supports.value.trim();
+      modifiers = modifiers.slice(supports.end).trim();
+    }
+  }
+  return new CSSImportRule(
+    url.value,
+    modifiers,
+    layerName,
+    supportsText,
+    sheet,
+  );
+}
+
+function consumeImportURL(
+  source: string,
+): { value: string; end: number } | null {
+  const quote = source[0];
+  if (quote === '"' || quote === "'") {
+    let value = "";
+    for (let index = 1; index < source.length; index += 1) {
+      if (source[index] === quote) {
+        return { value, end: index + 1 };
+      }
+      if (source[index] === "\\" && index + 1 < source.length) {
+        index += 1;
+      }
+      value += source[index] ?? "";
+    }
+    return null;
+  }
+  if (!/^url\(/iu.test(source)) {
+    return null;
+  }
+  const url = consumeFunction(source, "url");
+  if (url === null) {
+    return null;
+  }
+  const value = url.value.trim();
+  const first = value[0];
+  const unquoted =
+    (first === '"' || first === "'") && value.at(-1) === first
+      ? value.slice(1, -1)
+      : value;
+  return unquoted === "" ? null : { value: unquoted, end: url.end };
+}
+
+function consumeFunction(
+  source: string,
+  name: string,
+): { value: string; end: number } | null {
+  const opening = name.length;
+  if (
+    source.slice(0, name.length).toLowerCase() !== name ||
+    source[opening] !== "("
+  ) {
+    return null;
+  }
+  let depth = 1;
+  let quote: string | null = null;
+  for (let index = opening + 1; index < source.length; index += 1) {
+    const character = source[index];
+    if (quote !== null) {
+      if (character === "\\") {
+        index += 1;
+      } else if (character === quote) {
+        quote = null;
+      }
+    } else if (character === '"' || character === "'") {
+      quote = character;
+    } else if (character === "(") {
+      depth += 1;
+    } else if (character === ")") {
+      depth -= 1;
+      if (depth === 0) {
+        return {
+          value: source.slice(opening + 1, index),
+          end: index + 1,
+        };
+      }
+    }
+  }
+  return null;
 }
 
 function parseStyleRule(

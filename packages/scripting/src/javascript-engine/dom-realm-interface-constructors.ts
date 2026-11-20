@@ -514,6 +514,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
   );
   for (const [name, value] of [
     ["STYLE_RULE", CSSRule.STYLE_RULE],
+    ["IMPORT_RULE", CSSRule.IMPORT_RULE],
     ["MEDIA_RULE", CSSRule.MEDIA_RULE],
   ] as const) {
     for (const target of [cssRuleConstructor, binding.cssRulePrototype]) {
@@ -531,6 +532,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
     binding.cssConditionRulePrototype,
   );
   binding.installInterface("CSSMediaRule", binding.cssMediaRulePrototype);
+  binding.installInterface("CSSImportRule", binding.cssImportRulePrototype);
   binding.installInterface("CSSStyleRule", binding.cssStyleRulePrototype);
   binding.installInterface("CSSRuleList", binding.cssRuleListPrototype);
   binding.installInterface(
@@ -540,6 +542,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
     (_thisValue, argumentsList) => {
       const constructorDocument = binding.associatedDocument;
       let baseURL = constructorDocument?.baseURI ?? null;
+      let media = "";
       const optionsValue = argumentsList[0];
       if (
         optionsValue !== undefined &&
@@ -589,12 +592,28 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
             );
           }
         }
+        const mediaValue = binding.engine.get(binding.realm, options, "media");
+        if (mediaValue.type === "throw") {
+          return mediaValue;
+        }
+        if (!binding.engine.isUndefined(mediaValue.value)) {
+          const converted = binding.engine.toString(
+            binding.realm,
+            mediaValue.value,
+          );
+          if (converted.type === "throw") {
+            return converted;
+          }
+          media = converted.value;
+        }
       }
-      return normal(
-        binding.wrap(
-          new CSSStyleSheet(null, binding.associatedDocument, baseURL),
-        ),
+      const sheet = new CSSStyleSheet(
+        null,
+        binding.associatedDocument,
+        baseURL,
       );
+      sheet.media.mediaText = media;
+      return normal(binding.wrap(sheet));
     },
   );
   binding.interfaceTag(binding.mediaListPrototype, "MediaList");

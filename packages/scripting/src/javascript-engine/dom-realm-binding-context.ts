@@ -31,6 +31,7 @@ import {
   createTreeWalker,
   CSSConditionRule,
   CSSGroupingRule,
+  CSSImportRule,
   CSSMediaRule,
   CSSRule,
   CSSRuleList,
@@ -357,6 +358,7 @@ export class DOMRealmBindingContext {
   readonly cssGroupingRulePrototype: EngineObject;
   readonly cssConditionRulePrototype: EngineObject;
   readonly cssMediaRulePrototype: EngineObject;
+  readonly cssImportRulePrototype: EngineObject;
   readonly cssStyleRulePrototype: EngineObject;
   readonly cssRuleListPrototype: EngineObject;
   readonly cssStyleSheetPrototype: EngineObject;
@@ -680,6 +682,10 @@ export class DOMRealmBindingContext {
     this.cssMediaRulePrototype = this.engine.createObject(
       this.realm,
       this.cssConditionRulePrototype,
+    );
+    this.cssImportRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
     );
     this.cssStyleRulePrototype = this.engine.createObject(
       this.realm,
@@ -2345,6 +2351,9 @@ export class DOMRealmBindingContext {
     }
     if (interfaceObject instanceof CSSMediaRule) {
       return this.cssMediaRulePrototype;
+    }
+    if (interfaceObject instanceof CSSImportRule) {
+      return this.cssImportRulePrototype;
     }
     if (interfaceObject instanceof CSSConditionRule) {
       return this.cssConditionRulePrototype;

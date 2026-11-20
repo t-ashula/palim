@@ -64,6 +64,38 @@ describe("open", () => {
     ).toBe("3");
   });
 
+  it("fires assigned style load handlers after importing a data URL", async () => {
+    const fetchMock = vi.fn(() =>
+      Promise.resolve(
+        new Response("", { headers: { "content-type": "text/css" } }),
+      ),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      const context = await open(
+        {
+          html: [
+            "<script>",
+            'const style = document.createElement("style");',
+            'style.textContent = `@import "data:text/css," layer(foo) screen;`;',
+            'style.onload = () => document.documentElement.setAttribute("data-import", "load");',
+            'style.onerror = () => document.documentElement.setAttribute("data-import", "error");',
+            "document.head.append(style);",
+            "</script>",
+          ].join(""),
+        },
+        { scripting: "enabled" },
+      );
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(
+        context.window.document.documentElement?.getAttribute("data-import"),
+      ).toBe("load");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("rejects worker extensions when scripting is disabled", async () => {
     const extension = fetchPolyfill();
 
