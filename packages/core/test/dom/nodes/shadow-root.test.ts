@@ -99,6 +99,16 @@ describe("ShadowRoot", () => {
     expect(() => host.attachShadow({ mode: "closed" })).toThrow();
   });
 
+  it("parses declarative manual slot assignment", () => {
+    const document = Document.parseHTMLUnsafe(
+      '<div><template shadowrootmode="open" shadowrootslotassignment="manual"><slot></slot></template></div>',
+    );
+
+    expect(document.querySelector("div")?.shadowRoot?.slotAssignment).toBe(
+      "manual",
+    );
+  });
+
   it("sets a null registry on a declarative shadow root that requests one", () => {
     const document = Document.parseHTMLUnsafe(
       [

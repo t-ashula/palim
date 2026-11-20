@@ -662,6 +662,12 @@ describe("DOMRealmBinding", () => {
     evaluate(engine, realm, fixture("connects-slot-assignment.js"));
   });
 
+  it("connects manual slot assignment", () => {
+    const { engine, realm } = createTestRealm("<div><p></p></div>");
+
+    evaluate(engine, realm, fixture("connects-manual-slot-assignment.js"));
+  });
+
   it("connects ShadowRoot tree operations", () => {
     const { engine, realm } = createTestRealm("<div><p></p></div>");
 

@@ -238,8 +238,12 @@ export {
   parseHTMLDocument,
   setDocumentURL,
   setDocumentGeometryProvider,
+  setSlotChangeMicrotaskScheduler,
 } from "./dom/nodes.js";
-export type { HTMLStreamingOperation } from "./dom/nodes.js";
+export type {
+  HTMLStreamingOperation,
+  SlotChangeMicrotaskScheduler,
+} from "./dom/nodes.js";
 export {
   createStaticRange,
   isRange,

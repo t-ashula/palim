@@ -6,7 +6,9 @@ import type {
   MessageEvent,
   MutationObserverMicrotaskScheduler,
   PromiseRejectionEvent,
+  SlotChangeMicrotaskScheduler,
 } from "@palim/core";
+import { setSlotChangeMicrotaskScheduler } from "@palim/core";
 
 import type {
   EngineObject,
@@ -25,6 +27,7 @@ export type DOMRealmInterfaceInstaller = (
 
 export class DOMRealmBinding {
   readonly #context: DOMRealmBindingContext;
+  readonly #associatedDocument: Document | null;
 
   constructor(
     engine: JavaScriptEngineAdapter,
@@ -34,6 +37,7 @@ export class DOMRealmBinding {
     reportException: RealmExceptionReporter = () => undefined,
     installInterfaces: DOMRealmInterfaceInstaller = installDOMRealmInterfaces,
   ) {
+    this.#associatedDocument = associatedDocument;
     this.#context = new DOMRealmBindingContext(
       context,
       associatedDocument,
@@ -80,6 +84,14 @@ export class DOMRealmBinding {
     scheduler: MutationObserverMicrotaskScheduler,
   ): void {
     this.#context.mutationObserverMicrotaskScheduler = scheduler;
+  }
+
+  setSlotChangeMicrotaskScheduler(
+    scheduler: SlotChangeMicrotaskScheduler,
+  ): void {
+    if (this.#associatedDocument !== null) {
+      setSlotChangeMicrotaskScheduler(this.#associatedDocument, scheduler);
+    }
   }
 
   interfaceObject(value: EngineValue): object | null {

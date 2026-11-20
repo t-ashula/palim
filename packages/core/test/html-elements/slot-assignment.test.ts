@@ -4,6 +4,120 @@ import type { HTMLElement, HTMLSlotElement } from "../../src/html-elements.js";
 import { parseHTML } from "../helper/dom.js";
 
 describe("slot assignment", () => {
+  it("assigns slottables manually and moves an assignment between slots", () => {
+    const document = parseHTML();
+    const host = document.createElement("div");
+    const shadowRoot = host.attachShadow({
+      mode: "open",
+      slotAssignment: "manual",
+    });
+    const first = document.createElement("slot") as HTMLSlotElement;
+    const second = document.createElement("slot") as HTMLSlotElement;
+    const one = document.createElement("p") as HTMLElement;
+    const two = document.createTextNode("two");
+    shadowRoot.append(first, second);
+    host.append(one, two);
+
+    first.assign(two, one, two);
+
+    expect(shadowRoot.slotAssignment).toBe("manual");
+    expect(first.assignedNodes()).toEqual([two, one]);
+    expect(one.assignedSlot === first).toBe(true);
+    expect(two.assignedSlot === first).toBe(true);
+
+    second.assign(one);
+
+    expect(first.assignedNodes()).toEqual([two]);
+    expect(second.assignedNodes()).toEqual([one]);
+    expect(one.assignedSlot === second).toBe(true);
+  });
+
+  it("preserves manual assignment while slots and slottables are detached", () => {
+    const document = parseHTML();
+    const host = document.createElement("div");
+    const shadowRoot = host.attachShadow({
+      mode: "open",
+      slotAssignment: "manual",
+    });
+    const slot = document.createElement("slot") as HTMLSlotElement;
+    const slottable = document.createElement("p") as HTMLElement;
+
+    slot.assign(slottable);
+    expect(slot.assignedNodes()).toHaveLength(0);
+
+    shadowRoot.append(slot);
+    host.append(slottable);
+    expect(slot.assignedNodes()).toHaveLength(1);
+    expect(slot.assignedNodes()[0] === slottable).toBe(true);
+    expect(slottable.assignedSlot === slot).toBe(true);
+
+    slottable.remove();
+    expect(slot.assignedNodes()).toHaveLength(0);
+    expect(slottable.assignedSlot).toBeNull();
+
+    host.append(slottable);
+    expect(slot.assignedNodes()).toHaveLength(1);
+    expect(slot.assignedNodes()[0] === slottable).toBe(true);
+    expect(slottable.assignedSlot === slot).toBe(true);
+  });
+
+  it("signals manual assignment changes asynchronously", async () => {
+    const document = parseHTML();
+    const host = document.createElement("div");
+    const shadowRoot = host.attachShadow({
+      mode: "open",
+      slotAssignment: "manual",
+    });
+    const slot = document.createElement("slot") as HTMLSlotElement;
+    const slottable = document.createElement("p") as HTMLElement;
+    shadowRoot.append(slot);
+    host.append(slottable);
+    let changes = 0;
+    slot.addEventListener("slotchange", () => {
+      changes += 1;
+    });
+
+    slot.assign(slottable);
+    expect(changes).toBe(0);
+    await Promise.resolve();
+    expect(changes).toBe(1);
+
+    slot.assign(slottable, slottable);
+    await Promise.resolve();
+    expect(changes).toBe(1);
+
+    slot.assign();
+    await Promise.resolve();
+    expect(changes).toBe(2);
+  });
+
+  it("signals the previous slot when reassigned to a disconnected slot", async () => {
+    const document = parseHTML();
+    const host = document.createElement("div");
+    const shadowRoot = host.attachShadow({
+      mode: "open",
+      slotAssignment: "manual",
+    });
+    const connected = document.createElement("slot") as HTMLSlotElement;
+    const disconnected = document.createElement("slot") as HTMLSlotElement;
+    const slottable = document.createElement("p") as HTMLElement;
+    shadowRoot.append(connected);
+    host.append(slottable);
+    connected.assign(slottable);
+    await Promise.resolve();
+    let changes = 0;
+    connected.addEventListener("slotchange", () => {
+      changes += 1;
+    });
+
+    disconnected.assign(slottable);
+    await Promise.resolve();
+
+    expect(changes).toBe(1);
+    expect(connected.assignedNodes()).toHaveLength(0);
+    expect(slottable.assignedSlot).toBeNull();
+  });
+
   it("updates named slot assignment across atomic moves", async () => {
     const document = parseHTML();
     const host = document.createElement("div");

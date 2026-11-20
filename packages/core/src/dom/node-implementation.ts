@@ -170,6 +170,7 @@ export class ShadowRootImplementation extends NodeImplementation {
     readonly delegatesFocus: boolean,
     readonly serializable: boolean,
     readonly clonable: boolean,
+    readonly slotAssignment: "named" | "manual",
     public availableToElementInternals = false,
   ) {
     super(11, "#document-fragment", document);

@@ -47,6 +47,7 @@ import {
 } from "./dom/node-implementation.js";
 import {
   assignedSlotNodes,
+  assignSlottables,
   childNodes,
   createDocumentFragment,
   createElementImplementation,
@@ -4780,15 +4781,11 @@ export class HTMLScriptElement extends HTMLElement {
 }
 
 export class HTMLSlotElement extends HTMLElement {
-  #assigned: (Element | Text)[] | null = null;
-
   declare name: string;
 
   assignedNodes(options: { flatten?: boolean } = {}): Node[] {
     const flatten = Boolean(Reflect.get(options, "flatten"));
-    return this.#assigned === null
-      ? assignedSlotNodes(this, flatten)
-      : [...this.#assigned];
+    return assignedSlotNodes(this, flatten);
   }
 
   assignedElements(options: { flatten?: boolean } = {}): Element[] {
@@ -4803,7 +4800,7 @@ export class HTMLSlotElement extends HTMLElement {
         throw new TypeError("Assigned nodes must be Element or Text objects");
       }
     }
-    this.#assigned = [...nodes];
+    assignSlottables(this, nodes);
   }
 }
 

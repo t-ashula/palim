@@ -1233,6 +1233,10 @@ class TreeBuilder {
               delegatesFocus: template.hasAttribute("shadowrootdelegatesfocus"),
               serializable: template.hasAttribute("shadowrootserializable"),
               clonable: template.hasAttribute("shadowrootclonable"),
+              slotAssignment:
+                template.getAttribute("shadowrootslotassignment") === "manual"
+                  ? "manual"
+                  : "named",
               ...(template.hasAttribute("shadowrootcustomelementregistry")
                 ? { customElementRegistry: null }
                 : {}),

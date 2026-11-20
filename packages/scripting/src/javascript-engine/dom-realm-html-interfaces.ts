@@ -1,4 +1,5 @@
 import type {
+  Element,
   HTMLAnchorElement,
   HTMLAreaElement,
   HTMLReflectedIDLAttributeBinding,
@@ -21,6 +22,7 @@ import {
   HTMLSlotElement,
   HTMLStyleElement,
   setHTMLReflectedIDLAttributeValue,
+  Text,
   ValidityState,
   WINDOW_EVENT_HANDLER_NAMES,
 } from "@palim/core";
@@ -702,6 +704,29 @@ export function installHTMLSlotElementMembers(
       );
     });
   }
+  binding.method(prototype, "assign", 0, (thisValue, argumentsList) => {
+    const slot = receiver(thisValue);
+    if (slot === null) {
+      return binding.typeError("Invalid HTMLSlotElement receiver");
+    }
+    const nodes: (Element | Text)[] = [];
+    for (const value of argumentsList) {
+      const element = binding.element(value);
+      if (element !== null) {
+        nodes.push(element);
+        continue;
+      }
+      const node = binding.node(value);
+      if (!(node instanceof Text)) {
+        return binding.typeError(
+          "HTMLSlotElement.assign arguments must be Element or Text objects",
+        );
+      }
+      nodes.push(node);
+    }
+    slot.assign(...nodes);
+    return binding.undefined();
+  });
 }
 
 export function installHTMLScriptElementMembers(

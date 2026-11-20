@@ -303,6 +303,7 @@ export interface ShadowRootInit {
   readonly delegatesFocus?: boolean;
   readonly serializable?: boolean;
   readonly clonable?: boolean;
+  readonly slotAssignment?: "named" | "manual";
   readonly customElementRegistry?: CustomElementRegistry | null;
 }
 
@@ -2095,6 +2096,11 @@ export class Element extends Node {
       : (nodeInterface(shadowRoot) as ShadowRoot);
   }
 
+  get assignedSlot(): Element | null {
+    const assignedSlot = nodeImplementation(this).assignedSlot;
+    return assignedSlot === null ? null : elementInterface(assignedSlot);
+  }
+
   getClientRects(): DOMRectList {
     const document = this.ownerDocument;
     const provider =
@@ -2159,6 +2165,7 @@ export class Element extends Node {
         Boolean(init.delegatesFocus),
         Boolean(init.serializable),
         Boolean(init.clonable),
+        init.slotAssignment ?? "named",
         customElementDefinitionForElement(this) !== null,
       ),
     );
@@ -3566,6 +3573,10 @@ export class ShadowRoot extends DocumentFragment {
     return shadowRootImplementation(this).serializable;
   }
 
+  get slotAssignment(): "named" | "manual" {
+    return shadowRootImplementation(this).slotAssignment;
+  }
+
   get activeElement(): Element | null {
     const document = this.ownerDocument;
     if (document === null) {
@@ -3893,6 +3904,11 @@ export class Text extends CharacterData {
     );
   }
 
+  get assignedSlot(): Element | null {
+    const assignedSlot = nodeImplementation(this).assignedSlot;
+    return assignedSlot === null ? null : elementInterface(assignedSlot);
+  }
+
   get wholeText(): string {
     const preceding: Text[] = [];
     let sibling = this.previousSibling;
@@ -4041,6 +4057,7 @@ export function cloneNodeIntoDocument(
         delegatesFocus: sourceShadow.delegatesFocus,
         serializable: sourceShadow.serializable,
         clonable: true,
+        slotAssignment: sourceShadow.slotAssignment,
         ...(sourceShadowRegistry === undefined && shadowRegistry === null
           ? {}
           : { customElementRegistry: shadowRegistry }),
@@ -4660,8 +4677,25 @@ function shadowIncludingRoot(node: Node): Node {
 }
 
 const LAST_SLOT_ASSIGNMENTS = new WeakMap<Element, readonly Node[]>();
-const SIGNALLED_SLOTS = new Set<Element>();
-let slotChangeMicrotaskQueued = false;
+const MANUAL_SLOT_ASSIGNMENTS = new WeakMap<
+  Element,
+  readonly (Element | Text)[]
+>();
+const MANUALLY_ASSIGNED_SLOTS = new WeakMap<Element | Text, Element>();
+export type SlotChangeMicrotaskScheduler = (callback: () => void) => void;
+const SLOT_CHANGE_MICROTASK_SCHEDULERS = new WeakMap<
+  Document,
+  SlotChangeMicrotaskScheduler
+>();
+const SIGNALLED_SLOTS = new WeakMap<Document, Set<Element>>();
+const SLOT_CHANGE_MICROTASK_QUEUED = new WeakSet<Document>();
+
+export function setSlotChangeMicrotaskScheduler(
+  document: Document,
+  scheduler: SlotChangeMicrotaskScheduler,
+): void {
+  SLOT_CHANGE_MICROTASK_SCHEDULERS.set(document, scheduler);
+}
 
 export function assignedSlotNodes(slot: Element, flatten = false): Node[] {
   if (!isSlotElement(slot)) {
@@ -4670,6 +4704,12 @@ export function assignedSlotNodes(slot: Element, flatten = false): Node[] {
   const root = nodeRoot(slot);
   if (!(root instanceof ShadowRoot)) {
     return [];
+  }
+  if (root.slotAssignment === "manual") {
+    const assigned = (MANUAL_SLOT_ASSIGNMENTS.get(slot) ?? []).filter(
+      (node) => node.parentNode === root.host,
+    );
+    return flatten ? flattenSlotNodes(slot, assigned, new Set()) : assigned;
   }
   const name = slot.getAttribute("name") ?? "";
   const matchingSlots = slotElements(root).filter(
@@ -4686,6 +4726,65 @@ export function assignedSlotNodes(slot: Element, flatten = false): Node[] {
         : "") === name,
   );
   return flatten ? flattenSlotNodes(slot, assigned, new Set()) : assigned;
+}
+
+export function assignSlottables(
+  slot: Element,
+  nodes: readonly (Element | Text)[],
+): void {
+  if (!isSlotElement(slot)) {
+    throw new TypeError("Manual assignment requires a slot element");
+  }
+  const assigned = [...new Set(nodes)];
+  const affectedSlots = new Set<Element>([slot]);
+  const previous = MANUAL_SLOT_ASSIGNMENTS.get(slot) ?? [];
+  for (const node of previous) {
+    if (
+      !assigned.includes(node) &&
+      MANUALLY_ASSIGNED_SLOTS.get(node) === slot
+    ) {
+      MANUALLY_ASSIGNED_SLOTS.delete(node);
+    }
+  }
+  for (const node of assigned) {
+    const previousSlot = MANUALLY_ASSIGNED_SLOTS.get(node);
+    if (previousSlot !== undefined && previousSlot !== slot) {
+      const previousAssignment =
+        MANUAL_SLOT_ASSIGNMENTS.get(previousSlot) ?? [];
+      const remaining = previousAssignment.filter(
+        (candidate) => candidate !== node,
+      );
+      MANUAL_SLOT_ASSIGNMENTS.set(previousSlot, remaining);
+      if (remaining.length !== previousAssignment.length) {
+        signalSlotChange(previousSlot);
+      }
+      affectedSlots.add(previousSlot);
+    }
+    MANUALLY_ASSIGNED_SLOTS.set(node, slot);
+  }
+  MANUAL_SLOT_ASSIGNMENTS.set(slot, assigned);
+  if (
+    previous.length !== assigned.length ||
+    previous.some((node, index) => node !== assigned[index])
+  ) {
+    signalSlotChange(slot);
+  }
+
+  const roots = new Set<ShadowRoot>();
+  for (const affectedSlot of affectedSlots) {
+    const root = nodeRoot(affectedSlot);
+    if (root instanceof ShadowRoot) {
+      roots.add(root);
+    }
+  }
+  for (const root of roots) {
+    refreshSlotAssignments(root);
+  }
+  for (const affectedSlot of affectedSlots) {
+    if (!(nodeRoot(affectedSlot) instanceof ShadowRoot)) {
+      refreshSlotAssignment(affectedSlot);
+    }
+  }
 }
 
 function flattenSlotNodes(
@@ -4726,6 +4825,9 @@ function updateSlotAssignmentsAfterTreeMutation(
   parent: Node,
   changedNode: Node,
 ): void {
+  if (changedNode instanceof Element || changedNode instanceof Text) {
+    nodeImplementation(changedNode).assignedSlot = null;
+  }
   if (isSlotElement(parent) && assignedSlotNodes(parent).length === 0) {
     signalSlotChange(parent);
   }
@@ -4800,15 +4902,29 @@ function refreshSlotAssignment(slot: Element): void {
 }
 
 function signalSlotChange(slot: Element): void {
-  SIGNALLED_SLOTS.add(slot);
-  if (slotChangeMicrotaskQueued) {
+  const document = slot.ownerDocument;
+  if (document === null) {
+    void Promise.resolve().then(() => {
+      slot.dispatchEvent(new Event("slotchange", { bubbles: true }));
+    });
     return;
   }
-  slotChangeMicrotaskQueued = true;
-  void Promise.resolve().then(() => {
-    slotChangeMicrotaskQueued = false;
-    const slots = Array.from(SIGNALLED_SLOTS);
-    SIGNALLED_SLOTS.clear();
+  const signalledSlots = SIGNALLED_SLOTS.get(document) ?? new Set<Element>();
+  signalledSlots.add(slot);
+  SIGNALLED_SLOTS.set(document, signalledSlots);
+  if (SLOT_CHANGE_MICROTASK_QUEUED.has(document)) {
+    return;
+  }
+  SLOT_CHANGE_MICROTASK_QUEUED.add(document);
+  const scheduler =
+    SLOT_CHANGE_MICROTASK_SCHEDULERS.get(document) ??
+    ((callback: () => void): void => {
+      void Promise.resolve().then(callback);
+    });
+  scheduler(() => {
+    SLOT_CHANGE_MICROTASK_QUEUED.delete(document);
+    const slots = Array.from(SIGNALLED_SLOTS.get(document) ?? []);
+    SIGNALLED_SLOTS.delete(document);
     for (const signalledSlot of slots) {
       signalledSlot.dispatchEvent(new Event("slotchange", { bubbles: true }));
     }

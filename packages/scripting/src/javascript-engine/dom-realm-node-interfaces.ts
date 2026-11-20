@@ -711,6 +711,12 @@ export function installCharacterDataMembers(
       ? binding.primitive(characterData.wholeText)
       : binding.typeError("Invalid Text receiver");
   });
+  binding.attribute(binding.textPrototype, "assignedSlot", (thisValue) => {
+    const characterData = binding.characterData(thisValue);
+    return characterData instanceof Text
+      ? binding.platformValue(characterData.assignedSlot)
+      : binding.typeError("Invalid Text receiver");
+  });
   binding.method(
     binding.textPrototype,
     "splitText",
@@ -818,6 +824,12 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
       ? binding.typeError("Invalid Element receiver")
       : binding.platformValue(element.shadowRoot);
   });
+  binding.attribute(binding.elementPrototype, "assignedSlot", (thisValue) => {
+    const element = binding.element(thisValue);
+    return element === null
+      ? binding.typeError("Invalid Element receiver")
+      : binding.platformValue(element.assignedSlot);
+  });
   binding.method(
     binding.elementPrototype,
     "attachShadow",
@@ -876,6 +888,30 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
         return serializableValue;
       }
       const serializable = binding.engine.toBoolean(serializableValue.value);
+      const slotAssignmentValue = binding.engine.get(
+        binding.realm,
+        init,
+        "slotAssignment",
+      );
+      if (slotAssignmentValue.type === "throw") {
+        return slotAssignmentValue;
+      }
+      let slotAssignment: "named" | "manual" = "named";
+      if (!binding.engine.isUndefined(slotAssignmentValue.value)) {
+        const converted = binding.engine.toString(
+          binding.realm,
+          slotAssignmentValue.value,
+        );
+        if (converted.type === "throw") {
+          return converted;
+        }
+        if (converted.value !== "named" && converted.value !== "manual") {
+          return binding.typeError(
+            "ShadowRootInit.slotAssignment must be named or manual",
+          );
+        }
+        slotAssignment = converted.value;
+      }
       const registryValue = binding.engine.get(
         binding.realm,
         init,
@@ -910,6 +946,7 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
               delegatesFocus,
               serializable,
               clonable,
+              slotAssignment,
               ...(customElementRegistry === undefined
                 ? {}
                 : { customElementRegistry }),
@@ -2586,6 +2623,16 @@ export function installDocumentFragmentMembers(
       return shadowRoot === null
         ? binding.typeError("Invalid ShadowRoot receiver")
         : binding.primitive(shadowRoot.serializable);
+    },
+  );
+  binding.attribute(
+    binding.shadowRootPrototype,
+    "slotAssignment",
+    (thisValue) => {
+      const shadowRoot = binding.shadowRoot(thisValue);
+      return shadowRoot === null
+        ? binding.typeError("Invalid ShadowRoot receiver")
+        : binding.primitive(shadowRoot.slotAssignment);
     },
   );
   binding.attribute(binding.shadowRootPrototype, "mode", (thisValue) => {

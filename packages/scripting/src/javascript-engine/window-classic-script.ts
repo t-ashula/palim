@@ -391,6 +391,7 @@ export class WindowScriptEnvironment {
       this.eventLoop.requestAnimationFrame(this.settings);
     });
     this.binding.dom.setMutationObserverMicrotaskScheduler(enqueueMicrotask);
+    this.binding.dom.setSlotChangeMicrotaskScheduler(enqueueMicrotask);
     this.runtime = new WindowClassicScriptRuntime(this.engine, this.settings);
   }
 
