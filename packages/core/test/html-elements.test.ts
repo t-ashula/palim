@@ -7,7 +7,6 @@ import {
 } from "./helper/dom.js";
 import {
   Element,
-  Event,
   HTMLAnchorElement,
   HTMLAreaElement,
   HTMLAudioElement,
@@ -80,6 +79,7 @@ import {
   HTMLUListElement,
   HTMLUnknownElement,
   HTMLVideoElement,
+  MouseEvent,
 } from "./public-test-api.js";
 
 describe("HTML element interfaces", () => {
@@ -643,8 +643,12 @@ describe("HTML element members", () => {
     }
     const events: string[] = [];
     element.addEventListener("click", (event) => {
-      expect(event).toBeInstanceOf(Event);
+      expect(event).toBeInstanceOf(MouseEvent);
+      expect(event.bubbles).toBe(true);
+      expect(event.cancelable).toBe(true);
+      expect(event.composed).toBe(true);
       events.push("listener");
+      element.click();
     });
     element.onclick = () => {
       events.push("handler");
@@ -653,6 +657,34 @@ describe("HTML element members", () => {
     element.click();
 
     expect(events).toEqual(["listener", "handler"]);
+  });
+
+  it("does not click disabled form controls", () => {
+    const document = parse(`
+      <button id="own" disabled></button>
+      <fieldset disabled><button id="inherited"></button></fieldset>
+      <div id="other" disabled></div>
+    `);
+    const own = select(document, "#own");
+    const inherited = select(document, "#inherited");
+    const other = select(document, "#other");
+    const listener = vi.fn();
+    own.addEventListener("click", listener);
+    inherited.addEventListener("click", listener);
+    other.addEventListener("click", listener);
+
+    if (
+      !(own instanceof HTMLElement) ||
+      !(inherited instanceof HTMLElement) ||
+      !(other instanceof HTMLElement)
+    ) {
+      throw new Error("Expected HTML elements");
+    }
+    own.click();
+    inherited.click();
+    other.click();
+
+    expect(listener).toHaveBeenCalledTimes(1);
   });
 
   it("implements HTMLElement reflection and mixin members", () => {

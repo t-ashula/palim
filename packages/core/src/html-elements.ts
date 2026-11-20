@@ -12,6 +12,7 @@ import {
   EventTarget,
   FocusEvent,
   HTMLCollection,
+  MouseEvent,
   NodeList,
   ShadowRoot,
   Text,
@@ -100,6 +101,7 @@ interface URLValue {
 }
 
 const FORM_CONTROL_RESETTERS = new WeakMap<Element, () => void>();
+const CLICK_IN_PROGRESS = new WeakSet<HTMLElement>();
 const INLINE_STYLE_DECLARATIONS = new WeakMap<
   HTMLElement,
   CSSStyleProperties
@@ -653,7 +655,24 @@ export class HTMLElement extends Element {
   }
 
   click(): void {
-    this.dispatchEvent(new Event("click", { bubbles: true, cancelable: true }));
+    if (
+      CLICK_IN_PROGRESS.has(this) ||
+      (isFormControl(this) && disabledFormAssociatedCustomElement(this))
+    ) {
+      return;
+    }
+    CLICK_IN_PROGRESS.add(this);
+    try {
+      this.dispatchEvent(
+        new MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+        }),
+      );
+    } finally {
+      CLICK_IN_PROGRESS.delete(this);
+    }
   }
 
   readonly accessKeyLabel = "";

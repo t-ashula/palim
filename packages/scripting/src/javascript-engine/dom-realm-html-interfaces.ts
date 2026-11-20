@@ -56,6 +56,16 @@ export function installForeignAnchorMembers(
 export function installHTMLElementMembers(
   binding: DOMRealmBindingContext,
 ): void {
+  binding.method(binding.htmlElementPrototype, "click", 0, (thisValue) => {
+    const element = binding.htmlElement(thisValue);
+    if (element === null) {
+      return binding.typeError("Invalid HTMLElement receiver");
+    }
+    return binding.domOperationResult(() => {
+      element.click();
+      return binding.undefined();
+    });
+  });
   binding.method(
     binding.htmlElementPrototype,
     "attachInternals",

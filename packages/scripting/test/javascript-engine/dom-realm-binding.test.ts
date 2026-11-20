@@ -353,6 +353,12 @@ describe("DOMRealmBinding", () => {
     evaluate(engine, realm, fixture("attaches-element-internals.js"));
   });
 
+  it("clicks HTML elements in the engine realm", () => {
+    const { engine, realm } = createTestRealm("<button></button>");
+
+    evaluate(engine, realm, fixture("clicks-html-elements.js"));
+  });
+
   it("associates form-associated custom elements", () => {
     const { engine, realm } = createTestRealm(`
       <form id="form"><fieldset id="fieldset">
