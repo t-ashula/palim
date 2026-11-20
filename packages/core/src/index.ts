@@ -15,6 +15,7 @@ export {
   CSSStyleRule,
   CSSStyleSheet,
   containsTopLevelImportRule,
+  createImportedCSSStyleSheet,
   importRulesForStyleSheet,
   MediaList,
   StyleSheetList,

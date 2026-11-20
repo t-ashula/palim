@@ -197,6 +197,7 @@ export interface HTMLDocumentParserSession {
 
 export interface HTMLDocumentParserSessionOptions {
   readonly onElement?: (element: Element) => void;
+  readonly onStyleElement?: (element: Element) => void;
   readonly onScript?: (element: Element) => Promise<void> | void;
   readonly onClosed?: () => Promise<void> | void;
 }
@@ -254,10 +255,13 @@ export function startHTMLDocumentParserSession(
   }
   const implementation = documentImplementation(document);
   const onElement = options.onElement ?? implementation.parserElementSteps;
+  const onStyleElement =
+    options.onStyleElement ?? implementation.parserStyleElementSteps;
   const onScript = options.onScript ?? implementation.parserScriptSteps;
   const onClosed = options.onClosed ?? implementation.parserClosedSteps;
   const session = htmlDocumentParserSessionFactory(document, {
     ...(onElement === null ? {} : { onElement }),
+    ...(onStyleElement === null ? {} : { onStyleElement }),
     ...(onScript === null ? {} : { onScript }),
     ...(onClosed === null ? {} : { onClosed }),
   });

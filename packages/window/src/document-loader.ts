@@ -1,7 +1,7 @@
 import type { Document, Element, EventTarget } from "@palim/core";
 import {
   createHTMLDocumentWithContentType,
-  CSSStyleSheet,
+  createImportedCSSStyleSheet,
   descendantElements,
   documentImplementation,
   Event,
@@ -73,6 +73,7 @@ interface IFrameState {
 
 interface StyleElementState {
   generation: number;
+  key?: string;
 }
 
 export class WindowDocumentLoader {
@@ -85,6 +86,7 @@ export class WindowDocumentLoader {
     StyleElementState
   >();
   readonly #parserStyleElements = new Set<HTMLStyleElement>();
+  readonly #queuedStyleElementUpdates = new WeakSet<HTMLStyleElement>();
   readonly #options: WindowDocumentOptions;
   readonly #frameElement: Element | undefined;
   readonly #parentLoader: WindowDocumentLoader | undefined;
@@ -189,6 +191,14 @@ export class WindowDocumentLoader {
         this.#processElement(element);
       }
     };
+    const previousParserStyleElementSteps =
+      implementation.parserStyleElementSteps;
+    implementation.parserStyleElementSteps = (element) => {
+      previousParserStyleElementSteps?.(element);
+      if (this.#active && element instanceof HTMLStyleElement) {
+        this.#parserStyleElements.add(element);
+      }
+    };
     const previousParserScriptSteps = implementation.parserScriptSteps;
     implementation.parserScriptSteps = async (element) => {
       await previousParserScriptSteps?.(element);
@@ -238,7 +248,7 @@ export class WindowDocumentLoader {
     implementation.childrenChangedSteps = (node) => {
       previousChildrenChangedSteps?.(node);
       if (this.#active && node instanceof HTMLStyleElement) {
-        this.#processStyleElement(node);
+        this.#queueStyleElementUpdate(node);
       }
     };
 
@@ -508,9 +518,6 @@ export class WindowDocumentLoader {
       return;
     }
     if (element instanceof HTMLStyleElement) {
-      if (this.#loadingHTML) {
-        this.#parserStyleElements.add(element);
-      }
       this.#processStyleElement(element);
       return;
     }
@@ -541,14 +548,17 @@ export class WindowDocumentLoader {
       this.#invalidateStyleElement(element);
       return;
     }
+    const key = `${type?.toLowerCase() ?? ""}\u0000${element.textContent ?? ""}`;
+    const generation = this.#beginStyleElementProcessing(element, key);
+    if (generation === null) {
+      return;
+    }
     const importRules = importRulesForStyleSheet(sheet);
     if (importRules.length > 0) {
-      const generation = this.#invalidateStyleElement(element);
       const loading = this.#loadStyleImports(element, generation, importRules);
       this.#pendingResourceLoads.push(loading);
       return;
     }
-    const generation = this.#invalidateStyleElement(element);
     const loading = new Promise<void>((resolve) => {
       scheduleWindowTimeout(
         this.window,
@@ -570,6 +580,26 @@ export class WindowDocumentLoader {
     this.#pendingResourceLoads.push(loading);
   }
 
+  #queueStyleElementUpdate(element: HTMLStyleElement): void {
+    this.#invalidateStyleElement(element);
+    if (this.#queuedStyleElementUpdates.has(element)) {
+      return;
+    }
+    this.#queuedStyleElementUpdates.add(element);
+    const update = new Promise<void>((resolve) => {
+      scheduleWindowTimeout(
+        this.window,
+        () => {
+          this.#queuedStyleElementUpdates.delete(element);
+          this.#processStyleElement(element);
+          resolve();
+        },
+        0,
+      );
+    });
+    this.#pendingResourceLoads.push(update);
+  }
+
   async #loadStyleImports(
     element: HTMLStyleElement,
     generation: number,
@@ -578,32 +608,9 @@ export class WindowDocumentLoader {
     let eventType = "load";
     try {
       await Promise.all(
-        importRules.map(async (rule) => {
-          const resourceURL = new URL(
-            rule.href,
-            rule.parentStyleSheet?.baseURL ?? element.baseURI,
-          );
-          const loaded = loadResource(this.resourceLoader, resourceURL);
-          if (loaded.type !== "resource") {
-            throw new Error("The imported style sheet could not be loaded");
-          }
-          const resource = await loaded.resource;
-          if (!(resource.body instanceof Uint8Array)) {
-            throw new Error("The imported style sheet has no byte body");
-          }
-          const finalURL =
-            resource.url === undefined
-              ? resourceURL
-              : new URL(resource.url, resourceURL);
-          const importedSheet = new CSSStyleSheet(null, null, finalURL.href);
-          const decoded = decodeHTMLBytes(resource.body, {
-            ...(resource.encoding === undefined
-              ? {}
-              : { transportEncoding: resource.encoding }),
-          });
-          importedSheet.replaceSync(decoded.text);
-          rule.setLoadedStyleSheet(importedSheet);
-        }),
+        importRules.map((rule) =>
+          this.#loadStyleImport(rule, element.baseURI, new Set()),
+        ),
       );
     } catch {
       eventType = "error";
@@ -617,6 +624,66 @@ export class WindowDocumentLoader {
     ) {
       this.#dispatchEvent(element, new Event(eventType));
     }
+  }
+
+  async #loadStyleImport(
+    rule: ReturnType<typeof importRulesForStyleSheet>[number],
+    fallbackBaseURL: string,
+    ancestors: ReadonlySet<string>,
+  ): Promise<void> {
+    const resourceURL = new URL(
+      rule.href,
+      rule.parentStyleSheet?.baseURL ?? fallbackBaseURL,
+    );
+    if (ancestors.has(resourceURL.href)) {
+      return;
+    }
+    const importedAncestors = new Set(ancestors);
+    importedAncestors.add(resourceURL.href);
+    const loaded = loadResource(this.resourceLoader, resourceURL);
+    if (loaded.type !== "resource") {
+      throw new Error("The imported style sheet could not be loaded");
+    }
+    const resource = await loaded.resource;
+    if (!(resource.body instanceof Uint8Array)) {
+      throw new Error("The imported style sheet has no byte body");
+    }
+    const finalURL =
+      resource.url === undefined
+        ? resourceURL
+        : new URL(resource.url, resourceURL);
+    const decoded = decodeHTMLBytes(resource.body, {
+      ...(resource.encoding === undefined
+        ? {}
+        : { transportEncoding: resource.encoding }),
+    });
+    const importedSheet = createImportedCSSStyleSheet(
+      decoded.text,
+      finalURL.href,
+    );
+    rule.setLoadedStyleSheet(importedSheet);
+    await Promise.all(
+      importRulesForStyleSheet(importedSheet).map((childRule) =>
+        this.#loadStyleImport(
+          childRule,
+          importedSheet.baseURL ?? fallbackBaseURL,
+          importedAncestors,
+        ),
+      ),
+    );
+  }
+
+  #beginStyleElementProcessing(
+    element: HTMLStyleElement,
+    key: string,
+  ): number | null {
+    const current = this.#styleElementStates.get(element);
+    if (current?.key === key) {
+      return null;
+    }
+    const generation = (current?.generation ?? 0) + 1;
+    this.#styleElementStates.set(element, { generation, key });
+    return generation;
   }
 
   #invalidateStyleElement(element: HTMLStyleElement): number {

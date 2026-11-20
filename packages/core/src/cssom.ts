@@ -417,6 +417,7 @@ export class CSSStyleSheet {
     readonly ownerNode: Element | null = null,
     constructorDocument: Document | null = null,
     baseURL: string | null = null,
+    importedText?: string,
   ) {
     bindDOMInterface(this, this);
     this.constructed = ownerNode === null;
@@ -434,7 +435,11 @@ export class CSSStyleSheet {
         }
       },
     );
-    this.replaceFromOwnerNode();
+    if (importedText === undefined) {
+      this.replaceFromOwnerNode();
+    } else {
+      this.#rules.push(...parseRuleList(importedText, this));
+    }
   }
 
   get media(): MediaList {
@@ -518,11 +523,11 @@ export class CSSStyleSheet {
     if (this.ownerNode === null) {
       return;
     }
-    this.#rules.splice(
-      0,
-      this.#rules.length,
-      ...parseRuleList(this.ownerNode.textContent ?? "", this),
-    );
+    const replacement = parseRuleList(this.ownerNode.textContent ?? "", this);
+    for (const rule of this.#rules) {
+      rule.detachFromStyleSheet();
+    }
+    this.#rules.splice(0, this.#rules.length, ...replacement);
   }
 
   private updateOwnerNode(): void {
@@ -586,6 +591,13 @@ export function importRulesForStyleSheet(
   return Array.from(sheet.cssRules).filter(
     (rule): rule is CSSImportRule => rule instanceof CSSImportRule,
   );
+}
+
+export function createImportedCSSStyleSheet(
+  text: string,
+  baseURL: string,
+): CSSStyleSheet {
+  return new CSSStyleSheet(null, null, baseURL, text);
 }
 
 export function styleSheetsForRoot(

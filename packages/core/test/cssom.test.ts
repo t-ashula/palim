@@ -2,8 +2,10 @@ import { describe, expect, test } from "vitest";
 
 import {
   containsTopLevelImportRule,
+  createImportedCSSStyleSheet,
   CSSConditionRule,
   CSSGroupingRule,
+  CSSImportRule,
   CSSMediaRule,
   CSSRule,
   CSSRuleList,
@@ -25,6 +27,36 @@ describe("containsTopLevelImportRule", () => {
     expect(
       containsTopLevelImportRule("@media screen { @import url(x); }"),
     ).toBe(false);
+  });
+});
+
+describe("CSSImportRule", () => {
+  test("keeps import URLs and nested imported rules", () => {
+    const sheet = createImportedCSSStyleSheet(
+      '@import "nested.css" layer(theme) supports(display: grid) screen; main { color: green }',
+      "https://example.test/css/root.css",
+    );
+    const rule = sheet.cssRules.item(0);
+
+    expect(rule).toBeInstanceOf(CSSImportRule);
+    expect(rule).toMatchObject({
+      href: "nested.css",
+      layerName: "theme",
+      supportsText: "display: grid",
+      type: CSSRule.IMPORT_RULE,
+    });
+    expect((rule as CSSImportRule).media.mediaText).toBe("screen");
+    expect(rule?.parentStyleSheet).toBe(sheet);
+  });
+
+  test("drops import statements without a URL", () => {
+    const sheet = createImportedCSSStyleSheet(
+      "@import layer(theme); main { color: green }",
+      "https://example.test/root.css",
+    );
+
+    expect(sheet.cssRules.length).toBe(1);
+    expect(sheet.cssRules.item(0)).toBeInstanceOf(CSSStyleRule);
   });
 });
 

@@ -65,35 +65,34 @@ describe("open", () => {
   });
 
   it("fires assigned style load handlers after importing a data URL", async () => {
-    const fetchMock = vi.fn(() =>
-      Promise.resolve(
-        new Response("", { headers: { "content-type": "text/css" } }),
-      ),
+    const context = await open(
+      {
+        html: [
+          "<script>",
+          'window.onerror = function(message) { document.documentElement.setAttribute("data-style-error", message); return true; };',
+          'const style = document.createElement("style");',
+          'style.textContent = `@import "data:text/css," layer(foo) screen;`;',
+          'style.onload = function(event) { document.documentElement.setAttribute("data-import", [this === style, event.target === style, event.type].join(",")); throw new TypeError("style handler failure"); };',
+          'style.onerror = () => document.documentElement.setAttribute("data-import", "error");',
+          'style.addEventListener("load", () => document.documentElement.setAttribute("data-style-listener", "load"));',
+          "document.head.append(style);",
+          "</script>",
+        ].join(""),
+      },
+      { scripting: "enabled" },
     );
-    vi.stubGlobal("fetch", fetchMock);
-    try {
-      const context = await open(
-        {
-          html: [
-            "<script>",
-            'const style = document.createElement("style");',
-            'style.textContent = `@import "data:text/css," layer(foo) screen;`;',
-            'style.onload = () => document.documentElement.setAttribute("data-import", "load");',
-            'style.onerror = () => document.documentElement.setAttribute("data-import", "error");',
-            "document.head.append(style);",
-            "</script>",
-          ].join(""),
-        },
-        { scripting: "enabled" },
-      );
 
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      expect(
-        context.window.document.documentElement?.getAttribute("data-import"),
-      ).toBe("load");
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    expect(
+      context.window.document.documentElement?.getAttribute("data-import"),
+    ).toBe("true,true,load");
+    expect(
+      context.window.document.documentElement?.getAttribute(
+        "data-style-listener",
+      ),
+    ).toBe("load");
+    expect(
+      context.window.document.documentElement?.getAttribute("data-style-error"),
+    ).toBe("TypeError: style handler failure");
   });
 
   it("rejects worker extensions when scripting is disabled", async () => {

@@ -72,6 +72,7 @@ interface TreeBuilderOptions {
   readonly customElementRegistry?: CustomElementRegistry | null;
   readonly document?: Document;
   readonly onElement?: (element: Element) => void;
+  readonly onStyleElement?: (element: Element) => void;
   readonly onScript?: (element: Element) => Promise<void> | void;
   readonly runScripts?: boolean;
   readonly sanitizerConfig?: CanonicalSanitizerConfig;
@@ -381,6 +382,7 @@ class TreeBuilder {
   readonly #context: Element | null;
   readonly #customElementRegistry: CustomElementRegistry | null | undefined;
   readonly #onElement: ((element: Element) => void) | undefined;
+  readonly #onStyleElement: ((element: Element) => void) | undefined;
   readonly #onScript: ((element: Element) => Promise<void> | void) | undefined;
   readonly #runScripts: boolean;
   readonly #sanitizerConfig: CanonicalSanitizerConfig | null;
@@ -429,6 +431,7 @@ class TreeBuilder {
     this.document =
       options.document ?? createHTMLDocument("text/html", Document);
     this.#onElement = options.onElement;
+    this.#onStyleElement = options.onStyleElement;
     this.#onScript = options.onScript;
     this.#allowDeclarativeShadowRoots =
       options.allowDeclarativeShadowRoots ?? false;
@@ -3193,10 +3196,14 @@ class TreeBuilder {
     if (this.#mode === "after-head" && this.#current() === this.#head) {
       this.#stack.pop();
     }
-    if (
-      element?.namespaceURI !== HTML_NAMESPACE ||
-      element.localName !== "script"
-    ) {
+    if (element?.namespaceURI !== HTML_NAMESPACE) {
+      return;
+    }
+    if (element.localName === "style") {
+      this.#onStyleElement?.(element);
+      return;
+    }
+    if (element.localName !== "script") {
       return;
     }
     const implementation = nodeImplementation(element);
@@ -3668,6 +3675,9 @@ export function createHTMLDocumentParserSession(
     ...(options.onElement === undefined
       ? {}
       : { onElement: options.onElement }),
+    ...(options.onStyleElement === undefined
+      ? {}
+      : { onStyleElement: options.onStyleElement }),
     ...(options.onScript === undefined ? {} : { onScript: options.onScript }),
     scriptingMode: implementation.scriptingMode,
     streamingDocument: true,

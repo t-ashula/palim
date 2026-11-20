@@ -1,13 +1,32 @@
 import { createWindowExtension } from "@palim/polyfills";
 import { describe, expect, it, vi } from "vitest";
 
+import type { Resource, ResourceLoader } from "../src/index.js";
 import {
   Element,
   HTMLIFrameElement,
   HTMLStyleElement,
   open,
+  WindowDocumentLoader,
 } from "../src/index.js";
 import { assertElement } from "./helper/assertions.js";
+
+function cssResource(source: string, url?: string): Resource {
+  return {
+    body: Uint8Array.from(source, (character) => character.charCodeAt(0)),
+    mimeType: "text/css",
+    ...(url === undefined ? {} : { url }),
+  };
+}
+
+async function openWithResourceLoader(
+  html: string,
+  resourceLoader: ResourceLoader,
+): Promise<WindowDocumentLoader> {
+  const loader = new WindowDocumentLoader({ resourceLoader });
+  await loader.loadHTML(html, null);
+  return loader;
+}
 
 describe("open", () => {
   it("fires load after a style element is connected", async () => {
@@ -35,28 +54,152 @@ describe("open", () => {
   });
 
   it("loads imported style sheets before firing style load", async () => {
-    const fetchMock = vi.fn(() =>
-      Promise.resolve(
-        new Response("main { color: green }", {
-          headers: { "content-type": "text/css" },
-        }),
-      ),
+    const loadedURLs: string[] = [];
+    const context = await openWithResourceLoader(
+      '<style>@import url("https://example.test/import.css") layer(theme) screen;</style>',
+      {
+        load(url) {
+          loadedURLs.push(url.href);
+          return Promise.resolve(
+            cssResource("main { color: green }", url.href),
+          );
+        },
+      },
     );
-    vi.stubGlobal("fetch", fetchMock);
+    const style = context.window.document.querySelector("style");
+    assertElement(style, HTMLStyleElement);
 
-    try {
-      const context = await open({
-        html: '<style>@import url("https://example.test/import.css") layer(theme) screen;</style>',
+    expect(loadedURLs).toEqual(["https://example.test/import.css"]);
+    expect(style.sheet?.cssRules.length).toBe(1);
+    expect(style.sheet?.cssRules.item(0)?.type).toBe(3);
+  });
+
+  it("waits for nested imported style sheets", async () => {
+    const loadedURLs: string[] = [];
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        loadedURLs.push(url.href);
+        return Promise.resolve(
+          cssResource(
+            url.href.endsWith("/first.css")
+              ? '@import "second.css"; main { color: green }'
+              : url.href.endsWith("/second.css")
+                ? '@import "first.css"; aside { color: blue }'
+                : "section { color: red }",
+            url.href,
+          ),
+        );
+      },
+    });
+    const style = context.window.document.createElement("style");
+    assertElement(style, HTMLStyleElement);
+    style.textContent = [
+      '@import "https://example.test/first.css";',
+      '@import "https://example.test/third.css";',
+    ].join("");
+    let synchronous = true;
+    const loaded = new Promise<void>((resolve) => {
+      style.addEventListener("load", () => {
+        expect(synchronous).toBe(false);
+        resolve();
       });
-      const style = context.window.document.querySelector("style");
-      assertElement(style, HTMLStyleElement);
+    });
+    context.window.document.body?.append(style);
+    synchronous = false;
+    await loaded;
 
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      expect(style.sheet?.cssRules.length).toBe(1);
-      expect(style.sheet?.cssRules.item(0)?.type).toBe(3);
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    expect(loadedURLs).toEqual([
+      "https://example.test/first.css",
+      "https://example.test/third.css",
+      "https://example.test/second.css",
+    ]);
+  });
+
+  it("fires style error when an import fails", async () => {
+    const context = await openWithResourceLoader("<body></body>", {
+      load() {
+        return Promise.reject(new Error("offline"));
+      },
+    });
+    const style = context.window.document.createElement("style");
+    assertElement(style, HTMLStyleElement);
+    style.textContent = '@import "https://example.test/failure.css";';
+    const failed = new Promise<void>((resolve) => {
+      style.addEventListener(
+        "error",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+    context.window.document.body?.append(style);
+
+    await failed;
+  });
+
+  it("ignores an import result after the style is disconnected", async () => {
+    let complete: ((resource: Resource) => void) | undefined;
+    const context = await openWithResourceLoader("<body></body>", {
+      load() {
+        return new Promise<Resource>((resolve) => {
+          complete = resolve;
+        });
+      },
+    });
+    const style = context.window.document.createElement("style");
+    assertElement(style, HTMLStyleElement);
+    style.textContent = '@import "https://example.test/pending.css";';
+    const events: string[] = [];
+    const reloaded = new Promise<void>((resolve) => {
+      style.addEventListener("load", () => {
+        events.push("load");
+        resolve();
+      });
+    });
+    style.addEventListener("error", () => events.push("error"));
+    context.window.document.body?.append(style);
+    style.remove();
+    complete?.(cssResource(""));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(events).toEqual([]);
+
+    context.window.document.body?.append(style);
+    complete?.(cssResource(""));
+    await reloaded;
+    expect(events).toEqual(["load"]);
+  });
+
+  it("ignores an older import after style text changes", async () => {
+    const completions = new Map<string, (resource: Resource) => void>();
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        return new Promise<Resource>((resolve) => {
+          completions.set(url.href, resolve);
+        });
+      },
+    });
+    const style = context.window.document.createElement("style");
+    assertElement(style, HTMLStyleElement);
+    const events: string[] = [];
+    const loaded = new Promise<void>((resolve) => {
+      style.addEventListener("load", () => {
+        events.push("load");
+        resolve();
+      });
+    });
+    style.textContent = '@import "https://example.test/first.css";';
+    context.window.document.body?.append(style);
+    style.textContent = '@import "https://example.test/second.css";';
+
+    completions.get("https://example.test/first.css")?.(cssResource(""));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(events).toEqual([]);
+
+    completions.get("https://example.test/second.css")?.(cssResource(""));
+    await loaded;
+    expect(events).toEqual(["load"]);
   });
 
   it("provides element geometry without scripting", async () => {
