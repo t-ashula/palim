@@ -177,7 +177,13 @@ describe("open", () => {
     link.rel = "stylesheet";
     link.href = "https://example.test/failure.css";
     const failed = new Promise<void>((resolve) => {
-      link.addEventListener("error", () => { resolve(); }, { once: true });
+      link.addEventListener(
+        "error",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
     });
 
     context.window.document.head?.append(link);
