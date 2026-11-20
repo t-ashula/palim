@@ -4,17 +4,17 @@ WPT runner status (includes tentative tests): failed
 
 Source: wpt/wpt@c477719ab30e47400d47bb6dc042a6161c85a1a3
 
-Campaign: 20261120t034415881z-1320761
+Campaign: 20261120t063621669z-2165021
 
 Campaign state: completed
 
-Palim: 662d2caab5ab7298e79db1c7df40de42b94d83fa
+Palim: ba4c52db3e5de081b38b6d990bf30418d3b51c21
 
-Container image: sha256:ac912aa0bf9c15d7dd802263554acbe8564dad54ca7d686d97c7aa026923b1fe
+Container image: sha256:2a6f68b5ab554e4b188df0ec0a585cd9a34918aca0a348f7e72f76521b861f22
 
-Snapshot: 2026-11-20T04:24:43.134Z
+Snapshot: 2026-11-20T07:23:55.503Z
 
-Attempts: 2229; worker failures: 0; retries: 0
+Attempts: 2239; worker failures: 0; retries: 0
 
 ## URL execution progress
 
@@ -22,25 +22,25 @@ This table includes every selected WPT URL, including tentative tests.
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2229 | 2229 | 1175 | 631 | 248 | 52 | 123 | 0 | 100.00% | 52.71% |
-| /custom-elements/ | 209 | 209 | 97 | 94 | 5 | 10 | 3 | 0 | 100.00% | 46.41% |
-| /css/cssom/ | 273 | 273 | 50 | 190 | 0 | 12 | 21 | 0 | 100.00% | 18.32% |
+| All | 2229 | 2229 | 1182 | 637 | 248 | 50 | 112 | 0 | 100.00% | 53.03% |
+| /custom-elements/ | 209 | 209 | 104 | 86 | 5 | 9 | 5 | 0 | 100.00% | 49.76% |
+| /css/cssom/ | 273 | 273 | 52 | 200 | 0 | 12 | 9 | 0 | 100.00% | 19.05% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/events/ | 214 | 214 | 52 | 49 | 101 | 2 | 10 | 0 | 100.00% | 24.30% |
+| /dom/events/ | 214 | 214 | 52 | 53 | 101 | 2 | 6 | 0 | 100.00% | 24.30% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 325 | 57 | 5 | 1 | 27 | 0 | 100.00% | 78.31% |
-| /dom/ranges/ | 69 | 69 | 41 | 23 | 3 | 2 | 0 | 0 | 100.00% | 59.42% |
+| /dom/nodes/ | 415 | 415 | 325 | 59 | 5 | 1 | 25 | 0 | 100.00% | 78.31% |
+| /dom/ranges/ | 69 | 69 | 37 | 23 | 3 | 2 | 4 | 0 | 100.00% | 53.62% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /domparsing/ | 96 | 96 | 48 | 39 | 0 | 2 | 7 | 0 | 100.00% | 50.00% |
+| /domparsing/ | 96 | 96 | 44 | 40 | 0 | 2 | 10 | 0 | 100.00% | 45.83% |
 | /html/dom/documents/dom-tree-accessors/ | 57 | 57 | 55 | 1 | 0 | 0 | 1 | 0 | 100.00% | 96.49% |
 | /html/dom/elements/ | 70 | 70 | 22 | 33 | 1 | 12 | 2 | 0 | 100.00% | 31.43% |
-| /html/syntax/parsing/ | 236 | 236 | 198 | 29 | 0 | 2 | 7 | 0 | 100.00% | 83.90% |
+| /html/syntax/parsing/ | 236 | 236 | 199 | 29 | 0 | 2 | 6 | 0 | 100.00% | 84.32% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 7 | 1 | 0 | 2 | 3 | 0 | 100.00% | 53.85% |
 | /sanitizer-api/ | 50 | 50 | 20 | 23 | 0 | 0 | 7 | 0 | 100.00% | 40.00% |
-| /shadow-dom/ | 317 | 317 | 74 | 72 | 132 | 6 | 33 | 0 | 100.00% | 23.34% |
+| /shadow-dom/ | 317 | 317 | 76 | 71 | 132 | 6 | 32 | 0 | 100.00% | 23.97% |
 | /streams/writable-streams/ | 64 | 64 | 57 | 6 | 0 | 0 | 1 | 0 | 100.00% | 89.06% |
 | /url/ | 79 | 79 | 72 | 6 | 0 | 0 | 1 | 0 | 100.00% | 91.14% |
-| /xhr/formdata | 28 | 28 | 18 | 8 | 1 | 1 | 0 | 0 | 100.00% | 64.29% |
+| /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 
 ## Non-tentative WPT results
@@ -49,32 +49,32 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2106 | 2106 | 1172 | 578 | 209 | 50 | 97 | 0 | 100.00% | 55.65% |
-| /custom-elements/ | 202 | 202 | 97 | 90 | 3 | 9 | 3 | 0 | 100.00% | 48.02% |
-| /css/cssom/ | 264 | 264 | 49 | 182 | 0 | 12 | 21 | 0 | 100.00% | 18.56% |
+| All | 2106 | 2106 | 1179 | 584 | 209 | 48 | 86 | 0 | 100.00% | 55.98% |
+| /custom-elements/ | 202 | 202 | 104 | 82 | 3 | 8 | 5 | 0 | 100.00% | 51.49% |
+| /css/cssom/ | 264 | 264 | 51 | 192 | 0 | 12 | 9 | 0 | 100.00% | 19.32% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/events/ | 211 | 211 | 52 | 48 | 99 | 2 | 10 | 0 | 100.00% | 24.64% |
+| /dom/events/ | 211 | 211 | 52 | 52 | 99 | 2 | 6 | 0 | 100.00% | 24.64% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 325 | 57 | 5 | 1 | 27 | 0 | 100.00% | 78.31% |
-| /dom/ranges/ | 46 | 46 | 41 | 3 | 0 | 2 | 0 | 0 | 100.00% | 89.13% |
+| /dom/nodes/ | 415 | 415 | 325 | 59 | 5 | 1 | 25 | 0 | 100.00% | 78.31% |
+| /dom/ranges/ | 46 | 46 | 37 | 3 | 0 | 2 | 4 | 0 | 100.00% | 80.43% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /domparsing/ | 94 | 94 | 48 | 37 | 0 | 2 | 7 | 0 | 100.00% | 51.06% |
+| /domparsing/ | 94 | 94 | 44 | 38 | 0 | 2 | 10 | 0 | 100.00% | 46.81% |
 | /html/dom/documents/dom-tree-accessors/ | 56 | 56 | 55 | 0 | 0 | 0 | 1 | 0 | 100.00% | 98.21% |
 | /html/dom/elements/ | 70 | 70 | 22 | 33 | 1 | 12 | 2 | 0 | 100.00% | 31.43% |
-| /html/syntax/parsing/ | 234 | 234 | 198 | 29 | 0 | 1 | 6 | 0 | 100.00% | 84.62% |
+| /html/syntax/parsing/ | 234 | 234 | 199 | 29 | 0 | 1 | 5 | 0 | 100.00% | 85.04% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 7 | 1 | 0 | 2 | 3 | 0 | 100.00% | 53.85% |
 | /sanitizer-api/ | 49 | 49 | 19 | 23 | 0 | 0 | 7 | 0 | 100.00% | 38.78% |
-| /shadow-dom/ | 242 | 242 | 73 | 55 | 100 | 6 | 8 | 0 | 100.00% | 30.17% |
+| /shadow-dom/ | 242 | 242 | 75 | 54 | 100 | 6 | 7 | 0 | 100.00% | 30.99% |
 | /streams/writable-streams/ | 64 | 64 | 57 | 6 | 0 | 0 | 1 | 0 | 100.00% | 89.06% |
 | /url/ | 79 | 79 | 72 | 6 | 0 | 0 | 1 | 0 | 100.00% | 91.14% |
-| /xhr/formdata | 28 | 28 | 18 | 8 | 1 | 1 | 0 | 0 | 100.00% | 64.29% |
+| /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 
 ### Executed subtests
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 107533 | 92566 | 14603 | 209 | 58 | 97 | 86.08% |
+| 82554 | 67705 | 14496 | 209 | 58 | 86 | 82.01% |
 
 ### Non-passing executed tests
 
@@ -87,7 +87,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/CSSGroupingRule-insertRule-computed.html | fail | <code>assert_equals: The initial color should be blue expected "rgb(0, 0, 255)" but got ""</code> |
 | /css/cssom/CSSGroupingRule-insertRule.html | fail | <code>assert_not_equals: got disallowed value "* {  }"</code> |
 | /css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html | fail | <code>Cannot convert null to object</code> |
-| /css/cssom/CSSImportRule-media-identity.html | timeout | <code>palim execution timed out</code> |
+| /css/cssom/CSSImportRule-media-identity.html | fail | <code>Cannot convert null to object</code> |
 | /css/cssom/CSSKeyframeRule-keyText-edge-cases.html | error | <code>TypeError: Cannot convert undefined to object</code> |
 | /css/cssom/CSSKeyframeRule-keyText.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSKeyframeRule.html | error | <code>TypeError: Cannot convert undefined to object</code> |
@@ -115,14 +115,12 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/CSSStyleSheet-modify-after-removal.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSStyleSheet-template-adoption.html | error | <code>SyntaxError: Unexpected token<br>http://web-platform.test:8000/css/cssom/CSSStyleSheet-template-adoption.html:1:1<br>&lt;!doctype html&gt;<br>^<br>SyntaxError: Unexpected token<br>http://web-platform.test:8000/css/cssom/CSSStyleSheet-template-adoption.html:1:1<br>&lt;!doctype html&gt;<br>^<br>ReferenceError: "test" is not defined<br>    at http://web-platform.test:8000/css/cssom/CSSStyleSheet-template-adoption.html:2:1</code> |
 | /css/cssom/CSSStyleSheet.html | fail | <code>assert_equals: [SameObject] cssRules attribute after insertRule function expected (number) 1 but got (undefined) undefined</code> |
-| /css/cssom/HTMLLinkElement-disabled-001.html | fail | <code>assert_true: expected true got undefined</code> |
-| /css/cssom/HTMLLinkElement-disabled-002.html | fail | <code>assert_true: expected true got undefined</code> |
-| /css/cssom/HTMLLinkElement-disabled-003.html | fail | <code>assert_true: expected true got undefined</code> |
-| /css/cssom/HTMLLinkElement-disabled-004.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/HTMLLinkElement-disabled-005.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/HTMLLinkElement-disabled-006.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/HTMLLinkElement-disabled-007.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/HTMLLinkElement-load-event-002.html | timeout | <code>palim execution timed out</code> |
+| /css/cssom/HTMLLinkElement-disabled-001.html | fail | <code>assert_equals: expected 1 but got 0</code> |
+| /css/cssom/HTMLLinkElement-disabled-002.html | fail | <code>assert_equals: expected 1 but got 0</code> |
+| /css/cssom/HTMLLinkElement-disabled-003.html | fail | <code>assert_equals: expected 1 but got 0</code> |
+| /css/cssom/HTMLLinkElement-disabled-004.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got ""</code> |
+| /css/cssom/HTMLLinkElement-disabled-005.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got ""</code> |
+| /css/cssom/HTMLLinkElement-disabled-007.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got ""</code> |
 | /css/cssom/HTMLLinkElement-load-event.html | fail | <code>assert_equals: Should expose the sheet to the OM before running script expected 1 but got 0</code> |
 | /css/cssom/MediaList.html | fail | <code>assert_equals: MediaList mediaText attribute should be updated expected "speech" but got ""</code> |
 | /css/cssom/MutationObserver-style.html | fail | <code>assert_equals: times callback called expected 1 but got 0</code> |
@@ -149,8 +147,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/css-style-attr-decl-block.html | fail | <code>assert_equals: expected "z-index: 10;" but got ""</code> |
 | /css/cssom/css-style-declaration-modifications.html | fail | <code>assert_equals: expected "margin-left: 10px; padding-left: 10px;" but got "margin-left: 10px;"</code> |
 | /css/cssom/css-style-reparse.html | fail | <code>assert_equals: expected (string) "42px" but got (undefined) undefined</code> |
-| /css/cssom/cssimportrule-parent.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/cssimportrule-sheet-identity.html | timeout | <code>palim execution timed out</code> |
+| /css/cssom/cssimportrule-parent.html | fail | <code>Cannot convert undefined to object</code> |
+| /css/cssom/cssimportrule-sheet-identity.html | fail | <code>assert_not_equals: got disallowed value undefined</code> |
 | /css/cssom/cssimportrule.html | fail | <code>assert_equals: expected (number) 5 but got (undefined) undefined</code> |
 | /css/cssom/cssom-cssText-serialize.html | fail | <code>assert_equals: expected "left: 10px;" but got ""</code> |
 | /css/cssom/cssom-fontfacerule-constructors.html | fail | <code>assert_equals: expected "[object CSSFontFaceRule]" but got "[object Object]"</code> |
@@ -285,17 +283,18 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/style-set-property.html | fail | <code>assert_equals: expected "" but got "purple"</code> |
 | /css/cssom/style-sheet-interfaces-001.html | fail | <code>assert_idl_attribute: property "sheet" not found in prototype chain</code> |
 | /css/cssom/style-width-calc-vh-vw.html | fail | <code>assert_equals: Setting width to 'calc(10px + 20px)' should serialize to 'calc(30px)' expected "calc(30px)" but got "calc(10px + 20px)"</code> |
-| /css/cssom/stylesheet-cross-origin-redirect-quirks.sub.html | timeout | <code>palim execution timed out</code> |
+| /css/cssom/stylesheet-cross-origin-redirect-quirks.sub.html | fail | <code>assert_equals: cross-origin with wrong MIME type should fire error expected "error" but got "load"</code> |
 | /css/cssom/stylesheet-same-origin.sub.html | fail | <code>assert_throws_dom: stylesheet.cssRules should throw SecurityError. function "function () {<br>                    sheet.cssRules;<br>                }" threw object "TypeError: Cannot convert undefined to object" that is not a DOMException SecurityError: property "code" is equal to undefined, expected 18</code> |
 | /css/cssom/stylesheet-title.html | fail | <code>assert_equals: Preferred style should apply expected "rgb(0, 128, 0)" but got ""</code> |
 | /css/cssom/stylesheets-in-non-rendered-document.html | fail | <code>assert_equals: the rule is readable expected "rgb(1, 2, 3)" but got ""</code> |
 | /css/cssom/system-color-inherit.html | fail | <code>assert_equals: Parent has blue color expected "rgb(0, 0, 255)" but got ""</code> |
 | /css/cssom/system-color-lowercase.html | fail | <code>assert_equals: expected "rgba(0, 0, 0, 0)" but got ""</code> |
-| /css/cssom/ttwf-cssom-doc-ext-load-count.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/ttwf-cssom-doc-ext-load-tree-order.html | timeout | <code>palim execution timed out</code> |
+| /css/cssom/ttwf-cssom-doc-ext-load-count.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 1 but got 0</code> |
+| /css/cssom/ttwf-cssom-doc-ext-load-tree-order.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 5 but got 1</code> |
 | /css/cssom/variable-names.html | fail | <code>assert_equals: appears on specified style (before serialization/re-parsing) expected 1 but got 0</code> |
-| /css/cssom/xml-stylesheet-pi-in-doctype.xhtml | timeout | <code>palim execution timed out</code> |
+| /css/cssom/xml-stylesheet-pi-in-doctype.xhtml | fail | <code>assert_equals: expected (string) "auto" but got (undefined) undefined</code> |
 | /custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
+| /custom-elements/CustomElementRegistry.html | fail | <code>assert_array_equals: customElements.define must get 8 callbacks on the prototype lengths differ, expected array ["connectedCallback", "disconnectedCallback", "connectedMoveCallback", "adoptedCallback", "attributeChangedCallback", "formAssociatedCallback", "formResetCallback", "formDisabledCallback", "formStateRestoreCallback"] length 9, got ["connectedCallback", "disconnectedCallback", "connectedMoveCallback", "adoptedCallback", "attributeChangedCallback", "formAssociatedCallback", "formResetCallback", "formDisabledCallback"] length 8</code> |
 | /custom-elements/Document-createElement.html | fail | <code>assert_true: expected true got false</code> |
 | /custom-elements/Document-createElementNS-prefix-timing.html | error | <code>TypeError: Custom element is already constructed</code> |
 | /custom-elements/ElementInternals-accessibility-values.html | fail | <code>assert_equals: null default value expected (object) null but got (undefined) undefined</code> |
@@ -308,21 +307,13 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /custom-elements/cross-realm-callback-report-exception.html | timeout | <code>b'ReferenceError: "onerrorCalls" is not defined\n    at &lt;anonymous&gt; (http://web-platform.test:8000/custom-elements/cross-realm-callback-report-exception.html:4:26)\nTypeError: Cannot convert undefined to object\n    at http://web-platform.test:8000/custom-elements/cross-realm-callback-report-exception.html:5:21'</code> |
 | /custom-elements/customized-built-in-constructor-exceptions.html | fail | <code>assert_true: expected true got false</code> |
 | /custom-elements/element-internals-aria-element-reflection.html | skip | <code>Executor does not support testdriver.js</code> |
-| /custom-elements/form-associated/ElementInternals-NotSupportedError.html | fail | <code>assert_throws_dom: function "() =&gt; i.setFormValue('')" threw object "TypeError: i.setFormValue is not a function. (In "i.setFormValue('')", it is undefined)" that is not a DOMException NotSupportedError: property "code" is equal to undefined, expected 9</code> |
-| /custom-elements/form-associated/ElementInternals-form.html | fail | <code>assert_throws_dom: function "() =&gt; i.form" did not throw</code> |
-| /custom-elements/form-associated/ElementInternals-labels.html | fail | <code>assert_equals: expected (object) Element node &lt;my-control&gt;&lt;/my-control&gt; but got (undefined) undefined</code> |
-| /custom-elements/form-associated/ElementInternals-setFormValue-nullish-value.html | fail | <code>input.i.setFormValue is not a function. (In "input.i.setFormValue("fail")", it is undefined)</code> |
-| /custom-elements/form-associated/ElementInternals-setFormValue.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: $('form').submit is not a function. (In "$('form').submit()", it is undefined)"</code> |
-| /custom-elements/form-associated/ElementInternals-setValidity-normalize-newlines.html | fail | <code>control.i.setValidity is not a function. (In "control.i.setValidity({customError: true}, message)", it is undefined)</code> |
-| /custom-elements/form-associated/ElementInternals-validation.html | fail | <code>assert_true: default value is true expected true got undefined</code> |
-| /custom-elements/form-associated/form-associated-callback-form-attribute-removal.html | fail | <code>assert_array_equals: lengths differ, expected array ["second"] length 1, got [] length 0</code> |
-| /custom-elements/form-associated/form-associated-callback-order.html | fail | <code>assert_array_equals: expected property 0 to be "face: connected" but got "face: formAssociated(form)" (expected array ["face: connected", "face: formAssociated(form)"] got ["face: formAssociated(form)", "face: connected"])</code> |
+| /custom-elements/form-associated/ElementInternals-labels.html | fail | <code>container.querySelector('label').click is not a function. (In "container.querySelector('label').click()", it is undefined)</code> |
+| /custom-elements/form-associated/ElementInternals-setFormValue.html | timeout | <code>palim execution timed out</code> |
+| /custom-elements/form-associated/ElementInternals-validation.html | fail | <code>container.querySelector('input[type=submit]').click is not a function. (In "container.querySelector('input[type=submit]').click()", it is undefined)</code> |
 | /custom-elements/form-associated/form-associated-callback.html | fail | <code>assert_equals: expected 2 but got 0</code> |
-| /custom-elements/form-associated/form-disabled-callback.html | error | <code>TypeError: this.internals_.setFormValue is not a function. (In "this.internals_.setFormValue('my-control-value')", it is undefined)</code> |
-| /custom-elements/form-associated/form-disabled-legend.html | fail | <code>assert_true: in legend :enabled expected true got false</code> |
+| /custom-elements/form-associated/form-disabled-callback.html | timeout | <code>palim execution timed out</code> |
 | /custom-elements/form-associated/form-elements-namedItem.html | fail | <code>"RadioNodeList" is not defined</code> |
-| /custom-elements/form-associated/form-reset-callback.html | fail | <code>form.reset is not a function. (In "form.reset()", it is undefined)</code> |
-| /custom-elements/form-associated/form-upgrade-reactions.html | fail | <code>assert_array_equals: Upgrade reactions lengths differ, expected array ["attribute", "disabled", null, "", "associated", Element node &lt;form&gt;&lt;upgrade-detached-attribute disabled=""&gt;&lt;/upgrade-d..., "disabled", true] length 8, got ["attribute", "disabled", null, "", "associated", Element node &lt;form&gt;&lt;upgrade-detached-attribute disabled=""&gt;&lt;/upgrade-d...] length 6</code> |
+| /custom-elements/form-associated/form-reset-callback.html | fail | <code>resetButton.click is not a function. (In "resetButton.click()", it is undefined)</code> |
 | /custom-elements/form-associated/label-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
 | /custom-elements/microtasks-and-constructors.html | fail | <code>assert_false: The attribute must not be present expected false got true</code> |
 | /custom-elements/parser/parser-constructs-custom-element-in-document-write.html | error | <code>Error: The tokenizer input stream is closed</code> |
@@ -420,8 +411,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/events/Event-timestamp-high-resolution.html | fail | <code>"performance" is not defined</code> |
 | /dom/events/Event-timestamp-high-resolution.https.html | fail | <code>"performance" is not defined</code> |
 | /dom/events/EventListener-handleEvent-cross-realm.html | fail | <code>assert_equals: expected "object" but got "undefined"</code> |
-| /dom/events/EventListener-incumbent-global-1.sub.html | timeout | <code>palim execution timed out</code> |
-| /dom/events/EventListener-incumbent-global-2.sub.html | timeout | <code>palim execution timed out</code> |
+| /dom/events/EventListener-incumbent-global-1.sub.html | fail | <code>Cannot convert undefined to object</code> |
+| /dom/events/EventListener-incumbent-global-2.sub.html | fail | <code>Cannot convert undefined to object</code> |
 | /dom/events/EventListener-invoke-legacy.html | timeout | <code>palim execution timed out</code> |
 | /dom/events/EventListenerOptions-capture.html | fail | <code>assert_true: removeEventListener doesn't support the capture option expected true got false</code> |
 | /dom/events/EventTarget-add-listener-platform-object.html | fail | <code>TypeError: customElement.click is not a function. (In "customElement.click()", it is undefined)</code> |
@@ -434,8 +425,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/events/event-disabled-dynamic.html | fail | <code>e.click is not a function. (In "e.click()", it is undefined)</code> |
 | /dom/events/event-global-event-targets.html | fail | <code>assert_equals: window.event is set during dispatch expected (object) object "[object Object]" but got (undefined) undefined</code> |
 | /dom/events/event-global-extra.window.html | fail | <code>assert_equals: expected (undefined) undefined but got (object) object "[object Object]"</code> |
-| /dom/events/event-global-is-still-set-when-coercing-beforeunload-result.html | timeout | <code>palim execution timed out</code> |
-| /dom/events/event-global-is-still-set-when-reporting-exception-onerror.html | timeout | <code>palim execution timed out</code> |
+| /dom/events/event-global-is-still-set-when-coercing-beforeunload-result.html | fail | <code>Cannot convert undefined to object</code> |
+| /dom/events/event-global-is-still-set-when-reporting-exception-onerror.html | fail | <code>Cannot convert undefined to object</code> |
 | /dom/events/event-global-set-before-handleEvent-lookup.window.html | fail | <code>assert_equals: expected (object) object "[object Object]" but got (undefined) undefined</code> |
 | /dom/events/event-global.html | fail | <code>assert_own_property: expected property "event" missing</code> |
 | /dom/events/event-listener-not-fully-active-adopted-node.html | fail | <code>assert_equals: listeners do not run once the iframe is removed expected 2 but got 4</code> |
@@ -497,7 +488,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/events/relatedTarget.window.html | fail | <code>assert_equals: expected Element node &lt;div&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt; but got null</code> |
 | /dom/events/scrolling/iframe-chains.html | skip | <code>Executor does not support testdriver.js</code> |
 | /dom/events/scrolling/input-text-scroll-event-when-using-arrow-keys.html | skip | <code>Executor does not support testdriver.js</code> |
-| /dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html | timeout | <code>palim execution timed out</code> |
+| /dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html | timeout | <code>b'TypeError: undefined is not a function\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html:29:8)\n    at new Promise (native)\n    at iframeScrollTo (http://web-platform.test:8000/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html:22:22)\n    at async testIFrame (http://web-platform.test:8000/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html:51:47)'</code> |
 | /dom/events/scrolling/scroll-cross-origin-iframes.html | skip | <code>Executor does not support testdriver.js</code> |
 | /dom/events/scrolling/scroll-event-fired-to-element.html | fail | <code>assert_equals: expected (number) 0 but got (undefined) undefined</code> |
 | /dom/events/scrolling/scroll-event-fired-to-iframe.html | fail | <code>assert_equals: expected (number) 0 but got (undefined) undefined</code> |
@@ -564,7 +555,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/Document-createEvent.https.html | error | <code>The event interface "BeforeUnloadEvent" is not supported</code> |
 | /dom/nodes/DocumentFragment-constructor.html | fail | <code>assert_equals: expected Document node with 2 children but got Document node with 0 children</code> |
 | /dom/nodes/Element-closest.html | fail | <code>assert_equals: :invalid expected "test2" but got ""</code> |
-| /dom/nodes/Element-getElementsByTagName-change-document-HTMLNess.html | timeout | <code>palim execution timed out</code> |
+| /dom/nodes/Element-getElementsByTagName-change-document-HTMLNess.html | fail | <code>TypeError: Cannot convert undefined to object</code> |
 | /dom/nodes/Element-matches-namespaced-elements.html | fail | <code>document.createElementNS("", "element")[method] is not a function. (In "document.createElementNS("", "element")[method]("element")", it is undefined)</code> |
 | /dom/nodes/Element-matches.html | fail | <code>assert_true: The element #attr-presence-i1 should match the selector. expected true got false</code> |
 | /dom/nodes/Element-webkitMatchesSelector.html | fail | <code>assert_idl_attribute: Detached Element supports webkitMatchesSelector property "webkitMatchesSelector" not found in prototype chain</code> |
@@ -617,7 +608,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/moveBefore/fire-focusin-focusout.html | fail | <code>assert_array_equals: lengths differ, expected array ["button.onfocusin", "button.onfocusout"] length 2, got ["button.onfocusin"] length 1</code> |
 | /dom/nodes/moveBefore/focus-preserve.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: input.setSelectionRange is not a function. (In "input.setSelectionRange(2, 7, "backward")", it is undefined)"</code> |
 | /dom/nodes/moveBefore/focus-within.html | fail | <code>assert_array_equals: lengths differ, expected array [] length 0, got ["HTML", "BODY", "inert_parent", "button"] length 4</code> |
-| /dom/nodes/moveBefore/form-associated-custom-element-reset.html | fail | <code>assert_equals: The form becomes the first ID match expected Element node &lt;form id="moving-owner"&gt;&lt;/form&gt; but got null</code> |
 | /dom/nodes/moveBefore/fullscreen-preserve.html | skip | <code>Executor does not support testdriver.js</code> |
 | /dom/nodes/moveBefore/hover-style-update.html | skip | <code>Executor does not support testdriver.js</code> |
 | /dom/nodes/moveBefore/iframe-document-preserve.window.html | timeout | <code>palim execution timed out</code> |
@@ -641,19 +631,24 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/moveBefore/role-updates-after-move.html | skip | <code>Executor does not support testdriver.js</code> |
 | /dom/nodes/moveBefore/select-option-optgroup.html | fail | <code>assert_true: A is selected by default expected true got undefined</code> |
 | /dom/nodes/moveBefore/selection-preserve.html | skip | <code>Executor does not support testdriver.js</code> |
-| /dom/nodes/moveBefore/stylesheet-cascade-order.html | timeout | <code>palim execution timed out</code> |
-| /dom/nodes/moveBefore/stylesheet-no-refetch.html | timeout | <code>palim execution timed out</code> |
+| /dom/nodes/moveBefore/stylesheet-cascade-order.html | fail | <code>assert_equals: the second stylesheet initially wins expected "rgb(0, 0, 255)" but got ""</code> |
+| /dom/nodes/moveBefore/stylesheet-no-refetch.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "performance" is not defined"</code> |
+| /dom/nodes/name-validation.html | timeout | <code>palim execution timed out</code> |
 | /dom/nodes/namespaced-attribute-mutations.html | fail | <code>assert_equals: expected "green" but got ""</code> |
 | /dom/nodes/processing-instruction-attributes-clone-and-range.html | fail | <code>pi.getAttributeNames is not a function. (In "pi.getAttributeNames()", it is undefined)</code> |
 | /dom/nodes/processing-instruction-attributes.html | fail | <code>pi.getAttribute is not a function. (In "pi.getAttribute("a")", it is undefined)</code> |
 | /dom/nodes/query-target-in-load-event.html | timeout | <code>palim execution timed out</code> |
 | /dom/nodes/remove-and-adopt-thcrash.html | fail | <code>window.open is not a function. (In "window.open()", it is undefined)</code> |
 | /dom/nodes/remove-unscopable.html | fail | <code>Cannot convert undefined to object</code> |
+| /dom/ranges/Range-compareBoundaryPoints.html | timeout | <code>palim execution timed out</code> |
 | /dom/ranges/Range-extractContents-dynamic-end.html | fail | <code>Cannot convert undefined to object</code> |
 | /dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=closed | error | <code>TypeError: Cannot convert null to object</code> |
 | /dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=open | error | <code>TypeError: Cannot convert null to object</code> |
 | /dom/ranges/Range-insertNode.html | fail | <code>assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function "function() {<br>                try {<br>                    actualRange.insertNode(actualNode);<br>                } catch (e) {<br>                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {<br>                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);<br>                    }<br>                    if (actualDoctype != actualIframe.contentDocument.firstChild) {<br>                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);<br>                    }<br>                    throw e;<br>                }<br>            }" did not throw</code> |
+| /dom/ranges/Range-mutations-dataChange.html | timeout | <code>palim execution timed out</code> |
 | /dom/ranges/Range-mutations-splitText.html | fail | <code>assert_equals: Wrong end container expected Text node "U" but got Text node "vwxyzab"</code> |
+| /dom/ranges/Range-set.html | timeout | <code>palim execution timed out</code> |
+| /dom/ranges/Range-surroundContents.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/DOMParser-parseFromString-url-base-pushstate.html | error | <code>ReferenceError: "history" is not defined</code> |
 | /domparsing/DOMParser-parseFromString-url-base.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/DOMParser-parseFromString-url-moretests.html | fail | <code>Invalid DOMParser receiver</code> |
@@ -661,7 +656,11 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /domparsing/DOMParser-parseFromString-url.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/XMLSerializer-serializeToString.html | fail | <code>assert_equals: expected "&lt;r xmlns:xx=\"uri\" xmlns:ns1=\"uri2\" ns1:name=\"value\"/&gt;" but got "&lt;r xmlns:xx=\"uri\" xmlns:p=\"uri2\" p:name=\"value\"/&gt;"</code> |
 | /domparsing/all-stream-methods-with-trusted-types-no-policy.html | fail | <code>assert_throws_js: function "() =&gt; d[method]()" did not throw</code> |
-| /domparsing/innerhtml-05.xhtml | timeout | <code>palim execution timed out</code> |
+| /domparsing/createContextualFragment-xhtml.xhtml | timeout | <code>palim execution timed out</code> |
+| /domparsing/createContextualFragment.html | timeout | <code>palim execution timed out</code> |
+| /domparsing/domparser-spurious-attributes.html | timeout | <code>palim execution timed out</code> |
+| /domparsing/html-unsafe-external-scripts-async.html | timeout | <code>palim execution timed out</code> |
+| /domparsing/innerhtml-05.xhtml | fail | <code>Cannot convert undefined to object</code> |
 | /domparsing/positional-methods-with-parser-options.html | fail | <code>assert_equals: expected (string) "TrustedHTMLParserOptions" but got (object) null</code> |
 | /domparsing/positional-methods-with-trusted-types-no-createParserOptions.html | fail | <code>assert_equals: expected 1 but got 0</code> |
 | /domparsing/positional-methods-with-trusted-types.html | fail | <code>assert_array_equals: createHTML sinks lengths differ, expected array ["Node beforeHTMLUnsafe"] length 1, got [] length 0</code> |
@@ -779,7 +778,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /html/syntax/parsing/html5lib_write_single.html?file=scripted_webkit01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     \"1\"\n&#124;     &lt;script&gt;\n&#124;       \"document.write(\"2\")\"\n&#124;     \"23\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     \"1\"\n&#124;     &lt;script&gt;\n&#124;       \"document.write(\"2\")\"\n&#124;     \"3\""</code> |
 | /html/syntax/parsing/inhead-noscript-head.html | fail | <code>assert_equals: expected "[object HTMLStyleElement]" but got "[object Object]"</code> |
 | /html/syntax/parsing/insert-into-nonempty-document.html | fail | <code>assert_array_equals: a Document cannot have two doctype children lengths differ, expected array [DocumentType node] length 1, got [DocumentType node, DocumentType node] length 2</code> |
-| /html/syntax/parsing/no-doctype-name.html | timeout | <code>palim execution timed out</code> |
 | /html/syntax/parsing/template/clearing-the-stack-back-to-a-given-context/clearing-stack-back-to-a-table-body-context.html | fail | <code>assert_equals: Table should have no caption expected (object) null but got (undefined) undefined</code> |
 | /html/syntax/parsing/template/clearing-the-stack-back-to-a-given-context/clearing-stack-back-to-a-table-context.html | fail | <code>assert_equals: Table should have no caption expected (object) null but got (undefined) undefined</code> |
 | /html/syntax/parsing/template/creating-an-element-for-the-token/template-owner-document.html | fail | <code>assert_equals: Wrong ownerDocument of the element in template expected Document node with 0 children but got Document node with 2 children</code> |
@@ -832,9 +830,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/Node-prototype-cloneNode.html | fail | <code>assert_throws_dom: cloneNode(false) on a shadow root in open mode must throw a NotSupportedError function "function () {<br>            var element = document.createElement('div');<br>            var shadowRoot = element.attachShadow({mode: mode});<br>            shadowRoot.cloneNode(false);<br>        }" did not throw</code> |
 | /shadow-dom/Slottable-mixin.html | fail | <code>assert_true: assignedSlot must be defined on Element.prototype expected true got false</code> |
 | /shadow-dom/attachShadow-with-ShadowRoot.html | skip | <code>Executor does not support testdriver.js</code> |
-| /shadow-dom/declarative/declarative-parser-interaction.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/declarative-shadow-dom-attachment.html | fail | <code>A shadow root cannot be attached to this element</code> |
-| /shadow-dom/declarative/declarative-shadow-dom-available-to-element-internals.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/declarative-shadow-dom-basic.html | fail | <code>assert_equals: expected (object) Element node &lt;slot id="s1" name="slot1"&gt;&lt;/slot&gt; but got (undefined) undefined</code> |
 | /shadow-dom/declarative/declarative-shadow-dom-opt-in.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/declarative-shadow-dom-repeats-slot-assignment.html | fail | <code>assert_equals: slotAssignment should be "manual" from declarative attribute expected (string) "manual" but got (undefined) undefined</code> |
@@ -979,11 +975,11 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-006.html | fail | <code>s.elementFromPoint is not a function. (In "s.elementFromPoint(1, 1)", it is undefined)</code> |
 | /shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-007.html | fail | <code>s.elementFromPoint is not a function. (In "s.elementFromPoint(-1, 1)", it is undefined)</code> |
 | /shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-010.html | fail | <code>assert_equals: Wrong exception type expected (number) 9 but got (undefined) undefined</code> |
-| /shadow-dom/untriaged/html-elements-in-shadow-trees/html-forms/test-003.html | fail | <code>form.submit is not a function. (In "form.submit()", it is undefined)</code> |
+| /shadow-dom/untriaged/html-elements-in-shadow-trees/html-forms/test-003.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/untriaged/html-elements-in-shadow-trees/inert-html-elements/test-001.html | fail | <code>link.click is not a function. (In "link.click()", it is undefined)</code> |
 | /shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/dom-tree-accessors-001.html | fail | <code>Cannot convert undefined to object</code> |
-| /shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-005.html | fail | <code>assert_equals: Elements in shadow DOM must not be accessible from owner's document label.for attribute expected (object) null but got (undefined) undefined</code> |
-| /shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-007.html | fail | <code>assert_equals: Elements in shadow DOM must be accessible from shadow document label.for attribute expected (object) Element node &lt;input type="text" id="input_id"&gt;&lt;/input&gt; but got (undefined) undefined</code> |
+| /shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-005.html | fail | <code>assert_equals: Elements in shadow DOM must not be accessible from owner's document fieldset.form attribute expected (object) null but got (undefined) undefined</code> |
+| /shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-007.html | fail | <code>assert_equals: Elements in shadow DOM must be accessible from shadow document label.for attribute expected Element node &lt;input type="text" id="input_id"&gt;&lt;/input&gt; but got null</code> |
 | /shadow-dom/untriaged/styles/test-001.html | fail | <code>assert_true: CSS styles declared in enclosing tree must not be applied in a shadow tree if the apply-author-styles flag is set to false expected true got false</code> |
 | /shadow-dom/untriaged/styles/test-005.html | fail | <code>assert_true: CSS styles declared in shadow tree must not be applied to the elements in the document tree expected true got false</code> |
 | /shadow-dom/untriaged/styles/test-008.html | fail | <code>assert_equals: Element should not be rendered expected (number) 0 but got (undefined) undefined</code> |
@@ -1004,15 +1000,12 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /url/idlharness.any.worker.html | fail | <code>assert_false: webkitURL should not exist expected false got true</code> |
 | /url/javascript-urls.window.html | fail | <code>anchor.click is not a function. (In "anchor.click()", it is undefined)</code> |
 | /url/percent-encoding.window.html | fail | <code>"TextEncoder" is not defined</code> |
-| /xhr/formdata.html | error | <code>TypeError: Constructing FormData from a form is not supported</code> |
-| /xhr/formdata/append-formelement.html | fail | <code>Constructing FormData from a form is not supported</code> |
+| /xhr/formdata.html | fail | <code>assert_equals: expected (string) "vh1" but got (object) null</code> |
+| /xhr/formdata/append-formelement.html | fail | <code>assert_throws_js: function "() =&gt; {fd.append('name', "string", 'filename')}" did not throw</code> |
 | /xhr/formdata/constructor-formelement.html | fail | <code>assert_equals: input.value when type=text should not contain newlines expected "value" but got "value\n\r"</code> |
 | /xhr/formdata/constructor-submitter-coordinate.html | fail | <code>assert_equals: expected (string) "23" but got (undefined) undefined</code> |
-| /xhr/formdata/constructor-submitter.html | fail | <code>Constructing FormData from a form is not supported</code> |
-| /xhr/formdata/delete-formelement.html | fail | <code>Constructing FormData from a form is not supported</code> |
-| /xhr/formdata/get-formelement.html | fail | <code>Constructing FormData from a form is not supported</code> |
-| /xhr/formdata/has-formelement.html | fail | <code>Constructing FormData from a form is not supported</code> |
-| /xhr/formdata/set-formelement.html | fail | <code>Constructing FormData from a form is not supported</code> |
+| /xhr/formdata/constructor-submitter.html | fail | <code>assert_throws_js: function "() =&gt; new FormData(form, document.querySelector('[name=n1]'))" did not throw</code> |
+| /xhr/formdata/set-formelement.html | fail | <code>assert_throws_js: function "() =&gt; {fd.set('name', "string", 'filename')}" did not throw</code> |
 | /xhr/formdata/submitter-coordinate-value.html | skip | <code>Executor does not support testdriver.js</code> |
 
 ## Tentative WPT results
