@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261119t145014787z-4087346",
+    "id": "20261120t034415881z-1320761",
     "state": "completed",
     "palim": {
-      "revision": "b1c98968755869c3e0a4f5447e9737c5ebb9aade",
+      "revision": "662d2caab5ab7298e79db1c7df40de42b94d83fa",
       "dirty": false,
-      "imageId": "sha256:ae7d62afcb981ecdaf6623ea1f9e735842e2fbdffd300ed99856c364a7e811f2"
+      "imageId": "sha256:ac912aa0bf9c15d7dd802263554acbe8564dad54ca7d686d97c7aa026923b1fe"
     },
     "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-11-19T15:28:49.481Z",
+    "snapshotAt": "2026-11-20T04:24:43.134Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1160,
-    "fail": 643,
+    "pass": 1175,
+    "fail": 631,
     "skip": 248,
     "error": 52,
-    "timeout": 126,
+    "timeout": 123,
     "pending": 0
   },
   "areas": [
@@ -65,8 +65,8 @@
       "totals": {
         "total": 209,
         "executed": 209,
-        "pass": 91,
-        "fail": 100,
+        "pass": 97,
+        "fail": 94,
         "skip": 5,
         "error": 10,
         "timeout": 3,
@@ -78,11 +78,11 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 46,
-        "fail": 191,
+        "pass": 50,
+        "fail": 190,
         "skip": 0,
         "error": 12,
-        "timeout": 24,
+        "timeout": 21,
         "pending": 0
       }
     },
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 323,
-        "fail": 59,
+        "pass": 325,
+        "fail": 57,
         "skip": 5,
         "error": 1,
         "timeout": 27,
@@ -247,8 +247,8 @@
       "totals": {
         "total": 317,
         "executed": 317,
-        "pass": 71,
-        "fail": 75,
+        "pass": 74,
+        "fail": 72,
         "skip": 132,
         "error": 6,
         "timeout": 33,
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 107967,
-    "pass": 92503,
-    "fail": 15031,
+    "total": 107992,
+    "pass": 92621,
+    "fail": 14940,
     "skip": 248,
-    "error": 59,
-    "timeout": 126
+    "error": 60,
+    "timeout": 123
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1157,
-      "fail": 592,
+      "pass": 1172,
+      "fail": 578,
       "skip": 209,
-      "error": 48,
-      "timeout": 100,
+      "error": 50,
+      "timeout": 97,
       "pending": 0
     },
     "areas": [
@@ -333,8 +333,8 @@
         "totals": {
           "total": 202,
           "executed": 202,
-          "pass": 91,
-          "fail": 96,
+          "pass": 97,
+          "fail": 90,
           "skip": 3,
           "error": 9,
           "timeout": 3,
@@ -346,11 +346,11 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 45,
-          "fail": 183,
+          "pass": 49,
+          "fail": 182,
           "skip": 0,
           "error": 12,
-          "timeout": 24,
+          "timeout": 21,
           "pending": 0
         }
       },
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 323,
-          "fail": 59,
+          "pass": 325,
+          "fail": 57,
           "skip": 5,
           "error": 1,
           "timeout": 27,
@@ -515,10 +515,10 @@
         "totals": {
           "total": 242,
           "executed": 242,
-          "pass": 70,
-          "fail": 60,
+          "pass": 73,
+          "fail": 55,
           "skip": 100,
-          "error": 4,
+          "error": 6,
           "timeout": 8,
           "pending": 0
         }
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 107510,
-      "pass": 92447,
-      "fail": 14697,
+      "total": 107533,
+      "pass": 92566,
+      "fail": 14603,
       "skip": 209,
-      "error": 57,
-      "timeout": 100
+      "error": 58,
+      "timeout": 97
     },
     "nonPassingTests": [
       {
@@ -618,17 +618,7 @@
       {
         "url": "/css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html",
         "status": "fail",
-        "message": "The rule could not be parsed"
-      },
-      {
-        "url": "/css/cssom/CSSImportRule-layer-false-positive.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/css/cssom/CSSImportRule-layer-media.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "message": "Cannot convert null to object"
       },
       {
         "url": "/css/cssom/CSSImportRule-media-identity.html",
@@ -683,7 +673,7 @@
       {
         "url": "/css/cssom/CSSRule-type.html",
         "status": "fail",
-        "message": "\"CSSImportRule\" is not defined"
+        "message": "\"CSSNamespaceRule\" is not defined"
       },
       {
         "url": "/css/cssom/CSSStyleDeclaration-indexed-properties.html",
@@ -713,7 +703,7 @@
       {
         "url": "/css/cssom/CSSStyleRule.html",
         "status": "fail",
-        "message": "assert_equals: expected (number) 3 but got (undefined) undefined"
+        "message": "assert_equals: expected (number) 5 but got (undefined) undefined"
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-cssRules.html",
@@ -814,11 +804,6 @@
         "url": "/css/cssom/HTMLLinkElement-load-event.html",
         "status": "fail",
         "message": "assert_equals: Should expose the sheet to the OM before running script expected 1 but got 0"
-      },
-      {
-        "url": "/css/cssom/HTMLStyleElement-load-event.html",
-        "status": "fail",
-        "message": "assert_equals: Load event should've fired for all nodes expected 3 but got 0"
       },
       {
         "url": "/css/cssom/MediaList.html",
@@ -958,7 +943,7 @@
       {
         "url": "/css/cssom/cssimportrule.html",
         "status": "fail",
-        "message": "\"CSSImportRule\" is not defined"
+        "message": "assert_equals: expected (number) 5 but got (undefined) undefined"
       },
       {
         "url": "/css/cssom/cssom-cssText-serialize.html",
@@ -1383,12 +1368,12 @@
       {
         "url": "/css/cssom/insertRule-import-no-index.html",
         "status": "fail",
-        "message": "assert_equals: expected 1 but got 0"
+        "message": "assert_throws_dom: function \"function() { sheet.insertRule(\"p { color: green; }\"); }\" did not throw"
       },
       {
         "url": "/css/cssom/insertRule-namespace-after-import.html",
         "status": "fail",
-        "message": "assert_equals: precondition: one @import rule expected 1 but got 0"
+        "message": "The rule could not be parsed"
       },
       {
         "url": "/css/cssom/insertRule-namespace-no-index.html",
@@ -1416,11 +1401,6 @@
         "message": "assert_equals: expected 3 but got 0"
       },
       {
-        "url": "/css/cssom/medialist-mutation-after-owner-gc.html",
-        "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
-      },
-      {
         "url": "/css/cssom/mediaquery-sort-dedup.html",
         "status": "fail",
         "message": "\"matchMedia\" is not defined"
@@ -1428,7 +1408,7 @@
       {
         "url": "/css/cssom/nested-import-namespace-invalid.html",
         "status": "fail",
-        "message": "assert_equals: expected \"CSSSupportsRule\" but got \"CSSRule\""
+        "message": "assert_equals: @import inside @media should be dropped expected 0 but got 1"
       },
       {
         "url": "/css/cssom/overflow-serialization.html",
@@ -1943,7 +1923,7 @@
       {
         "url": "/custom-elements/reactions/Element.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"adopted\", \"connected\"] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
       },
       {
         "url": "/custom-elements/reactions/ElementContentEditable.html",
@@ -1953,7 +1933,7 @@
       {
         "url": "/custom-elements/reactions/HTMLAnchorElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"adopted\", \"connected\"] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
       },
       {
         "url": "/custom-elements/reactions/HTMLElement.html",
@@ -1973,7 +1953,7 @@
       {
         "url": "/custom-elements/reactions/HTMLOutputElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"adopted\", \"connected\"] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
       },
       {
         "url": "/custom-elements/reactions/HTMLSelectElement.html",
@@ -1983,17 +1963,17 @@
       {
         "url": "/custom-elements/reactions/HTMLTableElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\"] length 1, got [\"constructed\", \"disconnected\", \"adopted\"] length 3"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\"] length 1, got [\"constructed\", \"disconnected\"] length 2"
       },
       {
         "url": "/custom-elements/reactions/HTMLTableRowElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"adopted\", \"connected\"] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
       },
       {
         "url": "/custom-elements/reactions/HTMLTableSectionElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"adopted\", \"connected\"] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
       },
       {
         "url": "/custom-elements/reactions/HTMLTitleElement.html",
@@ -2003,27 +1983,27 @@
       {
         "url": "/custom-elements/reactions/Range.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"attributeChanged\"] length 2, got [\"constructed\", \"attributeChanged\", \"disconnected\", \"adopted\"] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"attributeChanged\"] length 2, got [\"constructed\", \"attributeChanged\", \"disconnected\"] length 3"
       },
       {
         "url": "/custom-elements/reactions/ShadowRoot.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\"] length 1, got [\"constructed\", \"disconnected\", \"adopted\"] length 3"
+        "message": "assert_array_equals: lengths differ, expected array [\"constructed\"] length 1, got [\"constructed\", \"disconnected\"] length 2"
       },
       {
         "url": "/custom-elements/registries/CustomElementRegistry-initialize.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "assert_equals: expected null but got object \"[object Object]\""
       },
       {
         "url": "/custom-elements/registries/CustomElementRegistry-upgrade.html",
         "status": "fail",
-        "message": "CustomElementRegistry.upgrade requires a Node"
+        "message": "Cannot convert null to object"
       },
       {
         "url": "/custom-elements/registries/Document-importNode.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "assert_equals: expected object \"[object Object]\" but got null"
       },
       {
         "url": "/custom-elements/registries/Element-attachShadow-disabled-shadow.window.html",
@@ -2038,22 +2018,12 @@
       {
         "url": "/custom-elements/registries/Element-customElementRegistry.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "assert_equals: expected object \"[object Object]\" but got object \"[object Object]\""
       },
       {
         "url": "/custom-elements/registries/Element-innerHTML.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
-      },
-      {
-        "url": "/custom-elements/registries/ShadowRoot-init-customElementRegistry.html",
-        "status": "fail",
-        "message": "assert_equals: expected object \"[object Object]\" but got object \"[object Object]\""
-      },
-      {
-        "url": "/custom-elements/registries/ShadowRoot-init-declarative.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "assert_equals: expected null but got object \"[object Object]\""
       },
       {
         "url": "/custom-elements/registries/adoption-before-upgrade.window.html",
@@ -2061,14 +2031,9 @@
         "message": "assert_equals: reported exceptions expected 1 but got 0"
       },
       {
-        "url": "/custom-elements/registries/adoption-null-registry-element.window.html",
-        "status": "fail",
-        "message": "assert_equals: element whose parent was the shadow root expected null but got object \"[object Object]\""
-      },
-      {
         "url": "/custom-elements/registries/adoption-null-registry-shadow-root.window.html",
         "status": "fail",
-        "message": "assert_equals: shadow root registry in template contents expected null but got object \"[object Object]\""
+        "message": "assert_equals: shadow root registry expected null but got object \"[object Object]\""
       },
       {
         "url": "/custom-elements/registries/constructor-from-another-window.window.html",
@@ -2079,16 +2044,6 @@
         "url": "/custom-elements/registries/define.html",
         "status": "fail",
         "message": "assert_throws_js: function \"() =>  {\n        customElements.define(`test-define-constructor-${t[0]}`, t[1]);\n      }\" threw object \"[object DOMException]\" (\"SyntaxError\") expected instance of function \"function TypeError() { [native code] }\" (\"TypeError\")"
-      },
-      {
-        "url": "/custom-elements/registries/element-mutation-null-registry-removal.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
-      },
-      {
-        "url": "/custom-elements/registries/element-mutation.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
       },
       {
         "url": "/custom-elements/registries/global.window.html",
@@ -2123,7 +2078,7 @@
       {
         "url": "/custom-elements/registries/scoped-registry-append.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/custom-elements/registries/scoped-registry-define-upgrade-criteria.html",
@@ -2134,11 +2089,6 @@
         "url": "/custom-elements/registries/scoped-registry-define-upgrade-order.html",
         "status": "fail",
         "message": "assert_array_equals: expected property 1 to be \"c\" but got \"b\" (expected array [\"a\", \"c\", \"b\"] got [\"a\", \"b\", \"c\"])"
-      },
-      {
-        "url": "/custom-elements/registries/scoped-registry-effective-global-registry.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
       },
       {
         "url": "/custom-elements/registries/scoped-registry-initialize-upgrades.html",
@@ -3116,11 +3066,6 @@
         "message": "Cannot convert undefined to object"
       },
       {
-        "url": "/dom/nodes/Node-cloneNode-document-allow-declarative-shadow-roots.window.html",
-        "status": "fail",
-        "message": "assert_true: expected true got false"
-      },
-      {
         "url": "/dom/nodes/Node-insertBefore.html",
         "status": "fail",
         "message": "assert_throws_js: function \"function() { document.body.insertBefore(document.createTextNode(\"child\")) }\" did not throw"
@@ -3311,11 +3256,6 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/dom/nodes/moveBefore/custom-element-move-reactions.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert null to object\""
-      },
-      {
         "url": "/dom/nodes/moveBefore/fire-focusin-focusout.html",
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [\"button.onfocusin\", \"button.onfocusout\"] length 2, got [\"button.onfocusin\"] length 1"
@@ -3393,7 +3333,7 @@
       {
         "url": "/dom/nodes/moveBefore/moveBefore-shadow-inside.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert null to object\""
+        "message": "assert_equals: expected 300 but got 0"
       },
       {
         "url": "/dom/nodes/moveBefore/moveBefore-shadow-root.html",
@@ -3653,7 +3593,7 @@
       {
         "url": "/domparsing/stream-html-with-declarative-shadow-root.html",
         "status": "fail",
-        "message": "assert_equals: no shadow root is attached to the target expected null but got DocumentFragment node with 1 child"
+        "message": "assert_equals: streamHTMLUnsafe must not enable declarative shadow roots for subsequent document.write() expected null but got DocumentFragment node with 1 child"
       },
       {
         "url": "/domparsing/stream-html-with-trusted-types-createParserOptions-order.html",
@@ -4423,7 +4363,7 @@
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-basic.html",
         "status": "fail",
-        "message": "assert_equals: No leftover template node expected null but got Element node <template shadowrootmode=\"open\">\n    <slot id=\"s1\" name=\"..."
+        "message": "assert_equals: expected (object) Element node <slot id=\"s1\" name=\"slot1\"></slot> but got (undefined) undefined"
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-opt-in.html",
@@ -4431,19 +4371,14 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/shadow-dom/declarative/declarative-shadow-dom-repeats-2.html",
-        "status": "fail",
-        "message": "assert_true: Remaining shadow root should be open expected true got false"
-      },
-      {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-repeats-slot-assignment.html",
         "status": "fail",
-        "message": "assert_true: Shadow root should exist expected true got false"
+        "message": "assert_equals: slotAssignment should be \"manual\" from declarative attribute expected (string) \"manual\" but got (undefined) undefined"
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-repeats.html",
         "status": "fail",
-        "message": "assert_true: Remaining shadow root should be open expected true got false"
+        "message": "A shadow root cannot be attached to this element"
       },
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-serialization.html",
@@ -4463,7 +4398,12 @@
       {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-write-to-iframe.html",
         "status": "fail",
-        "message": "assert_true: write should create shadowroot expected true got false"
+        "message": "assert_equals: div should still contain text expected \"Test\" but got \"\\n      \\n      Test\\n    \""
+      },
+      {
+        "url": "/shadow-dom/declarative/declarative-with-disabled-shadow.html",
+        "status": "fail",
+        "message": "assert_true: Declarative shadow attach should fail, since shadow-disabled is true expected true got false"
       },
       {
         "url": "/shadow-dom/declarative/gethtml-ordering.html",
@@ -4477,18 +4417,18 @@
       },
       {
         "url": "/shadow-dom/declarative/innerhtml-before-closing-tag.html",
-        "status": "fail",
-        "message": "assert_true: Declarative shadow template should not be present expected true got false"
+        "status": "error",
+        "message": "Error: assert_unreached: For streaming declarative Shadow DOM, the <template> element should never get added to the tree Reached unreachable code"
       },
       {
         "url": "/shadow-dom/declarative/move-template-before-closing-tag.html",
-        "status": "fail",
-        "message": "assert_true: Declarative shadow template should not be left over expected true got false"
+        "status": "error",
+        "message": "TypeError: Cannot convert null to object"
       },
       {
         "url": "/shadow-dom/declarative/script-access.html",
         "status": "fail",
-        "message": "assert_equals: expected 3 but got 0"
+        "message": "assert_equals: expected 3 but got 2"
       },
       {
         "url": "/shadow-dom/dragenter-related-target.html",
@@ -4816,11 +4756,6 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/shadow-dom/focus-within-shadow.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
-      },
-      {
         "url": "/shadow-dom/focus/DocumentOrShadowRoot-activeElement.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
@@ -5076,19 +5011,9 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/shadow-dom/scroll-restore-shadow.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert null to object\""
-      },
-      {
         "url": "/shadow-dom/scroll-to-the-fragment-in-shadow-tree.html",
         "status": "timeout",
         "message": "b'TypeError: window.scrollTo is not a function. (In \"window.scrollTo(0, 0)\", it is undefined)\\n    at executeNextTest (http://web-platform.test:8000/shadow-dom/scroll-to-the-fragment-in-shadow-tree.html:34:24)\\n    at http://web-platform.test:8000/shadow-dom/scroll-to-the-fragment-in-shadow-tree.html:110:1'"
-      },
-      {
-        "url": "/shadow-dom/shadow-root-clonable.html",
-        "status": "fail",
-        "message": "assert_true: clonable attribute expected true got undefined"
       },
       {
         "url": "/shadow-dom/slotchange-customelements.html",
@@ -5213,7 +5138,7 @@
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
@@ -5337,9 +5262,9 @@
       "total": 123,
       "executed": 123,
       "pass": 3,
-      "fail": 51,
+      "fail": 53,
       "skip": 39,
-      "error": 4,
+      "error": 2,
       "timeout": 26,
       "pending": 0
     },
@@ -5532,9 +5457,9 @@
           "total": 75,
           "executed": 75,
           "pass": 1,
-          "fail": 15,
+          "fail": 17,
           "skip": 32,
-          "error": 2,
+          "error": 0,
           "timeout": 25,
           "pending": 0
         }
@@ -5593,9 +5518,9 @@
       }
     ],
     "subtests": {
-      "total": 457,
-      "pass": 56,
-      "fail": 334,
+      "total": 459,
+      "pass": 55,
+      "fail": 337,
       "skip": 39,
       "error": 2,
       "timeout": 26
@@ -5609,7 +5534,7 @@
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-disallow-import.tentative.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
+        "message": "assert_throws_dom: function \"() => { (new CSSStyleSheet).insertRule(import_text) }\" did not throw"
       },
       {
         "url": "/css/cssom/caretRangeFromPoint-replace-document.tentative.html",
@@ -5918,8 +5843,8 @@
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-basic.html",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "fail",
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode-async-fetch.html",
@@ -5929,7 +5854,7 @@
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-fetched-module.html",
@@ -5939,7 +5864,7 @@
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-absent-and-empty.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-feature-detection.html",
@@ -5993,8 +5918,8 @@
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-multiple.html",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "fail",
+        "message": "Cannot convert undefined to object"
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-nested-async.html",
@@ -6139,7 +6064,7 @@
       {
         "url": "/shadow-dom/reference-target/tentative/event-path.html",
         "status": "fail",
-        "message": "Cannot convert null to object"
+        "message": "button.click is not a function. (In \"button.click()\", it is undefined)"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/form.html",
