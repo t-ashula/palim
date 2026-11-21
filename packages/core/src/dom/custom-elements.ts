@@ -6,7 +6,6 @@ import {
   Document,
   Element,
   shadowIncludingInclusiveDescendantElements,
-  shadowIncludingInclusiveDescendantNodes,
   ShadowRoot,
 } from "./nodes.js";
 
@@ -226,7 +225,7 @@ export function initializeCustomElementRegistry(
     );
   }
   registry.addInitializedRoot(root);
-  for (const node of shadowIncludingInclusiveDescendantNodes(root)) {
+  for (const node of inclusiveDescendantNodes(root)) {
     if (
       (node instanceof Document ||
         node instanceof Element ||
@@ -243,6 +242,14 @@ export function initializeCustomElementRegistry(
       }
     }
   }
+}
+
+function inclusiveDescendantNodes(root: Node): Node[] {
+  const nodes = [root];
+  for (const child of root.childNodes) {
+    nodes.push(...inclusiveDescendantNodes(child));
+  }
+  return nodes;
 }
 
 export function createDefinedCustomElement(

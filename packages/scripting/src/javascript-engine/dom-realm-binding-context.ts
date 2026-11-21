@@ -101,6 +101,7 @@ import {
   PromiseRejectionEvent,
   runCustomElementReactions,
   setCustomElementDefinition,
+  setCustomElementRegistryForNode,
   ShadowRoot,
   StyleSheetList,
   Text,
@@ -1079,6 +1080,9 @@ export class DOMRealmBindingContext {
           }
           const element =
             existingElement ?? createHTMLElement(document, localName, prefix);
+          if (existingElement === undefined) {
+            setCustomElementRegistryForNode(element, registry);
+          }
           let constructionStack =
             this.customElementConstructionStacks.get(constructor);
           if (constructionStack === undefined) {

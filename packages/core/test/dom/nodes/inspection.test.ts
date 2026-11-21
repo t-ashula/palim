@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   CustomElementRegistry,
   customElementRegistryForNode,
+  customElementRegistryStateForNode,
   setDocumentCustomElementRegistry,
 } from "../../../src/dom/custom-elements.js";
 import { expectDOMException } from "../../helper/assertions.js";
@@ -270,6 +271,44 @@ describe("Node cloning and adoption", () => {
     expect(importedShadowRoot.ownerDocument).toBe(targetDocument);
     expect(importedShadowRoot.firstChild).not.toBeNull();
     expect(customElementRegistryForNode(importedShadowRoot)).toBe(targetGlobal);
+  });
+
+  it("preserves a null declarative shadow-root registry during import", () => {
+    const sourceDocument = parse(
+      '<template><div><template shadowrootmode="open" shadowrootclonable><span></span></template></div></template>',
+    );
+    const targetDocument = parse("");
+    setDocumentCustomElementRegistry(
+      targetDocument,
+      new CustomElementRegistry(false),
+    );
+    const template = sourceDocument.querySelector("template");
+    if (!(template instanceof HTMLTemplateElement)) {
+      throw new Error("missing source template");
+    }
+    const sourceHost = template.content.firstElementChild;
+    const sourceShadowRoot = sourceHost?.shadowRoot ?? null;
+    expect(sourceShadowRoot).not.toBeNull();
+    if (sourceShadowRoot === null) {
+      throw new Error("missing source shadow root");
+    }
+    expect(customElementRegistryForNode(sourceShadowRoot)).toBeNull();
+
+    const imported = targetDocument.importNode(template.content, true);
+    const host = imported.firstElementChild;
+    const shadowRoot = host?.shadowRoot ?? null;
+    expect(shadowRoot).not.toBeNull();
+    if (shadowRoot === null) {
+      throw new Error("missing imported shadow root");
+    }
+    expect(customElementRegistryStateForNode(shadowRoot)).toBeNull();
+    expect(customElementRegistryForNode(shadowRoot)).toBeNull();
+    const shadowChild = shadowRoot.firstChild;
+    expect(shadowChild).not.toBeNull();
+    if (shadowChild === null) {
+      throw new Error("missing imported shadow child");
+    }
+    expect(customElementRegistryForNode(shadowChild)).toBeNull();
   });
 
   it("adopts a node, attributes, descendants, and template contents", () => {

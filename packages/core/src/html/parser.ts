@@ -1,7 +1,10 @@
 import type { AttributeData, DocumentFragment, Node } from "../dom.js";
 import { Document, Element, ShadowRoot, Text } from "../dom.js";
 import type { CustomElementRegistry } from "../dom/custom-elements.js";
-import { customElementRegistryForNode } from "../dom/custom-elements.js";
+import {
+  customElementRegistryForNode,
+  customElementRegistryStateForNode,
+} from "../dom/custom-elements.js";
 import type { ScriptingMode } from "../dom/node-implementation.js";
 import {
   documentImplementation,
@@ -2580,12 +2583,20 @@ class TreeBuilder {
         ancestor.localName === "template",
     );
     const contents = template === undefined ? null : templateContents(template);
+    const current = this.#current();
     const customElementRegistry =
-      template === undefined
-        ? this.#customElementRegistry
-        : contents instanceof ShadowRoot
-          ? customElementRegistryForNode(contents)
-          : null;
+      namespace === HTML_NAMESPACE &&
+      "customelementregistry" in token.attributes
+        ? null
+        : template === undefined
+          ? this.#customElementRegistry !== undefined
+            ? this.#customElementRegistry
+            : current === null
+              ? undefined
+              : customElementRegistryStateForNode(current)
+          : contents instanceof ShadowRoot
+            ? customElementRegistryForNode(contents)
+            : null;
     const element = createDOMElement(
       this.document,
       localName,

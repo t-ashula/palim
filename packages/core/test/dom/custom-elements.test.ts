@@ -128,13 +128,15 @@ describe("custom element reactions", () => {
     ]);
   });
 
-  it("initializes only null registries in a light-tree subtree", () => {
+  it("initializes only null registries in the root's node tree", () => {
     const document = parseHTML();
     const root = document.createElement("div");
     const child = document.createElement("div");
     const shadowChild = document.createElement("i");
     root.append(child);
-    child.attachShadow({ mode: "open" }).append(shadowChild);
+    child
+      .attachShadow({ mode: "open", customElementRegistry: null })
+      .append(shadowChild);
     const registry = new CustomElementRegistry();
 
     initializeCustomElementRegistry(registry, root);
@@ -146,8 +148,8 @@ describe("custom element reactions", () => {
     if (shadowRoot === null) {
       throw new TypeError("Expected an open shadow root");
     }
-    expect(customElementRegistryForNode(shadowRoot)).toBe(registry);
-    expect(customElementRegistryForNode(shadowChild)).toBe(registry);
+    expect(customElementRegistryForNode(shadowRoot)).toBeNull();
+    expect(customElementRegistryForNode(shadowChild)).toBeNull();
   });
 
   it("does not replace an initialized registry", () => {

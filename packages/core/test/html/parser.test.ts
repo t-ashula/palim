@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { customElementRegistryStateForNode } from "../../src/dom/custom-elements.js";
 import { parseHTML } from "../helper/dom.js";
 
 describe("HTML parser", () => {
@@ -17,5 +18,24 @@ describe("HTML parser", () => {
     expect(style?.textContent).toBe("@import url(/dummy.css)");
     expect(script?.textContent).toBe("document.x = 8");
     expect(script?.nextElementSibling).toBe(following);
+  });
+
+  it("uses a null registry for customelementregistry descendants", () => {
+    const document = parseHTML(
+      "<body><main customelementregistry><x-parent><x-child></x-child></x-parent></main></body>",
+    );
+    const main = document.querySelector("main");
+    const parent = document.querySelector("x-parent");
+    const child = document.querySelector("x-child");
+
+    expect(main).not.toBeNull();
+    expect(parent).not.toBeNull();
+    expect(child).not.toBeNull();
+    if (main === null || parent === null || child === null) {
+      throw new Error("missing parsed elements");
+    }
+    expect(customElementRegistryStateForNode(main)).toBeNull();
+    expect(customElementRegistryStateForNode(parent)).toBeNull();
+    expect(customElementRegistryStateForNode(child)).toBeNull();
   });
 });

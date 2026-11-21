@@ -4064,11 +4064,14 @@ export function cloneNodeIntoDocument(
         serializable: sourceShadow.serializable,
         clonable: true,
         slotAssignment: sourceShadow.slotAssignment,
-        ...(sourceShadowRegistry === undefined && shadowRegistry === null
-          ? {}
-          : { customElementRegistry: shadowRegistry }),
+        customElementRegistry: shadowRegistry,
       });
-      if (DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS.has(sourceShadowRoot)) {
+      if (
+        sourceShadowRegistry === null ||
+        (sourceShadow.declarative &&
+          shadowRegistry === null &&
+          fallbackCustomElementRegistry !== null)
+      ) {
         markDeclarativeNullRegistryShadowRoot(copyShadowRoot);
       }
       for (const child of childNodes(sourceShadowRoot)) {
@@ -4139,6 +4142,12 @@ function customElementRegistryForClone(
   document: Document,
   fallback: CustomElementRegistry | null,
 ): CustomElementRegistry | null {
+  if (
+    node instanceof ShadowRoot &&
+    customElementRegistryForNode(node) === null
+  ) {
+    return null;
+  }
   const state = customElementRegistryStateForNode(node);
   if (state !== undefined && state !== null) {
     if (state.scoped || node.ownerDocument === document) {
