@@ -50,4 +50,3 @@ page script が rule object を参照または変更する時点では rule 固�
 - [ADR-0059](./0059-cssom-stylesheet-objects.md)
 - [ADR-0066](./0066-css-namespace.md)
 - [CSS Object Model](https://drafts.csswg.org/cssom/)
-

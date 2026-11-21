@@ -70,3 +70,5 @@
 - [ADR-0067: ShadowRoot を含む HTML serialization](./0067-shadow-root-html-serialization.md)
 - [ADR-0068: link element の stylesheet state](./0068-linked-stylesheet-state.md)
 - [ADR-0069: 同期 XMLHttpRequest の host 実行](./0069-synchronous-xmlhttprequest-host-execution.md)
+- [ADR-0070: CSS rule object model の拡張](./0070-css-rule-object-model.md)
+- [ADR-0071: CSS 宣言の構造化された状態](./0071-css-declaration-state.md)
