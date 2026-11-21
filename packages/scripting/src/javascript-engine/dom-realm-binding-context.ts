@@ -29,15 +29,27 @@ import {
   createNodeIterator,
   createTreeWalker,
   CSSConditionRule,
+  CSSContainerRule,
+  CSSCounterStyleRule,
+  CSSFontFaceRule,
+  CSSFontFeatureValuesRule,
   CSSGroupingRule,
   CSSImportRule,
+  CSSKeyframeRule,
+  CSSKeyframesRule,
+  CSSLayerBlockRule,
+  CSSLayerStatementRule,
   CSSMediaRule,
+  CSSNamespaceRule,
+  CSSPageRule,
   CSSRule,
   CSSRuleList,
+  CSSScopeRule,
   CSSStyleDeclaration,
   CSSStyleProperties,
   CSSStyleRule,
   CSSStyleSheet,
+  CSSSupportsRule,
   CustomElementRegistry,
   customElementRegistryForNode,
   CustomEvent,
@@ -366,6 +378,18 @@ export class DOMRealmBindingContext {
   readonly cssMediaRulePrototype: EngineObject;
   readonly cssImportRulePrototype: EngineObject;
   readonly cssStyleRulePrototype: EngineObject;
+  readonly cssFontFaceRulePrototype: EngineObject;
+  readonly cssPageRulePrototype: EngineObject;
+  readonly cssKeyframesRulePrototype: EngineObject;
+  readonly cssKeyframeRulePrototype: EngineObject;
+  readonly cssNamespaceRulePrototype: EngineObject;
+  readonly cssCounterStyleRulePrototype: EngineObject;
+  readonly cssFontFeatureValuesRulePrototype: EngineObject;
+  readonly cssSupportsRulePrototype: EngineObject;
+  readonly cssContainerRulePrototype: EngineObject;
+  readonly cssScopeRulePrototype: EngineObject;
+  readonly cssLayerBlockRulePrototype: EngineObject;
+  readonly cssLayerStatementRulePrototype: EngineObject;
   readonly cssRuleListPrototype: EngineObject;
   readonly cssStyleSheetPrototype: EngineObject;
   readonly mediaListPrototype: EngineObject;
@@ -698,6 +722,54 @@ export class DOMRealmBindingContext {
       this.cssRulePrototype,
     );
     this.cssStyleRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssFontFaceRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssPageRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssKeyframesRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssKeyframeRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssNamespaceRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssCounterStyleRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssFontFeatureValuesRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssRulePrototype,
+    );
+    this.cssSupportsRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssConditionRulePrototype,
+    );
+    this.cssContainerRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssConditionRulePrototype,
+    );
+    this.cssScopeRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssGroupingRulePrototype,
+    );
+    this.cssLayerBlockRulePrototype = this.engine.createObject(
+      this.realm,
+      this.cssGroupingRulePrototype,
+    );
+    this.cssLayerStatementRulePrototype = this.engine.createObject(
       this.realm,
       this.cssRulePrototype,
     );
@@ -2333,6 +2405,11 @@ export class DOMRealmBindingContext {
         indexedLength: () => interfaceObject.length,
         indexedValue: (index) => interfaceObject.item(index),
       });
+    } else if (interfaceObject instanceof CSSKeyframesRule) {
+      platformObject = this.legacyPlatformObject(target, {
+        indexedLength: () => interfaceObject.cssRules.length,
+        indexedValue: (index) => interfaceObject.cssRules.item(index),
+      });
     } else if (interfaceObject instanceof MediaList) {
       platformObject = this.legacyPlatformObject(target, {
         indexedLength: () => interfaceObject.length,
@@ -2533,14 +2610,50 @@ export class DOMRealmBindingContext {
     if (interfaceObject instanceof CSSImportRule) {
       return this.cssImportRulePrototype;
     }
+    if (interfaceObject instanceof CSSSupportsRule) {
+      return this.cssSupportsRulePrototype;
+    }
+    if (interfaceObject instanceof CSSContainerRule) {
+      return this.cssContainerRulePrototype;
+    }
     if (interfaceObject instanceof CSSConditionRule) {
       return this.cssConditionRulePrototype;
+    }
+    if (interfaceObject instanceof CSSScopeRule) {
+      return this.cssScopeRulePrototype;
+    }
+    if (interfaceObject instanceof CSSLayerBlockRule) {
+      return this.cssLayerBlockRulePrototype;
     }
     if (interfaceObject instanceof CSSGroupingRule) {
       return this.cssGroupingRulePrototype;
     }
     if (interfaceObject instanceof CSSStyleRule) {
       return this.cssStyleRulePrototype;
+    }
+    if (interfaceObject instanceof CSSFontFaceRule) {
+      return this.cssFontFaceRulePrototype;
+    }
+    if (interfaceObject instanceof CSSPageRule) {
+      return this.cssPageRulePrototype;
+    }
+    if (interfaceObject instanceof CSSKeyframesRule) {
+      return this.cssKeyframesRulePrototype;
+    }
+    if (interfaceObject instanceof CSSKeyframeRule) {
+      return this.cssKeyframeRulePrototype;
+    }
+    if (interfaceObject instanceof CSSNamespaceRule) {
+      return this.cssNamespaceRulePrototype;
+    }
+    if (interfaceObject instanceof CSSCounterStyleRule) {
+      return this.cssCounterStyleRulePrototype;
+    }
+    if (interfaceObject instanceof CSSFontFeatureValuesRule) {
+      return this.cssFontFeatureValuesRulePrototype;
+    }
+    if (interfaceObject instanceof CSSLayerStatementRule) {
+      return this.cssLayerStatementRulePrototype;
     }
     if (interfaceObject instanceof CSSRule) {
       return this.cssRulePrototype;

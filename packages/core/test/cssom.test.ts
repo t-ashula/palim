@@ -4,13 +4,25 @@ import {
   containsTopLevelImportRule,
   createImportedCSSStyleSheet,
   CSSConditionRule,
+  CSSContainerRule,
+  CSSCounterStyleRule,
+  CSSFontFaceRule,
+  CSSFontFeatureValuesRule,
   CSSGroupingRule,
   CSSImportRule,
+  CSSKeyframeRule,
+  CSSKeyframesRule,
+  CSSLayerBlockRule,
+  CSSLayerStatementRule,
   CSSMediaRule,
+  CSSNamespaceRule,
+  CSSPageRule,
   CSSRule,
   CSSRuleList,
+  CSSScopeRule,
   CSSStyleRule,
   CSSStyleSheet,
+  CSSSupportsRule,
   MediaList,
 } from "../src/cssom.js";
 
@@ -77,6 +89,88 @@ describe("CSSRule", () => {
     rule.cssText = "second";
 
     expect(rule.cssText).toBe("second");
+  });
+});
+
+describe("typed CSS rules", () => {
+  test("parses declaration and namespace rules", () => {
+    const sheet = createImportedCSSStyleSheet(
+      '@namespace svg url("http://www.w3.org/2000/svg"); @font-face { font-family: test; src: url(test.woff) } @page :first { margin: 1px }',
+      "https://example.test/root.css",
+    );
+
+    expect(sheet.cssRules.item(0)).toBeInstanceOf(CSSNamespaceRule);
+    expect(sheet.cssRules.item(0)).toMatchObject({
+      namespaceURI: "http://www.w3.org/2000/svg",
+      prefix: "svg",
+      type: CSSRule.NAMESPACE_RULE,
+    });
+    const fontFace = sheet.cssRules.item(1);
+    expect(fontFace).toBeInstanceOf(CSSFontFaceRule);
+    expect(
+      (fontFace as CSSFontFaceRule).style.getPropertyValue("font-family"),
+    ).toBe("test");
+    const page = sheet.cssRules.item(2);
+    expect(page).toBeInstanceOf(CSSPageRule);
+    expect((page as CSSPageRule).selectorText).toBe(":first");
+  });
+
+  test("parses and mutates keyframes rules", () => {
+    const sheet = createImportedCSSStyleSheet(
+      "@keyframes fade { from { opacity: 0 } 50%, to { opacity: 1 } }",
+      "https://example.test/root.css",
+    );
+    const keyframes = sheet.cssRules.item(0);
+
+    expect(keyframes).toBeInstanceOf(CSSKeyframesRule);
+    const rule = keyframes as CSSKeyframesRule;
+    expect(rule.name).toBe("fade");
+    expect(rule.cssRules.length).toBe(2);
+    expect(rule.cssRules.item(0)).toBeInstanceOf(CSSKeyframeRule);
+    expect((rule.cssRules.item(0) as CSSKeyframeRule).keyText).toBe("0%");
+    expect((rule.cssRules.item(1) as CSSKeyframeRule).keyText).toBe(
+      "50%, 100%",
+    );
+    (rule.cssRules.item(0) as CSSKeyframeRule).keyText = "1e1%";
+    expect((rule.cssRules.item(0) as CSSKeyframeRule).keyText).toBe("10%");
+    expect(() => {
+      (rule.cssRules.item(0) as CSSKeyframeRule).keyText = "invalid";
+    }).toThrow(expect.objectContaining({ name: "SyntaxError" }));
+
+    rule.appendRule("25% { opacity: 0.25 }");
+    expect(rule.findRule("25%")).toBe(rule.cssRules.item(2));
+    const removed = rule.findRule("25%");
+    rule.deleteRule("25%");
+    expect(rule.findRule("25%")).toBeNull();
+    expect(removed?.parentRule).toBeNull();
+    expect(removed?.parentStyleSheet).toBeNull();
+
+    rule.name = "initial";
+    expect(rule.name).toBe("initial");
+    expect(rule.cssText).toContain('@keyframes "initial"');
+  });
+
+  test("parses counter style and font feature values rules", () => {
+    const sheet = createImportedCSSStyleSheet(
+      "@counter-style dots { system: cyclic; symbols: • } @font-feature-values Test { @styleset { nice: 1 } }",
+      "https://example.test/root.css",
+    );
+
+    expect(sheet.cssRules.item(0)).toBeInstanceOf(CSSCounterStyleRule);
+    expect(sheet.cssRules.item(1)).toBeInstanceOf(CSSFontFeatureValuesRule);
+  });
+
+  test("parses conditional and layer grouping rules", () => {
+    const sheet = createImportedCSSStyleSheet(
+      "@supports (display: grid) { main { display: grid } } @container (width > 1px) { main { color: red } } @scope (.card) { main { color: blue } } @layer reset { main { margin: 0 } } @layer theme, components;",
+      "https://example.test/root.css",
+    );
+
+    expect(sheet.cssRules.item(0)).toBeInstanceOf(CSSSupportsRule);
+    expect(sheet.cssRules.item(1)).toBeInstanceOf(CSSContainerRule);
+    expect(sheet.cssRules.item(2)).toBeInstanceOf(CSSScopeRule);
+    expect(sheet.cssRules.item(3)).toBeInstanceOf(CSSLayerBlockRule);
+    expect(sheet.cssRules.item(4)).toBeInstanceOf(CSSLayerStatementRule);
   });
 });
 
@@ -368,13 +462,13 @@ describe("CSSStyleSheet", () => {
     expect(rule.cssText).toBe("main { display: none; }");
   });
 
-  test("appends a rule when the index is omitted", () => {
+  test("inserts a rule at the beginning when the index is omitted", () => {
     const sheet = new CSSStyleSheet();
 
     sheet.insertRule("main { display: block }");
-    expect(sheet.insertRule("aside { display: none }")).toBe(1);
+    expect(sheet.insertRule("aside { display: none }")).toBe(0);
 
-    expect(sheet.cssRules.item(1)?.cssText).toBe("aside { display: none }");
+    expect(sheet.cssRules.item(0)?.cssText).toBe("aside { display: none }");
   });
 
   test("rejects invalid rule text", () => {
@@ -395,10 +489,26 @@ describe("CSSStyleSheet", () => {
     expect(sheet.cssRules.length).toBe(0);
   });
 
+  test("enforces import and namespace rule order", () => {
+    const sheet = new CSSStyleSheet();
+    sheet.insertRule('@import url("base.css");');
+    sheet.insertRule('@namespace svg url("http://www.w3.org/2000/svg");', 1);
+
+    expect(() => sheet.insertRule("main { display: block }", 0)).toThrow(
+      expect.objectContaining({ name: "HierarchyRequestError" }),
+    );
+    expect(() => sheet.insertRule('@import url("late.css");', 2)).toThrow(
+      expect.objectContaining({ name: "HierarchyRequestError" }),
+    );
+    expect(() => sheet.insertRule("@namespace svg url(x)", 1)).toThrow(
+      expect.objectContaining({ name: "SyntaxError" }),
+    );
+  });
+
   test("deletes the rule at the requested index", () => {
     const sheet = new CSSStyleSheet();
     sheet.insertRule("main { display: block }");
-    sheet.insertRule("aside { display: none }");
+    sheet.insertRule("aside { display: none }", 1);
 
     sheet.deleteRule(0);
 

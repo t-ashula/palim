@@ -1,8 +1,15 @@
 import {
   CSSConditionRule,
+  CSSCounterStyleRule,
+  CSSFontFaceRule,
+  CSSFontFeatureValuesRule,
   CSSGroupingRule,
   CSSImportRule,
+  CSSKeyframeRule,
+  CSSKeyframesRule,
   CSSMediaRule,
+  CSSNamespaceRule,
+  CSSPageRule,
   CSSRule,
   CSSRuleList,
   CSSStyleRule,
@@ -17,6 +24,7 @@ import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 
 export function installCSSOMMembers(binding: DOMRealmBindingContext): void {
   installRuleMembers(binding);
+  installSpecificRuleMembers(binding);
   installGroupingRuleMembers(binding);
   installConditionRuleMembers(binding);
   installMediaRuleMembers(binding);
@@ -24,6 +32,219 @@ export function installCSSOMMembers(binding: DOMRealmBindingContext): void {
   installMediaListMembers(binding);
   installStyleSheetMembers(binding);
   installStyleSheetListMembers(binding);
+}
+
+function installSpecificRuleMembers(binding: DOMRealmBindingContext): void {
+  for (const prototype of [
+    binding.cssFontFaceRulePrototype,
+    binding.cssKeyframeRulePrototype,
+  ]) {
+    binding.attribute(
+      prototype,
+      "style",
+      (thisValue) => {
+        const rule = declarationRule(binding, thisValue);
+        return rule === null
+          ? binding.typeError("Invalid CSS declaration rule receiver")
+          : normal(binding.wrap(rule.style));
+      },
+      (thisValue, argumentsList) => {
+        const rule = declarationRule(binding, thisValue);
+        if (rule === null) {
+          return binding.typeError("Invalid CSS declaration rule receiver");
+        }
+        const value = binding.stringArgument(argumentsList, 0, "style");
+        if (value.type === "throw") {
+          return value;
+        }
+        rule.style.cssText = value.value;
+        return binding.undefined();
+      },
+    );
+  }
+  binding.attribute(
+    binding.cssPageRulePrototype,
+    "selectorText",
+    (thisValue) => {
+      const rule = cssPageRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSPageRule receiver")
+        : binding.primitive(rule.selectorText);
+    },
+    (thisValue, argumentsList) => {
+      const rule = cssPageRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSPageRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "selectorText");
+      if (value.type === "throw") {
+        return value;
+      }
+      rule.selectorText = value.value;
+      return binding.undefined();
+    },
+  );
+  binding.attribute(
+    binding.cssPageRulePrototype,
+    "style",
+    (thisValue) => {
+      const rule = cssPageRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSPageRule receiver")
+        : normal(binding.wrap(rule.style));
+    },
+    (thisValue, argumentsList) => {
+      const rule = cssPageRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSPageRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "style");
+      if (value.type === "throw") {
+        return value;
+      }
+      rule.style.cssText = value.value;
+      return binding.undefined();
+    },
+  );
+  binding.attribute(
+    binding.cssKeyframeRulePrototype,
+    "keyText",
+    (thisValue) => {
+      const rule = cssKeyframeRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSKeyframeRule receiver")
+        : binding.primitive(rule.keyText);
+    },
+    (thisValue, argumentsList) => {
+      const rule = cssKeyframeRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSKeyframeRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "keyText");
+      if (value.type === "throw") {
+        return value;
+      }
+      return binding.domOperationResult(() => {
+        rule.keyText = value.value;
+        return binding.undefined();
+      });
+    },
+  );
+  binding.attribute(
+    binding.cssKeyframesRulePrototype,
+    "name",
+    (thisValue) => {
+      const rule = cssKeyframesRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSKeyframesRule receiver")
+        : binding.primitive(rule.name);
+    },
+    (thisValue, argumentsList) => {
+      const rule = cssKeyframesRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSKeyframesRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "name");
+      if (value.type === "throw") {
+        return value;
+      }
+      rule.name = value.value;
+      return binding.undefined();
+    },
+  );
+  binding.attribute(
+    binding.cssKeyframesRulePrototype,
+    "cssRules",
+    (thisValue) => {
+      const rule = cssKeyframesRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSKeyframesRule receiver")
+        : normal(binding.wrap(rule.cssRules));
+    },
+  );
+  binding.attribute(
+    binding.cssKeyframesRulePrototype,
+    "length",
+    (thisValue) => {
+      const rule = cssKeyframesRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSKeyframesRule receiver")
+        : binding.primitive(rule.length);
+    },
+  );
+  for (const name of ["appendRule", "deleteRule"] as const) {
+    binding.method(
+      binding.cssKeyframesRulePrototype,
+      name,
+      1,
+      (thisValue, argumentsList) => {
+        const rule = cssKeyframesRule(binding, thisValue);
+        if (rule === null) {
+          return binding.typeError("Invalid CSSKeyframesRule receiver");
+        }
+        const value = binding.stringArgument(argumentsList, 0, name);
+        if (value.type === "throw") {
+          return value;
+        }
+        rule[name](value.value);
+        return binding.undefined();
+      },
+    );
+  }
+  binding.method(
+    binding.cssKeyframesRulePrototype,
+    "findRule",
+    1,
+    (thisValue, argumentsList) => {
+      const rule = cssKeyframesRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSKeyframesRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "findRule");
+      return value.type === "throw"
+        ? value
+        : binding.platformValue(rule.findRule(value.value));
+    },
+  );
+  for (const [prototype, property, read] of [
+    [
+      binding.cssNamespaceRulePrototype,
+      "namespaceURI",
+      (rule: CSSNamespaceRule) => rule.namespaceURI,
+    ],
+    [
+      binding.cssNamespaceRulePrototype,
+      "prefix",
+      (rule: CSSNamespaceRule) => rule.prefix,
+    ],
+  ] as const) {
+    binding.attribute(prototype, property, (thisValue) => {
+      const rule = cssNamespaceRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSNamespaceRule receiver")
+        : binding.primitive(read(rule));
+    });
+  }
+  binding.attribute(
+    binding.cssCounterStyleRulePrototype,
+    "name",
+    (thisValue) => {
+      const rule = cssCounterStyleRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSCounterStyleRule receiver")
+        : binding.primitive(rule.name);
+    },
+  );
+  binding.attribute(
+    binding.cssFontFeatureValuesRulePrototype,
+    "fontFamily",
+    (thisValue) => {
+      const rule = cssFontFeatureValuesRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSFontFeatureValuesRule receiver")
+        : binding.primitive(rule.fontFamily);
+    },
+  );
 }
 
 function installGroupingRuleMembers(binding: DOMRealmBindingContext): void {
@@ -242,12 +463,28 @@ function installRuleMembers(binding: DOMRealmBindingContext): void {
       return binding.undefined();
     },
   );
-  binding.attribute(binding.cssStyleRulePrototype, "style", (thisValue) => {
-    const rule = cssStyleRule(binding, thisValue);
-    return rule === null
-      ? binding.typeError("Invalid CSSStyleRule receiver")
-      : normal(binding.wrap(rule.style));
-  });
+  binding.attribute(
+    binding.cssStyleRulePrototype,
+    "style",
+    (thisValue) => {
+      const rule = cssStyleRule(binding, thisValue);
+      return rule === null
+        ? binding.typeError("Invalid CSSStyleRule receiver")
+        : normal(binding.wrap(rule.style));
+    },
+    (thisValue, argumentsList) => {
+      const rule = cssStyleRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSStyleRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "style");
+      if (value.type === "throw") {
+        return value;
+      }
+      rule.style.cssText = value.value;
+      return binding.undefined();
+    },
+  );
   binding.attribute(binding.cssImportRulePrototype, "href", (thisValue) => {
     const rule = cssImportRule(binding, thisValue);
     return rule === null
@@ -553,6 +790,64 @@ function cssStyleRule(
 ): CSSStyleRule | null {
   const object = binding.interfaceObject(value);
   return object instanceof CSSStyleRule ? object : null;
+}
+
+function declarationRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSFontFaceRule | CSSKeyframeRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSFontFaceRule || object instanceof CSSKeyframeRule
+    ? object
+    : null;
+}
+
+function cssPageRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSPageRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSPageRule ? object : null;
+}
+
+function cssKeyframeRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSKeyframeRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSKeyframeRule ? object : null;
+}
+
+function cssKeyframesRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSKeyframesRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSKeyframesRule ? object : null;
+}
+
+function cssNamespaceRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSNamespaceRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSNamespaceRule ? object : null;
+}
+
+function cssCounterStyleRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSCounterStyleRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSCounterStyleRule ? object : null;
+}
+
+function cssFontFeatureValuesRule(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSFontFeatureValuesRule | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSFontFeatureValuesRule ? object : null;
 }
 
 function cssRuleList(

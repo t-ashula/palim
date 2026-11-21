@@ -523,6 +523,14 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
     ["STYLE_RULE", CSSRule.STYLE_RULE],
     ["IMPORT_RULE", CSSRule.IMPORT_RULE],
     ["MEDIA_RULE", CSSRule.MEDIA_RULE],
+    ["FONT_FACE_RULE", CSSRule.FONT_FACE_RULE],
+    ["PAGE_RULE", CSSRule.PAGE_RULE],
+    ["KEYFRAMES_RULE", CSSRule.KEYFRAMES_RULE],
+    ["KEYFRAME_RULE", CSSRule.KEYFRAME_RULE],
+    ["NAMESPACE_RULE", CSSRule.NAMESPACE_RULE],
+    ["COUNTER_STYLE_RULE", CSSRule.COUNTER_STYLE_RULE],
+    ["SUPPORTS_RULE", CSSRule.SUPPORTS_RULE],
+    ["FONT_FEATURE_VALUES_RULE", CSSRule.FONT_FEATURE_VALUES_RULE],
   ] as const) {
     for (const target of [cssRuleConstructor, binding.cssRulePrototype]) {
       binding.engine.initializeDataProperty(
@@ -541,6 +549,39 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
   binding.installInterface("CSSMediaRule", binding.cssMediaRulePrototype);
   binding.installInterface("CSSImportRule", binding.cssImportRulePrototype);
   binding.installInterface("CSSStyleRule", binding.cssStyleRulePrototype);
+  binding.installInterface("CSSFontFaceRule", binding.cssFontFaceRulePrototype);
+  binding.installInterface("CSSPageRule", binding.cssPageRulePrototype);
+  binding.installInterface(
+    "CSSKeyframesRule",
+    binding.cssKeyframesRulePrototype,
+  );
+  binding.installInterface("CSSKeyframeRule", binding.cssKeyframeRulePrototype);
+  binding.installInterface(
+    "CSSNamespaceRule",
+    binding.cssNamespaceRulePrototype,
+  );
+  binding.installInterface(
+    "CSSCounterStyleRule",
+    binding.cssCounterStyleRulePrototype,
+  );
+  binding.installInterface(
+    "CSSFontFeatureValuesRule",
+    binding.cssFontFeatureValuesRulePrototype,
+  );
+  binding.installInterface("CSSSupportsRule", binding.cssSupportsRulePrototype);
+  binding.installInterface(
+    "CSSContainerRule",
+    binding.cssContainerRulePrototype,
+  );
+  binding.installInterface("CSSScopeRule", binding.cssScopeRulePrototype);
+  binding.installInterface(
+    "CSSLayerBlockRule",
+    binding.cssLayerBlockRulePrototype,
+  );
+  binding.installInterface(
+    "CSSLayerStatementRule",
+    binding.cssLayerStatementRulePrototype,
+  );
   binding.installInterface("CSSRuleList", binding.cssRuleListPrototype);
   binding.installInterface(
     "CSSStyleSheet",

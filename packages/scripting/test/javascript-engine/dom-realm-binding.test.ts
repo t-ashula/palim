@@ -111,6 +111,16 @@ describe("DOMRealmBinding", () => {
     }).not.toThrow();
   });
 
+  it("exposes typed CSS rule objects", () => {
+    const { engine, realm } = createTestRealm(
+      '<style>@namespace svg url("http://www.w3.org/2000/svg"); @font-face { font-family: test; src: url(test.woff) } @page :first { margin: 1px } @keyframes fade { from { opacity: 0 } to { opacity: 1 } } @supports (display: grid) { main { display: grid } } @container (width > 1px) { main { color: red } } @scope (.card) { main { color: blue } } @layer reset { main { margin: 0 } } @layer theme, components;</style>',
+    );
+
+    expect(() => {
+      evaluate(engine, realm, fixture("uses-typed-css-rules.js"));
+    }).not.toThrow();
+  });
+
   it("replaces constructable stylesheet rules", () => {
     const { engine, realm } = createTestRealm("");
 
