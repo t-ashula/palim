@@ -578,6 +578,12 @@ function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
         : binding.platformValue(sheet.ownerNode);
     },
   );
+  binding.attribute(binding.cssStyleSheetPrototype, "title", (thisValue) => {
+    const sheet = cssStyleSheet(binding, thisValue);
+    return sheet === null
+      ? binding.typeError("Invalid CSSStyleSheet receiver")
+      : binding.primitive(sheet.title);
+  });
   for (const name of ["cssRules", "rules"] as const) {
     binding.attribute(binding.cssStyleSheetPrototype, name, (thisValue) => {
       const sheet = cssStyleSheet(binding, thisValue);

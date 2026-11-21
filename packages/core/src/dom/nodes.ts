@@ -1,4 +1,4 @@
-import type { StyleSheetList } from "../cssom.js";
+import type { CSSStyleSheet, StyleSheetList } from "../cssom.js";
 import { DOMException } from "../dom-exception.js";
 import type { DOMRectList } from "../geometry.js";
 import { createDOMRectList, DOMRect } from "../geometry.js";
@@ -124,6 +124,15 @@ let styleSheetsForDocumentOrShadowRoot: (
   root: Document | ShadowRoot,
 ) => StyleSheetList = () => {
   throw new TypeError("CSSOM stylesheet provider is not installed");
+};
+let adoptedStyleSheetsForDocumentOrShadowRoot: (
+  root: Document | ShadowRoot,
+) => CSSStyleSheet[] = () => [];
+let setAdoptedStyleSheetsForDocumentOrShadowRoot: (
+  root: Document | ShadowRoot,
+  sheets: readonly CSSStyleSheet[],
+) => void = () => {
+  throw new TypeError("CSSOM adopted stylesheet provider is not installed");
 };
 const DECLARATIVE_NULL_REGISTRY_SHADOW_ROOTS = new WeakSet<ShadowRoot>();
 import {
@@ -902,6 +911,17 @@ export function setStyleSheetsProvider(
   styleSheetsForDocumentOrShadowRoot = provider;
 }
 
+export function setAdoptedStyleSheetsProvider(
+  read: (root: Document | ShadowRoot) => CSSStyleSheet[],
+  write: (
+    root: Document | ShadowRoot,
+    sheets: readonly CSSStyleSheet[],
+  ) => void,
+): void {
+  adoptedStyleSheetsForDocumentOrShadowRoot = read;
+  setAdoptedStyleSheetsForDocumentOrShadowRoot = write;
+}
+
 export class Document extends Node {
   #forms: HTMLCollection | null = null;
   #images: HTMLCollection | null = null;
@@ -913,6 +933,14 @@ export class Document extends Node {
 
   get styleSheets(): StyleSheetList {
     return styleSheetsForDocumentOrShadowRoot(this);
+  }
+
+  get adoptedStyleSheets(): CSSStyleSheet[] {
+    return adoptedStyleSheetsForDocumentOrShadowRoot(this);
+  }
+
+  set adoptedStyleSheets(sheets: readonly CSSStyleSheet[]) {
+    setAdoptedStyleSheetsForDocumentOrShadowRoot(this, sheets);
   }
 
   static parseHTML(html: string, options: HTMLParsingOptions = {}): Document {
@@ -3561,6 +3589,14 @@ export class ShadowRoot extends DocumentFragment {
 
   get styleSheets(): StyleSheetList {
     return styleSheetsForDocumentOrShadowRoot(this);
+  }
+
+  get adoptedStyleSheets(): CSSStyleSheet[] {
+    return adoptedStyleSheetsForDocumentOrShadowRoot(this);
+  }
+
+  set adoptedStyleSheets(sheets: readonly CSSStyleSheet[]) {
+    setAdoptedStyleSheetsForDocumentOrShadowRoot(this, sheets);
   }
 
   get host(): Element {

@@ -35,7 +35,7 @@ export {
   StyleSheetList,
 } from "./cssom.js";
 export { CSS } from "./css.js";
-export { cssPropertyIDLName } from "./css-properties.js";
+export { cssPropertyIDLName, serializeCSSColor } from "./css-properties.js";
 export {
   CSS_LONGHAND_PROPERTIES,
   CSS_SHORTHAND_PROPERTY_NAMES,

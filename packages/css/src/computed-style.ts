@@ -3,6 +3,7 @@ import {
   CSS_LONGHAND_PROPERTIES,
   CSSStyleRule,
   Document as DOMDocument,
+  serializeCSSColor,
   ShadowRoot,
 } from "@palim/core";
 
@@ -71,6 +72,9 @@ export function computedStyle(
   element: Element,
   pseudoElement: string | null = null,
 ): ComputedStyle {
+  if (!element.isConnected) {
+    return Object.freeze({}) as ComputedStyle;
+  }
   const pseudo = parsePseudoElement(pseudoElement);
   if (pseudo === undefined) {
     return Object.freeze({}) as ComputedStyle;
@@ -122,7 +126,16 @@ export function computedStyle(
   const customProperties = resolveCustomProperties(candidates, parentStyle);
   const values = { ...customProperties } as ResolvedStyleValues &
     CustomProperties;
+  values.color = resolveValue(
+    "color",
+    substituteVariables(candidates.get("color")?.value, customProperties),
+    parentStyle,
+    values,
+  );
   for (const property of COMPUTED_PROPERTIES) {
+    if (property === "color") {
+      continue;
+    }
     values[property] = resolveValue(
       property,
       substituteVariables(candidates.get(property)?.value, customProperties),
@@ -269,7 +282,17 @@ function splitPseudoSelector(selector: string): {
 function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
   const rules: StyleRule[] = [];
   let order = 0;
-  for (const sheet of root.styleSheets) {
+  const treeSheets = [...root.styleSheets];
+  const preferredTitle = treeSheets.find(
+    (sheet) => sheet.title !== null,
+  )?.title;
+  const activeTreeSheets = treeSheets.filter(
+    (sheet) =>
+      sheet.title === null ||
+      preferredTitle === undefined ||
+      sheet.title === preferredTitle,
+  );
+  for (const sheet of [...activeTreeSheets, ...root.adoptedStyleSheets]) {
     if (sheet.disabled) {
       continue;
     }
@@ -375,7 +398,7 @@ function resolveCustomProperties(
   const resolvedProperties: CustomProperties = {};
   for (const name of Object.keys(result)) {
     const customProperty = name as CSSCustomProperty;
-    const resolved = substituteVariables(result[customProperty], result);
+    const resolved = resolveCustomProperty(customProperty, result, new Set());
     if (resolved !== undefined) {
       resolvedProperties[customProperty] = resolved;
     }
@@ -383,9 +406,27 @@ function resolveCustomProperties(
   return resolvedProperties;
 }
 
+function resolveCustomProperty(
+  name: CSSCustomProperty,
+  properties: Readonly<CustomProperties>,
+  resolving: ReadonlySet<CSSCustomProperty>,
+): string | undefined {
+  if (resolving.has(name)) {
+    return undefined;
+  }
+  const value = properties[name];
+  if (value === undefined) {
+    return undefined;
+  }
+  const next = new Set(resolving);
+  next.add(name);
+  return substituteVariables(value, properties, next);
+}
+
 function substituteVariables(
   value: string | undefined,
   customProperties: Readonly<CustomProperties>,
+  resolving: ReadonlySet<CSSCustomProperty> = new Set(),
 ): string | undefined {
   if (!value?.includes("var(")) {
     return value;
@@ -395,7 +436,11 @@ function substituteVariables(
     /var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)/gu,
     (_match, name: string, fallback: string | undefined) => {
       const replacement =
-        customProperties[name as CSSCustomProperty] ?? fallback;
+        resolveCustomProperty(
+          name as CSSCustomProperty,
+          customProperties,
+          resolving,
+        ) ?? fallback;
       if (replacement === undefined) {
         return invalidVariable;
       }
@@ -477,7 +522,17 @@ function computedValue(
   const specified =
     property === "font-size" && value === "medium" ? "16px" : value;
   if (property === "color" || property === "background-color") {
-    return serializeColor(specified);
+    const currentColor =
+      property === "color"
+        ? (parent?.color ?? "rgb(0, 0, 0)")
+        : (resolved.color ?? parent?.color ?? "rgb(0, 0, 0)");
+    return serializeCSSColor(specified, currentColor);
+  }
+  if (property.endsWith("-color")) {
+    return serializeCSSColor(
+      specified,
+      resolved.color ?? parent?.color ?? "rgb(0, 0, 0)",
+    );
   }
   if (property === "font-size") {
     return computedLength(specified, parent?.["font-size"] ?? "16px");
@@ -527,7 +582,14 @@ function computedBackgroundPosition(value: string): string {
 function computedLength(value: string, inheritedFontSize: string): string {
   const match = /^(-?\d+(?:\.\d+)?)(px|em|rem)$/u.exec(value);
   if (match === null) {
-    return value;
+    return value.replace(
+      /(-?\d+(?:\.\d+)?)(em|rem)\b/gu,
+      (_match, number: string, unit: string) => {
+        const basis =
+          unit === "rem" ? 16 : (numericPixels(inheritedFontSize) ?? 16);
+        return `${String(Number(number) * basis)}px`;
+      },
+    );
   }
   const number = Number(match[1]);
   const unit = match[2];
@@ -547,24 +609,4 @@ function isColorValue(value: string): boolean {
   return /^(?:transparent|black|white|red|green|blue|#[0-9a-f]{3}|#[0-9a-f]{6})$/u.test(
     value,
   );
-}
-
-function serializeColor(value: string): string {
-  const named: Readonly<Record<string, string>> = {
-    aqua: "rgb(0, 255, 255)",
-    black: "rgb(0, 0, 0)",
-    white: "rgb(255, 255, 255)",
-    yellow: "rgb(255, 255, 0)",
-    red: "rgb(255, 0, 0)",
-    green: "rgb(0, 128, 0)",
-    lime: "rgb(0, 255, 0)",
-    navy: "rgb(0, 0, 128)",
-    purple: "rgb(128, 0, 128)",
-    silver: "rgb(192, 192, 192)",
-    gray: "rgb(128, 128, 128)",
-    canvastext: "rgb(0, 0, 0)",
-    blue: "rgb(0, 0, 255)",
-    transparent: "rgba(0, 0, 0, 0)",
-  };
-  return named[value] ?? value;
 }

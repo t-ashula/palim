@@ -55,3 +55,26 @@ try {
 if (!credentialBaseURLThrew) {
   throw new Error("CSSStyleSheet must reject credentials in baseURL");
 }
+
+testDocument.adoptedStyleSheets = [sheet];
+const adopted = testDocument.adoptedStyleSheets;
+if (
+  testDocument.adoptedStyleSheets.length !== 1 ||
+  testDocument.adoptedStyleSheets[0] !== sheet ||
+  testDocument.adoptedStyleSheets !== adopted
+) {
+  throw new Error("Document adoptedStyleSheets binding is invalid");
+}
+
+const secondSheet = new CSSStyleSheet();
+adopted.push(secondSheet);
+if (
+  testDocument.adoptedStyleSheets.length !== 2 ||
+  testDocument.adoptedStyleSheets[1] !== secondSheet
+) {
+  throw new Error("Document adoptedStyleSheets mutation is invalid");
+}
+adopted.length = 0;
+if (testDocument.adoptedStyleSheets.length !== 0) {
+  throw new Error("Document adoptedStyleSheets truncation is invalid");
+}

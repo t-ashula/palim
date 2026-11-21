@@ -1,14 +1,209 @@
 import type {
   CustomElementRegistry,
+  Document,
   GetHTMLOptions,
   ShadowRoot,
 } from "@palim/core";
-import { DocumentType, Text } from "@palim/core";
+import { CSSStyleSheet, DocumentType, Text } from "@palim/core";
 
 import type { EngineObject, EngineResult, EngineValue } from "./adapter.js";
-import { normal, thrown } from "./adapter.js";
+import { FORWARD_PROXY_TRAP, normal, thrown } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 import { createRealmHTMLWritableStream } from "./dom-realm-html-streaming-interface.js";
+
+interface AdoptedStyleSheetsArray {
+  readonly target: EngineObject;
+  readonly proxy: EngineObject;
+}
+
+const ADOPTED_STYLE_SHEET_ARRAYS = new WeakMap<
+  DOMRealmBindingContext,
+  WeakMap<Document | ShadowRoot, AdoptedStyleSheetsArray>
+>();
+
+function adoptedStyleSheetArrays(
+  binding: DOMRealmBindingContext,
+): WeakMap<Document | ShadowRoot, AdoptedStyleSheetsArray> {
+  let arrays = ADOPTED_STYLE_SHEET_ARRAYS.get(binding);
+  if (arrays === undefined) {
+    arrays = new WeakMap();
+    ADOPTED_STYLE_SHEET_ARRAYS.set(binding, arrays);
+  }
+  return arrays;
+}
+
+function updateAdoptedStyleSheetArray(
+  binding: DOMRealmBindingContext,
+  array: EngineObject,
+  sheets: readonly CSSStyleSheet[],
+): EngineResult<EngineValue> {
+  const length = binding.engine.defineDataProperty(
+    binding.realm,
+    array,
+    "length",
+    binding.engine.fromPrimitive(0),
+    { configurable: false, enumerable: false, writable: true },
+  );
+  if (length.type === "throw") {
+    return length;
+  }
+  for (const [index, sheet] of sheets.entries()) {
+    const result = binding.engine.defineDataProperty(
+      binding.realm,
+      array,
+      String(index),
+      binding.wrap(sheet),
+      { configurable: true, enumerable: true, writable: true },
+    );
+    if (result.type === "throw") {
+      return result;
+    }
+  }
+  return binding.primitive(true);
+}
+
+function adoptedStyleSheetsArray(
+  binding: DOMRealmBindingContext,
+  root: Document | ShadowRoot,
+): EngineObject {
+  const arrays = adoptedStyleSheetArrays(binding);
+  const existing = arrays.get(root);
+  if (existing !== undefined) {
+    return existing.proxy;
+  }
+  const target = binding.engine.createArray(
+    binding.realm,
+    root.adoptedStyleSheets.map((sheet) => binding.wrap(sheet)),
+  );
+  const synchronize = (): EngineResult<EngineValue> => {
+    const values = binding.context.iterableValues(target);
+    if (values.type === "throw") {
+      return values;
+    }
+    if (values.value === null) {
+      return binding.typeError("adoptedStyleSheets must remain iterable");
+    }
+    const sheets: CSSStyleSheet[] = [];
+    for (const value of values.value) {
+      const object = binding.interfaceObject(value);
+      if (!(object instanceof CSSStyleSheet)) {
+        return binding.typeError(
+          "adoptedStyleSheets entries must be CSSStyleSheet objects",
+        );
+      }
+      sheets.push(object);
+    }
+    return binding.domOperationResult(() => {
+      root.adoptedStyleSheets = sheets;
+      return binding.primitive(true);
+    });
+  };
+  const proxy = binding.engine.createProxy(binding.realm, target, {
+    set: (argumentsList) => {
+      const property = binding.engine.asString(
+        argumentsList[1] ?? binding.engine.fromPrimitive(undefined),
+      );
+      if (property === null) {
+        return FORWARD_PROXY_TRAP;
+      }
+      const result = binding.engine.defineDataProperty(
+        binding.realm,
+        target,
+        property,
+        argumentsList[2] ?? binding.engine.fromPrimitive(undefined),
+        {
+          configurable: property !== "length",
+          enumerable: property !== "length",
+          writable: true,
+        },
+      );
+      return result.type === "throw" ? result : synchronize();
+    },
+    defineProperty: () => FORWARD_PROXY_TRAP,
+    deleteProperty: () => FORWARD_PROXY_TRAP,
+  });
+  arrays.set(root, { target, proxy });
+  return proxy;
+}
+
+function adoptedStyleSheetSequence(
+  binding: DOMRealmBindingContext,
+  value: EngineValue | undefined,
+): EngineResult<readonly CSSStyleSheet[]> {
+  const sequence = value === undefined ? null : binding.engine.asObject(value);
+  if (sequence === null) {
+    return thrown(
+      binding.engine.createTypeError(
+        binding.realm,
+        "adoptedStyleSheets must be a sequence",
+      ),
+    );
+  }
+  const values = binding.context.iterableValues(sequence);
+  if (values.type === "throw") {
+    return values;
+  }
+  if (values.value === null) {
+    return thrown(
+      binding.engine.createTypeError(
+        binding.realm,
+        "adoptedStyleSheets must be iterable",
+      ),
+    );
+  }
+  const sheets: CSSStyleSheet[] = [];
+  for (const item of values.value) {
+    const object = binding.interfaceObject(item);
+    if (!(object instanceof CSSStyleSheet)) {
+      return thrown(
+        binding.engine.createTypeError(
+          binding.realm,
+          "adoptedStyleSheets entries must be CSSStyleSheet objects",
+        ),
+      );
+    }
+    sheets.push(object);
+  }
+  return normal(sheets);
+}
+
+function installAdoptedStyleSheetsAttribute(
+  binding: DOMRealmBindingContext,
+  prototype: EngineObject,
+  root: (value: EngineValue) => Document | ShadowRoot | null,
+): void {
+  binding.attribute(
+    prototype,
+    "adoptedStyleSheets",
+    (thisValue) => {
+      const target = root(thisValue);
+      return target === null
+        ? binding.typeError("Invalid adoptedStyleSheets receiver")
+        : normal(adoptedStyleSheetsArray(binding, target));
+    },
+    (thisValue, argumentsList) => {
+      const target = root(thisValue);
+      if (target === null) {
+        return binding.typeError("Invalid adoptedStyleSheets receiver");
+      }
+      const sheets = adoptedStyleSheetSequence(binding, argumentsList[0]);
+      if (sheets.type === "throw") {
+        return sheets;
+      }
+      return binding.domOperationResult(() => {
+        target.adoptedStyleSheets = sheets.value;
+        const existing = adoptedStyleSheetArrays(binding).get(target);
+        return existing === undefined
+          ? binding.undefined()
+          : updateAdoptedStyleSheetArray(
+              binding,
+              existing.target,
+              sheets.value,
+            );
+      });
+    },
+  );
+}
 
 function shadowRootSequenceMember(
   binding: DOMRealmBindingContext,
@@ -1788,6 +1983,11 @@ export function installDocumentMembers(binding: DOMRealmBindingContext): void {
       ? binding.typeError("Invalid Document receiver")
       : normal(binding.wrap(document.styleSheets));
   });
+  installAdoptedStyleSheetsAttribute(
+    binding,
+    binding.documentPrototype,
+    (value) => binding.document(value),
+  );
   binding.attribute(
     binding.documentPrototype,
     "customElementRegistry",
@@ -2677,6 +2877,11 @@ export function installDocumentFragmentMembers(
       ? binding.typeError("Invalid ShadowRoot receiver")
       : normal(binding.wrap(shadowRoot.styleSheets));
   });
+  installAdoptedStyleSheetsAttribute(
+    binding,
+    binding.shadowRootPrototype,
+    (value) => binding.shadowRoot(value),
+  );
   binding.attribute(binding.shadowRootPrototype, "host", (thisValue) => {
     const shadowRoot = binding.shadowRoot(thisValue);
     return shadowRoot === null

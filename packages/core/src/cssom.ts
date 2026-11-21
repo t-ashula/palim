@@ -1,7 +1,11 @@
 import { tokenizeCSS } from "./css-syntax.js";
 import { bindDOMInterface } from "./dom/binding.js";
-import type { Document, Element, ShadowRoot } from "./dom/nodes.js";
-import { setStyleSheetsProvider } from "./dom/nodes.js";
+import type { Document, Element } from "./dom/nodes.js";
+import {
+  setAdoptedStyleSheetsProvider,
+  setStyleSheetsProvider,
+  ShadowRoot,
+} from "./dom/nodes.js";
 import { DOMException } from "./dom-exception.js";
 import type { CSSStyleProperties } from "./html-elements.js";
 import {
@@ -12,6 +16,10 @@ import {
 
 const STYLE_SHEETS = new WeakMap<Element, CSSStyleSheet>();
 const STYLE_SHEET_LISTS = new WeakMap<Document | ShadowRoot, StyleSheetList>();
+const ADOPTED_STYLE_SHEETS = new WeakMap<
+  Document | ShadowRoot,
+  CSSStyleSheet[]
+>();
 
 export function containsTopLevelImportRule(source: string): boolean {
   let blockDepth = 0;
@@ -823,6 +831,11 @@ export class CSSStyleSheet {
     return this.#ownerNode;
   }
 
+  get title(): string | null {
+    const title = this.ownerNode?.getAttribute("title") ?? null;
+    return title === null || title === "" ? null : title;
+  }
+
   get disabled(): boolean {
     return this.#disabled;
   }
@@ -1064,9 +1077,41 @@ export function styleSheetsForRoot(
   return list;
 }
 
+export function adoptedStyleSheetsForRoot(
+  root: Document | ShadowRoot,
+): CSSStyleSheet[] {
+  let sheets = ADOPTED_STYLE_SHEETS.get(root);
+  if (sheets === undefined) {
+    sheets = [];
+    ADOPTED_STYLE_SHEETS.set(root, sheets);
+  }
+  return sheets;
+}
+
+export function setAdoptedStyleSheetsForRoot(
+  root: Document | ShadowRoot,
+  sheets: readonly CSSStyleSheet[],
+): void {
+  const document = root instanceof ShadowRoot ? root.ownerDocument : root;
+  for (const sheet of sheets) {
+    if (!sheet.constructed || sheet.constructorDocument !== document) {
+      throw new DOMException(
+        "An adopted stylesheet must be constructed for this document",
+        "NotAllowedError",
+      );
+    }
+  }
+  const target = adoptedStyleSheetsForRoot(root);
+  target.splice(0, target.length, ...sheets);
+}
+
 setHTMLStyleSheetProvider(styleSheetForElement);
 setHTMLLinkStyleSheetProvider(linkedStyleSheetForElement);
 setStyleSheetsProvider(styleSheetsForRoot);
+setAdoptedStyleSheetsProvider(
+  adoptedStyleSheetsForRoot,
+  setAdoptedStyleSheetsForRoot,
+);
 
 function parseMediaQueryList(source: string): string[] {
   if (source.trim() === "") {

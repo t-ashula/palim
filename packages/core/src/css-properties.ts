@@ -526,6 +526,7 @@ const BASIC_COLOR_KEYWORDS = new Set([
   "navy",
   "olive",
   "orange",
+  "pink",
   "purple",
   "red",
   "silver",
@@ -533,6 +534,41 @@ const BASIC_COLOR_KEYWORDS = new Set([
   "white",
   "yellow",
 ]);
+
+const CSS_COLOR_SERIALIZATIONS: Readonly<Record<string, string>> = {
+  aqua: "rgb(0, 255, 255)",
+  black: "rgb(0, 0, 0)",
+  blue: "rgb(0, 0, 255)",
+  gray: "rgb(128, 128, 128)",
+  green: "rgb(0, 128, 0)",
+  lime: "rgb(0, 255, 0)",
+  navy: "rgb(0, 0, 128)",
+  pink: "rgb(255, 192, 203)",
+  purple: "rgb(128, 0, 128)",
+  red: "rgb(255, 0, 0)",
+  silver: "rgb(192, 192, 192)",
+  white: "rgb(255, 255, 255)",
+  yellow: "rgb(255, 255, 0)",
+  canvastext: "rgb(0, 0, 0)",
+  transparent: "rgba(0, 0, 0, 0)",
+};
+
+export function serializeCSSColor(value: string, currentColor: string): string {
+  const normalized = asciiLowercase(value);
+  if (normalized === "currentcolor") {
+    return currentColor;
+  }
+  const hexadecimal = /^#([\da-f]{3}|[\da-f]{6})$/u.exec(normalized)?.[1];
+  if (hexadecimal !== undefined) {
+    const expanded =
+      hexadecimal.length === 3
+        ? hexadecimal.replace(/./gu, (digit) => `${digit}${digit}`)
+        : hexadecimal;
+    return `rgb(${String(Number.parseInt(expanded.slice(0, 2), 16))}, ${String(Number.parseInt(expanded.slice(2, 4), 16))}, ${String(Number.parseInt(expanded.slice(4, 6), 16))})`;
+  }
+  return CSS_COLOR_SERIALIZATIONS[normalized] ?? value;
+}
+
 const DISPLAY_KEYWORDS = new Set([
   "none",
   "contents",

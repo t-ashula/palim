@@ -1,5 +1,5 @@
 import type { Document, Element } from "@palim/core";
-import { CSSStyleRule, DOMParser } from "@palim/core";
+import { CSSStyleRule, CSSStyleSheet, DOMParser } from "@palim/core";
 import { describe, expect, test } from "vitest";
 
 import { computedStyle, invalidateComputedStyles } from "../src/index.js";
@@ -113,6 +113,18 @@ describe("computedStyle", () => {
     );
   });
 
+  test("resolves currentcolor and hexadecimal colors", () => {
+    const document = new DOMParser().parseFromString(
+      '<main style="color: #0f0"><span style="border-top-color: currentcolor; background-color: pink"></span></main>',
+      "text/html",
+    );
+    const span = requiredElement(document, "span");
+
+    expect(computedStyle(span).color).toBe("rgb(0, 255, 0)");
+    expect(computedStyle(span)["border-top-color"]).toBe("rgb(0, 255, 0)");
+    expect(computedStyle(span)["background-color"]).toBe("rgb(255, 192, 203)");
+  });
+
   test("resolves inherited and CSS-wide values after invalidation", () => {
     const document = new DOMParser().parseFromString(
       '<section style="font-size: 20px"><span style="font-size: inherit"></span></section>',
@@ -188,6 +200,17 @@ describe("computedStyle", () => {
     );
   });
 
+  test("resolves nested custom properties and cycle fallbacks", () => {
+    const document = new DOMParser().parseFromString(
+      '<main style="--base: green; --accent: var(--base); --a: var(--b); --b: var(--a)"><span style="color: var(--accent); background-color: var(--a, pink)"></span></main>',
+      "text/html",
+    );
+    const style = computedStyle(requiredElement(document, "span"));
+
+    expect(style.color).toBe("rgb(0, 128, 0)");
+    expect(style["background-color"]).toBe("rgb(255, 192, 203)");
+  });
+
   test("uses stylesheets from an element's shadow root", () => {
     const document = new DOMParser().parseFromString(
       "<body><div></div></body>",
@@ -201,6 +224,43 @@ describe("computedStyle", () => {
     shadowRoot.append(style, target);
 
     expect(computedStyle(target).visibility).toBe("hidden");
+  });
+
+  test("cascades adopted stylesheets after tree stylesheets", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>div { color: red }</style><div></div>",
+      "text/html",
+    );
+    const sheet = new CSSStyleSheet(null, document);
+    sheet.replaceSync("div { color: green }");
+
+    document.adoptedStyleSheets = [sheet];
+
+    expect(computedStyle(requiredElement(document, "div")).color).toBe(
+      "rgb(0, 128, 0)",
+    );
+  });
+
+  test("uses the first titled stylesheet set and persistent stylesheets", () => {
+    const document = new DOMParser().parseFromString(
+      '<style>div { display: block }</style><style title="preferred">div { color: green }</style><style title="alternate">div { color: red }</style><div></div>',
+      "text/html",
+    );
+    const target = requiredElement(document, "div");
+
+    expect(computedStyle(target).display).toBe("block");
+    expect(computedStyle(target).color).toBe("rgb(0, 128, 0)");
+  });
+
+  test("returns no computed declarations for detached subtrees", () => {
+    const document = new DOMParser().parseFromString(
+      "<div></div>",
+      "text/html",
+    );
+    const target = document.createElement("span");
+    target.setAttribute("style", "color: red");
+
+    expect(computedStyle(target)).toEqual({});
   });
 });
 
