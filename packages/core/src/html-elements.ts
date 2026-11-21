@@ -1,13 +1,15 @@
 import {
-  CSS_FOUR_SIDE_SHORTHANDS,
   cssPropertyIDLName,
   cssShorthandLonghands,
-  expandFourSideShorthand,
+  expandCSSShorthand,
   isSupportedCSSProperty,
   parseCSSDeclarationValue,
-  serializeFourSideShorthand,
+  serializeCSSShorthand,
 } from "./css-properties.js";
-import { STANDARD_CSS_PROPERTIES } from "./css-property-names.js";
+import {
+  CSS_SHORTHAND_PROPERTY_NAMES,
+  STANDARD_CSS_PROPERTIES,
+} from "./css-property-names.js";
 import type { CSSToken } from "./css-syntax.js";
 import { tokenizeCSS } from "./css-syntax.js";
 import type { CSSRule, CSSStyleSheet } from "./cssom.js";
@@ -488,21 +490,24 @@ export class CSSStyleDeclaration {
     ensureStyleDeclarationMutable(this);
     const name = normalizedCSSPropertyName(domString(property));
     const declarations = styleDeclarations(this);
+    const longhands = cssShorthandLonghands(name);
     const declaration =
       declarations.find((item) => item.name === name) ??
       shorthandValue(declarations, name);
-    if (declaration === undefined) {
+    if (
+      declaration === undefined &&
+      (longhands === null ||
+        !declarations.some((item) => longhands.includes(item.name)))
+    ) {
       return "";
     }
     setStyleDeclarations(
       this,
       declarations.filter((item) =>
-        cssShorthandLonghands(name)?.includes(item.name) === true
-          ? false
-          : item !== declaration,
+        longhands?.includes(item.name) === true ? false : item !== declaration,
       ),
     );
-    return declaration.value;
+    return declaration?.value ?? "";
   }
 
   get parentRule(): CSSRule | null {
@@ -5934,7 +5939,8 @@ function shorthandValue(
   ) {
     return undefined;
   }
-  const value = serializeFourSideShorthand(
+  const value = serializeCSSShorthand(
+    name,
     components.map((component) => component?.value ?? ""),
   );
   return value === null
@@ -5949,7 +5955,7 @@ function setDeclaration(
   important: boolean,
 ): void {
   const longhands = cssShorthandLonghands(name);
-  const values = longhands === null ? null : expandFourSideShorthand(value);
+  const values = longhands === null ? null : expandCSSShorthand(name, value);
   const replacements =
     longhands === null || values === null
       ? [{ name, value, important }]
@@ -6085,8 +6091,10 @@ function serializeInlineStyleDeclarations(
     if (emitted.has(declaration.name)) {
       continue;
     }
-    const shorthand = CSS_FOUR_SIDE_SHORTHANDS.find((candidate) =>
-      cssShorthandLonghands(candidate)?.includes(declaration.name),
+    const shorthand = CSS_SHORTHAND_PROPERTY_NAMES.find(
+      (candidate) =>
+        cssShorthandLonghands(candidate)?.includes(declaration.name) === true &&
+        shorthandValue(declarations, candidate) !== undefined,
     );
     const shorthandDeclaration =
       shorthand === undefined
@@ -6112,9 +6120,11 @@ function setStyleDeclarations(
   declaration: CSSStyleDeclaration,
   declarations: readonly InlineStyleProperty[],
 ): void {
-  cssStyleDeclarationTarget(declaration).write(
-    serializeInlineStyleDeclarations(declarations),
-  );
+  const target = cssStyleDeclarationTarget(declaration);
+  const serialized = serializeInlineStyleDeclarations(declarations);
+  if (target.read() !== serialized) {
+    target.write(serialized);
+  }
 }
 
 function reflectedURL(element: Element, name: string): string {

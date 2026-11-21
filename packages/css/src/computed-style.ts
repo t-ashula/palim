@@ -482,6 +482,9 @@ function computedValue(
   if (property === "font-size") {
     return computedLength(specified, parent?.["font-size"] ?? "16px");
   }
+  if (property === "background-position") {
+    return computedBackgroundPosition(specified);
+  }
   if (property === "line-height" && /^\d+(?:\.\d+)?%$/u.test(specified)) {
     const fontSize = numericPixels(resolved["font-size"] ?? "16px") ?? 16;
     return `${String((Number.parseFloat(specified) / 100) * fontSize)}px`;
@@ -500,6 +503,25 @@ function computedValue(
     }
   }
   return computedLength(specified, parent?.["font-size"] ?? "16px");
+}
+
+function computedBackgroundPosition(value: string): string {
+  return value
+    .split(",")
+    .map((layer) => {
+      const components = layer.trim().split(/\s+/u);
+      const specified =
+        components.length !== 1
+          ? components.join(" ")
+          : components[0] === "top" || components[0] === "bottom"
+            ? `center ${components[0]}`
+            : `${components[0] ?? "center"} center`;
+      return specified
+        .replace(/\b(?:left|top)\b/gu, "0%")
+        .replace(/\bcenter\b/gu, "50%")
+        .replace(/\b(?:right|bottom)\b/gu, "100%");
+    })
+    .join(", ");
 }
 
 function computedLength(value: string, inheritedFontSize: string): string {

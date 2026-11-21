@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { CSS_LONGHAND_PROPERTIES } from "../../src/css-property-names.js";
 import { parseHTML, requireElement } from "../helper/dom.js";
 import type { HTMLElement } from "../public-test-api.js";
 
@@ -101,6 +102,79 @@ describe("HTMLElement style", () => {
     expect(element.style.getPropertyValue("padding-left")).toBe("");
   });
 
+  it("expands and serializes logical and pair shorthands", () => {
+    const element = styledElement(
+      "margin-block: 1px 2px; padding-inline: 3px; overflow: hidden auto",
+    );
+
+    expect(element.style.getPropertyValue("margin-block-start")).toBe("1px");
+    expect(element.style.getPropertyValue("margin-block-end")).toBe("2px");
+    expect(element.style.getPropertyValue("padding-inline")).toBe("3px");
+    expect(element.style.getPropertyValue("overflow-x")).toBe("hidden");
+    expect(element.style.getPropertyValue("overflow-y")).toBe("auto");
+    expect(element.style.cssText).toBe(
+      "margin-block: 1px 2px; padding-inline: 3px; overflow: hidden auto;",
+    );
+  });
+
+  it("expands and serializes border shorthands", () => {
+    const element = styledElement(
+      "border: 1px solid red; border-top: 2px dashed blue",
+    );
+
+    expect(element.style.getPropertyValue("border-right-width")).toBe("1px");
+    expect(element.style.getPropertyValue("border-right-style")).toBe("solid");
+    expect(element.style.getPropertyValue("border-right-color")).toBe("red");
+    expect(element.style.getPropertyValue("border-top")).toBe(
+      "2px dashed blue",
+    );
+    expect(element.style.getPropertyValue("border")).toBe("");
+  });
+
+  it("applies background importance to its longhands", () => {
+    const element = styledElement(
+      "background-color: blue; background: red !important; background-color: green",
+    );
+
+    expect(element.style.getPropertyValue("background")).toBe("red");
+    expect(element.style.getPropertyValue("background-color")).toBe("red");
+    expect(element.style.getPropertyPriority("background")).toBe("important");
+    expect(element.style.cssText).toBe("background: red !important;");
+
+    element.style.cssText = "background: var(--theme)";
+    expect(element.style.getPropertyValue("background")).toBe("var(--theme)");
+    expect(element.style.getPropertyValue("background-position")).toBe("");
+  });
+
+  it("applies all to its longhands and excludes direction properties", () => {
+    const element = styledElement("direction: rtl; all: revert");
+
+    expect(element.style.getPropertyValue("width")).toBe("revert");
+    expect(element.style.getPropertyValue("margin")).toBe("revert");
+    expect(element.style.getPropertyValue("direction")).toBe("rtl");
+    expect(element.style.getPropertyValue("all")).toBe("revert");
+
+    element.style.setProperty("width", "10px");
+    expect(element.style.getPropertyValue("all")).toBe("");
+
+    element.style.setProperty("all", "unset");
+    expect(element.style.getPropertyValue("width")).toBe("unset");
+    expect(element.style.cssText).toBe("direction: rtl; all: unset;");
+    for (const property of CSS_LONGHAND_PROPERTIES) {
+      if (property !== "direction" && property !== "unicode-bidi") {
+        expect([property, element.style.getPropertyValue(property)]).toEqual([
+          property,
+          "unset",
+        ]);
+      }
+    }
+    expect(element.style.getPropertyValue("all")).toBe("unset");
+
+    expect(element.style.removeProperty("all")).toBe("unset");
+    expect(element.style.getPropertyValue("width")).toBe("");
+    expect(element.style.getPropertyValue("direction")).toBe("rtl");
+  });
+
   it("preserves custom property case and ignores invalid priority", () => {
     const element = styledElement("--Theme: dark; --theme: light");
 
@@ -108,5 +182,34 @@ describe("HTMLElement style", () => {
     expect(element.style.getPropertyValue("--theme")).toBe("light");
     element.style.setProperty("color", "red", "urgent");
     expect(element.style.color).toBe("");
+  });
+
+  it("canonicalizes numeric tokens without changing custom properties", () => {
+    const element = styledElement("width: .5%; --length: .5%");
+
+    expect(element.style.getPropertyValue("width")).toBe("0.5%");
+    expect(element.style.getPropertyValue("--length")).toBe(".5%");
+  });
+
+  it("rejects negative sizes without rewriting the style attribute", () => {
+    const element = styledElement("color: inherit");
+    const before = element.getAttribute("style");
+
+    element.style.setProperty("width", "-100px");
+
+    expect(element.style.getPropertyValue("width")).toBe("");
+    expect(element.getAttribute("style")).toBe(before);
+  });
+
+  it("canonicalizes URLs, font family strings, and counter styles", () => {
+    const element = styledElement(
+      "background-image: url(http://localhost/); font-family: 'Lucida Grande'; content: counter(item, decimal)",
+    );
+
+    expect(element.style.getPropertyValue("background-image")).toBe(
+      'url("http://localhost/")',
+    );
+    expect(element.style.getPropertyValue("font-family")).toBe("Lucida Grande");
+    expect(element.style.getPropertyValue("content")).toBe("counter(item)");
   });
 });

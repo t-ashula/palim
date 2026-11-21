@@ -1,48 +1,375 @@
-import { STANDARD_CSS_PROPERTIES } from "./css-property-names.js";
+import {
+  CSS_LONGHAND_PROPERTIES,
+  STANDARD_CSS_PROPERTIES,
+} from "./css-property-names.js";
 import type { CSSToken } from "./css-syntax.js";
 import { tokenizeCSS } from "./css-syntax.js";
 import { asciiLowercase } from "./dom/conversions.js";
 
 const SUPPORTED_PROPERTIES = new Set<string>(STANDARD_CSS_PROPERTIES);
 
-const FOUR_SIDE_SHORTHANDS = new Map<string, readonly string[]>([
-  ["margin", ["margin-top", "margin-right", "margin-bottom", "margin-left"]],
-  [
-    "padding",
-    ["padding-top", "padding-right", "padding-bottom", "padding-left"],
-  ],
-  [
-    "border-color",
-    [
-      "border-top-color",
-      "border-right-color",
-      "border-bottom-color",
-      "border-left-color",
-    ],
-  ],
-  [
-    "border-style",
-    [
-      "border-top-style",
-      "border-right-style",
-      "border-bottom-style",
-      "border-left-style",
-    ],
-  ],
-  [
-    "border-width",
-    [
-      "border-top-width",
-      "border-right-width",
-      "border-bottom-width",
-      "border-left-width",
-    ],
-  ],
+interface ShorthandDefinition {
+  readonly longhands: readonly string[];
+  readonly expand: (value: string) => readonly string[] | null;
+  readonly serialize: (values: readonly string[]) => string | null;
+}
+
+const SHORTHAND_DEFINITIONS = new Map<string, ShorthandDefinition>();
+const CSS_WIDE_KEYWORDS = new Set([
+  "initial",
+  "inherit",
+  "unset",
+  "revert",
+  "revert-layer",
 ]);
-export const CSS_FOUR_SIDE_SHORTHANDS = [...FOUR_SIDE_SHORTHANDS.keys()];
+
+const ALL_LONGHANDS = CSS_LONGHAND_PROPERTIES.filter(
+  (name) => name !== "direction" && name !== "unicode-bidi",
+);
+
+SHORTHAND_DEFINITIONS.set("all", {
+  longhands: ALL_LONGHANDS,
+  expand: (value) =>
+    CSS_WIDE_KEYWORDS.has(asciiLowercase(value))
+      ? ALL_LONGHANDS.map(() => value)
+      : null,
+  serialize: (values) => {
+    const first = values[0];
+    return first !== undefined && values.every((value) => value === first)
+      ? first
+      : null;
+  },
+});
+
+function defineFourSideShorthand(
+  name: string,
+  longhands: readonly [string, string, string, string],
+): void {
+  SHORTHAND_DEFINITIONS.set(name, {
+    longhands,
+    expand: expandFourSideShorthand,
+    serialize: serializeFourSideShorthand,
+  });
+}
+
+function definePairShorthand(
+  name: string,
+  longhands: readonly [string, string],
+): void {
+  SHORTHAND_DEFINITIONS.set(name, {
+    longhands,
+    expand: expandPairShorthand,
+    serialize: serializePairShorthand,
+  });
+}
+
+defineFourSideShorthand("margin", [
+  "margin-top",
+  "margin-right",
+  "margin-bottom",
+  "margin-left",
+]);
+defineFourSideShorthand("padding", [
+  "padding-top",
+  "padding-right",
+  "padding-bottom",
+  "padding-left",
+]);
+defineFourSideShorthand("inset", ["top", "right", "bottom", "left"]);
+defineFourSideShorthand("border-color", [
+  "border-top-color",
+  "border-right-color",
+  "border-bottom-color",
+  "border-left-color",
+]);
+defineFourSideShorthand("border-style", [
+  "border-top-style",
+  "border-right-style",
+  "border-bottom-style",
+  "border-left-style",
+]);
+defineFourSideShorthand("border-width", [
+  "border-top-width",
+  "border-right-width",
+  "border-bottom-width",
+  "border-left-width",
+]);
+
+definePairShorthand("margin-block", ["margin-block-start", "margin-block-end"]);
+definePairShorthand("margin-inline", [
+  "margin-inline-start",
+  "margin-inline-end",
+]);
+definePairShorthand("padding-block", [
+  "padding-block-start",
+  "padding-block-end",
+]);
+definePairShorthand("padding-inline", [
+  "padding-inline-start",
+  "padding-inline-end",
+]);
+definePairShorthand("inset-block", ["inset-block-start", "inset-block-end"]);
+definePairShorthand("inset-inline", ["inset-inline-start", "inset-inline-end"]);
+definePairShorthand("border-block-color", [
+  "border-block-start-color",
+  "border-block-end-color",
+]);
+definePairShorthand("border-block-style", [
+  "border-block-start-style",
+  "border-block-end-style",
+]);
+definePairShorthand("border-block-width", [
+  "border-block-start-width",
+  "border-block-end-width",
+]);
+definePairShorthand("border-inline-color", [
+  "border-inline-start-color",
+  "border-inline-end-color",
+]);
+definePairShorthand("border-inline-style", [
+  "border-inline-start-style",
+  "border-inline-end-style",
+]);
+definePairShorthand("border-inline-width", [
+  "border-inline-start-width",
+  "border-inline-end-width",
+]);
+definePairShorthand("overflow", ["overflow-x", "overflow-y"]);
+
+SHORTHAND_DEFINITIONS.set("background", {
+  longhands: [
+    "background-color",
+    "background-image",
+    "background-position",
+    "background-size",
+    "background-repeat",
+    "background-attachment",
+  ],
+  expand: (value) => {
+    const tokens = trimWhitespace(tokenizeCSS(value));
+    return validColor(tokens)
+      ? [value, "none", "0% 0%", "auto auto", "repeat", "scroll"]
+      : null;
+  },
+  serialize: (values) => {
+    if (values.length !== 6) {
+      return null;
+    }
+    const [color, image, position, size, repeat, attachment] = values;
+    return image === "none" &&
+      position === "0% 0%" &&
+      size === "auto auto" &&
+      repeat === "repeat" &&
+      attachment === "scroll"
+      ? (color ?? null)
+      : null;
+  },
+});
+
+SHORTHAND_DEFINITIONS.set("font", {
+  longhands: [
+    "font-style",
+    "font-variant",
+    "font-weight",
+    "font-size",
+    "line-height",
+    "font-family",
+  ],
+  expand: (value) =>
+    CSS_WIDE_KEYWORDS.has(asciiLowercase(value))
+      ? Array<string>(6).fill(value)
+      : expandFontShorthand(value),
+  serialize: serializeFontShorthand,
+});
+
+function expandFontShorthand(value: string): readonly string[] | null {
+  const match =
+    /^(.*?)\s*((?:\d*\.)?\d+(?:[a-z]+|%)|(?:xx?-small|small|medium|large|x-large|xx-large|smaller|larger))(?:\s*\/\s*([^\s]+))?\s+(.+)$/iu.exec(
+      value,
+    );
+  if (match === null) {
+    return null;
+  }
+  let style = "normal";
+  let variant = "normal";
+  let weight = "normal";
+  for (const component of (match[1] ?? "").trim().split(/\s+/u)) {
+    const keyword = asciiLowercase(component);
+    if (keyword === "" || keyword === "normal") {
+      continue;
+    }
+    if (keyword === "italic" || keyword === "oblique") {
+      if (style !== "normal") {
+        return null;
+      }
+      style = component;
+    } else if (keyword === "small-caps") {
+      if (variant !== "normal") {
+        return null;
+      }
+      variant = component;
+    } else if (
+      keyword === "bold" ||
+      keyword === "bolder" ||
+      keyword === "lighter" ||
+      /^[1-9]00$/u.test(keyword)
+    ) {
+      if (weight !== "normal") {
+        return null;
+      }
+      weight = component;
+    } else {
+      return null;
+    }
+  }
+  return [
+    style,
+    variant,
+    weight,
+    match[2] ?? "",
+    match[3] ?? "normal",
+    match[4] ?? "",
+  ];
+}
+
+function serializeFontShorthand(values: readonly string[]): string | null {
+  if (values.length !== 6) {
+    return null;
+  }
+  const [
+    style = "",
+    variant = "",
+    weight = "",
+    size = "",
+    lineHeight = "",
+    family = "",
+  ] = values;
+  return [
+    style === "normal" ? "" : style,
+    variant === "normal" ? "" : variant,
+    weight === "normal" ? "" : weight,
+    `${size}${lineHeight === "normal" ? "" : ` / ${lineHeight}`}`,
+    family,
+  ]
+    .filter((component) => component !== "")
+    .join(" ");
+}
+
+const BORDER_STYLES = new Set([
+  "none",
+  "hidden",
+  "dotted",
+  "dashed",
+  "solid",
+  "double",
+  "groove",
+  "ridge",
+  "inset",
+  "outset",
+]);
+const BORDER_WIDTHS = new Set(["thin", "medium", "thick"]);
+
+function defineBorderSideShorthand(name: string, prefix: string): void {
+  SHORTHAND_DEFINITIONS.set(name, {
+    longhands: [`${prefix}-width`, `${prefix}-style`, `${prefix}-color`],
+    expand: expandBorderComponents,
+    serialize: serializeBorderComponents,
+  });
+}
+
+defineBorderSideShorthand("border-top", "border-top");
+defineBorderSideShorthand("border-right", "border-right");
+defineBorderSideShorthand("border-bottom", "border-bottom");
+defineBorderSideShorthand("border-left", "border-left");
+defineBorderSideShorthand("border-block-start", "border-block-start");
+defineBorderSideShorthand("border-block-end", "border-block-end");
+defineBorderSideShorthand("border-inline-start", "border-inline-start");
+defineBorderSideShorthand("border-inline-end", "border-inline-end");
+defineBorderSideShorthand("outline", "outline");
+
+SHORTHAND_DEFINITIONS.set("border", {
+  longhands: [
+    "border-top-width",
+    "border-right-width",
+    "border-bottom-width",
+    "border-left-width",
+    "border-top-style",
+    "border-right-style",
+    "border-bottom-style",
+    "border-left-style",
+    "border-top-color",
+    "border-right-color",
+    "border-bottom-color",
+    "border-left-color",
+  ],
+  expand: (value) => {
+    const components = expandBorderComponents(value);
+    return components === null
+      ? null
+      : [
+          ...Array<string>(4).fill(components[0] ?? ""),
+          ...Array<string>(4).fill(components[1] ?? ""),
+          ...Array<string>(4).fill(components[2] ?? ""),
+        ];
+  },
+  serialize: (values) => {
+    if (values.length !== 12) {
+      return null;
+    }
+    const width = serializeFourSideShorthand(values.slice(0, 4));
+    const style = serializeFourSideShorthand(values.slice(4, 8));
+    const color = serializeFourSideShorthand(values.slice(8, 12));
+    return width !== null &&
+      style !== null &&
+      color !== null &&
+      !width.includes(" ") &&
+      !style.includes(" ") &&
+      !color.includes(" ")
+      ? serializeBorderComponents([width, style, color])
+      : null;
+  },
+});
+
+export const CSS_FOUR_SIDE_SHORTHANDS = [
+  "margin",
+  "padding",
+  "inset",
+  "border-color",
+  "border-style",
+  "border-width",
+];
 
 export function cssShorthandLonghands(name: string): readonly string[] | null {
-  return FOUR_SIDE_SHORTHANDS.get(name) ?? null;
+  return SHORTHAND_DEFINITIONS.get(name)?.longhands ?? null;
+}
+
+export function expandCSSShorthand(
+  name: string,
+  value: string,
+): readonly string[] | null {
+  const definition = SHORTHAND_DEFINITIONS.get(name);
+  if (definition === undefined) {
+    return null;
+  }
+  return CSS_WIDE_KEYWORDS.has(asciiLowercase(value))
+    ? definition.longhands.map(() => value)
+    : definition.expand(value);
+}
+
+export function serializeCSSShorthand(
+  name: string,
+  values: readonly string[],
+): string | null {
+  const cssWideValues = values.filter((value) =>
+    CSS_WIDE_KEYWORDS.has(asciiLowercase(value)),
+  );
+  if (cssWideValues.length > 0) {
+    const first = values[0];
+    return first !== undefined && values.every((value) => value === first)
+      ? first
+      : null;
+  }
+  return SHORTHAND_DEFINITIONS.get(name)?.serialize(values) ?? null;
 }
 
 export function expandFourSideShorthand(
@@ -76,6 +403,78 @@ export function serializeFourSideShorthand(
     return `${top} ${right} ${bottom}`;
   }
   return right === top ? top : `${top} ${right}`;
+}
+
+function expandPairShorthand(value: string): readonly string[] | null {
+  const components = splitTopLevelWhitespace(tokenizeCSS(value));
+  if (components.length < 1 || components.length > 2) {
+    return null;
+  }
+  const first = components[0]?.map((token) => token.raw).join("") ?? "";
+  const second = components[1]?.map((token) => token.raw).join("") ?? first;
+  return [first, second];
+}
+
+function serializePairShorthand(values: readonly string[]): string | null {
+  if (values.length !== 2) {
+    return null;
+  }
+  const first = values[0] ?? "";
+  const second = values[1] ?? "";
+  return first === second ? first : `${first} ${second}`;
+}
+
+function expandBorderComponents(value: string): readonly string[] | null {
+  const components = splitTopLevelWhitespace(tokenizeCSS(value));
+  if (components.length < 1 || components.length > 3) {
+    return null;
+  }
+  let width = "medium";
+  let style = "none";
+  let color = "currentcolor";
+  let hasWidth = false;
+  let hasStyle = false;
+  let hasColor = false;
+  for (const component of components) {
+    const firstToken = component[0];
+    const serialized = component.map((token) => token.raw).join("");
+    const keyword =
+      component.length === 1 && firstToken?.type === "ident"
+        ? asciiLowercase(firstToken.value)
+        : null;
+    if (
+      !hasWidth &&
+      ((keyword !== null && BORDER_WIDTHS.has(keyword)) ||
+        (component.length === 1 &&
+          firstToken !== undefined &&
+          validLength(firstToken)))
+    ) {
+      width = serialized;
+      hasWidth = true;
+    } else if (!hasStyle && keyword !== null && BORDER_STYLES.has(keyword)) {
+      style = serialized;
+      hasStyle = true;
+    } else if (!hasColor && validColor(component)) {
+      color = serialized;
+      hasColor = true;
+    } else {
+      return null;
+    }
+  }
+  return [width, style, color];
+}
+
+function serializeBorderComponents(values: readonly string[]): string | null {
+  if (values.length !== 3) {
+    return null;
+  }
+  const [width = "", style = "", color = ""] = values;
+  const components = [
+    width === "medium" ? "" : width,
+    style === "none" ? "" : style,
+    color === "currentcolor" ? "" : color,
+  ].filter(Boolean);
+  return components.length === 0 ? "medium" : components.join(" ");
 }
 
 function splitTopLevelWhitespace(tokens: readonly CSSToken[]): CSSToken[][] {
@@ -133,13 +532,6 @@ const BASIC_COLOR_KEYWORDS = new Set([
   "teal",
   "white",
   "yellow",
-]);
-const WIDE_KEYWORDS = new Set([
-  "initial",
-  "inherit",
-  "unset",
-  "revert",
-  "revert-layer",
 ]);
 const DISPLAY_KEYWORDS = new Set([
   "none",
@@ -204,10 +596,158 @@ export function parseCSSDeclarationValue(
   const value =
     name.startsWith("--") && tokens.length === 0 && sourceTokens.length > 0
       ? " "
-      : tokens.map((token) => token.raw).join("");
+      : name.startsWith("--")
+        ? tokens.map((token) => token.raw).join("")
+        : serializeStandardPropertyTokens(name, tokens);
   return isValidCSSPropertyValue(name, tokens, value)
     ? { value, important }
     : null;
+}
+
+function serializeStandardPropertyTokens(
+  name: string,
+  tokens: readonly CSSToken[],
+): string {
+  if (
+    name === "font-family" &&
+    tokens.length === 1 &&
+    tokens[0]?.type === "string"
+  ) {
+    return tokens[0].value;
+  }
+  if (
+    tokens[0]?.type === "function" &&
+    asciiLowercase(tokens[0].value) === "url" &&
+    tokens.at(-1)?.type === "close-paren"
+  ) {
+    const contents = tokens.slice(1, -1);
+    const url =
+      contents.length === 1 && contents[0]?.type === "string"
+        ? contents[0].value
+        : contents
+            .map((token) => token.raw)
+            .join("")
+            .trim();
+    return `url(${JSON.stringify(url)})`;
+  }
+  const serialized = tokens
+    .map((token) => {
+      if (token.type === "number") {
+        return String(token.value);
+      }
+      if (token.type === "dimension") {
+        return `${String(token.value)}${token.unit}`;
+      }
+      if (token.type === "percentage") {
+        return `${String(token.value)}%`;
+      }
+      if (token.type === "string") {
+        return JSON.stringify(token.value);
+      }
+      return token.raw;
+    })
+    .join("");
+  if (name === "background-position") {
+    return canonicalBackgroundPosition(serialized) ?? serialized;
+  }
+  return name === "content"
+    ? serialized.replace(
+        /counter\(([^,()]+),\s*decimal\)/gu,
+        (_match, counterName: string) => `counter(${counterName.trim()})`,
+      )
+    : serialized;
+}
+
+function canonicalBackgroundPosition(value: string): string | null {
+  const layers = value.split(",").map((layer) => layer.trim().split(/\s+/u));
+  const canonical: string[] = [];
+  for (const components of layers) {
+    if (components.length === 1) {
+      const component = asciiLowercase(components[0] ?? "");
+      if (component === "top" || component === "bottom") {
+        canonical.push(`center ${component}`);
+      } else if (isHorizontalPosition(component)) {
+        canonical.push(`${component} center`);
+      } else {
+        return null;
+      }
+      continue;
+    }
+    if (components.length !== 2) {
+      const positioned = canonicalOffsetPosition(components);
+      if (positioned === null) {
+        return null;
+      }
+      canonical.push(positioned);
+      continue;
+    }
+    const first = asciiLowercase(components[0] ?? "");
+    const second = asciiLowercase(components[1] ?? "");
+    if (
+      (first === "top" || first === "bottom") &&
+      isHorizontalKeyword(second)
+    ) {
+      canonical.push(`${second} ${first}`);
+    } else if (isHorizontalPosition(first) && isVerticalPosition(second)) {
+      canonical.push(`${first} ${second}`);
+    } else {
+      return null;
+    }
+  }
+  return canonical.join(", ");
+}
+
+function canonicalOffsetPosition(components: readonly string[]): string | null {
+  if (components.length !== 3 && components.length !== 4) {
+    return null;
+  }
+  let horizontal: string | null = null;
+  let vertical: string | null = null;
+  for (let index = 0; index < components.length; index += 1) {
+    const keyword = asciiLowercase(components[index] ?? "");
+    const next = components[index + 1];
+    const offset = next !== undefined && isPositionLength(next) ? next : null;
+    if (keyword === "left" || keyword === "right") {
+      if (horizontal !== null) {
+        return null;
+      }
+      horizontal = offset === null ? keyword : `${keyword} ${offset}`;
+    } else if (keyword === "top" || keyword === "bottom") {
+      if (vertical !== null) {
+        return null;
+      }
+      vertical = offset === null ? keyword : `${keyword} ${offset}`;
+    } else {
+      return null;
+    }
+    if (offset !== null) {
+      index += 1;
+    }
+  }
+  return horizontal === null || vertical === null
+    ? null
+    : `${horizontal} ${vertical}`;
+}
+
+function isHorizontalKeyword(value: string): boolean {
+  return value === "left" || value === "right" || value === "center";
+}
+
+function isHorizontalPosition(value: string): boolean {
+  return isHorizontalKeyword(value) || isPositionLength(value);
+}
+
+function isVerticalPosition(value: string): boolean {
+  return (
+    value === "top" ||
+    value === "bottom" ||
+    value === "center" ||
+    isPositionLength(value)
+  );
+}
+
+function isPositionLength(value: string): boolean {
+  return /^(?:\d*\.)?\d+(?:[a-z]+|%)$/iu.test(value);
 }
 
 export function supportsCSSDeclaration(
@@ -290,15 +830,28 @@ export function isValidCSSPropertyValue(
   if (
     keywords.length === 1 &&
     typeof keywords[0] === "string" &&
-    WIDE_KEYWORDS.has(keywords[0])
+    CSS_WIDE_KEYWORDS.has(keywords[0])
   ) {
     return true;
+  }
+  if (cssShorthandLonghands(name) !== null) {
+    return expandCSSShorthand(name, value) !== null;
   }
   if (name === "color" || name === "background-color") {
     return validColor(significant);
   }
   if (name === "font-size") {
     return validFontSize(significant);
+  }
+  if (name === "background-position") {
+    return canonicalBackgroundPosition(value) !== null;
+  }
+  if (
+    name === "font-family" &&
+    significant.length === 1 &&
+    significant[0]?.type === "string"
+  ) {
+    return true;
   }
   if (name === "z-index") {
     return (
@@ -316,7 +869,7 @@ export function isValidCSSPropertyValue(
     return (
       significant.length >= 1 &&
       significant.length <= maximum &&
-      significant.every(validLength)
+      significant.every(name === "width" ? validNonNegativeLength : validLength)
     );
   }
   if (name === "visibility") {
@@ -360,6 +913,17 @@ function validLength(token: CSSToken): boolean {
   );
 }
 
+function validNonNegativeLength(token: CSSToken): boolean {
+  return (
+    validLength(token) &&
+    (token.type === "dimension" ||
+    token.type === "percentage" ||
+    token.type === "number"
+      ? token.value >= 0
+      : true)
+  );
+}
+
 function validFontSize(tokens: readonly CSSToken[]): boolean {
   if (tokens.length !== 1) {
     return false;
@@ -386,9 +950,6 @@ function validFontSize(tokens: readonly CSSToken[]): boolean {
 }
 
 function validColor(tokens: readonly CSSToken[]): boolean {
-  if (tokens.length !== 1) {
-    return false;
-  }
   const token = tokens[0];
   if (
     token?.type === "function" &&
@@ -405,7 +966,10 @@ function validColor(tokens: readonly CSSToken[]): boolean {
       "color",
     ].includes(asciiLowercase(token.value))
   ) {
-    return true;
+    return tokens.at(-1)?.type === "close-paren";
+  }
+  if (tokens.length !== 1) {
+    return false;
   }
   if (token?.type === "ident") {
     const keyword = asciiLowercase(token.value);
