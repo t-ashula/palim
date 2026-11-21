@@ -35,7 +35,7 @@
 - [ ] image loading と intrinsic size
 - [ ] `getComputedStyle()` の layout-dependent resolved value と残る layout-dependent API
 - [ ] CSSOM の `@namespace` parsing と `CSSNamespaceRule` の `prefix`、`namespaceURI`、`cssText`、`type`
-- [ ] CSS declaration の `all`、border、background、font、outline、overflow、list-style shorthand、logical property group、canonical value serialization
+- [ ] CSS declaration の border-image を考慮した border serialization、border-block / border-inline / border-radius / gap / grid / list-style shorthand、canonical value serialization
 - [ ] computed style へ custom property と specified value を反映し、同じ serialized style value の再設定では attribute mutation を発生させない
 - [ ] Web Animations の `Element.animate`
 

@@ -4,15 +4,15 @@ WPT runner status (includes tentative tests): failed
 
 Source: wpt/wpt@c477719ab30e47400d47bb6dc042a6161c85a1a3
 
-Campaign: 20261120t170657117z-189400
+Campaign: 20261121t122405360z-1480702
 
 Campaign state: completed
 
-Palim: 95383d3192fcdd867856e0111a77c2148a7bbed7
+Palim: 98dfe4958606dfe5ac0ee2d14682140a909eeaf6
 
-Container image: sha256:50defe8dbba024c3fb16250e101bdcc51253f2f4f4eb1c28aafd9d8e6bb50731
+Container image: sha256:06bd9584e61ae078987e6abb9b635d3497811869a9aad741075c35d74bb4072d
 
-Snapshot: 2026-11-20T19:31:13.435Z
+Snapshot: 2026-11-21T13:08:12.548Z
 
 Attempts: 2229; worker failures: 0; retries: 0
 
@@ -22,23 +22,23 @@ This table includes every selected WPT URL, including tentative tests.
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2229 | 2229 | 1238 | 605 | 248 | 40 | 98 | 0 | 100.00% | 55.54% |
-| /custom-elements/ | 209 | 209 | 105 | 87 | 5 | 7 | 5 | 0 | 100.00% | 50.24% |
-| /css/cssom/ | 273 | 273 | 77 | 183 | 0 | 6 | 7 | 0 | 100.00% | 28.21% |
+| All | 2229 | 2229 | 1285 | 557 | 248 | 40 | 99 | 0 | 100.00% | 57.65% |
+| /custom-elements/ | 209 | 209 | 109 | 83 | 5 | 7 | 5 | 0 | 100.00% | 52.15% |
+| /css/cssom/ | 273 | 273 | 119 | 140 | 0 | 6 | 8 | 0 | 100.00% | 43.59% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 214 | 214 | 54 | 50 | 101 | 2 | 7 | 0 | 100.00% | 25.23% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 328 | 57 | 5 | 1 | 24 | 0 | 100.00% | 79.04% |
+| /dom/nodes/ | 415 | 415 | 329 | 56 | 5 | 1 | 24 | 0 | 100.00% | 79.28% |
 | /dom/ranges/ | 69 | 69 | 41 | 23 | 3 | 2 | 0 | 0 | 100.00% | 59.42% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 96 | 96 | 48 | 40 | 0 | 2 | 6 | 0 | 100.00% | 50.00% |
 | /html/dom/documents/dom-tree-accessors/ | 57 | 57 | 56 | 1 | 0 | 0 | 0 | 0 | 100.00% | 98.25% |
-| /html/dom/elements/ | 70 | 70 | 23 | 32 | 1 | 12 | 2 | 0 | 100.00% | 32.86% |
+| /html/dom/elements/ | 70 | 70 | 24 | 31 | 1 | 12 | 2 | 0 | 100.00% | 34.29% |
 | /html/syntax/parsing/ | 236 | 236 | 203 | 28 | 0 | 1 | 4 | 0 | 100.00% | 86.02% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 7 | 2 | 0 | 2 | 2 | 0 | 100.00% | 53.85% |
 | /sanitizer-api/ | 50 | 50 | 20 | 23 | 0 | 0 | 7 | 0 | 100.00% | 40.00% |
-| /shadow-dom/ | 317 | 317 | 86 | 62 | 132 | 5 | 32 | 0 | 100.00% | 27.13% |
-| /streams/writable-streams/ | 64 | 64 | 58 | 6 | 0 | 0 | 0 | 0 | 100.00% | 90.63% |
+| /shadow-dom/ | 317 | 317 | 86 | 63 | 132 | 5 | 31 | 0 | 100.00% | 27.13% |
+| /streams/writable-streams/ | 64 | 64 | 57 | 6 | 0 | 0 | 1 | 0 | 100.00% | 89.06% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -49,23 +49,23 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2106 | 2106 | 1235 | 552 | 209 | 38 | 72 | 0 | 100.00% | 58.64% |
-| /custom-elements/ | 202 | 202 | 105 | 83 | 3 | 6 | 5 | 0 | 100.00% | 51.98% |
-| /css/cssom/ | 264 | 264 | 76 | 175 | 0 | 6 | 7 | 0 | 100.00% | 28.79% |
+| All | 2106 | 2106 | 1282 | 504 | 209 | 38 | 73 | 0 | 100.00% | 60.87% |
+| /custom-elements/ | 202 | 202 | 109 | 79 | 3 | 6 | 5 | 0 | 100.00% | 53.96% |
+| /css/cssom/ | 264 | 264 | 118 | 132 | 0 | 6 | 8 | 0 | 100.00% | 44.70% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 211 | 211 | 54 | 49 | 99 | 2 | 7 | 0 | 100.00% | 25.59% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 328 | 57 | 5 | 1 | 24 | 0 | 100.00% | 79.04% |
+| /dom/nodes/ | 415 | 415 | 329 | 56 | 5 | 1 | 24 | 0 | 100.00% | 79.28% |
 | /dom/ranges/ | 46 | 46 | 41 | 3 | 0 | 2 | 0 | 0 | 100.00% | 89.13% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 94 | 94 | 48 | 38 | 0 | 2 | 6 | 0 | 100.00% | 51.06% |
 | /html/dom/documents/dom-tree-accessors/ | 56 | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /html/dom/elements/ | 70 | 70 | 23 | 32 | 1 | 12 | 2 | 0 | 100.00% | 32.86% |
+| /html/dom/elements/ | 70 | 70 | 24 | 31 | 1 | 12 | 2 | 0 | 100.00% | 34.29% |
 | /html/syntax/parsing/ | 234 | 234 | 203 | 27 | 0 | 0 | 4 | 0 | 100.00% | 86.75% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 7 | 2 | 0 | 2 | 2 | 0 | 100.00% | 53.85% |
 | /sanitizer-api/ | 49 | 49 | 19 | 23 | 0 | 0 | 7 | 0 | 100.00% | 38.78% |
-| /shadow-dom/ | 242 | 242 | 85 | 46 | 100 | 5 | 6 | 0 | 100.00% | 35.12% |
-| /streams/writable-streams/ | 64 | 64 | 58 | 6 | 0 | 0 | 0 | 0 | 100.00% | 90.63% |
+| /shadow-dom/ | 242 | 242 | 85 | 47 | 100 | 5 | 5 | 0 | 100.00% | 35.12% |
+| /streams/writable-streams/ | 64 | 64 | 57 | 6 | 0 | 0 | 1 | 0 | 100.00% | 89.06% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -74,7 +74,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 108077 | 100690 | 7057 | 209 | 49 | 72 | 93.17% |
+| 107577 | 100750 | 6496 | 209 | 49 | 73 | 93.65% |
 
 ### Non-passing executed tests
 
@@ -102,117 +102,88 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/CSSStyleRule-set-selectorText.html | fail | <code>assert_equals: expected ".style0" but got "!!"</code> |
 | /css/cssom/CSSStyleRule.html | fail | <code>assert_equals: expected (number) 5 but got (undefined) undefined</code> |
 | /css/cssom/CSSStyleSheet-constructable-cssRules.html | fail | <code>assert_equals: Sheet should apply expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html | fail | <code>assert_equals: Should insert the sheet at the right position and not crash expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet-constructable-duplicate.html | fail | <code>assert_equals: duplicate stylesheet should take right position in the cascade expected "1" but got ""</code> |
+| /css/cssom/CSSStyleSheet-constructable-duplicate.html | fail | <code>assert_equals: duplicate stylesheet should take right position in the cascade expected "1" but got "auto"</code> |
 | /css/cssom/CSSStyleSheet-constructable-invalidation.html | fail | <code>assert_equals: Sheet should apply expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/CSSStyleSheet-constructable-replace-cssRules.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
-| /css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html | fail | <code>assert_equals: precondition expected "rgb(0, 255, 0)" but got "lime"</code> |
+| /css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html | fail | <code>assert_equals: precondition expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"</code> |
 | /css/cssom/CSSStyleSheet-constructable.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSStyleSheet-modify-after-removal.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSStyleSheet-template-adoption.html | fail | <code>assert_equals: Sheet should apply expected "rgb(0, 0, 255)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/CSSStyleSheet.html | fail | <code>assert_equals: [SameObject] cssRules attribute after insertRule function expected (number) 1 but got (undefined) undefined</code> |
 | /css/cssom/HTMLLinkElement-load-event.html | fail | <code>assert_equals: Should expose the sheet to the OM before running script expected 1 but got 0</code> |
 | /css/cssom/MediaList.html | fail | <code>assert_equals: MediaList mediaText attribute should be updated expected "speech" but got ""</code> |
-| /css/cssom/MutationObserver-style.html | fail | <code>assert_equals: times callback called expected 1 but got 2</code> |
+| /css/cssom/MutationObserver-style.html | fail | <code>assert_equals: times callback called expected 2 but got 1</code> |
 | /css/cssom/StyleSheet-properties.html | fail | <code>assert_equals: expected (string) "text/css" but got (undefined) undefined</code> |
 | /css/cssom/adoptedstylesheets-cascade-order.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/adoptedstylesheets-modify-array-and-sheet.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/adoptedstylesheets-observablearray-removal.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/adoptedstylesheets-observablearray.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/at-namespace.html | fail | <code>assert_throws_dom: function "function() {<br>    s.sheet.insertRule('@namespace myhtml url("http://www.w3.org/1999/xhtml")', 0);<br>  }" threw object "[object DOMException]" that is not a DOMException InvalidStateError: property "code" is equal to 12, expected 11</code> |
-| /css/cssom/base-uri.html | fail | <code>assert_true: expected true got false</code> |
+| /css/cssom/base-uri.html | fail | <code>assert_true: url("something.png") expected true got false</code> |
+| /css/cssom/border-shorthand-serialization.html | fail | <code>assert_equals: border shorthand isn't serialized if border-image longhands are not initial expected "" but got "1px solid black"</code> |
 | /css/cssom/caretPositionFromPoint-audioVideo.html | fail | <code>undefined is not a function</code> |
 | /css/cssom/caretPositionFromPoint-in-flex-container.html | fail | <code>document.caretPositionFromPoint is not a function. (In "document.caretPositionFromPoint(rect.left + 10, rect.top + 5)", it is undefined)</code> |
 | /css/cssom/caretPositionFromPoint-textarea.html | fail | <code>undefined is not a function</code> |
 | /css/cssom/caretPositionFromPoint-with-transformation.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: undefined is not a function"</code> |
 | /css/cssom/caretPositionFromPoint.html | fail | <code>doc.caretPositionFromPoint is not a function. (In "doc.caretPositionFromPoint(0, 0)", it is undefined)</code> |
-| /css/cssom/computed-style-001.html | fail | <code>assert_equals: expected "100px" but got "50%"</code> |
 | /css/cssom/computed-style-002.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/computed-style-003.html | error | <code>TypeError: Cannot convert undefined to object</code> |
 | /css/cssom/computed-style-004.html | error | <code>TypeError: Cannot convert undefined to object</code> |
-| /css/cssom/computed-style-005.html | fail | <code>assert_equals: expected "10px" but got "0px"</code> |
+| /css/cssom/computed-style-005.html | fail | <code>assert_equals: expected "10px" but got "auto"</code> |
 | /css/cssom/computed-style-set-property.html | fail | <code>assert_throws_dom: function "function() {<br>        document.defaultView.getComputedStyle(document.body, null).webkitTransition = "";<br>    }" did not throw</code> |
 | /css/cssom/css-rule-selector-text.html | fail | <code>assert_equals: length should be 3 expected 3 but got 2</code> |
-| /css/cssom/css-style-attr-decl-block.html | fail | <code>assert_not_equals: getComputedStyle(elem).backgroundImage after setting background-image got disallowed value ""</code> |
-| /css/cssom/css-style-declaration-modifications.html | fail | <code>assert_equals: expected "15px" but got "10px"</code> |
-| /css/cssom/css-style-reparse.html | fail | <code>assert_equals: expected "0px" but got "42px"</code> |
+| /css/cssom/css-style-attr-decl-block.html | fail | <code>assert_equals: number of mutation records after changing cssText with the same content expected 1 but got 0</code> |
+| /css/cssom/css-style-reparse.html | fail | <code>assert_equals: expected "42px" but got "0px"</code> |
 | /css/cssom/cssimportrule-parent.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/cssimportrule.html | fail | <code>assert_equals: expected (number) 5 but got (undefined) undefined</code> |
 | /css/cssom/cssom-fontfacerule-constructors.html | fail | <code>assert_equals: expected "[object CSSFontFaceRule]" but got "[object Object]"</code> |
 | /css/cssom/cssom-fontfacerule.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/cssom-getPropertyValue-common-checks.html | fail | <code>assert_array_equals: lengths differ, expected array [] length 0, got […, ["padding-block-start", ""], ["padding-inline", ""], ["padding-inline-end", ""], ["padding-inline-start", ""], ["right", ""], ["src", ""], ["table-layout", ""], ["text-align", ""], ["text-decoration", ""], ["text-indent", ""], ["text-transform", ""], ["top", ""], ["unicode-bidi", ""], ["unicode-range", ""], ["vertical-align", ""], ["visibility", ""], ["widows", ""], ["word-spacing", ""], ["z-index", ""], ["float", ""]] length 84</code> |
+| /css/cssom/cssom-getPropertyValue-common-checks.html | fail | <code>assert_array_equals: lengths differ, expected array [] length 0, got [["background", ""], ["border-block", ""], ["border-inline", ""], ["border-radius", ""], ["gap", ""], ["grid", ""], ["grid-area", ""], ["grid-column", ""], ["grid-row", ""], ["grid-template", ""], ["list-style", ""], ["src", ""]] length 12</code> |
 | /css/cssom/cssom-pagerule.html | fail | <code>assert_equals: expected (undefined) undefined but got (number) 1</code> |
 | /css/cssom/cssom-ruleTypeAndOrder.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/cssstyledeclaration-all-shorthand.html | fail | <code>assert_equals: expected "" but got "revert"</code> |
-| /css/cssom/cssstyledeclaration-csstext-all-shorthand.html | fail | <code>assert_equals: expected "all: inherit;" but got "width: 100px; all: inherit; height: inherit;"</code> |
-| /css/cssom/cssstyledeclaration-csstext-setter.window.html | fail | <code>The selector is invalid.</code> |
-| /css/cssom/cssstyledeclaration-csstext.html | fail | <code>assert_equals: expected "color: rgb(255, 0, 0);" but got ""</code> |
-| /css/cssom/cssstyledeclaration-custom-properties.html | fail | <code>assert_equals: Should be returned from getPropertyValue expected "bar" but got ""</code> |
-| /css/cssom/cssstyledeclaration-mutationrecord-002.html | fail | <code>assert_unreached: shouldn't queue a mutation record Reached unreachable code</code> |
-| /css/cssom/cssstyledeclaration-mutationrecord-005.html | fail | <code>assert_unreached: shouldn't queue a mutation record Reached unreachable code</code> |
+| /css/cssom/cssstyledeclaration-csstext-setter.window.html | fail | <code>assert_equals: expected "rgb(255, 255, 255)" but got "rgb(255, 0, 0)"</code> |
+| /css/cssom/cssstyledeclaration-csstext.html | fail | <code>assert_equals: expected "margin-top: 10px; margin-right: 10px; margin-left: 10px; margin-inline-start: 10px; margin-block: 10px; margin-inline-end: 10px; margin-bottom: 10px;" but got "margin: 10px; margin-inline: 10px; margin-block: 10px;"</code> |
+| /css/cssom/cssstyledeclaration-custom-properties.html | fail | <code>assert_equals: Should be after all the non-custom properties expected "--foo" but got "z-index"</code> |
 | /css/cssom/cssstyledeclaration-nested.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/cssstyledeclaration-registered-custom-properties.html | fail | <code>assert_not_equals: got disallowed value -1</code> |
-| /css/cssom/cssstyledeclaration-removeProperty-all.html | fail | <code>assert_equals: all is a shorthand of all properties, so should remove the property expected 0 but got 1</code> |
 | /css/cssom/cssstyledeclaration-setter-logical.html | fail | <code>assert_less_than: padding-top should be after padding-block-start after setting padding-top expected a number less than 0 but got 4</code> |
 | /css/cssom/delete-namespace-rule-when-child-rule-exists.html | fail | <code>Rule index is outside the rule list</code> |
 | /css/cssom/flex-serialization.html | fail | <code>assert_equals: expected "flex: initial;" but got ""</code> |
-| /css/cssom/font-family-serialization-001.html | fail | <code>assert_equals: expected "sans-serif" but got "serif"</code> |
-| /css/cssom/font-shorthand-serialization.html | fail | <code>assert_equals: expected "font: 10px / 1 Ahem;" but got "font: 10px/1 Ahem;"</code> |
+| /css/cssom/font-family-serialization-001.html | fail | <code>assert_equals: expected "NonGenericFontFamilyName" but got "nongenericfontfamilyname"</code> |
 | /css/cssom/font-variant-shorthand-serialization.html | fail | <code>assert_equals: font-variant was set expected (string) "normal" but got (undefined) undefined</code> |
-| /css/cssom/functional-values-comma.html | fail | <code>assert_equals: expected "rgb(255, 255, 255)" but got ""</code> |
+| /css/cssom/functional-values-comma.html | fail | <code>assert_equals: expected "rgb(255, 255, 255)" but got "rgb(255,255,255)"</code> |
 | /css/cssom/getComputedStyle-animations-replaced-into-ib-split.html | fail | <code>assert_equals: Should take color from the animation expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-basic.html | fail | <code>assert_equals: Computed CSS text is empty string. expected "" but got "background-color: rgba(0, 0, 0, 0); color: rgb(0, 0, 0); display: block; position: static; width: auto; height: auto; min-width: auto; min-height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border-width: 0px; box-sizing: content-box; writing-mode: horizontal-tb; font-family: palim monospace; font-size: 16px; line-height: normal; white-space: normal;"</code> |
 | /css/cssom/getComputedStyle-calc.html | fail | <code>assert_equals: Matches computed value expected "160px" but got "0px"</code> |
 | /css/cssom/getComputedStyle-detached-subtree.html | fail | <code>assert_true: expected true got false</code> |
-| /css/cssom/getComputedStyle-display-none-001.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-display-none-002.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-display-none-003.html | fail | <code>assert_equals: expected "rgb(0, 255, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-display-none-shadow-invalidation.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
 | /css/cssom/getComputedStyle-dynamic-subdoc.html | fail | <code>assert_equals: style should have been updated to account for media query changes expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-insets-absolute-roundtrip.html | fail | <code>assert_equals: expected "20.7px" but got ""</code> |
 | /css/cssom/getComputedStyle-insets-absolute.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-fixed.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/getComputedStyle-insets-grid.html | fail | <code>assert_equals: ltr left expected "0px" but got ""</code> |
+| /css/cssom/getComputedStyle-insets-grid.html | fail | <code>assert_equals: ltr left expected "0px" but got "auto"</code> |
 | /css/cssom/getComputedStyle-insets-nobox.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-relative.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/getComputedStyle-insets-relpos-block-in-inline.html | fail | <code>assert_equals: expected "50px" but got ""</code> |
-| /css/cssom/getComputedStyle-insets-relpos-inline-002.html | fail | <code>assert_equals: expected "50px" but got ""</code> |
+| /css/cssom/getComputedStyle-insets-relpos-block-in-inline.html | fail | <code>assert_equals: expected "50px" but got "50%"</code> |
+| /css/cssom/getComputedStyle-insets-relpos-inline-002.html | fail | <code>assert_equals: expected "50px" but got "50%"</code> |
 | /css/cssom/getComputedStyle-insets-relpos-inline.html | error | <code>TypeError: Cannot convert undefined to object</code> |
 | /css/cssom/getComputedStyle-insets-static.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-sticky-container-for-abspos.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-sticky.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html | fail | <code>assert_true: Should return the used value for width expected true got false</code> |
 | /css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html | fail | <code>assert_true: Should return the used value for width expected true got false</code> |
-| /css/cssom/getComputedStyle-line-height.html | fail | <code>assert_equals: 1 should compute to 16px expected "16px" but got "1"</code> |
-| /css/cssom/getComputedStyle-live.html | fail | <code>assert_equals: after expected "rgb(255, 0, 0)" but got "rgba(0, 0, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-logical-enumeration.html | fail | <code>assert_true: Logical longhands should be enumerated in computed style expected true got false</code> |
 | /css/cssom/getComputedStyle-math-function-percentage.html | fail | <code>assert_equals: expected "calc(100% - 16px)" but got "calc(100% - 1rem)"</code> |
-| /css/cssom/getComputedStyle-mutations.html | fail | <code>assert_equals: expected "18px" but got "17px"</code> |
-| /css/cssom/getComputedStyle-pointerEvents.html | fail | <code>assert_equals: expected (string) "auto" but got (undefined) undefined</code> |
-| /css/cssom/getComputedStyle-property-order.html | fail | <code>assert_array_equals: expected property 1 to be "border-bottom-width" but got "color" (expected array ["background-color", "border-bottom-width", "border-left-width", "border-right-width", "border-top-width", "box-sizing", "color", "display", "font-family", "font-size", "height", "line-height", "margin-bottom", "margin-left", "margin-right", "margin-top", "max-height", "max-width", "min-height", "min-width", …] got ["background-color", "color", "display", "position", "width", "height", "min-width", "min-height", "max-width", "max-height", "margin-top", "margin-right", "margin-bottom", "margin-left", "padding-top", "padding-right", "padding-bottom", "padding-left", "border-top-width", "border-right-width", …])</code> |
-| /css/cssom/getComputedStyle-pseudo-checkmark.html | fail | <code>The selector is invalid.</code> |
-| /css/cssom/getComputedStyle-pseudo-picker-icon.html | fail | <code>The selector is invalid.</code> |
-| /css/cssom/getComputedStyle-pseudo-picker.html | fail | <code>The selector is invalid.</code> |
-| /css/cssom/getComputedStyle-pseudo-shadow.html | fail | <code>assert_equals: expected 0 but got 28</code> |
-| /css/cssom/getComputedStyle-pseudo-with-argument.html | fail | <code>assert_equals: expected 0 but got 28</code> |
-| /css/cssom/getComputedStyle-pseudo.html | error | <code>The selector is invalid.</code> |
-| /css/cssom/getComputedStyle-resolved-colors.html | fail | <code>assert_regexp_match: expected object "/^rgb[a]?\(/" but got "menu"</code> |
-| /css/cssom/getComputedStyle-resolved-min-max-clamping.html | fail | <code>assert_equals: non-replaced-inline: width with value in range returns computed value expected "15px" but got "10%"</code> |
+| /css/cssom/getComputedStyle-mutations.html | fail | <code>assert_equals: expected "23px" but got "17px"</code> |
+| /css/cssom/getComputedStyle-pseudo-picker-icon.html | fail | <code>assert_equals: expected "13px" but got ""</code> |
+| /css/cssom/getComputedStyle-pseudo-picker.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got ""</code> |
+| /css/cssom/getComputedStyle-pseudo.html | error | <code>assert_equals: expected "50px" but got "50%"</code> |
+| /css/cssom/getComputedStyle-resolved-colors.html | fail | <code>assert_regexp_match: expected object "/^rgb[a]?\(/" but got "currentcolor"</code> |
 | /css/cssom/getComputedStyle-resolved-min-size-auto.html | fail | <code>assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected (string) "0px" but got (undefined) undefined</code> |
 | /css/cssom/getComputedStyle-root-variables.html | fail | <code>assert_equals: expected "red" but got ""</code> |
 | /css/cssom/getComputedStyle-root.html | fail | <code>assert_equals: expected "red" but got ""</code> |
 | /css/cssom/getComputedStyle-ruby-width-height.html | fail | <code>assert_not_equals: got disallowed value "10%"</code> |
 | /css/cssom/getComputedStyle-shadow-host.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-shadow-inherit.html | fail | <code>assert_equals: initial value expected "visible" but got ""</code> |
-| /css/cssom/getComputedStyle-sticky-pos-percent.html | fail | <code>assert_equals: expected "250px" but got ""</code> |
-| /css/cssom/getComputedStyle-style-element-updates.html | fail | <code>assert_equals: expected "32px" but got "24px"</code> |
-| /css/cssom/getComputedStyle-visibility-nominal-case.html | fail | <code>assert_equals: expected "visible" but got ""</code> |
-| /css/cssom/getComputedStyle-visibility-override.html | fail | <code>assert_equals: expected "hidden" but got ""</code> |
-| /css/cssom/getComputedStyle-visibility-unset.html | fail | <code>assert_equals: expected "hidden" but got ""</code> |
+| /css/cssom/getComputedStyle-sticky-pos-percent.html | fail | <code>assert_equals: expected "250px" but got "50%"</code> |
 | /css/cssom/grouping-rule-no-nested-declarations.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/idlharness.html | fail | <code>assert_true: interface object must pass IsConstructor check expected true got false</code> |
+| /css/cssom/idlharness.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/import-namespace-invalid-prelude.html | fail | <code>assert_equals: Valid @namespace should produce one rule expected 1 but got 0</code> |
-| /css/cssom/inline-style-001.html | fail | <code>assert_equals: expected "15px" but got "10px"</code> |
 | /css/cssom/insertRule-across-context.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/insertRule-charset-no-index.html | fail | <code>Cannot convert null to object</code> |
 | /css/cssom/insertRule-font-face.html | fail | <code>assert_equals: expected "CSSFontFaceRule" but got "CSSRule"</code> |
@@ -224,50 +195,37 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/link-element-stylesheet-title.html | fail | <code>assert_equals: expected 3 but got 0</code> |
 | /css/cssom/mediaquery-sort-dedup.html | fail | <code>"matchMedia" is not defined</code> |
 | /css/cssom/nested-import-namespace-invalid.html | fail | <code>assert_equals: @import inside @media should be dropped expected 0 but got 1</code> |
-| /css/cssom/overflow-serialization.html | fail | <code>assert_equals: expected "overflow: initial;" but got "overflow-x: initial; overflow-y: initial;"</code> |
 | /css/cssom/page-descriptors.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/preferred-stylesheet-order.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
 | /css/cssom/property-accessors.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/resolved-border-width.html | fail | <code>assert_equals: border-width expected "5px" but got "0px"</code> |
+| /css/cssom/resolved-border-width.html | fail | <code>assert_equals: border-width expected "5px" but got "medium"</code> |
 | /css/cssom/rule-restrictions.html | fail | <code>assert_equals: Should be a page rule expected (undefined) undefined but got (number) 1</code> |
 | /css/cssom/selectorSerialize.html | fail | <code>assert_equals: expected ":nth-child(3n)" but got ":nth-child(  3n - 0)"</code> |
-| /css/cssom/selectorText-modification-restyle-002.html | fail | <code>assert_equals: Color should initial be red. expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/serialize-custom-props.html | fail | <code>assert_not_equals: got disallowed value ""</code> |
+| /css/cssom/serialize-all-longhands.html | fail | <code>assert_array_equals: lengths differ, expected array [] length 0, got ["src"] length 1</code> |
+| /css/cssom/serialize-custom-props.html | fail | <code>assert_equals: expected "1.1111111111111111e+24" but got "1111111111111111111111111"</code> |
 | /css/cssom/serialize-media-rule.html | fail | <code>assert_equals: expected "@media  {\n}" but got "@media  {  }"</code> |
 | /css/cssom/serialize-namespaced-type-selectors.html | fail | <code>assert_equals: expected "e" but got "*&#124;e"</code> |
-| /css/cssom/serialize-values.html | fail | <code>assert_equals: background-color raw inline style declaration expected "rgb(50, 75, 100)" but got ""</code> |
+| /css/cssom/serialize-values.html | fail | <code>assert_equals: background-position raw inline style declaration expected "5% -5%" but got ""</code> |
 | /css/cssom/serialize-variable-reference-whitespace.html | fail | <code>assert_equals: expected "rgb(32, 47, 242)" but got "#202FF2"</code> |
-| /css/cssom/set-selector-text-attachment.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/setproperty-custom-property-override-important.html | fail | <code>assert_equals: expected "2" but got ""</code> |
-| /css/cssom/shorthand-serialization.html | fail | <code>assert_true: expected true got false</code> |
-| /css/cssom/shorthand-values.html | fail | <code>assert_equals: expected "border: 1px;" but got "border: 1px; border-top: 1px;"</code> |
-| /css/cssom/style-attr-update-across-documents.html | fail | <code>assert_equals: The new &lt;div&gt;'s background-color is green expected "rgb(0, 128, 0)" but got "rgb(0, 0, 255)"</code> |
+| /css/cssom/shorthand-values.html | fail | <code>assert_equals: expected "border-width: 1px; border-style: none; border-color: currentcolor;" but got "border: 1px;"</code> |
 | /css/cssom/style-background-position-longhands.html | fail | <code>assert_equals: x longhand expected (string) "left 10px" but got (undefined) undefined</code> |
-| /css/cssom/style-background-position.html | fail | <code>assert_equals: expected "" but got "10"</code> |
 | /css/cssom/style-background-repeat.html | fail | <code>assert_equals: expected "repeat" but got "repeat repeat"</code> |
-| /css/cssom/style-background-shorthand-overwrite.html | fail | <code>assert_equals: style expected "center top" but got "top"</code> |
-| /css/cssom/style-backgroundcolor-oklch.html | fail | <code>assert_equals: expected "oklch(0.76 0.23 150)" but got ""</code> |
+| /css/cssom/style-backgroundcolor-oklch.html | fail | <code>assert_equals: expected "oklch(0.76 0.23 150)" but got "oklch(76% 0.23 150)"</code> |
 | /css/cssom/style-backgroundcolor-table-row.html | fail | <code>assert_equals: expected "pink" but got ""</code> |
 | /css/cssom/style-border-shorthand-var.html | fail | <code>assert_equals: border expected "" but got "0.1rem solid var(--my-color-value)"</code> |
 | /css/cssom/style-color-values.html | fail | <code>assert_equals: Specified value for system color keyword is lower cased. expected "canvastext" but got ""</code> |
-| /css/cssom/style-color.html | fail | <code>assert_equals: expected "rgba(255, 255, 255, 0.5)" but got ""</code> |
-| /css/cssom/style-cssText-mutations.html | fail | <code>assert_equals: expected 0 but got 1</code> |
-| /css/cssom/style-element-insertion-removal-computed.html | fail | <code>assert_equals: The computed color should be red expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/style-font-shorthand.html | fail | <code>assert_equals: expected "bold 4px sans-serif" but got "normal bold 4px sans-serif"</code> |
-| /css/cssom/style-set-cssText.html | fail | <code>assert_equals: expected "color: peru; background: bisque;" but got "background: bisque;"</code> |
+| /css/cssom/style-color.html | fail | <code>assert_equals: expected "rgb(0, 255, 255)" but got "rgb(0%, 100%, 100%)"</code> |
+| /css/cssom/style-set-cssText.html | fail | <code>assert_equals: expected "color: peru; background: bisque;" but got ""</code> |
 | /css/cssom/style-set-custom-property-priority.html | fail | <code>assert_equals: Value is green expected "green" but got ""</code> |
 | /css/cssom/style-sheet-interfaces-001.html | fail | <code>assert_true: expected true got false</code> |
 | /css/cssom/style-width-calc-vh-vw.html | fail | <code>assert_equals: Setting width to 'calc(10px + 20px)' should serialize to 'calc(30px)' expected "calc(30px)" but got "calc(10px + 20px)"</code> |
 | /css/cssom/stylesheet-cross-origin-redirect-quirks.sub.html | fail | <code>assert_equals: cross-origin with wrong MIME type should fire error expected "error" but got "load"</code> |
 | /css/cssom/stylesheet-same-origin.sub.html | fail | <code>assert_throws_dom: stylesheet.cssRules should throw SecurityError. function "function () {<br>                    sheet.cssRules;<br>                }" threw object "TypeError: Cannot convert null to object" that is not a DOMException SecurityError: property "code" is equal to undefined, expected 18</code> |
 | /css/cssom/stylesheet-title.html | fail | <code>assert_equals: Preferred style should apply expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/stylesheets-in-non-rendered-document.html | fail | <code>assert_equals: the rule is readable expected "rgb(1, 2, 3)" but got ""</code> |
-| /css/cssom/system-color-inherit.html | fail | <code>assert_equals: Dynamic override works correctly expected "rgb(0, 128, 0)" but got "rgb(0, 0, 255)"</code> |
 | /css/cssom/system-color-lowercase.html | fail | <code>assert_not_equals: got disallowed value "rgba(0, 0, 0, 0)"</code> |
 | /css/cssom/ttwf-cssom-doc-ext-load-count.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 1 but got 0</code> |
 | /css/cssom/ttwf-cssom-doc-ext-load-tree-order.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 5 but got 1</code> |
 | /css/cssom/variable-names.html | fail | <code>assert_equals: appears on specified style (before serialization/re-parsing) expected 1 but got 0</code> |
-| /css/cssom/xml-stylesheet-pi-in-doctype.xhtml | fail | <code>assert_equals: expected "auto" but got ""</code> |
 | /custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
 | /custom-elements/CustomElementRegistry.html | fail | <code>assert_array_equals: customElements.define must get 8 callbacks on the prototype lengths differ, expected array ["connectedCallback", "disconnectedCallback", "connectedMoveCallback", "adoptedCallback", "attributeChangedCallback", "formAssociatedCallback", "formResetCallback", "formDisabledCallback", "formStateRestoreCallback"] length 9, got ["connectedCallback", "disconnectedCallback", "connectedMoveCallback", "adoptedCallback", "attributeChangedCallback", "formAssociatedCallback", "formResetCallback", "formDisabledCallback"] length 8</code> |
 | /custom-elements/Document-createElement.html | fail | <code>assert_true: expected true got false</code> |
@@ -327,14 +285,11 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /custom-elements/reactions/HTMLTitleElement.html | fail | <code>assert_equals: expected 1 but got 2</code> |
 | /custom-elements/reactions/Range.html | fail | <code>assert_array_equals: lengths differ, expected array ["constructed", "attributeChanged"] length 2, got ["constructed", "attributeChanged", "disconnected"] length 3</code> |
 | /custom-elements/reactions/ShadowRoot.html | fail | <code>assert_array_equals: lengths differ, expected array ["constructed"] length 1, got ["constructed", "disconnected"] length 2</code> |
-| /custom-elements/registries/CustomElementRegistry-initialize.html | fail | <code>assert_equals: expected null but got object "[object Object]"</code> |
 | /custom-elements/registries/CustomElementRegistry-upgrade.html | fail | <code>Cannot convert null to object</code> |
 | /custom-elements/registries/Document-importNode.html | fail | <code>assert_equals: expected object "[object Object]" but got null</code> |
 | /custom-elements/registries/Element-attachShadow-disabled-shadow.window.html | fail | <code>assert_throws_dom: function "() =&gt; element.attachShadow({ mode: "open" })" did not throw</code> |
-| /custom-elements/registries/Element-customElementRegistry.html | fail | <code>assert_equals: expected object "[object Object]" but got object "[object Object]"</code> |
 | /custom-elements/registries/Element-innerHTML.html | fail | <code>assert_equals: expected null but got object "[object Object]"</code> |
 | /custom-elements/registries/adoption-before-upgrade.window.html | fail | <code>assert_equals: reported exceptions expected 1 but got 0</code> |
-| /custom-elements/registries/adoption-null-registry-shadow-root.window.html | fail | <code>assert_equals: shadow root registry expected null but got object "[object Object]"</code> |
 | /custom-elements/registries/constructor-from-another-window.window.html | fail | <code>assert_true: upgraded expected true got false</code> |
 | /custom-elements/registries/define.html | fail | <code>assert_throws_js: function "() =&gt;  {<br>        customElements.define(`test-define-constructor-${t[0]}`, t[1]);<br>      }" threw object "[object DOMException]" ("SyntaxError") expected instance of function "function TypeError() { [native code] }" ("TypeError")</code> |
 | /custom-elements/registries/global.window.html | fail | <code>assert_throws_dom: function "() =&gt; customElements.initialize(contentDocument.createElement("x"))" did not throw</code> |
@@ -342,7 +297,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /custom-elements/registries/per-document.html | fail | <code>assert_not_equals: got disallowed value object "[object Object]"</code> |
 | /custom-elements/registries/pseudo-class-defined.window.html | fail | <code>assert_true: expected true got false</code> |
 | /custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-in-xhtml.xhtml | fail | <code>assert_equals: expected null but got object "[object Object]"</code> |
-| /custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute.html | fail | <code>assert_equals: expected null but got object "[object Object]"</code> |
 | /custom-elements/registries/scoped-registry-append.html | fail | <code>assert_true: expected true got false</code> |
 | /custom-elements/registries/scoped-registry-define-upgrade-criteria.html | fail | <code>window.open is not a function. (In "window.open('about:blank')", it is undefined)</code> |
 | /custom-elements/registries/scoped-registry-define-upgrade-order.html | fail | <code>assert_array_equals: expected property 1 to be "c" but got "b" (expected array ["a", "c", "b"] got ["a", "b", "c"])</code> |
@@ -584,13 +538,13 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/moveBefore/iframe-document-preserve.window.html | timeout | <code>palim execution timed out</code> |
 | /dom/nodes/moveBefore/listed-form-element-reset.html | fail | <code>assert_equals: expected (object) null but got (undefined) undefined</code> |
 | /dom/nodes/moveBefore/modal-dialog.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: dialog.showModal is not a function. (In "dialog.showModal()", it is undefined)"</code> |
-| /dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html | fail | <code>assert_not_equals: old parent got disallowed value "rgb(0, 128, 0)"</code> |
+| /dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"</code> |
 | /dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html | fail | <code>assert_true: expected true got false</code> |
 | /dom/nodes/moveBefore/moveBefore-image-map.html | fail | <code>assert_equals: the image uses the map before the move expected Element node &lt;area shape="rect" coords="0,0,100,100" href="#map1"&gt;&lt;/area&gt; but got Element node &lt;div&gt;&lt;img usemap="#map1" width="100" height="100" style="...</code> |
 | /dom/nodes/moveBefore/moveBefore-optgroup.html | fail | <code>Cannot convert undefined to object</code> |
 | /dom/nodes/moveBefore/moveBefore-radio-groups.html | fail | <code>assert_false: checking the moved radio unchecks the shadow root's radio expected false got true</code> |
 | /dom/nodes/moveBefore/moveBefore-shadow-inside.html | fail | <code>assert_equals: expected 300 but got 0</code> |
-| /dom/nodes/moveBefore/moveBefore-shadow-root.html | fail | <code>assert_equals: expected "rgb(0, 0, 255)" but got "rgb(0, 0, 0)"</code> |
+| /dom/nodes/moveBefore/moveBefore-shadow-root.html | fail | <code>assert_greater_than: expected a number greater than 0 but got 0</code> |
 | /dom/nodes/moveBefore/moveBefore-size-query.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"</code> |
 | /dom/nodes/moveBefore/nonce.html | fail | <code>assert_equals: expected "" but got "8IBTHwOdqNKAWeKl7plt8g=="</code> |
 | /dom/nodes/moveBefore/pointer-events.html | skip | <code>Executor does not support testdriver.js</code> |
@@ -601,7 +555,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/moveBefore/role-updates-after-move.html | skip | <code>Executor does not support testdriver.js</code> |
 | /dom/nodes/moveBefore/select-option-optgroup.html | fail | <code>assert_true: A is selected by default expected true got undefined</code> |
 | /dom/nodes/moveBefore/selection-preserve.html | skip | <code>Executor does not support testdriver.js</code> |
-| /dom/nodes/moveBefore/stylesheet-cascade-order.html | fail | <code>assert_equals: moving the blue stylesheet first makes purple win expected "rgb(128, 0, 128)" but got "rgb(0, 0, 255)"</code> |
 | /dom/nodes/moveBefore/stylesheet-no-refetch.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "performance" is not defined"</code> |
 | /dom/nodes/namespaced-attribute-mutations.html | fail | <code>assert_equals: expected "green" but got ""</code> |
 | /dom/nodes/processing-instruction-attributes-clone-and-range.html | fail | <code>pi.getAttributeNames is not a function. (In "pi.getAttributeNames()", it is undefined)</code> |
@@ -664,13 +617,12 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /html/dom/elements/global-attributes/custom-attrs.html | fail | <code>assert_equals: expected 3 but got 2</code> |
 | /html/dom/elements/global-attributes/dataset.html | fail | <code>assert_true: expected true got false</code> |
 | /html/dom/elements/global-attributes/dir-assorted.window.html | fail | <code>assert_true: is RTL before change expected true got false</code> |
-| /html/dom/elements/global-attributes/dir-auto-div-append-child.html | fail | <code>assert_equals: expected "ltr" but got ""</code> |
-| /html/dom/elements/global-attributes/dir-auto-dynamic-changes.window.html | fail | <code>assert_equals: CSSdirection before insertion expected "ltr" but got ""</code> |
+| /html/dom/elements/global-attributes/dir-auto-div-append-child.html | fail | <code>assert_equals: expected "rtl" but got "ltr"</code> |
+| /html/dom/elements/global-attributes/dir-auto-dynamic-changes.window.html | fail | <code>assert_false: :dir(ltr) does not match after insertion expected false got true</code> |
 | /html/dom/elements/global-attributes/dir-auto-form-associated.window.html | fail | <code>assert_true: expected true got false</code> |
-| /html/dom/elements/global-attributes/dir-bdi-script.html | fail | <code>assert_equals: expected "rtl" but got ""</code> |
+| /html/dom/elements/global-attributes/dir-bdi-script.html | fail | <code>assert_equals: expected "rtl" but got "ltr"</code> |
 | /html/dom/elements/global-attributes/dir-not-changed-text-input-typing.html | skip | <code>Executor does not support testdriver.js</code> |
-| /html/dom/elements/global-attributes/dir-slots-directionality.html | fail | <code>assert_equals: expected "rtl" but got ""</code> |
-| /html/dom/elements/global-attributes/id-attribute.html | fail | <code>assert_equals: expected "1" but got ""</code> |
+| /html/dom/elements/global-attributes/dir-slots-directionality.html | fail | <code>assert_equals: expected "rtl" but got "ltr"</code> |
 | /html/dom/elements/global-attributes/id-name-specialcase.html | fail | <code>assert_equals: expected (string) "123" but got (undefined) undefined</code> |
 | /html/dom/elements/global-attributes/lang-attribute-shadow.window.html | fail | <code>assert_true: element matches expected language en-AU expected true got false</code> |
 | /html/dom/elements/global-attributes/lang-attribute.window.html | fail | <code>assert_true: child matches en-CA expected true got false</code> |
@@ -875,7 +827,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/focus/focus-method-with-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus/focus-pseudo-matches-on-shadow-host.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/focus/focus-scroll-under-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
-| /shadow-dom/focus/focus-shadowhost-display-none.html | timeout | <code>palim execution timed out</code> |
+| /shadow-dom/focus/focus-shadowhost-display-none.html | fail | <code>assert_equals: expected "none" but got "block"</code> |
 | /shadow-dom/focus/focus-slot-box-generated-tabindex-0.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus/focus-tab-on-shadow-host.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus/focus-tabindex-order-shadow-negative-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
@@ -931,6 +883,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/untriaged/user-interaction/editing/inheritance-of-content-editable-001.html | fail | <code>assert_equals: expected (string) "inherit" but got (undefined) undefined</code> |
 | /shadow-dom/untriaged/user-interaction/ranges-and-selections/test-002.html | fail | <code>s.getSelection is not a function. (In "s.getSelection()", it is undefined)</code> |
 | /shadow-dom/wheel-event-related-target.html | skip | <code>Executor does not support testdriver.js</code> |
+| /streams/writable-streams/crashtests/garbage-collection.any.html | timeout | <code>b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.worker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
