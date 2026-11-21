@@ -16,8 +16,13 @@ import { normal, thrown } from "./adapter.js";
 import type { CallbackRecord } from "./realm-execution-runtime.js";
 import type { WindowRealmBindingContext } from "./window-realm-binding-context.js";
 
-type TrustedValue =
+export type TrustedValue =
   TrustedHTML | TrustedScript | TrustedScriptURL | TrustedHTMLParserOptions;
+
+export interface TrustedTypesRealmAccess {
+  readonly defaultPolicy: () => TrustedTypePolicy | null;
+  readonly value: (value: EngineValue) => TrustedValue | undefined;
+}
 
 interface TrustedTypesInstallationState {
   readonly binding: WindowRealmBindingContext;
@@ -32,7 +37,7 @@ interface TrustedTypesInstallationState {
 
 export function installTrustedTypesInterfaces(
   binding: WindowRealmBindingContext,
-): void {
+): TrustedTypesRealmAccess {
   const objectPrototype = binding.engine.objectPrototype(binding.realm);
   const policyPrototype = binding.engine.createObject(
     binding.realm,
@@ -84,6 +89,14 @@ export function installTrustedTypesInterfaces(
     factoryPrototype,
   );
   binding.context.interfaceProperty("trustedTypes", factoryObject);
+  const factory = windowTrustedTypes(binding.window);
+  return {
+    defaultPolicy: () => factory.defaultPolicy,
+    value: (value) => {
+      const object = binding.engine.asObject(value);
+      return object === null ? undefined : state.values.get(object);
+    },
+  };
 }
 
 function installIllegalConstructor(
@@ -128,15 +141,15 @@ function installPolicyMembers(state: TrustedTypesInstallationState): void {
           );
         }
         if (method === "createParserOptions") {
-          const input =
-            argumentsList[0] ??
-            state.binding.engine.createObject(
-              state.binding.realm,
-              state.binding.engine.objectPrototype(state.binding.realm),
-            );
+          const input = state.binding.dom.parserOptionsPolicyInput(
+            argumentsList[0],
+          );
+          if (input.type === "throw") {
+            return input;
+          }
           return wrapPolicyCompletion(
             state,
-            policy.createParserOptions(input, argumentsList.slice(1)),
+            policy.createParserOptions(input.value, argumentsList.slice(1)),
           );
         }
         const input = argumentsList[0];

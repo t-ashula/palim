@@ -22,6 +22,10 @@ interface WriterState {
 const writableStates = new WeakMap<EngineObject, WritableStreamState<string>>();
 const writerStates = new WeakMap<EngineObject, WriterState>();
 const realmErrors = new WeakMap<WritableStreamState<string>, EngineValue>();
+const trustedHTMLSinks = new WeakMap<
+  WritableStreamState<string>,
+  { readonly name: string; readonly required: boolean }
+>();
 
 export function installHTMLStreamingInterfaces(
   binding: DOMRealmBindingContext,
@@ -165,8 +169,13 @@ export function installHTMLStreamingInterfaces(
           ? promise(binding, "reject", errorValue(binding, state))
           : rejectedTypeError(binding, "The HTML stream is closed");
       }
-      const converted = binding.context.string(
-        argumentsList[0] ?? binding.engine.fromPrimitive(undefined),
+      const trustedHTMLSink = trustedHTMLSinks.get(state);
+      const converted = binding.trustedHTMLArgument(
+        argumentsList,
+        0,
+        "write",
+        trustedHTMLSink?.name ?? "HTML stream write",
+        trustedHTMLSink?.required ?? true,
       );
       if (converted.type === "throw") {
         state.fail(converted.value);
@@ -250,6 +259,8 @@ export function createRealmHTMLWritableStream(
   operation: HTMLStreamingOperation,
   options: HTMLParsingOptions,
   unsafe: boolean,
+  trustedHTMLSink: string,
+  requiresTrustedHTML: boolean,
 ): EngineResult<EngineValue> {
   return binding.domOperationResult(() => {
     const sink = createHTMLStreamingSink(receiver, operation, options, unsafe);
@@ -257,7 +268,12 @@ export function createRealmHTMLWritableStream(
       binding.realm,
       binding.writableStreamPrototype,
     );
-    writableStates.set(stream, new WritableStreamState(sink));
+    const state = new WritableStreamState(sink);
+    writableStates.set(stream, state);
+    trustedHTMLSinks.set(state, {
+      name: trustedHTMLSink,
+      required: requiresTrustedHTML,
+    });
     return normal(stream);
   });
 }

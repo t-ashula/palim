@@ -141,24 +141,30 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
       name,
       1,
       (_thisValue, argumentsList) => {
-        const html = binding.stringArgument(argumentsList, 0, name);
-        if (html.type === "throw") {
-          return html;
-        }
         const options = binding.htmlParsingOptions(
           argumentsList[1],
-          false,
-          name,
+          unsafe,
+          `Document ${name}`,
         );
         if (options.type === "throw") {
           return options;
+        }
+        const html = binding.trustedHTMLArgument(
+          argumentsList,
+          0,
+          name,
+          `Document ${name}`,
+          options.value.requiresTrustedHTML,
+        );
+        if (html.type === "throw") {
+          return html;
         }
         return binding.domOperationResult(() =>
           normal(
             binding.wrap(
               parseHTMLDocument(
                 html.value,
-                options.value,
+                options.value.options,
                 unsafe,
                 binding.associatedDocument,
               ),

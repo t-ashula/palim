@@ -52,7 +52,9 @@ export class WindowRealmBinding {
       },
     );
     installCSS(this.#binding);
-    installTrustedTypesInterfaces(this.#binding);
+    this.#binding.dom.setTrustedTypesAccess(
+      installTrustedTypesInterfaces(this.#binding),
+    );
     installWindowInterface(this.#binding);
     installLocationInterface(this.#binding);
     installWindowMembers(this.#binding);

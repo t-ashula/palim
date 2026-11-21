@@ -13,12 +13,14 @@ import { setSlotChangeMicrotaskScheduler } from "@palim/core";
 import type {
   EngineObject,
   EngineRealm,
+  EngineResult,
   EngineValue,
   JavaScriptEngineAdapter,
 } from "./adapter.js";
 import { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 import { installDOMRealmInterfaces } from "./dom-realm-installer.js";
 import { RealmBindingContext } from "./realm-binding-context.js";
+import type { TrustedTypesRealmAccess } from "./trusted-types-realm-interface-installer.js";
 
 export type RealmExceptionReporter = (value: EngineValue) => void;
 export type DOMRealmInterfaceInstaller = (
@@ -96,6 +98,20 @@ export class DOMRealmBinding {
 
   interfaceObject(value: EngineValue): object | null {
     return this.#context.interfaceObject(value);
+  }
+
+  setTrustedTypesAccess(access: TrustedTypesRealmAccess): void {
+    this.#context.trustedTypes = access;
+  }
+
+  parserOptionsPolicyInput(
+    value: EngineValue | undefined,
+  ): EngineResult<EngineObject> {
+    return this.#context.parserOptionsPolicyInput(
+      value,
+      true,
+      "createParserOptions",
+    );
   }
 
   setErrorEventError(event: ErrorEvent, value: EngineValue): void {

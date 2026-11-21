@@ -5,7 +5,6 @@ import type {
   MutationObserverMicrotaskScheduler,
   NodeIterator,
   Range,
-  Sanitizer,
   SanitizerAttribute,
   SanitizerConfig,
   SanitizerElement,
@@ -100,6 +99,7 @@ import {
   ProcessingInstruction,
   PromiseRejectionEvent,
   runCustomElementReactions,
+  Sanitizer,
   setCustomElementDefinition,
   setCustomElementRegistryForNode,
   ShadowRoot,
@@ -112,6 +112,7 @@ import {
   ValidityState,
   XMLDocument,
 } from "@palim/core";
+import { TrustedHTML, TrustedHTMLParserOptions } from "@palim/window";
 
 import type {
   EngineCallable,
@@ -130,6 +131,7 @@ import type { HTMLElementInterfaceConstructor } from "./html-element-interface-c
 import { htmlElementInterfaceConstructors } from "./html-element-interface-constructors.js";
 import type { RealmBindingContext } from "./realm-binding-context.js";
 import type { CallbackRecord } from "./realm-execution-runtime.js";
+import type { TrustedTypesRealmAccess } from "./trusted-types-realm-interface-installer.js";
 
 const DATA_PROPERTY = {
   configurable: true,
@@ -255,6 +257,7 @@ export class DOMRealmBindingContext {
   readonly engine: JavaScriptEngineAdapter;
   readonly realm: EngineRealm;
   readonly context: RealmBindingContext;
+  trustedTypes: TrustedTypesRealmAccess | null = null;
   readonly platformObjects = new WeakMap<object, EngineObject>();
   readonly implementations = new WeakMap<EngineObject, object>();
   readonly customEventDetails = new WeakMap<CustomEvent, EngineValue>();
@@ -1446,13 +1449,61 @@ export class DOMRealmBindingContext {
     value: EngineValue | undefined,
     includeRunScripts: boolean,
     operation: string,
-  ): EngineResult<HTMLParsingOptions> {
+    requireParserOptionsPolicy = false,
+  ): EngineResult<{
+    readonly options: HTMLParsingOptions;
+    readonly requiresTrustedHTML: boolean;
+  }> {
+    let requiresTrustedHTML = false;
+    let missingParserOptionsCallback = false;
+    const trustedValue =
+      value === undefined ? undefined : this.trustedTypes?.value(value);
+    if (trustedValue instanceof TrustedHTMLParserOptions) {
+      value = trustedValue.data as EngineValue;
+    } else if (includeRunScripts) {
+      const policy = this.trustedTypes?.defaultPolicy();
+      if (policy !== null && policy !== undefined) {
+        requiresTrustedHTML = true;
+        const input = this.parserOptionsPolicyInput(
+          value,
+          includeRunScripts,
+          operation,
+        );
+        if (input.type === "throw") {
+          return input;
+        }
+        const result = policy.createParserOptions(input.value, [
+          this.engine.fromPrimitive("TrustedHTMLParserOptions"),
+          this.engine.fromPrimitive(operation),
+        ]);
+        switch (result.type) {
+          case "throw":
+            return thrown(result.value as EngineValue);
+          case "invalid-parser-options":
+            return this.context.typeError(
+              "createParserOptions returned null or undefined",
+            );
+          case "normal":
+            value = result.value.data as EngineValue;
+            requiresTrustedHTML = false;
+            break;
+          case "missing-callback":
+            missingParserOptionsCallback = true;
+            break;
+        }
+      }
+    }
     if (
       value === undefined ||
       this.engine.isUndefined(value) ||
       this.engine.isNull(value)
     ) {
-      return normal({});
+      if (missingParserOptionsCallback && requireParserOptionsPolicy) {
+        return this.context.typeError(
+          "The default policy does not define createParserOptions",
+        );
+      }
+      return normal({ options: {}, requiresTrustedHTML });
     }
     const dictionary = this.engine.asObject(value);
     if (dictionary === null) {
@@ -1480,28 +1531,112 @@ export class DOMRealmBindingContext {
     if (sanitizer.type === "throw") {
       return sanitizer;
     }
-    if (this.engine.isUndefined(sanitizer.value)) {
-      return normal(options);
+    const hasSanitizer = !this.engine.isUndefined(sanitizer.value);
+    if (hasSanitizer) {
+      const sanitizerObject = this.engine.asObject(sanitizer.value);
+      const sanitizerInstance =
+        sanitizerObject === null
+          ? undefined
+          : this.sanitizers.get(sanitizerObject);
+      if (sanitizerInstance !== undefined) {
+        options.sanitizer = sanitizerInstance;
+      } else {
+        const config = this.sanitizerConfiguration(
+          sanitizer.value,
+          false,
+          operation,
+        );
+        if (config.type === "throw") {
+          return config;
+        }
+        options.sanitizer = config.value;
+      }
     }
-    const sanitizerObject = this.engine.asObject(sanitizer.value);
-    const sanitizerInstance =
-      sanitizerObject === null
-        ? undefined
-        : this.sanitizers.get(sanitizerObject);
-    if (sanitizerInstance !== undefined) {
-      options.sanitizer = sanitizerInstance;
-      return normal(options);
+    if (
+      missingParserOptionsCallback &&
+      (requireParserOptionsPolicy ||
+        options.runScripts === true ||
+        hasSanitizer)
+    ) {
+      return this.context.typeError(
+        "The default policy does not define createParserOptions",
+      );
     }
-    const config = this.sanitizerConfiguration(
-      sanitizer.value,
-      false,
-      operation,
+    return normal({ options, requiresTrustedHTML });
+  }
+
+  parserOptionsPolicyInput(
+    value: EngineValue | undefined,
+    includeRunScripts: boolean,
+    operation: string,
+  ): EngineResult<EngineObject> {
+    const input = this.engine.createObject(
+      this.realm,
+      this.engine.objectPrototype(this.realm),
     );
-    if (config.type === "throw") {
-      return config;
+    const dictionary =
+      value === undefined ||
+      this.engine.isUndefined(value) ||
+      this.engine.isNull(value)
+        ? null
+        : this.engine.asObject(value);
+    if (
+      value !== undefined &&
+      dictionary === null &&
+      !this.engine.isUndefined(value) &&
+      !this.engine.isNull(value)
+    ) {
+      return this.context.typeError(`${operation} options must be an object`);
     }
-    options.sanitizer = config.value;
-    return normal(options);
+    const property = {
+      configurable: true,
+      enumerable: true,
+      writable: true,
+    } as const;
+    if (includeRunScripts) {
+      let runScripts = false;
+      if (dictionary !== null) {
+        const result = this.engine.get(this.realm, dictionary, "runScripts");
+        if (result.type === "throw") {
+          return result;
+        }
+        if (!this.engine.isUndefined(result.value)) {
+          runScripts = this.engine.toBoolean(result.value);
+        }
+      }
+      this.engine.initializeDataProperty(
+        input,
+        "runScripts",
+        this.engine.fromPrimitive(runScripts),
+        property,
+      );
+    }
+    if (dictionary === null) {
+      return normal(input);
+    }
+    const sanitizer = this.engine.get(this.realm, dictionary, "sanitizer");
+    if (sanitizer.type === "throw") {
+      return sanitizer;
+    }
+    if (this.engine.isUndefined(sanitizer.value)) {
+      return normal(input);
+    }
+    const existing = this.sanitizer(sanitizer.value);
+    const configuration =
+      existing === null
+        ? this.sanitizerConfiguration(sanitizer.value, false, operation)
+        : normal(existing.get());
+    if (configuration.type === "throw") {
+      return configuration;
+    }
+    const clone = new Sanitizer(configuration.value);
+    const wrapper = this.engine.createObject(
+      this.realm,
+      this.sanitizerPrototype,
+    );
+    this.setSanitizer(wrapper, clone);
+    this.engine.initializeDataProperty(input, "sanitizer", wrapper, property);
+    return normal(input);
   }
 
   sanitizer(value: EngineValue): Sanitizer | null {
@@ -2717,6 +2852,51 @@ export class DOMRealmBindingContext {
     operation: string,
   ): EngineResult<string> {
     return this.context.requiredString(argumentsList, index, operation);
+  }
+
+  trustedHTMLArgument(
+    argumentsList: readonly EngineValue[],
+    index: number,
+    operation: string,
+    sink: string,
+    requiresTrustedHTML = true,
+  ): EngineResult<string> {
+    const value = argumentsList[index];
+    if (value === undefined) {
+      return this.context.requiredString(argumentsList, index, operation);
+    }
+    const trustedValue = this.trustedTypes?.value(value);
+    if (trustedValue instanceof TrustedHTML) {
+      return typeof trustedValue.data === "string"
+        ? normal(trustedValue.data)
+        : this.context.typeError("TrustedHTML does not contain a string");
+    }
+    const converted = this.context.string(value);
+    if (converted.type === "throw") {
+      return converted;
+    }
+    if (!requiresTrustedHTML) {
+      return converted;
+    }
+    const policy = this.trustedTypes?.defaultPolicy();
+    if (policy === null || policy === undefined) {
+      return converted;
+    }
+    const result = policy.createHTML(converted.value, [
+      this.engine.fromPrimitive("TrustedHTML"),
+      this.engine.fromPrimitive(sink),
+    ]);
+    switch (result.type) {
+      case "throw":
+        return thrown(result.value as EngineValue);
+      case "normal":
+        return typeof result.value.data === "string"
+          ? normal(result.value.data)
+          : this.context.typeError("TrustedHTML does not contain a string");
+      case "missing-callback":
+      case "invalid-parser-options":
+        return converted;
+    }
   }
 
   legacyNullToEmptyStringArgument(

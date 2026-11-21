@@ -89,6 +89,28 @@ describe("WindowRealmBinding", () => {
     evaluate(engine, binding.realm, fixture("trusted-types.js"));
   });
 
+  it("applies Trusted Types policies to HTML parsing sinks", () => {
+    const engine = new Engine262Adapter();
+    const binding = new WindowRealmBinding(engine, createWindow());
+
+    evaluate(
+      engine,
+      binding.realm,
+      fixture("trusted-types-html-parsing-sinks.js"),
+    );
+  });
+
+  it("rejects unvetted parser options when the default callback is missing", () => {
+    const engine = new Engine262Adapter();
+    const binding = new WindowRealmBinding(engine, createWindow());
+
+    evaluate(
+      engine,
+      binding.realm,
+      fixture("trusted-types-html-parsing-sinks-no-parser-options.js"),
+    );
+  });
+
   it("exposes Blob, File, and binary FormData entries", () => {
     const window = createWindow();
     const engine = new Engine262Adapter();

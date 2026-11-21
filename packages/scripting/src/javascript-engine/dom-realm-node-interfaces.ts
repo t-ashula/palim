@@ -506,20 +506,26 @@ export function installCharacterDataMembers(
         if (data === null) {
           return binding.typeError("Invalid CharacterData receiver");
         }
-        const html = binding.stringArgument(argumentsList, 0, name);
-        if (html.type === "throw") {
-          return html;
-        }
         const options = binding.htmlParsingOptions(
           argumentsList[1],
           unsafe,
-          name,
+          `Node ${name}`,
         );
         if (options.type === "throw") {
           return options;
         }
+        const html = binding.trustedHTMLArgument(
+          argumentsList,
+          0,
+          name,
+          `Node ${name}`,
+          options.value.requiresTrustedHTML,
+        );
+        if (html.type === "throw") {
+          return html;
+        }
         return binding.domOperationResult(() => {
-          data[name](html.value, options.value);
+          data[name](html.value, options.value.options);
           return binding.undefined();
         });
       },
@@ -545,7 +551,8 @@ export function installCharacterDataMembers(
         const options = binding.htmlParsingOptions(
           argumentsList[0],
           unsafe,
-          name,
+          `Node ${name}`,
+          unsafe,
         );
         return options.type === "throw"
           ? options
@@ -553,8 +560,10 @@ export function installCharacterDataMembers(
               binding,
               data,
               operation,
-              options.value,
+              options.value.options,
               unsafe,
+              `Node ${name}`,
+              options.value.requiresTrustedHTML,
             );
       },
     );
@@ -1674,20 +1683,32 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
         if (element === null) {
           return binding.typeError("Invalid Element receiver");
         }
-        const html = binding.stringArgument(argumentsList, 0, name);
-        if (html.type === "throw") {
-          return html;
-        }
+        const sink =
+          name.startsWith("before") ||
+          name.startsWith("after") ||
+          name.startsWith("replaceWith")
+            ? `Node ${name}`
+            : `Element ${name}`;
         const options = binding.htmlParsingOptions(
           argumentsList[1],
           unsafe,
-          name,
+          sink,
         );
         if (options.type === "throw") {
           return options;
         }
+        const html = binding.trustedHTMLArgument(
+          argumentsList,
+          0,
+          name,
+          sink,
+          options.value.requiresTrustedHTML,
+        );
+        if (html.type === "throw") {
+          return html;
+        }
         return binding.domOperationResult(() => {
-          element[name](html.value, options.value);
+          element[name](html.value, options.value.options);
           return binding.undefined();
         });
       },
@@ -1716,10 +1737,17 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
         if (element === null) {
           return binding.typeError("Invalid Element receiver");
         }
+        const sink =
+          name.startsWith("streamBefore") ||
+          name.startsWith("streamAfter") ||
+          name.startsWith("streamReplaceWith")
+            ? `Node ${name}`
+            : `Element ${name}`;
         const options = binding.htmlParsingOptions(
           argumentsList[0],
           unsafe,
-          name,
+          sink,
+          unsafe,
         );
         return options.type === "throw"
           ? options
@@ -1727,8 +1755,10 @@ export function installElementMembers(binding: DOMRealmBindingContext): void {
               binding,
               element,
               operation,
-              options.value,
+              options.value.options,
               unsafe,
+              sink,
+              options.value.requiresTrustedHTML,
             );
       },
     );
@@ -2711,20 +2741,32 @@ export function installDocumentFragmentMembers(
         if (shadowRoot === null) {
           return binding.typeError("Invalid ShadowRoot receiver");
         }
-        const html = binding.stringArgument(argumentsList, 0, name);
-        if (html.type === "throw") {
-          return html;
-        }
+        const sink =
+          name.startsWith("before") ||
+          name.startsWith("after") ||
+          name.startsWith("replaceWith")
+            ? `Node ${name}`
+            : `ShadowRoot ${name}`;
         const options = binding.htmlParsingOptions(
           argumentsList[1],
           unsafe,
-          name,
+          sink,
         );
         if (options.type === "throw") {
           return options;
         }
+        const html = binding.trustedHTMLArgument(
+          argumentsList,
+          0,
+          name,
+          sink,
+          options.value.requiresTrustedHTML,
+        );
+        if (html.type === "throw") {
+          return html;
+        }
         return binding.domOperationResult(() => {
-          shadowRoot[name](html.value, options.value);
+          shadowRoot[name](html.value, options.value.options);
           return binding.undefined();
         });
       },
@@ -2750,7 +2792,8 @@ export function installDocumentFragmentMembers(
         const options = binding.htmlParsingOptions(
           argumentsList[0],
           unsafe,
-          name,
+          `ShadowRoot ${name}`,
+          unsafe,
         );
         return options.type === "throw"
           ? options
@@ -2758,8 +2801,10 @@ export function installDocumentFragmentMembers(
               binding,
               shadowRoot,
               operation,
-              options.value,
+              options.value.options,
               unsafe,
+              `ShadowRoot ${name}`,
+              options.value.requiresTrustedHTML,
             );
       },
     );
