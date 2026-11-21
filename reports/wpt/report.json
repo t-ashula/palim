@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261120t134432258z-3471099",
+    "id": "20261120t170657117z-189400",
     "state": "completed",
     "palim": {
-      "revision": "439a8f8f555bf1c082c851562fd83df2ac77d5df",
+      "revision": "95383d3192fcdd867856e0111a77c2148a7bbed7",
       "dirty": false,
-      "imageId": "sha256:b1b1177b447e2413a3108113dd4a24912a0a4b30150560149028504d55bd57b5"
+      "imageId": "sha256:50defe8dbba024c3fb16250e101bdcc51253f2f4f4eb1c28aafd9d8e6bb50731"
     },
-    "lastAttemptSequence": 2230,
-    "snapshotAt": "2026-11-20T14:35:52.825Z",
+    "lastAttemptSequence": 2229,
+    "snapshotAt": "2026-11-20T19:31:13.435Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1213,
-    "fail": 616,
+    "pass": 1238,
+    "fail": 605,
     "skip": 248,
-    "error": 44,
-    "timeout": 108,
+    "error": 40,
+    "timeout": 98,
     "pending": 0
   },
   "areas": [
@@ -65,10 +65,10 @@
       "totals": {
         "total": 209,
         "executed": 209,
-        "pass": 104,
-        "fail": 86,
+        "pass": 105,
+        "fail": 87,
         "skip": 5,
-        "error": 9,
+        "error": 7,
         "timeout": 5,
         "pending": 0
       }
@@ -78,11 +78,11 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 63,
-        "fail": 194,
+        "pass": 77,
+        "fail": 183,
         "skip": 0,
-        "error": 7,
-        "timeout": 9,
+        "error": 6,
+        "timeout": 7,
         "pending": 0
       }
     },
@@ -130,11 +130,11 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 326,
-        "fail": 58,
+        "pass": 328,
+        "fail": 57,
         "skip": 5,
         "error": 1,
-        "timeout": 25,
+        "timeout": 24,
         "pending": 0
       }
     },
@@ -143,11 +143,11 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 38,
+        "pass": 41,
         "fail": 23,
         "skip": 3,
         "error": 2,
-        "timeout": 3,
+        "timeout": 0,
         "pending": 0
       }
     },
@@ -182,11 +182,11 @@
       "totals": {
         "total": 57,
         "executed": 57,
-        "pass": 55,
+        "pass": 56,
         "fail": 1,
         "skip": 0,
         "error": 0,
-        "timeout": 1,
+        "timeout": 0,
         "pending": 0
       }
     },
@@ -208,11 +208,11 @@
       "totals": {
         "total": 236,
         "executed": 236,
-        "pass": 199,
-        "fail": 29,
+        "pass": 203,
+        "fail": 28,
         "skip": 0,
-        "error": 2,
-        "timeout": 6,
+        "error": 1,
+        "timeout": 4,
         "pending": 0
       }
     },
@@ -222,10 +222,10 @@
         "total": 13,
         "executed": 13,
         "pass": 7,
-        "fail": 1,
+        "fail": 2,
         "skip": 0,
         "error": 2,
-        "timeout": 3,
+        "timeout": 2,
         "pending": 0
       }
     },
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 84931,
-    "pass": 76801,
-    "fail": 7720,
+    "total": 108525,
+    "pass": 100759,
+    "fail": 7369,
     "skip": 248,
-    "error": 54,
-    "timeout": 108
+    "error": 51,
+    "timeout": 98
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1210,
-      "fail": 564,
+      "pass": 1235,
+      "fail": 552,
       "skip": 209,
-      "error": 42,
-      "timeout": 81,
+      "error": 38,
+      "timeout": 72,
       "pending": 0
     },
     "areas": [
@@ -333,10 +333,10 @@
         "totals": {
           "total": 202,
           "executed": 202,
-          "pass": 104,
-          "fail": 82,
+          "pass": 105,
+          "fail": 83,
           "skip": 3,
-          "error": 8,
+          "error": 6,
           "timeout": 5,
           "pending": 0
         }
@@ -346,11 +346,11 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 62,
-          "fail": 186,
+          "pass": 76,
+          "fail": 175,
           "skip": 0,
-          "error": 7,
-          "timeout": 9,
+          "error": 6,
+          "timeout": 7,
           "pending": 0
         }
       },
@@ -398,11 +398,11 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 326,
-          "fail": 58,
+          "pass": 328,
+          "fail": 57,
           "skip": 5,
           "error": 1,
-          "timeout": 25,
+          "timeout": 24,
           "pending": 0
         }
       },
@@ -411,11 +411,11 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 38,
+          "pass": 41,
           "fail": 3,
           "skip": 0,
           "error": 2,
-          "timeout": 3,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -450,11 +450,11 @@
         "totals": {
           "total": 56,
           "executed": 56,
-          "pass": 55,
+          "pass": 56,
           "fail": 0,
           "skip": 0,
           "error": 0,
-          "timeout": 1,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -476,11 +476,11 @@
         "totals": {
           "total": 234,
           "executed": 234,
-          "pass": 199,
-          "fail": 29,
+          "pass": 203,
+          "fail": 27,
           "skip": 0,
-          "error": 1,
-          "timeout": 5,
+          "error": 0,
+          "timeout": 4,
           "pending": 0
         }
       },
@@ -490,10 +490,10 @@
           "total": 13,
           "executed": 13,
           "pass": 7,
-          "fail": 1,
+          "fail": 2,
           "skip": 0,
           "error": 2,
-          "timeout": 3,
+          "timeout": 2,
           "pending": 0
         }
       },
@@ -577,19 +577,14 @@
       }
     ],
     "subtests": {
-      "total": 84483,
-      "pass": 76745,
-      "fail": 7396,
+      "total": 108077,
+      "pass": 100690,
+      "fail": 7057,
       "skip": 209,
-      "error": 52,
-      "timeout": 81
+      "error": 49,
+      "timeout": 72
     },
     "nonPassingTests": [
-      {
-        "url": "/css/cssom/CSS-supports.html",
-        "status": "fail",
-        "message": "assert_equals: Specified value expected \"min(100px, 50%)\" but got \"\""
-      },
       {
         "url": "/css/cssom/CSSCounterStyleRule.html",
         "status": "fail",
@@ -676,16 +671,6 @@
         "message": "\"CSSNamespaceRule\" is not defined"
       },
       {
-        "url": "/css/cssom/CSSStyleDeclaration-indexed-properties.html",
-        "status": "fail",
-        "message": "assert_equals: expected (string) \"padding-top\" but got (undefined) undefined"
-      },
-      {
-        "url": "/css/cssom/CSSStyleDeclaration-iterator.html",
-        "status": "fail",
-        "message": "assert_true: expected true got false"
-      },
-      {
         "url": "/css/cssom/CSSStyleRule-selectorText-setter.html",
         "status": "fail",
         "message": "assert_equals: expected \"p, .foo\" but got \"123invalid\""
@@ -718,7 +703,7 @@
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-duplicate.html",
         "status": "fail",
-        "message": "assert_equals: duplicate stylesheet should take right position in the cascade expected (string) \"1\" but got (undefined) undefined"
+        "message": "assert_equals: duplicate stylesheet should take right position in the cascade expected \"1\" but got \"\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-invalidation.html",
@@ -768,7 +753,7 @@
       {
         "url": "/css/cssom/MutationObserver-style.html",
         "status": "fail",
-        "message": "assert_equals: times callback called expected 1 but got 0"
+        "message": "assert_equals: times callback called expected 1 but got 2"
       },
       {
         "url": "/css/cssom/StyleSheet-properties.html",
@@ -803,12 +788,7 @@
       {
         "url": "/css/cssom/base-uri.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert undefined to object\""
-      },
-      {
-        "url": "/css/cssom/border-shorthand-serialization.html",
-        "status": "fail",
-        "message": "assert_equals: border shorthand isn't serialized if border-image longhands are not initial expected (string) \"\" but got (undefined) undefined"
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/css/cssom/caretPositionFromPoint-audioVideo.html",
@@ -838,7 +818,7 @@
       {
         "url": "/css/cssom/computed-style-001.html",
         "status": "fail",
-        "message": "assert_throws_dom: do not allow setting a property on a readonly CSSStyleDeclaration function \"function() { innerStyle.color = \"blue\"; }\" threw object \"Error: The CSS declaration is read-only\" that is not a DOMException NO_MODIFICATION_ALLOWED_ERR: property \"code\" is equal to undefined, expected 7"
+        "message": "assert_equals: expected \"100px\" but got \"50%\""
       },
       {
         "url": "/css/cssom/computed-style-002.html",
@@ -863,7 +843,7 @@
       {
         "url": "/css/cssom/computed-style-set-property.html",
         "status": "fail",
-        "message": "assert_throws_dom: function \"function() {\n        document.defaultView.getComputedStyle(document.body, null).color = \"blue\";\n    }\" threw object \"Error: The CSS declaration is read-only\" that is not a DOMException NoModificationAllowedError: property \"code\" is equal to undefined, expected 7"
+        "message": "assert_throws_dom: function \"function() {\n        document.defaultView.getComputedStyle(document.body, null).webkitTransition = \"\";\n    }\" did not throw"
       },
       {
         "url": "/css/cssom/css-rule-selector-text.html",
@@ -873,17 +853,17 @@
       {
         "url": "/css/cssom/css-style-attr-decl-block.html",
         "status": "fail",
-        "message": "assert_equals: expected \"z-index: 10;\" but got \"\""
+        "message": "assert_not_equals: getComputedStyle(elem).backgroundImage after setting background-image got disallowed value \"\""
       },
       {
         "url": "/css/cssom/css-style-declaration-modifications.html",
         "status": "fail",
-        "message": "assert_equals: expected \"margin-left: 10px; padding-left: 10px;\" but got \"margin-left: 10px;\""
+        "message": "assert_equals: expected \"15px\" but got \"10px\""
       },
       {
         "url": "/css/cssom/css-style-reparse.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"42px\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"0px\" but got \"42px\""
       },
       {
         "url": "/css/cssom/cssimportrule-parent.html",
@@ -894,11 +874,6 @@
         "url": "/css/cssom/cssimportrule.html",
         "status": "fail",
         "message": "assert_equals: expected (number) 5 but got (undefined) undefined"
-      },
-      {
-        "url": "/css/cssom/cssom-cssText-serialize.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"left: 10px;\" but got \"\""
       },
       {
         "url": "/css/cssom/cssom-fontfacerule-constructors.html",
@@ -913,7 +888,7 @@
       {
         "url": "/css/cssom/cssom-getPropertyValue-common-checks.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [] length 0, got [[\"background-color\", \"rgba(0, 0, 0, 0)\"], [\"color\", \"rgb(0, 0, 0)\"], [\"float\", \"\"], [\"visibility\", \"\"]] length 4"
+        "message": "assert_array_equals: lengths differ, expected array [] length 0, got […, [\"padding-block-start\", \"\"], [\"padding-inline\", \"\"], [\"padding-inline-end\", \"\"], [\"padding-inline-start\", \"\"], [\"right\", \"\"], [\"src\", \"\"], [\"table-layout\", \"\"], [\"text-align\", \"\"], [\"text-decoration\", \"\"], [\"text-indent\", \"\"], [\"text-transform\", \"\"], [\"top\", \"\"], [\"unicode-bidi\", \"\"], [\"unicode-range\", \"\"], [\"vertical-align\", \"\"], [\"visibility\", \"\"], [\"widows\", \"\"], [\"word-spacing\", \"\"], [\"z-index\", \"\"], [\"float\", \"\"]] length 84"
       },
       {
         "url": "/css/cssom/cssom-pagerule.html",
@@ -926,34 +901,19 @@
         "message": "Cannot convert undefined to object"
       },
       {
-        "url": "/css/cssom/cssom-setProperty-shorthand.html",
-        "status": "fail",
-        "message": "assert_true: can setPropertyValue with shorthand expected true got false"
-      },
-      {
         "url": "/css/cssom/cssstyledeclaration-all-shorthand.html",
         "status": "fail",
-        "message": "assert_equals: expected \"revert\" but got \"\""
+        "message": "assert_equals: expected \"\" but got \"revert\""
       },
       {
         "url": "/css/cssom/cssstyledeclaration-csstext-all-shorthand.html",
         "status": "fail",
-        "message": "assert_equals: expected \"all: inherit;\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/cssstyledeclaration-csstext-final-delimiter.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"left: 10px;\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/cssstyledeclaration-csstext-important.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"10px\" but got \"\""
+        "message": "assert_equals: expected \"all: inherit;\" but got \"width: 100px; all: inherit; height: inherit;\""
       },
       {
         "url": "/css/cssom/cssstyledeclaration-csstext-setter.window.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"background: red;\" but got (object) null"
+        "message": "The selector is invalid."
       },
       {
         "url": "/css/cssom/cssstyledeclaration-csstext.html",
@@ -966,14 +926,14 @@
         "message": "assert_equals: Should be returned from getPropertyValue expected \"bar\" but got \"\""
       },
       {
-        "url": "/css/cssom/cssstyledeclaration-mutability.html",
+        "url": "/css/cssom/cssstyledeclaration-mutationrecord-002.html",
         "status": "fail",
-        "message": "assert_equals: setting via cssText expected \"10px\" but got \"\""
+        "message": "assert_unreached: shouldn't queue a mutation record Reached unreachable code"
       },
       {
-        "url": "/css/cssom/cssstyledeclaration-mutationrecord-001.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "url": "/css/cssom/cssstyledeclaration-mutationrecord-005.html",
+        "status": "fail",
+        "message": "assert_unreached: shouldn't queue a mutation record Reached unreachable code"
       },
       {
         "url": "/css/cssom/cssstyledeclaration-nested.html",
@@ -988,17 +948,12 @@
       {
         "url": "/css/cssom/cssstyledeclaration-removeProperty-all.html",
         "status": "fail",
-        "message": "assert_equals: setter should work as expected expected 1 but got 0"
-      },
-      {
-        "url": "/css/cssom/cssstyledeclaration-setter-declarations.html",
-        "status": "fail",
-        "message": "[object Object] is not iterable"
+        "message": "assert_equals: all is a shorthand of all properties, so should remove the property expected 0 but got 1"
       },
       {
         "url": "/css/cssom/cssstyledeclaration-setter-logical.html",
         "status": "fail",
-        "message": "assert_equals: value of padding-top shouldn't be changed expected \"0px\" but got \"\""
+        "message": "assert_less_than: padding-top should be after padding-block-start after setting padding-top expected a number less than 0 but got 4"
       },
       {
         "url": "/css/cssom/delete-namespace-rule-when-child-rule-exists.html",
@@ -1018,7 +973,12 @@
       {
         "url": "/css/cssom/font-shorthand-serialization.html",
         "status": "fail",
-        "message": "assert_equals: expected \"font: 10px / 1 Ahem;\" but got \"\""
+        "message": "assert_equals: expected \"font: 10px / 1 Ahem;\" but got \"font: 10px/1 Ahem;\""
+      },
+      {
+        "url": "/css/cssom/font-variant-shorthand-serialization.html",
+        "status": "fail",
+        "message": "assert_equals: font-variant was set expected (string) \"normal\" but got (undefined) undefined"
       },
       {
         "url": "/css/cssom/functional-values-comma.html",
@@ -1033,12 +993,12 @@
       {
         "url": "/css/cssom/getComputedStyle-basic.html",
         "status": "fail",
-        "message": "assert_equals: Computed CSS text is empty string. expected \"\" but got \"background-color: rgba(0, 0, 0, 0); color: rgb(0, 0, 0); display: block; position: static; width: auto; height: auto; min-width: auto; min-height: auto; max-width: none; max-height: none; margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-left-width: 0px; box-sizing: content-box; writing-mode: horizontal-tb; font-family: palim monospace; font-size: 16px; line-height: normal; white-space: normal;\""
+        "message": "assert_equals: Computed CSS text is empty string. expected \"\" but got \"background-color: rgba(0, 0, 0, 0); color: rgb(0, 0, 0); display: block; position: static; width: auto; height: auto; min-width: auto; min-height: auto; max-width: none; max-height: none; margin: 0px; padding: 0px; border-width: 0px; box-sizing: content-box; writing-mode: horizontal-tb; font-family: palim monospace; font-size: 16px; line-height: normal; white-space: normal;\""
       },
       {
         "url": "/css/cssom/getComputedStyle-calc.html",
         "status": "fail",
-        "message": "assert_equals: Matches computed value expected (string) \"160px\" but got (undefined) undefined"
+        "message": "assert_equals: Matches computed value expected \"160px\" but got \"0px\""
       },
       {
         "url": "/css/cssom/getComputedStyle-detached-subtree.html",
@@ -1073,7 +1033,7 @@
       {
         "url": "/css/cssom/getComputedStyle-insets-absolute-roundtrip.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"20.7px\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"20.7px\" but got \"\""
       },
       {
         "url": "/css/cssom/getComputedStyle-insets-absolute.html",
@@ -1088,7 +1048,7 @@
       {
         "url": "/css/cssom/getComputedStyle-insets-grid.html",
         "status": "fail",
-        "message": "assert_equals: ltr left expected (string) \"0px\" but got (undefined) undefined"
+        "message": "assert_equals: ltr left expected \"0px\" but got \"\""
       },
       {
         "url": "/css/cssom/getComputedStyle-insets-nobox.html",
@@ -1133,17 +1093,17 @@
       {
         "url": "/css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html",
         "status": "fail",
-        "message": "Cannot convert undefined to object"
+        "message": "assert_true: Should return the used value for width expected true got false"
       },
       {
         "url": "/css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html",
         "status": "fail",
-        "message": "Cannot convert undefined to object"
+        "message": "assert_true: Should return the used value for width expected true got false"
       },
       {
         "url": "/css/cssom/getComputedStyle-line-height.html",
-        "status": "error",
-        "message": "1 duplicate test name: \"line-height: undefined\""
+        "status": "fail",
+        "message": "assert_equals: 1 should compute to 16px expected \"16px\" but got \"1\""
       },
       {
         "url": "/css/cssom/getComputedStyle-live.html",
@@ -1153,12 +1113,7 @@
       {
         "url": "/css/cssom/getComputedStyle-logical-enumeration.html",
         "status": "fail",
-        "message": "[object Object] is not iterable"
-      },
-      {
-        "url": "/css/cssom/getComputedStyle-margins-roundtrip.html",
-        "status": "fail",
-        "message": "assert_equals: expected (string) \"20.7px\" but got (undefined) undefined"
+        "message": "assert_true: Logical longhands should be enumerated in computed style expected true got false"
       },
       {
         "url": "/css/cssom/getComputedStyle-math-function-percentage.html",
@@ -1178,17 +1133,17 @@
       {
         "url": "/css/cssom/getComputedStyle-property-order.html",
         "status": "fail",
-        "message": "[object Object] is not iterable"
+        "message": "assert_array_equals: expected property 1 to be \"border-bottom-width\" but got \"color\" (expected array [\"background-color\", \"border-bottom-width\", \"border-left-width\", \"border-right-width\", \"border-top-width\", \"box-sizing\", \"color\", \"display\", \"font-family\", \"font-size\", \"height\", \"line-height\", \"margin-bottom\", \"margin-left\", \"margin-right\", \"margin-top\", \"max-height\", \"max-width\", \"min-height\", \"min-width\", …] got [\"background-color\", \"color\", \"display\", \"position\", \"width\", \"height\", \"min-width\", \"min-height\", \"max-width\", \"max-height\", \"margin-top\", \"margin-right\", \"margin-bottom\", \"margin-left\", \"padding-top\", \"padding-right\", \"padding-bottom\", \"padding-left\", \"border-top-width\", \"border-right-width\", …])"
       },
       {
         "url": "/css/cssom/getComputedStyle-pseudo-checkmark.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"321px\" but got (undefined) undefined"
+        "message": "The selector is invalid."
       },
       {
         "url": "/css/cssom/getComputedStyle-pseudo-picker-icon.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"321px\" but got (undefined) undefined"
+        "message": "The selector is invalid."
       },
       {
         "url": "/css/cssom/getComputedStyle-pseudo-picker.html",
@@ -1208,7 +1163,7 @@
       {
         "url": "/css/cssom/getComputedStyle-pseudo.html",
         "status": "error",
-        "message": "assert_equals: expected (string) \"100px\" but got (undefined) undefined"
+        "message": "The selector is invalid."
       },
       {
         "url": "/css/cssom/getComputedStyle-resolved-colors.html",
@@ -1218,7 +1173,7 @@
       {
         "url": "/css/cssom/getComputedStyle-resolved-min-max-clamping.html",
         "status": "fail",
-        "message": "assert_equals: non-replaced-inline: width with percentages returns percentages expected (string) \"10%\" but got (undefined) undefined"
+        "message": "assert_equals: non-replaced-inline: width with value in range returns computed value expected \"15px\" but got \"10%\""
       },
       {
         "url": "/css/cssom/getComputedStyle-resolved-min-size-auto.html",
@@ -1238,7 +1193,7 @@
       {
         "url": "/css/cssom/getComputedStyle-ruby-width-height.html",
         "status": "fail",
-        "message": "assert_equals: width expected (string) \"123px\" but got (undefined) undefined"
+        "message": "assert_not_equals: got disallowed value \"10%\""
       },
       {
         "url": "/css/cssom/getComputedStyle-shadow-host.html",
@@ -1253,7 +1208,7 @@
       {
         "url": "/css/cssom/getComputedStyle-sticky-pos-percent.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"250px\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"250px\" but got \"\""
       },
       {
         "url": "/css/cssom/getComputedStyle-style-element-updates.html",
@@ -1282,8 +1237,8 @@
       },
       {
         "url": "/css/cssom/idlharness.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_true: interface object must pass IsConstructor check expected true got false"
       },
       {
         "url": "/css/cssom/import-namespace-invalid-prelude.html",
@@ -1293,7 +1248,7 @@
       {
         "url": "/css/cssom/inline-style-001.html",
         "status": "fail",
-        "message": "assert_equals: expected \"margin-left: 10px; padding-left: 10px;\" but got \"margin-left: 10px;\""
+        "message": "assert_equals: expected \"15px\" but got \"10px\""
       },
       {
         "url": "/css/cssom/insertRule-across-context.html",
@@ -1353,7 +1308,7 @@
       {
         "url": "/css/cssom/overflow-serialization.html",
         "status": "fail",
-        "message": "assert_equals: expected \"overflow: inherit;\" but got \"\""
+        "message": "assert_equals: expected \"overflow: initial;\" but got \"overflow-x: initial; overflow-y: initial;\""
       },
       {
         "url": "/css/cssom/page-descriptors.html",
@@ -1373,7 +1328,7 @@
       {
         "url": "/css/cssom/resolved-border-width.html",
         "status": "fail",
-        "message": "assert_equals: border-width expected \"5px\" but got \"\""
+        "message": "assert_equals: border-width expected \"5px\" but got \"0px\""
       },
       {
         "url": "/css/cssom/rule-restrictions.html",
@@ -1391,14 +1346,9 @@
         "message": "assert_equals: Color should initial be red. expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
-        "url": "/css/cssom/serialize-all-longhands.html",
-        "status": "fail",
-        "message": "assert_greater_than: Should have longhands expected a number greater than 0 but got 0"
-      },
-      {
         "url": "/css/cssom/serialize-custom-props.html",
         "status": "fail",
-        "message": "assert_not_equals: got disallowed value undefined"
+        "message": "assert_not_equals: got disallowed value \"\""
       },
       {
         "url": "/css/cssom/serialize-media-rule.html",
@@ -1413,7 +1363,7 @@
       {
         "url": "/css/cssom/serialize-values.html",
         "status": "fail",
-        "message": "assert_equals: alignment-baseline raw inline style declaration expected (string) \"baseline\" but got (undefined) undefined"
+        "message": "assert_equals: background-color raw inline style declaration expected \"rgb(50, 75, 100)\" but got \"\""
       },
       {
         "url": "/css/cssom/serialize-variable-reference-whitespace.html",
@@ -1431,11 +1381,6 @@
         "message": "assert_equals: expected \"2\" but got \"\""
       },
       {
-        "url": "/css/cssom/setproperty-null-undefined.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"\" but got \"white\""
-      },
-      {
         "url": "/css/cssom/shorthand-serialization.html",
         "status": "fail",
         "message": "assert_true: expected true got false"
@@ -1443,7 +1388,7 @@
       {
         "url": "/css/cssom/shorthand-values.html",
         "status": "fail",
-        "message": "assert_equals: expected \"border: 1px;\" but got \"\""
+        "message": "assert_equals: expected \"border: 1px;\" but got \"border: 1px; border-top: 1px;\""
       },
       {
         "url": "/css/cssom/style-attr-update-across-documents.html",
@@ -1458,17 +1403,17 @@
       {
         "url": "/css/cssom/style-background-position.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"\" but got (object) null"
+        "message": "assert_equals: expected \"\" but got \"10\""
       },
       {
         "url": "/css/cssom/style-background-repeat.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"\" but got (object) null"
+        "message": "assert_equals: expected \"repeat\" but got \"repeat repeat\""
       },
       {
         "url": "/css/cssom/style-background-shorthand-overwrite.html",
         "status": "fail",
-        "message": "assert_equals: style expected (string) \"center top\" but got (undefined) undefined"
+        "message": "assert_equals: style expected \"center top\" but got \"top\""
       },
       {
         "url": "/css/cssom/style-backgroundcolor-oklch.html",
@@ -1483,7 +1428,7 @@
       {
         "url": "/css/cssom/style-border-shorthand-var.html",
         "status": "fail",
-        "message": "assert_equals: initial border-width expected (string) \"\" but got (undefined) undefined"
+        "message": "assert_equals: border expected \"\" but got \"0.1rem solid var(--my-color-value)\""
       },
       {
         "url": "/css/cssom/style-color-values.html",
@@ -1498,12 +1443,7 @@
       {
         "url": "/css/cssom/style-cssText-mutations.html",
         "status": "fail",
-        "message": "assert_equals: expected \"margin: 1px;\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/style-element-inline-important.html",
-        "status": "fail",
-        "message": "assert_equals: cssText expected \"word-spacing: 1px !important;\" but got \"\""
+        "message": "assert_equals: expected 0 but got 1"
       },
       {
         "url": "/css/cssom/style-element-insertion-removal-computed.html",
@@ -1516,24 +1456,14 @@
         "message": "assert_equals: expected \"bold 4px sans-serif\" but got \"normal bold 4px sans-serif\""
       },
       {
-        "url": "/css/cssom/style-global-variable.html",
-        "status": "fail",
-        "message": "assert_equals: Property value is \"0px\" expected \"0px\" but got \"\""
-      },
-      {
         "url": "/css/cssom/style-set-cssText.html",
         "status": "fail",
-        "message": "assert_equals: expected \"color: green; background: blue;\" but got \"color: green;\""
+        "message": "assert_equals: expected \"color: peru; background: bisque;\" but got \"background: bisque;\""
       },
       {
         "url": "/css/cssom/style-set-custom-property-priority.html",
         "status": "fail",
         "message": "assert_equals: Value is green expected \"green\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/style-set-property.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"\" but got \"purple\""
       },
       {
         "url": "/css/cssom/style-sheet-interfaces-001.html",
@@ -1593,7 +1523,7 @@
       {
         "url": "/css/cssom/xml-stylesheet-pi-in-doctype.xhtml",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"auto\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"auto\" but got \"\""
       },
       {
         "url": "/custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html",
@@ -1712,8 +1642,8 @@
       },
       {
         "url": "/custom-elements/parser/parser-constructs-custom-element-in-document-write.html",
-        "status": "error",
-        "message": "Error: The tokenizer input stream is closed"
+        "status": "fail",
+        "message": "assert_true: expected true got false"
       },
       {
         "url": "/custom-elements/parser/parser-custom-element-in-foreign-content.html",
@@ -1747,8 +1677,8 @@
       },
       {
         "url": "/custom-elements/parser/parser-uses-registry-of-owner-document.html",
-        "status": "error",
-        "message": "Error: The tokenizer input stream is closed"
+        "status": "fail",
+        "message": "Cannot convert null to object"
       },
       {
         "url": "/custom-elements/parser/xml-fragment-parser-does-not-construct-synchronously.xhtml",
@@ -1808,7 +1738,7 @@
       {
         "url": "/custom-elements/reactions/CSSStyleDeclaration.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"border-width: 2px;\" but got (object) null"
+        "message": "assert_equals: expected (string) \"border-width: 1px;\" but got (object) null"
       },
       {
         "url": "/custom-elements/reactions/DOMStringMap.html",
@@ -1909,11 +1839,6 @@
         "url": "/custom-elements/registries/Element-attachShadow-disabled-shadow.window.html",
         "status": "fail",
         "message": "assert_throws_dom: function \"() => element.attachShadow({ mode: \"open\" })\" did not throw"
-      },
-      {
-        "url": "/custom-elements/registries/Element-customElementRegistry-exceptions.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
       },
       {
         "url": "/custom-elements/registries/Element-customElementRegistry.html",
@@ -3086,11 +3011,6 @@
         "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
       },
       {
-        "url": "/dom/nodes/moveBefore/child-style-preserve.html",
-        "status": "fail",
-        "message": "assert_equals: expected 200 but got 100"
-      },
-      {
         "url": "/dom/nodes/moveBefore/continue-css-animation-left.html",
         "status": "timeout",
         "message": "palim execution timed out"
@@ -3281,11 +3201,6 @@
         "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
       },
       {
-        "url": "/dom/nodes/name-validation.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/dom/nodes/namespaced-attribute-mutations.html",
         "status": "fail",
         "message": "assert_equals: expected \"green\" but got \"\""
@@ -3316,11 +3231,6 @@
         "message": "Cannot convert undefined to object"
       },
       {
-        "url": "/dom/ranges/Range-compareBoundaryPoints.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/dom/ranges/Range-extractContents-dynamic-end.html",
         "status": "fail",
         "message": "Cannot convert undefined to object"
@@ -3341,19 +3251,9 @@
         "message": "assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function \"function() {\n                try {\n                    actualRange.insertNode(actualNode);\n                } catch (e) {\n                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {\n                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);\n                    }\n                    if (actualDoctype != actualIframe.contentDocument.firstChild) {\n                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);\n                    }\n                    throw e;\n                }\n            }\" did not throw"
       },
       {
-        "url": "/dom/ranges/Range-mutations-dataChange.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/dom/ranges/Range-mutations-splitText.html",
         "status": "fail",
         "message": "assert_equals: Wrong end container expected Text node \"U\" but got Text node \"vwxyzab\""
-      },
-      {
-        "url": "/dom/ranges/Range-set.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-base-pushstate.html",
@@ -3586,11 +3486,6 @@
         "message": "assert_array_equals: inline script runs synchronously lengths differ, expected array [\"inline\"] length 1, got [] length 0"
       },
       {
-        "url": "/html/dom/documents/dom-tree-accessors/Document.currentScript.html",
-        "status": "timeout",
-        "message": "b'SyntaxError: Unexpected token\\nhttp://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:2\\n{\\n ^\\nReferenceError: \"undefinedfn\" is not defined\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:1:1\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:18:29\\nError: The tokenizer input stream is closed\\n    at steps (native)\\n    at http://web-platform.test:8000/html/dom/documents/dom-tree-accessors/Document.currentScript.html:2:102'"
-      },
-      {
         "url": "/html/dom/elements/global-attributes/cdata-dir_auto.html",
         "status": "timeout",
         "message": "palim execution timed out"
@@ -3613,12 +3508,12 @@
       {
         "url": "/html/dom/elements/global-attributes/dir-auto-div-append-child.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"ltr\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"ltr\" but got \"\""
       },
       {
         "url": "/html/dom/elements/global-attributes/dir-auto-dynamic-changes.window.html",
         "status": "fail",
-        "message": "assert_equals: CSSdirection before insertion expected (string) \"ltr\" but got (undefined) undefined"
+        "message": "assert_equals: CSSdirection before insertion expected \"ltr\" but got \"\""
       },
       {
         "url": "/html/dom/elements/global-attributes/dir-auto-form-associated.window.html",
@@ -3628,7 +3523,7 @@
       {
         "url": "/html/dom/elements/global-attributes/dir-bdi-script.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"rtl\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"rtl\" but got \"\""
       },
       {
         "url": "/html/dom/elements/global-attributes/dir-not-changed-text-input-typing.html",
@@ -3638,12 +3533,12 @@
       {
         "url": "/html/dom/elements/global-attributes/dir-slots-directionality.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"rtl\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"rtl\" but got \"\""
       },
       {
         "url": "/html/dom/elements/global-attributes/id-attribute.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"1\" but got (undefined) undefined"
+        "message": "assert_equals: expected \"1\" but got \"\""
       },
       {
         "url": "/html/dom/elements/global-attributes/id-name-specialcase.html",
@@ -3827,8 +3722,8 @@
       },
       {
         "url": "/html/syntax/parsing/DOMContentLoaded-defer.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_true: DOMContentLoaded should have fired in a task that was queued after the DOMContentLoaded task was queued expected true got false"
       },
       {
         "url": "/html/syntax/parsing/adoption-agency-reparenting-cycle.html",
@@ -3864,11 +3759,6 @@
         "url": "/html/syntax/parsing/adoption_agency_check_the_end_tag_name.html",
         "status": "fail",
         "message": "assert_equals: expected \"<code some-attribute=\\\"\\\"><div><code><code><code><code></code></code></code></code></div></code>\" but got \"<code some-attribute=\\\"\\\"></code><div><code some-attribute=\\\"\\\"><code><code><code><code></code></code></code></code></code></div>\""
-      },
-      {
-        "url": "/html/syntax/parsing/ambiguous-ampersand.html",
-        "status": "error",
-        "message": "Error: The tokenizer input stream is closed"
       },
       {
         "url": "/html/syntax/parsing/custom-element-reparenting-shadow-cycle.html",
@@ -3921,11 +3811,6 @@
         "message": "assert_equals: expected \"#document\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\" but got \"#document\\n| <b>\\n|   <head>\\n|   <body>\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\""
       },
       {
-        "url": "/html/syntax/parsing/html5lib_url.html?file=scripted_webkit01",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     \\\"1\\\"\\n|     <script>\\n|       \\\"document.write(\\\"<script>document.write('2')</scr\\\"+ \\\"ipt><script>document.write('3')</scr\\\" + \\\"ipt>\\\")\\\"\\n|     <script>\\n|       \\\"document.write('2')\\\"\\n|     \\\"2\\\"\\n|     <script>\\n|       \\\"document.write('3')\\\"\\n|     \\\"34\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     \\\"1\\\"\\n|     <script>\\n|       \\\"document.write(\\\"<script>document.write('2')</scr\\\"+ \\\"ipt><script>document.write('3')</scr\\\" + \\\"ipt>\\\")\\\"\\n|     <script>\\n|       \\\"document.write('2')\\\"\\n|     <script>\\n|       \\\"document.write('3')\\\"\\n|     \\\"4\\\"\""
-      },
-      {
         "url": "/html/syntax/parsing/html5lib_write.html?file=scripted_adoption01",
         "status": "fail",
         "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"A\\\"\\n|       \\\"TEXT\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"B\\\"\\n|       \\\"TEXT\\\"\""
@@ -3941,11 +3826,6 @@
         "message": "assert_equals: expected \"#document\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\" but got \"#document\\n| <b>\\n|   <head>\\n|   <body>\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\""
       },
       {
-        "url": "/html/syntax/parsing/html5lib_write.html?file=scripted_webkit01",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     \\\"1\\\"\\n|     <script>\\n|       \\\"document.write(\\\"2\\\")\\\"\\n|     \\\"23\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     \\\"1\\\"\\n|     <script>\\n|       \\\"document.write(\\\"2\\\")\\\"\\n|     \\\"3\\\"\""
-      },
-      {
         "url": "/html/syntax/parsing/html5lib_write_single.html?file=scripted_adoption01",
         "status": "fail",
         "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"A\\\"\\n|       \\\"TEXT\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"B\\\"\\n|       \\\"TEXT\\\"\""
@@ -3959,11 +3839,6 @@
         "url": "/html/syntax/parsing/html5lib_write_single.html?file=scripted_foster01",
         "status": "fail",
         "message": "assert_equals: expected \"#document\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\" but got \"#document\\n| <b>\\n|   <head>\\n|   <body>\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\""
-      },
-      {
-        "url": "/html/syntax/parsing/html5lib_write_single.html?file=scripted_webkit01",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     \\\"1\\\"\\n|     <script>\\n|       \\\"document.write(\\\"2\\\")\\\"\\n|     \\\"23\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     \\\"1\\\"\\n|     <script>\\n|       \\\"document.write(\\\"2\\\")\\\"\\n|     \\\"3\\\"\""
       },
       {
         "url": "/html/syntax/parsing/inhead-noscript-head.html",
@@ -4027,8 +3902,8 @@
       },
       {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-runScripts.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_array_equals: expected property 0 to be \"run-scripts\" but got \"element-1-ctor\" (expected array [\"run-scripts\", \"element-1-ctor\", \"element-1-connected\", \"element-2-ctor\", \"element-2-connected\"] got [\"element-1-ctor\", \"element-2-ctor\", \"run-scripts\", \"element-1-connected\", \"element-2-connected\"])"
       },
       {
         "url": "/sanitizer-api/parsehtmlunsafe-with-trustedtypes.html",
@@ -5072,10 +4947,10 @@
       "total": 123,
       "executed": 123,
       "pass": 3,
-      "fail": 52,
+      "fail": 53,
       "skip": 39,
       "error": 2,
-      "timeout": 27,
+      "timeout": 26,
       "pending": 0
     },
     "areas": [
@@ -5228,10 +5103,10 @@
           "total": 2,
           "executed": 2,
           "pass": 0,
-          "fail": 0,
+          "fail": 1,
           "skip": 0,
           "error": 1,
-          "timeout": 1,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -5329,11 +5204,11 @@
     ],
     "subtests": {
       "total": 448,
-      "pass": 56,
-      "fail": 324,
+      "pass": 69,
+      "fail": 312,
       "skip": 39,
       "error": 2,
-      "timeout": 27
+      "timeout": 26
     },
     "nonPassingTests": [
       {
@@ -5558,8 +5433,8 @@
       },
       {
         "url": "/html/syntax/parsing/DOMContentLoaded-defer-task-order.tentative.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_array_equals: lengths differ, expected array [\"defer\", \"DOMContentLoaded\", \"timeout\"] length 3, got [\"defer\", \"timeout\"] length 2"
       },
       {
         "url": "/html/syntax/parsing/adoption-agency-reparenting-pagehide.tentative.html",
