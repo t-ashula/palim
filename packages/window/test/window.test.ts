@@ -132,6 +132,23 @@ describe("Window", () => {
     expect(style.getPropertyValue("width")).toBe("30px");
   });
 
+  it("passes the pseudo-element argument to computed style calculation", () => {
+    const window = createWindow();
+    window.document.head?.insertAdjacentHTML(
+      "beforeend",
+      "<style>#target::before { color: green }</style>",
+    );
+    const element = window.document.createElement("div");
+    element.id = "target";
+    window.document.body?.append(element);
+
+    expect(
+      window.getComputedStyle(element, "::before").getPropertyValue("color"),
+    ).toBe("rgb(0, 128, 0)");
+    expect(window.getComputedStyle(element, "::part(name)").length).toBe(0);
+    expect(window.getComputedStyle(element).cssText).toBe("");
+  });
+
   it("owns Location state in the Window runtime", () => {
     const window = createWindow({
       url: "https://example.test/first?q=1#old",

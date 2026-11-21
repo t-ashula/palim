@@ -1,40 +1,24 @@
-import type { Document, Element } from "@palim/core";
-import { CSSStyleRule } from "@palim/core";
+import type { CSSLonghandProperty, Document, Element } from "@palim/core";
+import {
+  CSS_LONGHAND_PROPERTIES,
+  CSSStyleRule,
+  Document as DOMDocument,
+  ShadowRoot,
+} from "@palim/core";
 
-export type CSSComputedProperty =
-  | "background-color"
-  | "color"
-  | "display"
-  | "position"
-  | "width"
-  | "height"
-  | "min-width"
-  | "min-height"
-  | "max-width"
-  | "max-height"
-  | "margin-top"
-  | "margin-right"
-  | "margin-bottom"
-  | "margin-left"
-  | "padding-top"
-  | "padding-right"
-  | "padding-bottom"
-  | "padding-left"
-  | "border-top-width"
-  | "border-right-width"
-  | "border-bottom-width"
-  | "border-left-width"
-  | "box-sizing"
-  | "writing-mode"
-  | "font-family"
-  | "font-size"
-  | "line-height"
-  | "white-space";
+import { CSS_PROPERTY_DEFINITIONS } from "./property-definitions.js";
 
-export type ComputedStyle = Readonly<Record<CSSComputedProperty, string>>;
+export type CSSComputedProperty = CSSLonghandProperty;
+type CSSCustomProperty = `--${string}`;
+type CustomProperties = Partial<Record<CSSCustomProperty, string>>;
+type ResolvedStyleValues = Partial<Record<CSSComputedProperty, string>>;
+
+export type ComputedStyle = Readonly<
+  Record<CSSComputedProperty, string> & CustomProperties
+>;
 
 interface Declaration {
-  readonly name: CSSComputedProperty;
+  readonly name: string;
   readonly value: string;
   readonly important: boolean;
 }
@@ -51,46 +35,8 @@ interface StyleRule {
   readonly order: number;
 }
 
-const INITIAL_STYLE: ComputedStyle = Object.freeze({
-  "background-color": "rgba(0, 0, 0, 0)",
-  color: "rgb(0, 0, 0)",
-  display: "inline",
-  position: "static",
-  width: "auto",
-  height: "auto",
-  "min-width": "auto",
-  "min-height": "auto",
-  "max-width": "none",
-  "max-height": "none",
-  "margin-top": "0px",
-  "margin-right": "0px",
-  "margin-bottom": "0px",
-  "margin-left": "0px",
-  "padding-top": "0px",
-  "padding-right": "0px",
-  "padding-bottom": "0px",
-  "padding-left": "0px",
-  "border-top-width": "0px",
-  "border-right-width": "0px",
-  "border-bottom-width": "0px",
-  "border-left-width": "0px",
-  "box-sizing": "content-box",
-  "writing-mode": "horizontal-tb",
-  "font-family": "palim monospace",
-  "font-size": "16px",
-  "line-height": "normal",
-  "white-space": "normal",
-});
+const COMPUTED_PROPERTIES = CSS_LONGHAND_PROPERTIES;
 
-const INHERITED_PROPERTIES = new Set<CSSComputedProperty>([
-  "color",
-  "writing-mode",
-  "font-family",
-  "font-size",
-  "line-height",
-  "white-space",
-]);
-const COMPUTED_PROPERTIES = Object.keys(INITIAL_STYLE) as CSSComputedProperty[];
 const BLOCK_ELEMENTS = new Set([
   "address",
   "article",
@@ -118,21 +64,21 @@ const BLOCK_ELEMENTS = new Set([
   "section",
   "ul",
 ]);
-const HIDDEN_ELEMENTS = new Set(["head", "link", "meta", "script", "style"]);
-const CACHE = new WeakMap<Element, ComputedStyle>();
 
-export function computedStyle(element: Element): ComputedStyle {
-  const cached = CACHE.get(element);
-  if (cached !== undefined) {
-    return cached;
+const HIDDEN_ELEMENTS = new Set(["head", "link", "meta", "script", "style"]);
+
+export function computedStyle(
+  element: Element,
+  pseudoElement: string | null = null,
+): ComputedStyle {
+  const pseudo = parsePseudoElement(pseudoElement);
+  if (pseudo === undefined) {
+    return Object.freeze({}) as ComputedStyle;
   }
-  const parentStyle =
-    element.parentElement === null
-      ? null
-      : computedStyle(element.parentElement);
-  const candidates = new Map<CSSComputedProperty, Candidate>();
+  const parentStyle = parentComputedStyle(element, pseudo);
+  const candidates = new Map<string, Candidate>();
   let order = 0;
-  for (const declaration of userAgentDeclarations(element)) {
+  for (const declaration of userAgentDeclarations(element, pseudo)) {
     selectCandidate(candidates, {
       ...declaration,
       origin: 0,
@@ -141,11 +87,11 @@ export function computedStyle(element: Element): ComputedStyle {
     });
     order += 1;
   }
-  const document = element.ownerDocument;
-  if (document !== null) {
-    for (const rule of documentRules(document)) {
+  const root = element.getRootNode();
+  if (root instanceof DOMDocument || root instanceof ShadowRoot) {
+    for (const rule of rootRules(root)) {
       for (const selector of rule.selectors) {
-        if (!element.matches(selector)) {
+        if (!selectorMatches(element, selector, pseudo)) {
           continue;
         }
         const specificity = selectorSpecificity(selector);
@@ -160,37 +106,52 @@ export function computedStyle(element: Element): ComputedStyle {
       }
     }
   }
-  for (const declaration of parseDeclarations(
-    element.getAttribute("style") ?? "",
-  )) {
-    selectCandidate(candidates, {
-      ...declaration,
-      origin: 2,
-      specificity: [1, 0, 0],
-      order,
-    });
-    order += 1;
+  if (pseudo === null) {
+    for (const declaration of parseDeclarations(
+      element.getAttribute("style") ?? "",
+    )) {
+      selectCandidate(candidates, {
+        ...declaration,
+        origin: 2,
+        specificity: [1, 0, 0],
+        order,
+      });
+      order += 1;
+    }
   }
-  const values = {} as Record<CSSComputedProperty, string>;
+  const customProperties = resolveCustomProperties(candidates, parentStyle);
+  const values = { ...customProperties } as ResolvedStyleValues &
+    CustomProperties;
   for (const property of COMPUTED_PROPERTIES) {
     values[property] = resolveValue(
       property,
-      candidates.get(property)?.value,
+      substituteVariables(candidates.get(property)?.value, customProperties),
       parentStyle,
+      values,
     );
   }
+  if (
+    pseudo !== null &&
+    parentStyle?.display === "flex" &&
+    values.display === "inline"
+  ) {
+    values.display = "block";
+  }
   const result = Object.freeze(values);
-  CACHE.set(element, result);
-  return result;
+  return result as ComputedStyle;
 }
 
 export function invalidateComputedStyles(document: Document): void {
-  for (const element of document.querySelectorAll("*")) {
-    CACHE.delete(element);
-  }
+  Object(document);
 }
 
-function userAgentDeclarations(element: Element): readonly Declaration[] {
+function userAgentDeclarations(
+  element: Element,
+  pseudo: string | null,
+): readonly Declaration[] {
+  if (pseudo !== null) {
+    return [{ name: "display", value: "inline", important: false }];
+  }
   const localName = element.localName;
   const display = HIDDEN_ELEMENTS.has(localName)
     ? "none"
@@ -200,10 +161,115 @@ function userAgentDeclarations(element: Element): readonly Declaration[] {
   return [{ name: "display", value: display, important: false }];
 }
 
-function documentRules(document: Document): readonly StyleRule[] {
+function parentComputedStyle(
+  element: Element,
+  pseudo: string | null,
+): ComputedStyle | null {
+  if (pseudo !== null) {
+    return computedStyle(element);
+  }
+  if (element.parentElement !== null) {
+    return computedStyle(element.parentElement);
+  }
+  const root = element.getRootNode();
+  return root instanceof ShadowRoot ? computedStyle(root.host) : null;
+}
+
+function parsePseudoElement(value: string | null): string | null | undefined {
+  if (value === null || value === "" || !value.startsWith(":")) {
+    return null;
+  }
+  const decoded = decodeCSSIdentifierEscapes(value).toLowerCase();
+  const simple = /^(:{1,2})([a-z][a-z0-9-]*)$/u.exec(decoded);
+  if (simple !== null) {
+    const colons = simple[1];
+    const name = simple[2];
+    if (name === undefined || colons === undefined) {
+      return undefined;
+    }
+    if (name === "before" || name === "after") {
+      return `::${name}`;
+    }
+    if (colons === "::" && SUPPORTED_SIMPLE_PSEUDO_ELEMENTS.has(name)) {
+      return `::${name}`;
+    }
+    return undefined;
+  }
+  const functional =
+    /^::(highlight|view-transition-(?:image-pair|group|old|new))\(\s*([a-z_][a-z0-9_-]*)\s*\)?$/u.exec(
+      decoded,
+    );
+  if (functional !== null) {
+    const name = functional[1];
+    const argument = functional[2];
+    return name === undefined || argument === undefined
+      ? undefined
+      : `::${name}(${argument})`;
+  }
+  return undefined;
+}
+
+const SUPPORTED_SIMPLE_PSEUDO_ELEMENTS = new Set([
+  "after",
+  "backdrop",
+  "before",
+  "checkmark",
+  "file-selector-button",
+  "grammar-error",
+  "marker",
+  "placeholder",
+  "spelling-error",
+  "view-transition",
+]);
+
+function decodeCSSIdentifierEscapes(value: string): string {
+  return value.replace(
+    /\\(?:([0-9a-fA-F]{1,6})[ \t\r\n\f]?|([^\r\n\f0-9a-fA-F]))/gu,
+    (_match, hexadecimal: string | undefined, character: string | undefined) =>
+      hexadecimal === undefined
+        ? (character ?? "")
+        : String.fromCodePoint(Number.parseInt(hexadecimal, 16)),
+  );
+}
+
+function selectorMatches(
+  element: Element,
+  selector: string,
+  pseudo: string | null,
+): boolean {
+  const parsed = splitPseudoSelector(selector);
+  if (parsed.pseudo !== pseudo) {
+    return false;
+  }
+  try {
+    return element.matches(parsed.elementSelector);
+  } catch {
+    return false;
+  }
+}
+
+function splitPseudoSelector(selector: string): {
+  readonly elementSelector: string;
+  readonly pseudo: string | null | undefined;
+} {
+  const pseudoStart = selector.lastIndexOf(":");
+  if (pseudoStart < 0) {
+    return { elementSelector: selector, pseudo: null };
+  }
+  const firstColon =
+    selector[pseudoStart - 1] === ":" ? pseudoStart - 1 : pseudoStart;
+  const candidate = selector.slice(firstColon);
+  const pseudo = parsePseudoElement(candidate);
+  return {
+    elementSelector: selector.slice(0, firstColon).trim() || "*",
+    pseudo,
+  };
+}
+
+function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
   const rules: StyleRule[] = [];
   let order = 0;
-  for (const sheet of document.styleSheets) {
+  for (const sheet of root.styleSheets) {
     if (sheet.disabled) {
       continue;
     }
@@ -211,9 +277,13 @@ function documentRules(document: Document): readonly StyleRule[] {
       if (!(cssRule instanceof CSSStyleRule)) {
         continue;
       }
-      const rule = parseRule(cssRule.cssText);
-      if (rule !== null) {
-        rules.push({ ...rule, order });
+      const selectors = cssRule.selectorText
+        .split(",")
+        .map((selector) => selector.trim())
+        .filter(Boolean);
+      const declarations = declarationsForStyleRule(cssRule);
+      if (selectors.length > 0) {
+        rules.push({ selectors, declarations, order });
       }
       order += 1;
     }
@@ -221,22 +291,24 @@ function documentRules(document: Document): readonly StyleRule[] {
   return rules;
 }
 
-function parseRule(source: string): Omit<StyleRule, "order"> | null {
-  const openingBrace = source.indexOf("{");
-  if (openingBrace < 0 || !source.endsWith("}")) {
-    return null;
+function declarationsForStyleRule(rule: CSSStyleRule): readonly Declaration[] {
+  const declarations: Declaration[] = [];
+  for (let index = 0; index < rule.style.length; index += 1) {
+    const name = rule.style.item(index);
+    if (name === "") {
+      continue;
+    }
+    const value = rule.style.getPropertyValue(name);
+    declarations.push({
+      name:
+        name === "background" && isColorValue(value)
+          ? "background-color"
+          : name,
+      value,
+      important: rule.style.getPropertyPriority(name) === "important",
+    });
   }
-  const selectors = source
-    .slice(0, openingBrace)
-    .split(",")
-    .map((selector) => selector.trim())
-    .filter(Boolean);
-  return selectors.length === 0
-    ? null
-    : {
-        selectors,
-        declarations: parseDeclarations(source.slice(openingBrace + 1, -1)),
-      };
+  return declarations;
 }
 
 function parseDeclarations(source: string): readonly Declaration[] {
@@ -259,7 +331,7 @@ function parseDeclarations(source: string): readonly Declaration[] {
       parsedName === "background" && isColorValue(value)
         ? "background-color"
         : parsedName;
-    if (!isComputedProperty(name)) {
+    if (!isComputedProperty(name) && !name.startsWith("--")) {
       continue;
     }
     if (value !== "") {
@@ -270,17 +342,67 @@ function parseDeclarations(source: string): readonly Declaration[] {
 }
 
 function isComputedProperty(value: string): value is CSSComputedProperty {
-  return Object.hasOwn(INITIAL_STYLE, value);
+  return (CSS_LONGHAND_PROPERTIES as readonly string[]).includes(value);
 }
 
 function selectCandidate(
-  candidates: Map<CSSComputedProperty, Candidate>,
+  candidates: Map<string, Candidate>,
   candidate: Candidate,
 ): void {
   const current = candidates.get(candidate.name);
   if (current === undefined || compareCandidate(current, candidate) <= 0) {
     candidates.set(candidate.name, candidate);
   }
+}
+
+function resolveCustomProperties(
+  candidates: ReadonlyMap<string, Candidate>,
+  parent: ComputedStyle | null,
+): Readonly<CustomProperties> {
+  const result: CustomProperties = {};
+  if (parent !== null) {
+    for (const [name, value] of Object.entries(parent)) {
+      if (name.startsWith("--")) {
+        result[name as CSSCustomProperty] = value;
+      }
+    }
+  }
+  for (const [name, candidate] of candidates) {
+    if (name.startsWith("--")) {
+      result[name as CSSCustomProperty] = candidate.value;
+    }
+  }
+  const resolvedProperties: CustomProperties = {};
+  for (const name of Object.keys(result)) {
+    const customProperty = name as CSSCustomProperty;
+    const resolved = substituteVariables(result[customProperty], result);
+    if (resolved !== undefined) {
+      resolvedProperties[customProperty] = resolved;
+    }
+  }
+  return resolvedProperties;
+}
+
+function substituteVariables(
+  value: string | undefined,
+  customProperties: Readonly<CustomProperties>,
+): string | undefined {
+  if (!value?.includes("var(")) {
+    return value;
+  }
+  const invalidVariable = "\0";
+  const result = value.replace(
+    /var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)/gu,
+    (_match, name: string, fallback: string | undefined) => {
+      const replacement =
+        customProperties[name as CSSCustomProperty] ?? fallback;
+      if (replacement === undefined) {
+        return invalidVariable;
+      }
+      return replacement.trim();
+    },
+  );
+  return result.includes(invalidVariable) ? undefined : result;
 }
 
 function compareCandidate(left: Candidate, right: Candidate): number {
@@ -321,27 +443,82 @@ function resolveValue(
   property: CSSComputedProperty,
   specified: string | undefined,
   parent: ComputedStyle | null,
+  resolved: Readonly<ResolvedStyleValues>,
 ): string {
+  const definition = CSS_PROPERTY_DEFINITIONS[property];
   if (
     specified === "inherit" ||
-    (specified === "unset" && INHERITED_PROPERTIES.has(property))
+    (specified === "unset" && definition.inherited)
   ) {
-    return parent?.[property] ?? INITIAL_STYLE[property];
+    return (
+      parent?.[property] ??
+      computedValue(property, definition.initial, parent, resolved)
+    );
   }
-  if (
+  const cascaded =
     specified === undefined ||
     specified === "initial" ||
     specified === "revert" ||
     specified === "revert-layer" ||
     specified === "unset"
-  ) {
-    return INHERITED_PROPERTIES.has(property)
-      ? (parent?.[property] ?? INITIAL_STYLE[property])
-      : INITIAL_STYLE[property];
+      ? definition.inherited
+        ? (parent?.[property] ?? definition.initial)
+        : definition.initial
+      : specified;
+  return computedValue(property, cascaded, parent, resolved);
+}
+
+function computedValue(
+  property: CSSComputedProperty,
+  value: string,
+  parent: ComputedStyle | null,
+  resolved: Readonly<ResolvedStyleValues>,
+): string {
+  const specified =
+    property === "font-size" && value === "medium" ? "16px" : value;
+  if (property === "color" || property === "background-color") {
+    return serializeColor(specified);
   }
-  return property === "color" || property === "background-color"
-    ? serializeColor(specified)
-    : specified;
+  if (property === "font-size") {
+    return computedLength(specified, parent?.["font-size"] ?? "16px");
+  }
+  if (property === "line-height" && /^\d+(?:\.\d+)?%$/u.test(specified)) {
+    const fontSize = numericPixels(resolved["font-size"] ?? "16px") ?? 16;
+    return `${String((Number.parseFloat(specified) / 100) * fontSize)}px`;
+  }
+  if (property === "line-height" && /^\d+(?:\.\d+)?$/u.test(specified)) {
+    const fontSize = numericPixels(resolved["font-size"] ?? "16px") ?? 16;
+    return `${String(Number(specified) * fontSize)}px`;
+  }
+  if (
+    (property === "width" || property === "height") &&
+    /^-?\d+(?:\.\d+)?%$/u.test(specified)
+  ) {
+    const basis = numericPixels(parent?.[property] ?? "");
+    if (basis !== null) {
+      return `${String((Number.parseFloat(specified) / 100) * basis)}px`;
+    }
+  }
+  return computedLength(specified, parent?.["font-size"] ?? "16px");
+}
+
+function computedLength(value: string, inheritedFontSize: string): string {
+  const match = /^(-?\d+(?:\.\d+)?)(px|em|rem)$/u.exec(value);
+  if (match === null) {
+    return value;
+  }
+  const number = Number(match[1]);
+  const unit = match[2];
+  if (unit === "px") {
+    return `${String(number)}px`;
+  }
+  const basis = unit === "rem" ? 16 : (numericPixels(inheritedFontSize) ?? 16);
+  return `${String(number * basis)}px`;
+}
+
+function numericPixels(value: string): number | null {
+  const match = /^(-?\d+(?:\.\d+)?)px$/u.exec(value);
+  return match === null ? null : Number(match[1]);
 }
 
 function isColorValue(value: string): boolean {
@@ -352,10 +529,18 @@ function isColorValue(value: string): boolean {
 
 function serializeColor(value: string): string {
   const named: Readonly<Record<string, string>> = {
+    aqua: "rgb(0, 255, 255)",
     black: "rgb(0, 0, 0)",
     white: "rgb(255, 255, 255)",
+    yellow: "rgb(255, 255, 0)",
     red: "rgb(255, 0, 0)",
     green: "rgb(0, 128, 0)",
+    lime: "rgb(0, 255, 0)",
+    navy: "rgb(0, 0, 128)",
+    purple: "rgb(128, 0, 128)",
+    silver: "rgb(192, 192, 192)",
+    gray: "rgb(128, 128, 128)",
+    canvastext: "rgb(0, 0, 0)",
     blue: "rgb(0, 0, 255)",
     transparent: "rgba(0, 0, 0, 0)",
   };

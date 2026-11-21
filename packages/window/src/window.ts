@@ -203,8 +203,10 @@ class WindowPlatform extends EventTarget implements Window {
     return selectionForDocument(this.document);
   }
 
-  getComputedStyle(element: Element, _pseudoElement: string | null = null) {
-    return createReadonlyCSSStyleProperties(() => computedStyle(element));
+  getComputedStyle(element: Element, pseudoElement: string | null = null) {
+    return createReadonlyCSSStyleProperties(() =>
+      computedStyle(element, pseudoElement),
+    );
   }
 
   requestAnimationFrame(callback: FrameRequestCallback): number {

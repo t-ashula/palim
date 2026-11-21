@@ -6,8 +6,8 @@ import {
   isSupportedCSSProperty,
   parseCSSDeclarationValue,
   serializeFourSideShorthand,
-  STANDARD_CSS_PROPERTIES,
 } from "./css-properties.js";
+import { STANDARD_CSS_PROPERTIES } from "./css-property-names.js";
 import type { CSSToken } from "./css-syntax.js";
 import { tokenizeCSS } from "./css-syntax.js";
 import type { CSSRule, CSSStyleSheet } from "./cssom.js";
@@ -411,6 +411,9 @@ export class CSSStyleDeclaration {
   }
 
   get cssText(): string {
+    if (cssStyleDeclarationTarget(this).readOnly === true) {
+      return "";
+    }
     return serializeInlineStyleDeclarations(styleDeclarations(this));
   }
 
@@ -5786,7 +5789,7 @@ export function createCSSStyleProperties(
 }
 
 export function createReadonlyCSSStyleProperties(
-  read: () => Readonly<Record<string, string>>,
+  read: () => object,
 ): CSSStyleProperties {
   return createCSSStylePropertiesForTarget({
     read: () => "",
@@ -5794,11 +5797,13 @@ export function createReadonlyCSSStyleProperties(
     parentRule: null,
     readOnly: true,
     declarations: () =>
-      Object.entries(read()).map(([name, value]) => ({
-        name,
-        value,
-        important: false,
-      })),
+      (Object.entries(read()) as [string, string][])
+        .sort(([left], [right]) => left.localeCompare(right))
+        .map(([name, value]) => ({
+          name,
+          value,
+          important: false,
+        })),
   });
 }
 

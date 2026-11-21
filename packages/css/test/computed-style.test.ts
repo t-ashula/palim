@@ -5,6 +5,67 @@ import { describe, expect, test } from "vitest";
 import { computedStyle, invalidateComputedStyles } from "../src/index.js";
 
 describe("computedStyle", () => {
+  test("enumerates every supported longhand and excludes shorthands", () => {
+    const document = new DOMParser().parseFromString(
+      "<div></div>",
+      "text/html",
+    );
+    const style = computedStyle(requiredElement(document, "div"));
+
+    expect(Object.keys(style)).toContain("block-size");
+    expect(Object.keys(style)).toContain("border-block-start-color");
+    expect(Object.keys(style)).not.toContain("padding-block");
+    expect(Object.keys(style)).not.toContain("border-top");
+  });
+
+  test("returns an empty style for invalid and unsupported pseudo-elements", () => {
+    const document = new DOMParser().parseFromString(
+      "<div id=target></div>",
+      "text/html",
+    );
+    const target = requiredElement(document, "#target");
+
+    expect(computedStyle(target, "::before,")).toEqual({});
+    expect(computedStyle(target, "::unknown")).toEqual({});
+    expect(computedStyle(target, "::part(name)")).toEqual({});
+    expect(computedStyle(target, "not-a-pseudo").display).toBe("block");
+  });
+
+  test("cascades pseudo-element rules independently from element rules", () => {
+    const document = new DOMParser().parseFromString(
+      '<style>#target { color: red } #target::before { color: green; content: "text" }</style><div id=target></div>',
+      "text/html",
+    );
+    const target = requiredElement(document, "#target");
+
+    expect(computedStyle(target).color).toBe("rgb(255, 0, 0)");
+    expect(computedStyle(target, ":before").color).toBe("rgb(0, 128, 0)");
+    expect(computedStyle(target, "::before").content).toBe('"text"');
+  });
+
+  test("resolves pseudo-element percentages from the originating element", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>#target { width: 100px } #target::before { width: 50% }</style><div id=target></div>",
+      "text/html",
+    );
+    const target = requiredElement(document, "#target");
+
+    expect(computedStyle(target, "::before").width).toBe("50px");
+  });
+
+  test("parses functional and escaped pseudo-element identifiers", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>#target::highlight(name) { color: green }</style><div id=target></div>",
+      "text/html",
+    );
+    const target = requiredElement(document, "#target");
+
+    expect(computedStyle(target, "::highlight( n\\61me )").color).toBe(
+      "rgb(0, 128, 0)",
+    );
+    expect(computedStyle(target, ":bef\\oRE").display).toBe("inline");
+  });
+
   test("applies user-agent display defaults", () => {
     const document = new DOMParser().parseFromString(
       "<main><span>text</span></main>",
@@ -39,6 +100,17 @@ describe("computedStyle", () => {
     expect(
       computedStyle(requiredElement(document, "html"))["background-color"],
     ).toBe("rgb(0, 128, 0)");
+  });
+
+  test("serializes named colors in computed values", () => {
+    const document = new DOMParser().parseFromString(
+      '<div style="color: yellow"></div>',
+      "text/html",
+    );
+
+    expect(computedStyle(requiredElement(document, "div")).color).toBe(
+      "rgb(255, 255, 0)",
+    );
   });
 
   test("resolves inherited and CSS-wide values after invalidation", () => {
@@ -89,6 +161,46 @@ describe("computedStyle", () => {
     expect(computedStyle(requiredElement(document, "div")).display).toBe(
       "none",
     );
+  });
+
+  test("recomputes values after inline style changes", () => {
+    const document = new DOMParser().parseFromString(
+      '<div style="visibility: hidden; pointer-events: none"></div>',
+      "text/html",
+    );
+    const target = requiredElement(document, "div");
+
+    expect(computedStyle(target).visibility).toBe("hidden");
+    expect(computedStyle(target)["pointer-events"]).toBe("none");
+    target.setAttribute("style", "visibility: visible; pointer-events: auto");
+    expect(computedStyle(target).visibility).toBe("visible");
+    expect(computedStyle(target)["pointer-events"]).toBe("auto");
+  });
+
+  test("substitutes inherited custom properties", () => {
+    const document = new DOMParser().parseFromString(
+      '<main style="--accent: green"><span style="color: var(--accent)"></span></main>',
+      "text/html",
+    );
+
+    expect(computedStyle(requiredElement(document, "span")).color).toBe(
+      "rgb(0, 128, 0)",
+    );
+  });
+
+  test("uses stylesheets from an element's shadow root", () => {
+    const document = new DOMParser().parseFromString(
+      "<body><div></div></body>",
+      "text/html",
+    );
+    const host = requiredElement(document, "div");
+    const shadowRoot = host.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = "span { visibility: hidden }";
+    const target = document.createElement("span");
+    shadowRoot.append(style, target);
+
+    expect(computedStyle(target).visibility).toBe("hidden");
   });
 });
 
