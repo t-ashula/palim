@@ -5837,6 +5837,16 @@ function createCSSStylePropertiesForTarget(
     },
     set(target, property, value, receiver): boolean {
       if (
+        declarationTarget.readOnly === true &&
+        typeof property === "string" &&
+        cssDeclarationIndex(property) === null
+      ) {
+        throw new DOMException(
+          "The CSS declaration is read-only",
+          "NoModificationAllowedError",
+        );
+      }
+      if (
         typeof property === "string" &&
         property.includes("-") &&
         isSupportedCSSProperty(property)

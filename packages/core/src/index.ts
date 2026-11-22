@@ -40,6 +40,7 @@ export {
   CSS_LONGHAND_PROPERTIES,
   CSS_SHORTHAND_PROPERTY_NAMES,
   CSS_SHORTHAND_PROPERTIES,
+  CSS_SYSTEM_COLOR_KEYWORDS,
   STANDARD_CSS_PROPERTIES,
 } from "./css/constants.js";
 export type {
@@ -47,6 +48,13 @@ export type {
   CSSShorthandProperty,
   StandardCSSProperty,
 } from "./css/constants.js";
+export { isValidCSSMathLength, resolveCSSMathLength } from "./css/math.js";
+export type {
+  CSSNumericResolver,
+  CSSNumericToken,
+  CSSNumericType,
+  CSSNumericValue,
+} from "./css/math.js";
 
 export {
   AbortController,

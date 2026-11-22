@@ -16,6 +16,9 @@ describe("CSS", () => {
     expect(CSS.supports("color", "red")).toBe(true);
     expect(CSS.supports("margin", "10px 20px")).toBe(true);
     expect(CSS.supports("width", "min(100px, 50%)")).toBe(true);
+    expect(CSS.supports("font-size", "calc(1rem + 2px)")).toBe(true);
+    expect(CSS.supports("font-size", "calc(1rem * 2px)")).toBe(false);
+    expect(CSS.supports("font-size", "clamp(1rem, 2rem)")).toBe(false);
     expect(CSS.supports("color", "rainbow")).toBe(false);
     expect(CSS.supports("  color  ", "red")).toBe(false);
     expect(CSS.supports("not (color: rainbow)")).toBe(true);

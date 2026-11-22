@@ -129,6 +129,9 @@ describe("Window", () => {
     expect(() => {
       style.setProperty("width", "10px");
     }).toThrow(expect.objectContaining({ name: "NoModificationAllowedError" }));
+    expect(() => {
+      (style as unknown as Record<string, string>).webkitTransition = "";
+    }).toThrow(expect.objectContaining({ name: "NoModificationAllowedError" }));
     expect(style.getPropertyValue("width")).toBe("30px");
   });
 

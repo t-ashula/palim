@@ -6,6 +6,7 @@ import {
   GENERIC_FONT_FAMILY_KEYWORDS,
   STANDARD_CSS_PROPERTIES,
 } from "./constants.js";
+import { isValidCSSMathLength } from "./math.js";
 import type { CSSToken } from "./syntax.js";
 import { tokenizeCSS } from "./syntax.js";
 
@@ -795,8 +796,9 @@ function canonicalColorFunction(value: string): string {
 }
 
 function canonicalHexColor(value: string): string | null {
-  if (!/^(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/iu.test(value))
-    {return null;}
+  if (!/^(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/iu.test(value)) {
+    return null;
+  }
   const expanded =
     value.length <= 4
       ? value.replace(/./gu, (digit) => `${digit}${digit}`)
@@ -804,8 +806,9 @@ function canonicalHexColor(value: string): string | null {
   const channels = [0, 2, 4].map((offset) =>
     Number.parseInt(expanded.slice(offset, offset + 2), 16),
   );
-  if (expanded.length === 6 || expanded.slice(6) === "ff")
-    {return `rgb(${channels.join(", ")})`;}
+  if (expanded.length === 6 || expanded.slice(6) === "ff") {
+    return `rgb(${channels.join(", ")})`;
+  }
   const alpha = Number.parseInt(expanded.slice(6), 16) / 255;
   return `rgba(${channels.join(", ")}, ${String(Number(alpha.toFixed(3)))})`;
 }
@@ -1118,10 +1121,17 @@ function validNonNegativeLength(token: CSSToken): boolean {
 }
 
 function validFontSize(tokens: readonly CSSToken[]): boolean {
+  const first = tokens[0];
+  if (
+    first?.type === "function" &&
+    ["calc", "min", "max", "clamp"].includes(asciiLowercase(first.value))
+  ) {
+    return isValidCSSMathLength(tokens);
+  }
   if (tokens.length !== 1) {
     return false;
   }
-  const token = tokens[0];
+  const token = first;
   return (
     (token?.type === "dimension" && token.value >= 0) ||
     (token?.type === "percentage" && token.value >= 0) ||
@@ -1159,7 +1169,9 @@ function validColor(tokens: readonly CSSToken[]): boolean {
       "color",
     ].includes(asciiLowercase(token.value))
   ) {
-    if (tokens.at(-1)?.type !== "close-paren") {return false;}
+    if (tokens.at(-1)?.type !== "close-paren") {
+      return false;
+    }
     if (["rgb", "rgba"].includes(asciiLowercase(token.value))) {
       const source = tokens.map((item) => item.raw).join("");
       const legacy = /^rgba?\(([^)]+)\)$/iu.exec(source)?.[1];
@@ -1169,8 +1181,12 @@ function validColor(tokens: readonly CSSToken[]): boolean {
           .slice(0, 3)
           .map((item) => item.trim());
         const percentages = channels.filter((item) => item.endsWith("%"));
-        if (percentages.length !== 0 && percentages.length !== channels.length)
-          {return false;}
+        if (
+          percentages.length !== 0 &&
+          percentages.length !== channels.length
+        ) {
+          return false;
+        }
       }
     }
     return true;

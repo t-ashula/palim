@@ -321,9 +321,19 @@ function edges(
 }
 function borderEdges(style: ReturnType<typeof computedStyle>) {
   return {
-    top: length(style["border-top-width"]) ?? 0,
-    right: length(style["border-right-width"]) ?? 0,
-    bottom: length(style["border-bottom-width"]) ?? 0,
-    left: length(style["border-left-width"]) ?? 0,
+    top: visibleBorderWidth(style, "top"),
+    right: visibleBorderWidth(style, "right"),
+    bottom: visibleBorderWidth(style, "bottom"),
+    left: visibleBorderWidth(style, "left"),
   };
+}
+
+function visibleBorderWidth(
+  style: ReturnType<typeof computedStyle>,
+  side: "top" | "right" | "bottom" | "left",
+): number {
+  const borderStyle = style[`border-${side}-style`];
+  return borderStyle === "none" || borderStyle === "hidden"
+    ? 0
+    : (length(style[`border-${side}-width`]) ?? 0);
 }

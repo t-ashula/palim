@@ -157,6 +157,26 @@ describe("computedStyle", () => {
     );
   });
 
+  test("uses style rules nested in grouping rules", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>@media all { div { color: blue } }</style><div></div>",
+      "text/html",
+    );
+    const target = requiredElement(document, "div");
+
+    expect(computedStyle(target).color).toBe("rgb(0, 0, 255)");
+  });
+
+  test("does not use style rules from inactive or unsupported conditions", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>@media print { div { color: red } } @supports (unknown: value) { div { color: blue } }</style><div></div>",
+      "text/html",
+    );
+    const target = requiredElement(document, "div");
+
+    expect(computedStyle(target).color).toBe("rgb(0, 0, 0)");
+  });
+
   test("uses declaration changes made through a style rule", () => {
     const document = new DOMParser().parseFromString(
       "<style>div { display: block }</style><div></div>",
@@ -198,6 +218,33 @@ describe("computedStyle", () => {
     expect(computedStyle(requiredElement(document, "span")).color).toBe(
       "rgb(0, 128, 0)",
     );
+  });
+
+  test("preserves case-sensitive inline values and custom properties", () => {
+    const document = new DOMParser().parseFromString(
+      '<div style="--Family: Twisty Tie; font-family: NonGenericFontFamilyName"></div>',
+      "text/html",
+    );
+    const style = computedStyle(requiredElement(document, "div"));
+
+    expect(style["--Family"]).toBe("Twisty Tie");
+    expect(style["font-family"]).toBe("NonGenericFontFamilyName");
+  });
+
+  test("resolves supported math lengths and computed keywords", () => {
+    const document = new DOMParser().parseFromString(
+      '<main style="font-size: 20px"><div style="width: calc((2rem + 8px) / 2); height: clamp(10px, 2rem, 50px); font-size: max(1rem, 150%); min-width: auto; border-top-width: thick; outline-color: auto"></div></main>',
+      "text/html",
+    );
+    const style = computedStyle(requiredElement(document, "div"));
+
+    expect(style.width).toBe("20px");
+    expect(style.height).toBe("32px");
+    expect(style["font-size"]).toBe("30px");
+    expect(style["min-width"]).toBe("0px");
+    expect(style["border-top-width"]).toBe("5px");
+    expect(style["outline-color"]).toBe("rgb(0, 0, 0)");
+    expect(Object.keys(style)).not.toContain("src");
   });
 
   test("resolves nested custom properties and cycle fallbacks", () => {

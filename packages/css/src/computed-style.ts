@@ -1,8 +1,18 @@
-import type { CSSLonghandProperty, Document, Element } from "@palim/core";
+import type {
+  CSSLonghandProperty,
+  CSSNumericToken,
+  CSSRule,
+  Document,
+  Element,
+} from "@palim/core";
 import {
   CSS_LONGHAND_PROPERTIES,
+  CSS_SYSTEM_COLOR_KEYWORDS,
+  CSSLayerBlockRule,
+  CSSMediaRule,
   CSSStyleRule,
   Document as DOMDocument,
+  resolveCSSMathLength,
   serializeCSSColor,
   ShadowRoot,
 } from "@palim/core";
@@ -36,7 +46,9 @@ interface StyleRule {
   readonly order: number;
 }
 
-const COMPUTED_PROPERTIES = CSS_LONGHAND_PROPERTIES;
+const COMPUTED_PROPERTIES = CSS_LONGHAND_PROPERTIES.filter(
+  (property) => property !== "src",
+);
 
 const BLOCK_ELEMENTS = new Set([
   "address",
@@ -111,9 +123,7 @@ export function computedStyle(
     }
   }
   if (pseudo === null) {
-    for (const declaration of parseDeclarations(
-      element.getAttribute("style") ?? "",
-    )) {
+    for (const declaration of declarationsForElement(element)) {
       selectCandidate(candidates, {
         ...declaration,
         origin: 2,
@@ -152,6 +162,40 @@ export function computedStyle(
   }
   const result = Object.freeze(values);
   return result as ComputedStyle;
+}
+
+function declarationsForElement(element: Element): readonly Declaration[] {
+  const style = "style" in element ? element.style : undefined;
+  if (
+    style === undefined ||
+    typeof style !== "object" ||
+    style === null ||
+    !("length" in style) ||
+    !("item" in style) ||
+    !("getPropertyValue" in style) ||
+    !("getPropertyPriority" in style)
+  ) {
+    return [];
+  }
+  const declaration = style as {
+    readonly length: number;
+    readonly item: (index: number) => string;
+    readonly getPropertyValue: (name: string) => string;
+    readonly getPropertyPriority: (name: string) => string;
+  };
+  const declarations: Declaration[] = [];
+  for (let index = 0; index < declaration.length; index += 1) {
+    const name = declaration.item(index);
+    if (name === "") {
+      continue;
+    }
+    declarations.push({
+      name,
+      value: declaration.getPropertyValue(name),
+      important: declaration.getPropertyPriority(name) === "important",
+    });
+  }
+  return declarations;
 }
 
 export function invalidateComputedStyles(document: Document): void {
@@ -296,10 +340,7 @@ function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
     if (sheet.disabled) {
       continue;
     }
-    for (const cssRule of sheet.cssRules) {
-      if (!(cssRule instanceof CSSStyleRule)) {
-        continue;
-      }
+    for (const cssRule of descendantStyleRules(sheet.cssRules)) {
       const selectors = cssRule.selectorText
         .split(",")
         .map((selector) => selector.trim())
@@ -312,6 +353,32 @@ function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
     }
   }
   return rules;
+}
+
+function descendantStyleRules(
+  rules: Iterable<CSSRule>,
+): readonly CSSStyleRule[] {
+  const result: CSSStyleRule[] = [];
+  for (const rule of rules) {
+    if (rule instanceof CSSStyleRule) {
+      result.push(rule);
+    } else if (rule instanceof CSSLayerBlockRule) {
+      result.push(...descendantStyleRules(rule.cssRules));
+    } else if (
+      rule instanceof CSSMediaRule &&
+      mediaConditionApplies(rule.conditionText)
+    ) {
+      result.push(...descendantStyleRules(rule.cssRules));
+    }
+  }
+  return result;
+}
+
+function mediaConditionApplies(condition: string): boolean {
+  return condition.split(",").some((query) => {
+    const normalized = query.trim().toLowerCase();
+    return normalized === "all" || normalized === "screen";
+  });
 }
 
 function declarationsForStyleRule(rule: CSSStyleRule): readonly Declaration[] {
@@ -332,40 +399,6 @@ function declarationsForStyleRule(rule: CSSStyleRule): readonly Declaration[] {
     });
   }
   return declarations;
-}
-
-function parseDeclarations(source: string): readonly Declaration[] {
-  const declarations: Declaration[] = [];
-  for (const part of source.split(";")) {
-    const colon = part.indexOf(":");
-    if (colon < 0) {
-      continue;
-    }
-    const parsedName = part.slice(0, colon).trim().toLowerCase();
-    let value = part
-      .slice(colon + 1)
-      .trim()
-      .toLowerCase();
-    const important = /\s*!important\s*$/u.test(value);
-    if (important) {
-      value = value.replace(/\s*!important\s*$/u, "").trim();
-    }
-    const name =
-      parsedName === "background" && isColorValue(value)
-        ? "background-color"
-        : parsedName;
-    if (!isComputedProperty(name) && !name.startsWith("--")) {
-      continue;
-    }
-    if (value !== "") {
-      declarations.push({ name, value, important });
-    }
-  }
-  return declarations;
-}
-
-function isComputedProperty(value: string): value is CSSComputedProperty {
-  return (CSS_LONGHAND_PROPERTIES as readonly string[]).includes(value);
 }
 
 function selectCandidate(
@@ -529,13 +562,23 @@ function computedValue(
     return serializeCSSColor(specified, currentColor);
   }
   if (property.endsWith("-color")) {
+    if (
+      (property === "caret-color" || property === "outline-color") &&
+      specified === "auto"
+    ) {
+      return resolved.color ?? parent?.color ?? "rgb(0, 0, 0)";
+    }
     return serializeCSSColor(
       specified,
       resolved.color ?? parent?.color ?? "rgb(0, 0, 0)",
     );
   }
   if (property === "font-size") {
-    return computedLength(specified, parent?.["font-size"] ?? "16px");
+    return computedMathLength(
+      specified,
+      parent?.["font-size"] ?? "16px",
+      numericPixels(parent?.["font-size"] ?? "16px") ?? 16,
+    );
   }
   if (property === "background-position") {
     return computedBackgroundPosition(specified);
@@ -557,7 +600,70 @@ function computedValue(
       return `${String((Number.parseFloat(specified) / 100) * basis)}px`;
     }
   }
-  return computedLength(specified, parent?.["font-size"] ?? "16px");
+  if (
+    (property === "min-width" || property === "min-height") &&
+    specified === "auto"
+  ) {
+    return "0px";
+  }
+  if (property.endsWith("-width")) {
+    const keyword = { thin: "1px", medium: "3px", thick: "5px" }[specified];
+    if (keyword !== undefined) {
+      return keyword;
+    }
+  }
+  if (property === "box-shadow") {
+    return specified.replace(/\b[a-z][a-z0-9-]*\b/giu, (component) =>
+      CSS_SYSTEM_COLOR_KEYWORDS.has(component.toLowerCase())
+        ? "rgb(0, 0, 0)"
+        : component,
+    );
+  }
+  return computedMathLength(
+    specified,
+    parent?.["font-size"] ?? "16px",
+    numericPixels(parent?.[property] ?? "") ?? undefined,
+  );
+}
+
+function computedMathLength(
+  value: string,
+  inheritedFontSize: string,
+  percentageBasis?: number,
+): string {
+  const fontSize = numericPixels(inheritedFontSize) ?? 16;
+  const resolved = resolveCSSMathLength(value, (token) =>
+    resolveLengthToken(token, fontSize, percentageBasis),
+  );
+  return resolved === null
+    ? computedLength(value, inheritedFontSize)
+    : `${String(resolved)}px`;
+}
+
+function resolveLengthToken(
+  token: CSSNumericToken,
+  fontSize: number,
+  percentageBasis: number | undefined,
+) {
+  if (token.type === "number") {
+    return { type: "number" as const, value: token.value };
+  }
+  if (token.type === "percentage") {
+    return {
+      type: "length" as const,
+      value:
+        percentageBasis === undefined
+          ? null
+          : (token.value / 100) * percentageBasis,
+    };
+  }
+  const unit = token.unit.toLowerCase();
+  const factor =
+    unit === "px" ? 1 : unit === "rem" ? 16 : unit === "em" ? fontSize : null;
+  return {
+    type: "length" as const,
+    value: factor === null ? null : token.value * factor,
+  };
 }
 
 function computedBackgroundPosition(value: string): string {
