@@ -1,7 +1,9 @@
 import type { Document, Element } from "@palim/core";
-import { DOMRect, setDocumentGeometryProvider } from "@palim/core";
-
-import { computedStyle, invalidateComputedStyles } from "./computed-style.js";
+import {
+  computedStyle,
+  DOMRect,
+  setDocumentGeometryProvider,
+} from "@palim/core";
 
 export interface LayoutViewport {
   readonly width: number;
@@ -175,7 +177,6 @@ export function layoutDocument(
   document: Document,
   viewport: LayoutViewport,
 ): DocumentLayout {
-  invalidateComputedStyles(document);
   const result = new LayoutResult(document, viewport);
   if (document.documentElement !== null) {
     layoutBlock(document.documentElement, 0, 0, viewport.width, result);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { tokenizeCSS } from "../../src/css/syntax.js";
+import { tokenizeCSS } from "../src/index.js";
 
 describe("CSS tokenization", () => {
   it("normalizes input and preserves token source text", () => {

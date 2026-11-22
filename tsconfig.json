@@ -9,6 +9,8 @@
       "@palim/core/internal/*": ["./packages/core/src/*"],
       "@palim/css": ["./packages/css/src/index.ts"],
       "@palim/css/internal/*": ["./packages/css/src/*"],
+      "@palim/layout": ["./packages/layout/src/index.ts"],
+      "@palim/layout/internal/*": ["./packages/layout/src/*"],
       "@palim/window": ["./packages/window/src/index.ts"],
       "@palim/window/internal/*": ["./packages/window/src/*"],
       "@palim/scripting": ["./packages/scripting/src/index.ts"],

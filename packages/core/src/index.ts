@@ -34,27 +34,32 @@ export {
   removeStyleSheetForElement,
   StyleSheetList,
 } from "./cssom/index.js";
-export { CSS } from "./css/global.js";
-export { cssPropertyIDLName, serializeCSSColor } from "./css/properties.js";
 export {
+  CSS,
   CSS_LONGHAND_PROPERTIES,
   CSS_SHORTHAND_PROPERTY_NAMES,
   CSS_SHORTHAND_PROPERTIES,
   CSS_SYSTEM_COLOR_KEYWORDS,
   STANDARD_CSS_PROPERTIES,
-} from "./css/constants.js";
+  cssPropertyIDLName,
+  isValidCSSMathLength,
+  resolveCSSMathLength,
+  serializeCSSColor,
+} from "@palim/css";
 export type {
   CSSLonghandProperty,
-  CSSShorthandProperty,
-  StandardCSSProperty,
-} from "./css/constants.js";
-export { isValidCSSMathLength, resolveCSSMathLength } from "./css/math.js";
-export type {
   CSSNumericResolver,
   CSSNumericToken,
   CSSNumericType,
   CSSNumericValue,
-} from "./css/math.js";
+  CSSShorthandProperty,
+  StandardCSSProperty,
+} from "@palim/css";
+export { computedStyle } from "./css/computed-style.js";
+export type {
+  ComputedStyle,
+  CSSComputedProperty,
+} from "./css/computed-style.js";
 
 export {
   AbortController,

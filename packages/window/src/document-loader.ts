@@ -18,7 +18,7 @@ import {
   setHTMLIFrameElementContentWindow,
   URL,
 } from "@palim/core";
-import { invalidateComputedStyles, updateDocumentLayout } from "@palim/css";
+import { updateDocumentLayout } from "@palim/layout";
 
 import { loadResource } from "./blob-url.js";
 import { decodeHTMLBytes } from "./html-byte-input.js";
@@ -816,9 +816,7 @@ export class WindowDocumentLoader {
         decoded.text,
         finalURL.href,
         linkedStyleSheetDisabled(element),
-        () => {
-          invalidateComputedStyles(this.window.document);
-        },
+        () => undefined,
         isDocumentOrigin(this.window.document, finalURL),
       );
       await Promise.all(
@@ -826,7 +824,6 @@ export class WindowDocumentLoader {
           this.#loadStyleImport(rule, finalURL.href, new Set([finalURL.href])),
         ),
       );
-      invalidateComputedStyles(this.window.document);
     } catch {
       eventType = "error";
     }
@@ -847,7 +844,6 @@ export class WindowDocumentLoader {
       (this.#linkElementStates.get(element)?.generation ?? 0) + 1;
     this.#linkElementStates.set(element, { generation });
     removeStyleSheetForElement(element);
-    invalidateComputedStyles(this.window.document);
     return generation;
   }
 

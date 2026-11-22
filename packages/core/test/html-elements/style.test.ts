@@ -1,8 +1,9 @@
+import { CSS_LONGHAND_PROPERTIES } from "@palim/css";
 import { describe, expect, it } from "vitest";
 
-import { CSS_LONGHAND_PROPERTIES } from "../../src/css/constants.js";
 import { parseHTML, requireElement } from "../helper/dom.js";
 import type { HTMLElement } from "../public-test-api.js";
+import { DOMParser } from "../public-test-api.js";
 
 function styledElement(style = ""): HTMLElement {
   return requireElement(
@@ -12,6 +13,21 @@ function styledElement(style = ""): HTMLElement {
 }
 
 describe("HTMLElement style", () => {
+  it("exposes the same inline style object on a DOMParser document", () => {
+    const document = new DOMParser().parseFromString(
+      '<body style="color: red"></body>',
+      "text/html",
+    );
+    const body = document.body as HTMLElement | null;
+    expect(body).not.toBeNull();
+    if (body === null) {
+      return;
+    }
+    expect(body.style).toBe(body.style);
+    expect(body.style.color).toBe("red");
+    expect(body.getAttribute("style")).toBe("color: red");
+  });
+
   it("drops unsupported color values and reflects supported changes", () => {
     const element = styledElement(
       "color: red; background-color: #00ff00; color: unknown-color",

@@ -21,6 +21,13 @@ export default defineConfig({
       {
         extends: true,
         test: {
+          name: "layout",
+          include: ["packages/layout/test/**/*.test.ts"],
+        },
+      },
+      {
+        extends: true,
+        test: {
           name: "window",
           include: ["packages/window/test/**/*.test.ts"],
         },

@@ -1,4 +1,5 @@
-import { tokenizeCSS } from "../css/syntax.js";
+import { tokenizeCSS } from "@palim/css";
+
 import { bindDOMInterface } from "../dom/binding.js";
 import type { Document, Element } from "../dom/nodes.js";
 import {

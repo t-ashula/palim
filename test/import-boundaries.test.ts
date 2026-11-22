@@ -12,7 +12,16 @@ const REJECT_ENGINE_IMPORT = new URL(
 ).href;
 
 function packageDependencies(
-  name: "engine262" | "palim" | "polyfills" | "scripting" | "window" | "worker",
+  name:
+    | "core"
+    | "css"
+    | "engine262"
+    | "layout"
+    | "palim"
+    | "polyfills"
+    | "scripting"
+    | "window"
+    | "worker",
 ): Record<string, string> {
   const manifest = JSON.parse(
     readFileSync(
@@ -134,9 +143,17 @@ describe("capability import boundaries", () => {
   });
 
   it("keeps engine262 in the backend package", () => {
+    expect(packageDependencies("css")).toEqual({});
+    expect(packageDependencies("core")).toEqual({
+      "@palim/css": "0.0.0",
+      uuid: "^14.0.3",
+    });
+    expect(packageDependencies("layout")).toEqual({
+      "@palim/core": "0.0.0",
+    });
     expect(packageDependencies("window")).toEqual({
       "@palim/core": "0.0.0",
-      "@palim/css": "0.0.0",
+      "@palim/layout": "0.0.0",
       "@palim/polyfills": "0.0.0",
     });
     expect(packageDependencies("scripting")).toEqual({

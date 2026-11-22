@@ -20,8 +20,8 @@ import {
   selectionForDocument,
   URL,
 } from "@palim/core";
-import { resolvedStyle } from "@palim/css";
 
+import { resolvedStyle } from "./resolved-style.js";
 import { TrustedTypePolicyFactory } from "./trusted-types.js";
 
 export type {

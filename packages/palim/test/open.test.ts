@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import { documentLayout } from "@palim/css";
+import { documentLayout } from "@palim/layout";
 import { fetchPolyfill } from "@palim/polyfills";
 import { HTMLIFrameElement, open } from "palim";
 import { describe, expect, it, vi } from "vitest";

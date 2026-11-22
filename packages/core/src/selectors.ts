@@ -1,5 +1,6 @@
-import type { CSSToken } from "./css/syntax.js";
-import { tokenizeCSS } from "./css/syntax.js";
+import type { CSSToken } from "@palim/css";
+import { tokenizeCSS } from "@palim/css";
+
 import type { Attr, Document, DocumentFragment, Element, Node } from "./dom.js";
 import type { NodeImplementation } from "./dom/node-implementation.js";
 import {

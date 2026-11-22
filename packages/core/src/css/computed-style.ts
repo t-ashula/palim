@@ -1,23 +1,20 @@
-import type {
-  CSSLonghandProperty,
-  CSSNumericToken,
-  CSSRule,
-  Document,
-  Element,
-} from "@palim/core";
+import type { CSSLonghandProperty, CSSNumericToken } from "@palim/css";
 import {
   CSS_LONGHAND_PROPERTIES,
+  CSS_PROPERTY_DEFINITIONS,
   CSS_SYSTEM_COLOR_KEYWORDS,
+  resolveCSSMathLength,
+  serializeCSSColor,
+} from "@palim/css";
+
+import type { CSSRule } from "../cssom/index.js";
+import {
   CSSLayerBlockRule,
   CSSMediaRule,
   CSSStyleRule,
-  Document as DOMDocument,
-  resolveCSSMathLength,
-  serializeCSSColor,
-  ShadowRoot,
-} from "@palim/core";
-
-import { CSS_PROPERTY_DEFINITIONS } from "./property-definitions.js";
+} from "../cssom/index.js";
+import type { Element } from "../dom/nodes.js";
+import { Document as DOMDocument, ShadowRoot } from "../dom/nodes.js";
 
 export type CSSComputedProperty = CSSLonghandProperty;
 type CSSCustomProperty = `--${string}`;
@@ -196,10 +193,6 @@ function declarationsForElement(element: Element): readonly Declaration[] {
     });
   }
   return declarations;
-}
-
-export function invalidateComputedStyles(document: Document): void {
-  Object(document);
 }
 
 function userAgentDeclarations(

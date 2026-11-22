@@ -1,4 +1,4 @@
-import type { CSSLonghandProperty } from "@palim/core";
+import type { CSSLonghandProperty } from "./constants.js";
 
 export interface CSSPropertyDefinition {
   readonly initial: string;

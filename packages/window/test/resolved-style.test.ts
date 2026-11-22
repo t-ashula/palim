@@ -1,8 +1,9 @@
 import type { Document, Element } from "@palim/core";
 import { DOMParser } from "@palim/core";
+import { updateDocumentLayout } from "@palim/layout";
 import { expect, test } from "vitest";
 
-import { resolvedStyle, updateDocumentLayout } from "../src/index.js";
+import { resolvedStyle } from "../src/resolved-style.js";
 
 test("returns layout widths and auto margins as resolved pixel values", () => {
   const document = parse(

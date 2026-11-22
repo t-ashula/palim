@@ -1,8 +1,11 @@
 import type { Document, Element } from "@palim/core";
-import { CSSStyleRule, CSSStyleSheet, DOMParser } from "@palim/core";
+import {
+  computedStyle,
+  CSSStyleRule,
+  CSSStyleSheet,
+  DOMParser,
+} from "@palim/core";
 import { describe, expect, test } from "vitest";
-
-import { computedStyle, invalidateComputedStyles } from "../src/index.js";
 
 describe("computedStyle", () => {
   test("enumerates every supported longhand and excludes shorthands", () => {
@@ -135,7 +138,6 @@ describe("computedStyle", () => {
 
     expect(computedStyle(span)["font-size"]).toBe("20px");
     section.setAttribute("style", "font-size: 24px");
-    invalidateComputedStyles(document);
     expect(computedStyle(span)["font-size"]).toBe("24px");
   });
 
@@ -150,7 +152,6 @@ describe("computedStyle", () => {
     }
 
     sheet.insertRule("div { display: none }", 0);
-    invalidateComputedStyles(document);
 
     expect(computedStyle(requiredElement(document, "div")).display).toBe(
       "none",
@@ -188,7 +189,6 @@ describe("computedStyle", () => {
     }
 
     rule.style.setProperty("display", "none");
-    invalidateComputedStyles(document);
 
     expect(computedStyle(requiredElement(document, "div")).display).toBe(
       "none",

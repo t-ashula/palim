@@ -1,8 +1,6 @@
-import type { Element } from "@palim/core";
-
-import type { ComputedStyle } from "./computed-style.js";
-import { computedStyle } from "./computed-style.js";
-import { documentLayout } from "./layout.js";
+import type { ComputedStyle, Element } from "@palim/core";
+import { computedStyle } from "@palim/core";
+import { documentLayout } from "@palim/layout";
 
 export function resolvedStyle(
   element: Element,

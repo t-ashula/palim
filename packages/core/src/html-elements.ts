@@ -1,17 +1,15 @@
 import {
   CSS_SHORTHAND_PROPERTY_NAMES,
-  STANDARD_CSS_PROPERTIES,
-} from "./css/constants.js";
-import {
   cssPropertyIDLName,
   cssShorthandLonghands,
   expandCSSShorthand,
   isSupportedCSSProperty,
   parseCSSDeclarationValue,
   serializeCSSShorthand,
-} from "./css/properties.js";
-import type { CSSToken } from "./css/syntax.js";
-import { tokenizeCSS } from "./css/syntax.js";
+  STANDARD_CSS_PROPERTIES,
+  tokenizeCSS,
+} from "@palim/css";
+
 import type { CSSRule, CSSStyleSheet } from "./cssom/index.js";
 import type { Document, DocumentFragment, DOMTokenList, Node } from "./dom.js";
 import {
@@ -94,6 +92,8 @@ import { HTML_NAMESPACE } from "./namespaces.js";
 import { URL } from "./url/index.js";
 import { requireArguments, toLong } from "./web-idl.js";
 import type { Window } from "./window-types.js";
+
+type CSSToken = ReturnType<typeof tokenizeCSS>[number];
 
 interface URLValue {
   href: string;

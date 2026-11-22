@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 
 import { Document, Event, WINDOW_EVENT_HANDLER_NAMES } from "@palim/core";
-import { updateDocumentLayout } from "@palim/css";
 import { Engine262Adapter } from "@palim/engine262";
+import { updateDocumentLayout } from "@palim/layout";
 import { createWindow, windowViewport } from "@palim/window";
 import { describe, expect, it } from "vitest";
 

@@ -1,7 +1,7 @@
 {
   "name": "@palim/css",
   "version": "0.0.0",
-  "description": "CSS cascade, computed values, and layout for palim.",
+  "description": "DOM-independent CSS syntax and value processing for palim.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -22,8 +22,5 @@
     "prebuild": "npm run clean",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run --root ../.. --config vitest.config.ts --project css"
-  },
-  "dependencies": {
-    "@palim/core": "0.0.0"
   }
 }

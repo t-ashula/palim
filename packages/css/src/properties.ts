@@ -1,4 +1,6 @@
-import { asciiLowercase } from "../dom/conversions.js";
+function asciiLowercase(value: string): string {
+  return value.replace(/[A-Z]/gu, (character) => character.toLowerCase());
+}
 import {
   CSS_LONGHAND_PROPERTIES,
   CSS_NAMED_COLOR_KEYWORDS,
