@@ -542,6 +542,24 @@ function installRuleListMembers(binding: DOMRealmBindingContext): void {
 }
 
 function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
+  for (const name of ["href", "type"] as const) {
+    binding.attribute(binding.cssStyleSheetPrototype, name, (thisValue) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      return sheet === null
+        ? binding.typeError("Invalid CSSStyleSheet receiver")
+        : binding.primitive(sheet[name]);
+    });
+  }
+  binding.attribute(
+    binding.cssStyleSheetPrototype,
+    "ownerRule",
+    (thisValue) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      return sheet === null
+        ? binding.typeError("Invalid CSSStyleSheet receiver")
+        : binding.platformValue(sheet.ownerRule);
+    },
+  );
   binding.attribute(
     binding.cssStyleSheetPrototype,
     "disabled",
@@ -587,9 +605,12 @@ function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
   for (const name of ["cssRules", "rules"] as const) {
     binding.attribute(binding.cssStyleSheetPrototype, name, (thisValue) => {
       const sheet = cssStyleSheet(binding, thisValue);
-      return sheet === null
-        ? binding.typeError("Invalid CSSStyleSheet receiver")
-        : normal(binding.wrap(sheet[name]));
+      if (sheet === null) {
+        return binding.typeError("Invalid CSSStyleSheet receiver");
+      }
+      return binding.domOperationResult(() =>
+        normal(binding.wrap(sheet[name])),
+      );
     });
   }
   binding.method(
@@ -641,6 +662,35 @@ function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
       }
       return binding.domOperationResult(() => {
         sheet.deleteRule(index.value);
+        return binding.undefined();
+      });
+    },
+  );
+  binding.method(
+    binding.cssStyleSheetPrototype,
+    "removeRule",
+    0,
+    (thisValue, argumentsList) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      if (sheet === null) {
+        return binding.typeError("Invalid CSSStyleSheet receiver");
+      }
+      if (argumentsList[0] === undefined) {
+        return binding.domOperationResult(() => {
+          sheet.removeRule();
+          return binding.undefined();
+        });
+      }
+      const index = binding.unsignedLongArgument(
+        argumentsList,
+        0,
+        "removeRule",
+      );
+      if (index.type === "throw") {
+        return index;
+      }
+      return binding.domOperationResult(() => {
+        sheet.removeRule(index.value);
         return binding.undefined();
       });
     },

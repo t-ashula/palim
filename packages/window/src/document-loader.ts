@@ -710,6 +710,8 @@ export class WindowDocumentLoader {
     const importedSheet = createImportedCSSStyleSheet(
       decoded.text,
       finalURL.href,
+      rule,
+      isDocumentOrigin(this.window.document, finalURL),
     );
     rule.setLoadedStyleSheet(importedSheet);
     await Promise.all(
@@ -751,6 +753,10 @@ export class WindowDocumentLoader {
     }
     const current = this.#linkElementStates.get(element);
     if (current?.key === key) {
+      const sheet = element.sheet;
+      if (sheet !== null) {
+        sheet.disabled = linkedStyleSheetDisabled(element);
+      }
       return;
     }
     const generation = (current?.generation ?? 0) + 1;
@@ -780,6 +786,12 @@ export class WindowDocumentLoader {
       if (!(resource.body instanceof Uint8Array)) {
         throw new Error("The style sheet has no byte body");
       }
+      if (
+        resource.mimeType !== undefined &&
+        resource.mimeType.toLowerCase() !== "text/css"
+      ) {
+        throw new Error("The style sheet response has a non-CSS MIME type");
+      }
       const finalURL =
         resource.url === undefined
           ? resourceURL
@@ -803,10 +815,11 @@ export class WindowDocumentLoader {
         element,
         decoded.text,
         finalURL.href,
-        isAlternateStyleSheetLink(element) && !element.explicitlyEnabled,
+        linkedStyleSheetDisabled(element),
         () => {
           invalidateComputedStyles(this.window.document);
         },
+        isDocumentOrigin(this.window.document, finalURL),
       );
       await Promise.all(
         importRulesForStyleSheet(sheet).map((rule) =>
@@ -950,21 +963,29 @@ function isAlternateStyleSheetLink(element: HTMLLinkElement): boolean {
 
 function stylesheetLinkKey(element: HTMLLinkElement): string | null {
   const href = element.getAttribute("href");
-  if (
-    !isStylesheetLink(element) ||
-    element.disabled ||
-    href === null ||
-    href === ""
-  ) {
+  if (!isStylesheetLink(element) || href === null || href === "") {
     return null;
   }
-  return [
-    baseURL(element).href,
-    href,
-    element.getAttribute("rel") ?? "",
-    element.getAttribute("title") ?? "",
-    element.explicitlyEnabled ? "enabled" : "default",
-  ].join("\u0000");
+  return [baseURL(element).href, href].join("\u0000");
+}
+
+function linkedStyleSheetDisabled(element: HTMLLinkElement): boolean {
+  return (
+    element.disabled ||
+    (isAlternateStyleSheetLink(element) && !element.explicitlyEnabled)
+  );
+}
+
+function isDocumentOrigin(document: Document, url: URL): boolean {
+  const documentOrigin = documentImplementation(document).origin;
+  const resourceOrigin = originFromURL(url);
+  return (
+    documentOrigin.type === "tuple" &&
+    resourceOrigin.type === "tuple" &&
+    documentOrigin.scheme === resourceOrigin.scheme &&
+    documentOrigin.host === resourceOrigin.host &&
+    documentOrigin.port === resourceOrigin.port
+  );
 }
 
 function resourceAttribute(element: Element, attribute: string): string[] {

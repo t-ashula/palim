@@ -1,3 +1,4 @@
+import { CSSImportRule } from "@palim/core";
 import { createWindowExtension } from "@palim/polyfills";
 import { describe, expect, it, vi } from "vitest";
 
@@ -24,7 +25,10 @@ async function openWithResourceLoader(
   html: string,
   resourceLoader: ResourceLoader,
 ): Promise<WindowDocumentLoader> {
-  const loader = new WindowDocumentLoader({ resourceLoader });
+  const loader = new WindowDocumentLoader({
+    resourceLoader,
+    url: "https://example.test/",
+  });
   await loader.loadHTML(html, null);
   return loader;
 }
@@ -170,6 +174,9 @@ describe("open", () => {
     assertElement(root, Element);
     expect(link.sheet).toBe(context.window.document.styleSheets.item(0));
     expect(link.sheet?.ownerNode).toBe(link);
+    expect(link.sheet?.ownerRule).toBeNull();
+    expect(link.sheet?.href).toBe("https://example.test/main.css");
+    expect(link.sheet?.type).toBe("text/css");
     expect(link.sheet?.disabled).toBe(false);
     expect(
       context.window
@@ -195,14 +202,20 @@ describe("open", () => {
     ).toBe("rgb(0, 128, 0)");
 
     link.disabled = true;
-    expect(link.sheet).toBe(null);
-    expect(sheet.ownerNode).toBe(null);
-    expect(context.window.document.styleSheets.length).toBe(0);
+    expect(link.sheet).toBe(sheet);
+    expect(sheet.ownerNode).toBe(link);
+    expect(sheet.disabled).toBe(true);
+    expect(context.window.document.styleSheets.length).toBe(1);
     expect(
       context.window
         .getComputedStyle(root)
         .getPropertyValue("background-color"),
     ).toBe("rgba(0, 0, 0, 0)");
+
+    link.disabled = false;
+    expect(link.sheet).toBe(sheet);
+    expect(sheet.disabled).toBe(false);
+    expect(loadedURLs).toEqual(["https://example.test/main.css"]);
   });
 
   it("loads link style sheet imports before firing load", async () => {
@@ -240,13 +253,52 @@ describe("open", () => {
     const importRule = link.sheet?.cssRules.item(0);
     expect(importRule?.cssText).toBe('@import url("nested.css");');
     expect("styleSheet" in (importRule ?? {})).toBe(true);
-    if (
-      importRule !== null &&
-      importRule !== undefined &&
-      "styleSheet" in importRule
-    ) {
+    if (importRule instanceof CSSImportRule) {
       expect(importRule.styleSheet).not.toBe(null);
+      expect(importRule.styleSheet?.ownerRule).toBe(importRule);
+      expect(importRule.styleSheet?.media).toBe(importRule.media);
+      expect(importRule.styleSheet?.constructed).toBe(false);
+      expect(importRule.styleSheet?.href).toBe(
+        "https://example.test/nested.css",
+      );
     }
+  });
+
+  it("applies a cross-origin sheet but blocks rule access", async () => {
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        return Promise.resolve(
+          cssResource("html { background: green }", url.href),
+        );
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://cross-origin.test/main.css";
+    const loaded = new Promise<void>((resolve) => {
+      link.addEventListener(
+        "load",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+
+    context.window.document.head?.append(link);
+    await loaded;
+
+    const root = context.window.document.documentElement;
+    assertElement(root, Element);
+    expect(
+      context.window
+        .getComputedStyle(root)
+        .getPropertyValue("background-color"),
+    ).toBe("rgb(0, 128, 0)");
+    expect(() => link.sheet?.cssRules).toThrow(
+      expect.objectContaining({ name: "SecurityError" }),
+    );
   });
 
   it("keeps an unselected alternate link sheet disabled", async () => {
@@ -308,6 +360,38 @@ describe("open", () => {
     context.window.document.head?.append(link);
 
     await failed;
+  });
+
+  it("fires link error for a non-CSS response", async () => {
+    const context = await openWithResourceLoader("<body></body>", {
+      load(url) {
+        return Promise.resolve({
+          body: Uint8Array.from("html { color: red }", (character) =>
+            character.charCodeAt(0),
+          ),
+          url: url.href,
+          mimeType: "text/html",
+        });
+      },
+    });
+    const link = context.window.document.createElement("link");
+    assertElement(link, HTMLLinkElement);
+    link.rel = "stylesheet";
+    link.href = "https://example.test/not-css";
+    const failed = new Promise<void>((resolve) => {
+      link.addEventListener(
+        "error",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+
+    context.window.document.head?.append(link);
+    await failed;
+
+    expect(link.sheet).toBeNull();
   });
 
   it("ignores a link result after the element is disconnected", async () => {

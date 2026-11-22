@@ -797,30 +797,45 @@ export class CSSStyleSheet {
   readonly constructed: boolean;
   readonly constructorDocument: Document | null;
   readonly baseURL: string | null;
+  readonly href: string | null;
+  readonly type = "text/css";
+  readonly ownerRule: CSSImportRule | null;
+  readonly originClean: boolean;
 
   constructor(
     ownerNode: Element | null = null,
     constructorDocument: Document | null = null,
     baseURL: string | null = null,
     importedText?: string,
+    ownerRule: CSSImportRule | null = null,
+    originClean = true,
+    media: MediaList | null = null,
   ) {
     bindDOMInterface(this, this);
     this.#ownerNode = ownerNode;
-    this.constructed = ownerNode === null;
+    this.ownerRule = ownerRule;
+    this.originClean = originClean;
+    this.constructed = ownerNode === null && importedText === undefined;
     this.constructorDocument = this.constructed ? constructorDocument : null;
     this.baseURL = this.constructed
       ? (baseURL ?? constructorDocument?.baseURI ?? null)
       : (baseURL ?? ownerNode?.baseURI ?? null);
-    this.#media = new MediaList(
-      () => this.ownerNode?.getAttribute("media") ?? this.#constructedMedia,
-      (value) => {
-        if (this.ownerNode === null) {
-          this.#constructedMedia = value;
-        } else {
-          this.ownerNode.setAttribute("media", value);
-        }
-      },
-    );
+    this.href =
+      ownerNode?.localName === "link" || ownerRule !== null
+        ? this.baseURL
+        : null;
+    this.#media =
+      media ??
+      new MediaList(
+        () => this.ownerNode?.getAttribute("media") ?? this.#constructedMedia,
+        (value) => {
+          if (this.ownerNode === null) {
+            this.#constructedMedia = value;
+          } else {
+            this.ownerNode.setAttribute("media", value);
+          }
+        },
+      );
     if (importedText === undefined) {
       this.replaceFromOwnerNode();
     } else {
@@ -849,6 +864,10 @@ export class CSSStyleSheet {
     this.#changeSteps?.();
   }
 
+  removeRule(index = 0): void {
+    this.deleteRule(index);
+  }
+
   detachFromOwnerNode(): void {
     this.#ownerNode = null;
     this.#ownerText = null;
@@ -859,6 +878,16 @@ export class CSSStyleSheet {
   }
 
   get cssRules(): CSSRuleList {
+    if (!this.originClean) {
+      throw new DOMException(
+        "The stylesheet rules are not accessible across origins",
+        "SecurityError",
+      );
+    }
+    return this.rulesForStyleComputation();
+  }
+
+  rulesForStyleComputation(): CSSRuleList {
     this.replaceFromOwnerNodeIfChanged();
     return this.#cssRules;
   }
@@ -1042,9 +1071,17 @@ export function associateLinkedStyleSheet(
   baseURL: string,
   disabled: boolean,
   changeSteps: (() => void) | null = null,
+  originClean = true,
 ): CSSStyleSheet {
   removeStyleSheetForElement(element);
-  const sheet = new CSSStyleSheet(element, null, baseURL, text);
+  const sheet = new CSSStyleSheet(
+    element,
+    null,
+    baseURL,
+    text,
+    null,
+    originClean,
+  );
   sheet.setChangeSteps(changeSteps);
   sheet.disabled = disabled;
   STYLE_SHEETS.set(element, sheet);
@@ -1064,7 +1101,7 @@ export function removeStyleSheetForElement(element: Element): void {
 export function importRulesForStyleSheet(
   sheet: CSSStyleSheet,
 ): readonly CSSImportRule[] {
-  return Array.from(sheet.cssRules).filter(
+  return Array.from(sheet.rulesForStyleComputation()).filter(
     (rule): rule is CSSImportRule => rule instanceof CSSImportRule,
   );
 }
@@ -1072,8 +1109,18 @@ export function importRulesForStyleSheet(
 export function createImportedCSSStyleSheet(
   text: string,
   baseURL: string,
+  ownerRule: CSSImportRule | null = null,
+  originClean = true,
 ): CSSStyleSheet {
-  return new CSSStyleSheet(null, null, baseURL, text);
+  return new CSSStyleSheet(
+    null,
+    null,
+    baseURL,
+    text,
+    ownerRule,
+    originClean,
+    ownerRule?.media ?? null,
+  );
 }
 
 export function styleSheetsForRoot(

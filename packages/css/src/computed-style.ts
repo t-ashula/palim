@@ -340,7 +340,9 @@ function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
     if (sheet.disabled) {
       continue;
     }
-    for (const cssRule of descendantStyleRules(sheet.cssRules)) {
+    for (const cssRule of descendantStyleRules(
+      sheet.rulesForStyleComputation(),
+    )) {
       const selectors = cssRule.selectorText
         .split(",")
         .map((selector) => selector.trim())
