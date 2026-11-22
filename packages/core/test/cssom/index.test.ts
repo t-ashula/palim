@@ -24,7 +24,9 @@ import {
   CSSStyleSheet,
   CSSSupportsRule,
   MediaList,
+  styleSheetForElement,
 } from "../../src/cssom/index.js";
+import { DOMParser } from "../../src/dom-parser.js";
 
 describe("containsTopLevelImportRule", () => {
   test("recognizes only top-level import rules", () => {
@@ -403,7 +405,8 @@ describe("CSSStyleSheet", () => {
     }
 
     expect(rule.insertRule("aside { display: none }", 0)).toBe(0);
-    expect(rule.cssRules.item(0)?.cssText).toBe("aside { display: none }");
+    const deleted = rule.cssRules.item(0);
+    expect(deleted?.cssText).toBe("aside { display: none }");
     expect(rule.cssText).toContain("aside { display: none }");
     expect(() => rule.insertRule("@import url(example.css)", 0)).toThrow(
       expect.objectContaining({ name: "HierarchyRequestError" }),
@@ -413,6 +416,8 @@ describe("CSSStyleSheet", () => {
 
     expect(rule.cssRules.length).toBe(1);
     expect(rule.cssRules.item(0)?.cssText).toBe("main { display: block }");
+    expect(deleted?.parentStyleSheet).toBeNull();
+    expect(deleted?.parentRule).toBeNull();
   });
 
   test("updates media text through the stable MediaList", () => {
@@ -462,6 +467,41 @@ describe("CSSStyleSheet", () => {
     expect(rule.cssText).toBe("main { display: none; }");
   });
 
+  test("reparses owner text only after the owner text changes", () => {
+    const document = new DOMParser().parseFromString(
+      "<style>main{display:block}</style>",
+      "text/html",
+    );
+    const owner = document.querySelector("style");
+    if (owner === null) {
+      throw new Error("Expected a style element fixture");
+    }
+    const sheet = styleSheetForElement(owner);
+    if (sheet === null) {
+      throw new Error("Expected an associated stylesheet fixture");
+    }
+    const rules = sheet.cssRules;
+    const originalRule = rules.item(0);
+
+    expect(sheet.cssRules.item(0)).toBe(originalRule);
+    expect(sheet.cssRules.item(0)).toBe(originalRule);
+
+    owner.textContent = "aside { display: none }";
+
+    expect(sheet.cssRules).toBe(rules);
+    expect(rules.item(0)?.cssText).toBe("aside { display: none }");
+    expect(originalRule?.parentStyleSheet).toBeNull();
+
+    const replacementRule = rules.item(0);
+    if (!(replacementRule instanceof CSSStyleRule)) {
+      throw new Error("Expected a CSSStyleRule fixture");
+    }
+    replacementRule.style.setProperty("display", "block");
+
+    expect(owner.textContent).toBe("aside { display: block; }");
+    expect(sheet.cssRules.item(0)).toBe(replacementRule);
+  });
+
   test("inserts a rule at the beginning when the index is omitted", () => {
     const sheet = new CSSStyleSheet();
 
@@ -509,11 +549,13 @@ describe("CSSStyleSheet", () => {
     const sheet = new CSSStyleSheet();
     sheet.insertRule("main { display: block }");
     sheet.insertRule("aside { display: none }", 1);
+    const deleted = sheet.cssRules.item(0);
 
     sheet.deleteRule(0);
 
     expect(sheet.cssRules.length).toBe(1);
     expect(sheet.cssRules.item(0)?.cssText).toBe("aside { display: none }");
+    expect(deleted?.parentStyleSheet).toBeNull();
   });
 
   test("replaces the rule list while preserving its identity", () => {

@@ -532,7 +532,7 @@ export class CSSGroupingRule extends CSSRule {
         "IndexSizeError",
       );
     }
-    this.#rules.splice(deletionIndex, 1);
+    this.#rules.splice(deletionIndex, 1)[0]?.detachFromStyleSheet();
     this.ruleChanged();
   }
 
@@ -790,6 +790,7 @@ export class CSSStyleSheet {
   readonly #media: MediaList;
   #constructedMedia = "";
   #ownerNode: Element | null;
+  #ownerText: string | null = null;
   #disabled = false;
   #changeSteps: (() => void) | null = null;
 
@@ -850,6 +851,7 @@ export class CSSStyleSheet {
 
   detachFromOwnerNode(): void {
     this.#ownerNode = null;
+    this.#ownerText = null;
   }
 
   get media(): MediaList {
@@ -945,29 +947,37 @@ export class CSSStyleSheet {
   }
 
   private replaceFromOwnerNodeIfChanged(): void {
-    if (
-      this.ownerNode?.localName === "style" &&
-      serializeRules(this.#rules) !== (this.ownerNode.textContent ?? "")
-    ) {
+    const ownerText = this.ownerStyleText();
+    if (ownerText !== null && ownerText !== this.#ownerText) {
       this.replaceFromOwnerNode();
     }
   }
 
   private replaceFromOwnerNode(): void {
-    if (this.ownerNode?.localName !== "style") {
+    const ownerText = this.ownerStyleText();
+    if (ownerText === null) {
       return;
     }
-    const replacement = parseRuleList(this.ownerNode.textContent ?? "", this);
+    const replacement = parseRuleList(ownerText, this);
     for (const rule of this.#rules) {
       rule.detachFromStyleSheet();
     }
     this.#rules.splice(0, this.#rules.length, ...replacement);
+    this.#ownerText = ownerText;
   }
 
   private updateOwnerNode(): void {
     if (this.ownerNode?.localName === "style") {
-      this.ownerNode.textContent = serializeRules(this.#rules);
+      const ownerText = serializeRules(this.#rules);
+      this.#ownerText = ownerText;
+      this.ownerNode.textContent = ownerText;
     }
+  }
+
+  private ownerStyleText(): string | null {
+    return this.ownerNode?.localName === "style"
+      ? (this.ownerNode.textContent ?? "")
+      : null;
   }
 }
 
