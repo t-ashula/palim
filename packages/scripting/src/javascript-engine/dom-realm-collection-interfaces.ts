@@ -587,12 +587,13 @@ export function installCSSStyleDeclarationMembers(
 export function installCSSStylePropertiesMembers(
   binding: DOMRealmBindingContext,
 ): void {
-  for (const [property, name] of [
-    ...STANDARD_CSS_PROPERTIES.map(
-      (property) => [property, cssPropertyIDLName(property)] as const,
-    ),
-    ["float", "float"] as const,
-  ]) {
+  const attributes = new Map<string, string>();
+  for (const property of STANDARD_CSS_PROPERTIES) {
+    attributes.set(cssPropertyIDLName(property), property);
+    attributes.set(property, property);
+  }
+  attributes.set("float", "float");
+  for (const [name, property] of attributes) {
     binding.attribute(
       binding.cssStylePropertiesPrototype,
       name,

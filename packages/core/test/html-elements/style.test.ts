@@ -18,10 +18,10 @@ describe("HTMLElement style", () => {
     );
 
     expect(element.style.cssText).toBe(
-      "color: red; background-color: #00ff00;",
+      "color: red; background-color: rgb(0, 255, 0);",
     );
     expect(element.style.color).toBe("red");
-    expect(element.style.backgroundColor).toBe("#00ff00");
+    expect(element.style.backgroundColor).toBe("rgb(0, 255, 0)");
 
     element.style.color = "transparent";
     element.style.backgroundColor = "blue";
@@ -74,6 +74,18 @@ describe("HTMLElement style", () => {
     expect(element.getAttribute("style")).toBe("");
   });
 
+  it("parses declarations around nested rules and at-rules", () => {
+    const element = styledElement();
+
+    element.style.cssText =
+      "color: blue; @media screen { color: red; } color: orange;";
+    expect(element.style.cssText).toBe("color: orange;");
+
+    element.style.cssText =
+      "color: blue; &.nested { color: red; } color: pink; background: orange;";
+    expect(element.style.cssText).toBe("color: blue; background: orange;");
+  });
+
   it("exposes registered standard properties through IDL names", () => {
     const element = styledElement();
     const style = element.style as unknown as Record<string, string>;
@@ -86,6 +98,58 @@ describe("HTMLElement style", () => {
     expect(element.getAttribute("style")).toBe(
       "border-top-color: red; z-index: 10;",
     );
+  });
+
+  it("exposes supported properties through dashed property names", () => {
+    const element = styledElement();
+    const style = element.style as unknown as Record<string, string>;
+
+    style["background-image"] = "linear-gradient(to right,red,blue)";
+
+    expect(style["background-image"]).toBe(
+      "linear-gradient(to right, red, blue)",
+    );
+  });
+
+  it("canonicalizes named, system, hexadecimal, and functional colors", () => {
+    const element = styledElement();
+
+    element.style.color = "RebeccaPurple";
+    expect(element.style.color).toBe("rebeccapurple");
+    element.style.color = "CanvasText";
+    expect(element.style.color).toBe("canvastext");
+    element.style.color = "#0f08";
+    expect(element.style.color).toBe("rgba(0, 255, 0, 0.533)");
+    element.style.color = "rgb(100% 0% 50% / 50%)";
+    expect(element.style.color).toBe("rgba(255, 0, 128, 0.5)");
+    element.style.color = "hsl(120, 100%, 50%)";
+    expect(element.style.color).toBe("rgb(0, 255, 0)");
+
+    element.style.color = "rgb(10%, 0, 0%)";
+    expect(element.style.color).toBe("rgb(0, 255, 0)");
+  });
+
+  it("serializes font family strings, positions, and outline colors", () => {
+    const element = styledElement();
+
+    element.style.setProperty("font-family", '"serif"');
+    expect(element.style.getPropertyValue("font-family")).toBe('"serif"');
+    element.style.setProperty("background-position", "left -10px top -20%");
+    expect(element.style.getPropertyValue("background-position")).toBe(
+      "left -10px top -20%",
+    );
+    element.style.setProperty("outline-color", "invert");
+    expect(element.style.getPropertyValue("outline-color")).toBe("invert");
+  });
+
+  it("expands and serializes flex declarations", () => {
+    const element = styledElement("flex: 0");
+
+    expect(element.style.getPropertyValue("flex-grow")).toBe("0");
+    expect(element.style.getPropertyValue("flex-shrink")).toBe("1");
+    expect(element.style.getPropertyValue("flex-basis")).toBe("0px");
+    expect(element.style.getPropertyValue("flex")).toBe("0 1 0px");
+    expect(element.style.cssText).toBe("flex: 0 1 0px;");
   });
 
   it("expands and serializes four-side shorthands", () => {
@@ -114,6 +178,23 @@ describe("HTMLElement style", () => {
     expect(element.style.getPropertyValue("overflow-y")).toBe("auto");
     expect(element.style.cssText).toBe(
       "margin-block: 1px 2px; padding-inline: 3px; overflow: hidden auto;",
+    );
+  });
+
+  it("moves updated declarations to the end and preserves intervening logical properties", () => {
+    const element = styledElement("margin: 10px; margin-inline-start: 20px");
+
+    element.style.setProperty("margin-bottom", "30px");
+
+    expect(Array.from(element.style)).toEqual([
+      "margin-top",
+      "margin-right",
+      "margin-left",
+      "margin-inline-start",
+      "margin-bottom",
+    ]);
+    expect(element.style.cssText).toBe(
+      "margin-top: 10px; margin-right: 10px; margin-left: 10px; margin-inline-start: 20px; margin-bottom: 30px;",
     );
   });
 

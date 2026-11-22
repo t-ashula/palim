@@ -1,6 +1,9 @@
 import { asciiLowercase } from "../dom/conversions.js";
 import {
   CSS_LONGHAND_PROPERTIES,
+  CSS_NAMED_COLOR_KEYWORDS,
+  CSS_SYSTEM_COLOR_KEYWORDS,
+  GENERIC_FONT_FAMILY_KEYWORDS,
   STANDARD_CSS_PROPERTIES,
 } from "./constants.js";
 import type { CSSToken } from "./syntax.js";
@@ -180,6 +183,18 @@ SHORTHAND_DEFINITIONS.set("font", {
       ? Array<string>(6).fill(value)
       : expandFontShorthand(value),
   serialize: serializeFontShorthand,
+});
+
+SHORTHAND_DEFINITIONS.set("flex", {
+  longhands: ["flex-grow", "flex-shrink", "flex-basis"],
+  expand: (value) => {
+    const components = value.trim().split(/\s+/u);
+    if (components.length === 1 && components[0] === "0") {
+      return ["0", "1", "0px"];
+    }
+    return components.length === 3 ? components : null;
+  },
+  serialize: (values) => (values.length === 3 ? values.join(" ") : null),
 });
 
 function expandFontShorthand(value: string): readonly string[] | null {
@@ -514,26 +529,6 @@ export function cssPropertyIDLName(name: string): string {
     letter.toUpperCase(),
   );
 }
-const BASIC_COLOR_KEYWORDS = new Set([
-  "aqua",
-  "black",
-  "blue",
-  "fuchsia",
-  "gray",
-  "green",
-  "lime",
-  "maroon",
-  "navy",
-  "olive",
-  "orange",
-  "pink",
-  "purple",
-  "red",
-  "silver",
-  "teal",
-  "white",
-  "yellow",
-]);
 
 const CSS_COLOR_SERIALIZATIONS: Readonly<Record<string, string>> = {
   aqua: "rgb(0, 255, 255)",
@@ -649,7 +644,7 @@ function serializeStandardPropertyTokens(
     tokens.length === 1 &&
     tokens[0]?.type === "string"
   ) {
-    return tokens[0].value;
+    return serializeFontFamilyName(tokens[0].value);
   }
   if (
     tokens[0]?.type === "function" &&
@@ -667,7 +662,17 @@ function serializeStandardPropertyTokens(
     return `url(${JSON.stringify(url)})`;
   }
   const serialized = tokens
-    .map((token) => {
+    .map((token, index) => {
+      if (token.type === "comma" && canonicalizeFunctionCommas(name)) {
+        return ", ";
+      }
+      if (
+        token.type === "whitespace" &&
+        tokens[index - 1]?.type === "comma" &&
+        canonicalizeFunctionCommas(name)
+      ) {
+        return "";
+      }
       if (token.type === "number") {
         return String(token.value);
       }
@@ -683,6 +688,26 @@ function serializeStandardPropertyTokens(
       return token.raw;
     })
     .join("");
+  if (name === "flex-basis" && serialized === "0") {
+    return "0px";
+  }
+  if (
+    isColorProperty(name) &&
+    tokens.length === 1 &&
+    tokens[0]?.type === "ident"
+  ) {
+    return asciiLowercase(tokens[0].value);
+  }
+  if (
+    isColorProperty(name) &&
+    tokens.length === 1 &&
+    tokens[0]?.type === "hash"
+  ) {
+    return canonicalHexColor(tokens[0].value) ?? serialized;
+  }
+  if (isColorProperty(name) && tokens[0]?.type === "function") {
+    return canonicalColorFunction(serialized);
+  }
   if (name === "background-position") {
     return canonicalBackgroundPosition(serialized) ?? serialized;
   }
@@ -692,6 +717,135 @@ function serializeStandardPropertyTokens(
         (_match, counterName: string) => `counter(${counterName.trim()})`,
       )
     : serialized;
+}
+
+function serializeFontFamilyName(value: string): string {
+  const words = value.split(" ");
+  const normalized = asciiLowercase(value);
+  const canSerializeUnquoted =
+    !value.includes("  ") &&
+    words.every((word) =>
+      /^-?(?:[_a-z]|[^\x00-\x7f])(?:[-_a-z0-9]|[^\x00-\x7f])*$/iu.test(word),
+    ) &&
+    !GENERIC_FONT_FAMILY_KEYWORDS.has(normalized) &&
+    !CSS_WIDE_KEYWORDS.has(normalized) &&
+    normalized !== "default" &&
+    normalized !== "revert-rule";
+  return canSerializeUnquoted ? value : JSON.stringify(value);
+}
+
+function canonicalizeFunctionCommas(name: string): boolean {
+  return (
+    isColorProperty(name) ||
+    name === "background-image" ||
+    name === "padding" ||
+    name === "width"
+  );
+}
+
+function canonicalColorFunction(value: string): string {
+  const rgb = /^(rgba?)\(([^)]+)\)$/iu.exec(value);
+  if (rgb !== null && rgb[2]?.includes(",") === true) {
+    const components = rgb[2].split(",").map((component) => component.trim());
+    const channels = components.slice(0, 3).map(canonicalRGBChannel);
+    const alpha = components[3];
+    return `${asciiLowercase(rgb[1] ?? "rgb")}(${[
+      ...channels,
+      ...(alpha === undefined ? [] : [canonicalAlpha(alpha)]),
+    ].join(", ")})`;
+  }
+  const modernRGB =
+    /^rgba?\(\s*([^\s/]+)\s+([^\s/]+)\s+([^\s/]+)(?:\s*\/\s*([^\s)]+))?\s*\)$/iu.exec(
+      value,
+    );
+  if (modernRGB !== null) {
+    const channels = modernRGB.slice(1, 4).map(canonicalRGBChannel);
+    const alpha = modernRGB[4];
+    return `${alpha === undefined || Number(alpha) === 1 ? "rgb" : "rgba"}(${[
+      ...channels,
+      ...(alpha === undefined || Number(alpha) === 1
+        ? []
+        : [canonicalAlpha(alpha)]),
+    ].join(", ")})`;
+  }
+  const hsl =
+    /^hsla?\(\s*([+-]?(?:\d*\.)?\d+)(?:deg)?\s*,\s*([+-]?(?:\d*\.)?\d+)%\s*,\s*([+-]?(?:\d*\.)?\d+)%(?:\s*,\s*([^\s)]+))?\s*\)$/iu.exec(
+      value,
+    );
+  if (hsl !== null) {
+    const [red, green, blue] = hslToRGB(
+      Number(hsl[1]),
+      Number(hsl[2]) / 100,
+      Number(hsl[3]) / 100,
+    );
+    const alpha = hsl[4];
+    return `${alpha === undefined || Number(alpha) === 1 ? "rgb" : "rgba"}(${[
+      red,
+      green,
+      blue,
+      ...(alpha === undefined || Number(alpha) === 1
+        ? []
+        : [canonicalAlpha(alpha)]),
+    ].join(", ")})`;
+  }
+  const oklch = /^oklch\(\s*([+-]?(?:\d*\.)?\d+)%/iu.exec(value);
+  return oklch === null
+    ? value.replaceAll(/,\s*/gu, ", ")
+    : value.replace(oklch[0], `oklch(${String(Number(oklch[1]) / 100)}`);
+}
+
+function canonicalHexColor(value: string): string | null {
+  if (!/^(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/iu.test(value))
+    {return null;}
+  const expanded =
+    value.length <= 4
+      ? value.replace(/./gu, (digit) => `${digit}${digit}`)
+      : value;
+  const channels = [0, 2, 4].map((offset) =>
+    Number.parseInt(expanded.slice(offset, offset + 2), 16),
+  );
+  if (expanded.length === 6 || expanded.slice(6) === "ff")
+    {return `rgb(${channels.join(", ")})`;}
+  const alpha = Number.parseInt(expanded.slice(6), 16) / 255;
+  return `rgba(${channels.join(", ")}, ${String(Number(alpha.toFixed(3)))})`;
+}
+
+function canonicalRGBChannel(value: string): string {
+  const percentage = /^([+-]?(?:\d*\.)?\d+)%$/u.exec(value)?.[1];
+  return percentage === undefined
+    ? value
+    : String(Math.round((Number(percentage) * 255) / 100));
+}
+
+function canonicalAlpha(value: string): string {
+  const percentage = /^([+-]?(?:\d*\.)?\d+)%$/u.exec(value)?.[1];
+  return percentage === undefined ? value : String(Number(percentage) / 100);
+}
+
+function hslToRGB(
+  hue: number,
+  saturation: number,
+  lightness: number,
+): readonly [number, number, number] {
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+  const sector = (((hue % 360) + 360) % 360) / 60;
+  const intermediate = chroma * (1 - Math.abs((sector % 2) - 1));
+  const [red, green, blue] =
+    sector < 1
+      ? [chroma, intermediate, 0]
+      : sector < 2
+        ? [intermediate, chroma, 0]
+        : sector < 3
+          ? [0, chroma, intermediate]
+          : sector < 4
+            ? [0, intermediate, chroma]
+            : sector < 5
+              ? [intermediate, 0, chroma]
+              : [chroma, 0, intermediate];
+  const match = lightness - chroma / 2;
+  return [red, green, blue].map((channel) =>
+    Math.round((channel + match) * 255),
+  ) as unknown as readonly [number, number, number];
 }
 
 function canonicalBackgroundPosition(value: string): string | null {
@@ -783,7 +937,7 @@ function isVerticalPosition(value: string): boolean {
 }
 
 function isPositionLength(value: string): boolean {
-  return /^(?:\d*\.)?\d+(?:[a-z]+|%)$/iu.test(value);
+  return /^[+-]?(?:\d*\.)?\d+(?:[a-z]+|%)$/iu.test(value);
 }
 
 export function supportsCSSDeclaration(
@@ -873,7 +1027,10 @@ export function isValidCSSPropertyValue(
   if (cssShorthandLonghands(name) !== null) {
     return expandCSSShorthand(name, value) !== null;
   }
-  if (name === "color" || name === "background-color") {
+  if (name === "outline-color" && value === "invert") {
+    return true;
+  }
+  if (isColorProperty(name)) {
     return validColor(significant);
   }
   if (name === "font-size") {
@@ -1002,7 +1159,21 @@ function validColor(tokens: readonly CSSToken[]): boolean {
       "color",
     ].includes(asciiLowercase(token.value))
   ) {
-    return tokens.at(-1)?.type === "close-paren";
+    if (tokens.at(-1)?.type !== "close-paren") {return false;}
+    if (["rgb", "rgba"].includes(asciiLowercase(token.value))) {
+      const source = tokens.map((item) => item.raw).join("");
+      const legacy = /^rgba?\(([^)]+)\)$/iu.exec(source)?.[1];
+      if (legacy?.includes(",") === true) {
+        const channels = legacy
+          .split(",")
+          .slice(0, 3)
+          .map((item) => item.trim());
+        const percentages = channels.filter((item) => item.endsWith("%"));
+        if (percentages.length !== 0 && percentages.length !== channels.length)
+          {return false;}
+      }
+    }
+    return true;
   }
   if (tokens.length !== 1) {
     return false;
@@ -1012,12 +1183,23 @@ function validColor(tokens: readonly CSSToken[]): boolean {
     return (
       keyword === "currentcolor" ||
       keyword === "transparent" ||
-      BASIC_COLOR_KEYWORDS.has(keyword)
+      CSS_NAMED_COLOR_KEYWORDS.has(keyword) ||
+      CSS_SYSTEM_COLOR_KEYWORDS.has(keyword)
     );
   }
   return (
     token?.type === "hash" &&
     /^(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/iu.test(token.value)
+  );
+}
+
+function isColorProperty(name: string): boolean {
+  return (
+    name === "color" ||
+    name === "background-color" ||
+    name === "caret-color" ||
+    name === "outline-color" ||
+    name.endsWith("-color")
   );
 }
 

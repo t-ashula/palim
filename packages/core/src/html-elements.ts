@@ -5825,8 +5825,26 @@ function createCSSStylePropertiesForTarget(
       if (index !== null) {
         return target.item(index);
       }
+      if (
+        typeof property === "string" &&
+        property.includes("-") &&
+        isSupportedCSSProperty(property)
+      ) {
+        return target.getPropertyValue(property);
+      }
       const value: unknown = Reflect.get(target, property, receiver);
       return value;
+    },
+    set(target, property, value, receiver): boolean {
+      if (
+        typeof property === "string" &&
+        property.includes("-") &&
+        isSupportedCSSProperty(property)
+      ) {
+        target.setProperty(property, legacyNullToEmptyString(value));
+        return true;
+      }
+      return Reflect.set(target, property, value, receiver);
     },
     has(target, property) {
       const index = cssDeclarationIndex(property);
@@ -5968,11 +5986,10 @@ function setDeclaration(
     const index = declarations.findIndex(
       (declaration) => declaration.name === replacement.name,
     );
-    if (index < 0) {
-      declarations.push(replacement);
-    } else {
-      declarations[index] = replacement;
+    if (index >= 0) {
+      declarations.splice(index, 1);
     }
+    declarations.push(replacement);
   }
 }
 
@@ -5982,11 +5999,12 @@ function parseInlineStyleDeclarations(source: string): InlineStyleProperty[] {
     tokenizeCSS(source),
     "semicolon",
   )) {
-    const separator = topLevelTokenIndex(component, "colon");
+    const declarationTokens = declarationComponent(component);
+    const separator = topLevelTokenIndex(declarationTokens, "colon");
     if (separator < 0) {
       continue;
     }
-    const nameTokens = trimCSSWhitespace(component.slice(0, separator));
+    const nameTokens = trimCSSWhitespace(declarationTokens.slice(0, separator));
     if (nameTokens.length !== 1 || nameTokens[0]?.type !== "ident") {
       continue;
     }
@@ -5996,7 +6014,7 @@ function parseInlineStyleDeclarations(source: string): InlineStyleProperty[] {
     }
     const parsed = parseCSSDeclarationValue(
       name,
-      component.slice(separator + 1),
+      declarationTokens.slice(separator + 1),
     );
     if (parsed === null) {
       continue;
@@ -6022,6 +6040,39 @@ function parseInlineStyleDeclarations(source: string): InlineStyleProperty[] {
     setDeclaration(declarations, name, parsed.value, parsed.important);
   }
   return declarations;
+}
+
+function declarationComponent(
+  tokens: readonly CSSToken[],
+): readonly CSSToken[] {
+  let remainder = trimCSSWhitespace(tokens);
+  while (remainder[0]?.type === "at-keyword") {
+    const blockEnd = firstTopLevelBlockEnd(remainder);
+    if (blockEnd < 0) {
+      return [];
+    }
+    remainder = trimCSSWhitespace(remainder.slice(blockEnd + 1));
+  }
+  const colon = topLevelTokenIndex(remainder, "colon");
+  const blockEnd = firstTopLevelBlockEnd(remainder);
+  return blockEnd >= 0 && (colon < 0 || blockEnd < colon) ? [] : remainder;
+}
+
+function firstTopLevelBlockEnd(tokens: readonly CSSToken[]): number {
+  let depth = 0;
+  let entered = false;
+  for (const [index, token] of tokens.entries()) {
+    if (token.type === "open-curly") {
+      depth += 1;
+      entered = true;
+    } else if (token.type === "close-curly" && entered) {
+      depth -= 1;
+      if (depth === 0) {
+        return index;
+      }
+    }
+  }
+  return -1;
 }
 
 function splitCSSComponents(
@@ -6094,6 +6145,7 @@ function serializeInlineStyleDeclarations(
     const shorthand = CSS_SHORTHAND_PROPERTY_NAMES.find(
       (candidate) =>
         cssShorthandLonghands(candidate)?.includes(declaration.name) === true &&
+        shorthandLonghandsAreConsecutive(declarations, candidate) &&
         shorthandValue(declarations, candidate) !== undefined,
     );
     const shorthandDeclaration =
@@ -6114,6 +6166,25 @@ function serializeInlineStyleDeclarations(
     );
   }
   return serialized.join(" ");
+}
+
+function shorthandLonghandsAreConsecutive(
+  declarations: readonly InlineStyleProperty[],
+  shorthand: string,
+): boolean {
+  const longhands = cssShorthandLonghands(shorthand);
+  if (longhands === null) {
+    return false;
+  }
+  const indexes = longhands.map((longhand) =>
+    declarations.findIndex((declaration) => declaration.name === longhand),
+  );
+  if (indexes.some((index) => index < 0)) {
+    return false;
+  }
+  const first = Math.min(...indexes);
+  const last = Math.max(...indexes);
+  return last - first + 1 === indexes.length;
 }
 
 function setStyleDeclarations(

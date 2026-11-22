@@ -42,9 +42,12 @@ if (style.cssText !== "color: green;" || style.color !== "green") {
   throw new Error("style color binding is invalid");
 }
 style.backgroundColor = "blue";
+style["background-image"] = "linear-gradient(to right,red,blue)";
 if (
   style.backgroundColor !== "blue" ||
-  main.getAttribute("style") !== "color: green; background-color: blue;"
+  style["background-image"] !== "linear-gradient(to right, red, blue)" ||
+  main.getAttribute("style") !==
+    "color: green; background-color: blue; background-image: linear-gradient(to right, red, blue);"
 ) {
   throw new Error("style backgroundColor binding is invalid");
 }
