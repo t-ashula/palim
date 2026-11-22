@@ -20,7 +20,7 @@ import {
   selectionForDocument,
   URL,
 } from "@palim/core";
-import { computedStyle } from "@palim/css";
+import { resolvedStyle } from "@palim/css";
 
 import { TrustedTypePolicyFactory } from "./trusted-types.js";
 
@@ -205,7 +205,7 @@ class WindowPlatform extends EventTarget implements Window {
 
   getComputedStyle(element: Element, pseudoElement: string | null = null) {
     return createReadonlyCSSStyleProperties(() =>
-      computedStyle(element, pseudoElement),
+      resolvedStyle(element, pseudoElement),
     );
   }
 

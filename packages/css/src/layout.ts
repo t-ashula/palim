@@ -15,11 +15,20 @@ export interface CSSBoxFragment {
   readonly height: number;
   readonly baseline: number;
 }
+export interface CSSUsedValues {
+  readonly width: number;
+  readonly height: number;
+  readonly marginTop: number;
+  readonly marginRight: number;
+  readonly marginBottom: number;
+  readonly marginLeft: number;
+}
 export interface DocumentLayout {
   readonly viewport: LayoutViewport;
   fragments(element: Element): readonly CSSBoxFragment[];
   clientRects(element: Element): readonly DOMRect[];
   elementsFromPoint(x: number, y: number): readonly Element[];
+  usedValues(element: Element): CSSUsedValues | null;
 }
 
 const DOCUMENT_LAYOUTS = new WeakMap<Document, DocumentLayout>();
@@ -40,6 +49,10 @@ class LiveDocumentLayout implements DocumentLayout {
 
   elementsFromPoint(x: number, y: number): readonly Element[] {
     return layoutDocument(this.document, this.viewport).elementsFromPoint(x, y);
+  }
+
+  usedValues(element: Element): CSSUsedValues | null {
+    return layoutDocument(this.document, this.viewport).usedValues(element);
   }
 }
 
@@ -62,6 +75,7 @@ export function documentLayout(document: Document): DocumentLayout | null {
 
 class LayoutResult implements DocumentLayout {
   readonly #values = new Map<Element, CSSBoxFragment[]>();
+  readonly #usedValues = new Map<Element, CSSUsedValues>();
   constructor(
     readonly document: Document,
     readonly viewport: LayoutViewport,
@@ -73,6 +87,12 @@ class LayoutResult implements DocumentLayout {
   }
   fragments(element: Element): readonly CSSBoxFragment[] {
     return this.#values.get(element) ?? [];
+  }
+  setUsedValues(element: Element, values: CSSUsedValues): void {
+    this.#usedValues.set(element, values);
+  }
+  usedValues(element: Element): CSSUsedValues | null {
+    return this.#usedValues.get(element) ?? null;
   }
   clientRects(element: Element): readonly DOMRect[] {
     return this.fragments(element).map(
@@ -174,21 +194,23 @@ function layoutBlock(
   if (style.display === "none") {
     return 0;
   }
-  const margin = edges(style, "margin");
-  const padding = edges(style, "padding");
+  const padding = edges(style, "padding", availableWidth);
   const border = borderEdges(style);
   const width =
-    length(style.width) ??
+    usedLength(style.width, availableWidth) ??
     Math.max(
       0,
       availableWidth -
-        margin.left -
-        margin.right -
         padding.left -
         padding.right -
         border.left -
         border.right,
     );
+  const margin = usedMargins(
+    style,
+    availableWidth,
+    width + padding.left + padding.right + border.left + border.right,
+  );
   const boxX = x + margin.left;
   const contentX = boxX + border.left + padding.left;
   const contentY = y + margin.top + border.top + padding.top;
@@ -199,7 +221,7 @@ function layoutBlock(
     width,
     result,
   );
-  const contentHeight = length(style.height) ?? childrenHeight;
+  const contentHeight = usedLength(style.height) ?? childrenHeight;
   const boxWidth =
     width + padding.left + padding.right + border.left + border.right;
   const boxHeight =
@@ -212,6 +234,14 @@ function layoutBlock(
     width: boxWidth,
     height: boxHeight,
     baseline: contentY + metrics.ascent,
+  });
+  result.setUsedValues(element, {
+    width,
+    height: contentHeight,
+    marginTop: margin.top,
+    marginRight: margin.right,
+    marginBottom: margin.bottom,
+    marginLeft: margin.left,
   });
   return margin.top + boxHeight + margin.bottom;
 }
@@ -259,6 +289,14 @@ function layoutChildren(
         width: childWidth,
         height: childHeight,
         baseline: cursorY + metrics.ascent,
+      });
+      result.setUsedValues(child, {
+        width: childWidth,
+        height: childHeight,
+        marginTop: 0,
+        marginRight: 0,
+        marginBottom: 0,
+        marginLeft: 0,
       });
       cursorX += childWidth;
       lineHeight = Math.max(lineHeight, childHeight);
@@ -311,13 +349,48 @@ function length(value: string): number | null {
 function edges(
   style: ReturnType<typeof computedStyle>,
   prefix: "margin" | "padding",
+  percentageBasis?: number,
 ) {
   return {
-    top: length(style[`${prefix}-top`]) ?? 0,
-    right: length(style[`${prefix}-right`]) ?? 0,
-    bottom: length(style[`${prefix}-bottom`]) ?? 0,
-    left: length(style[`${prefix}-left`]) ?? 0,
+    top: usedLength(style[`${prefix}-top`], percentageBasis) ?? 0,
+    right: usedLength(style[`${prefix}-right`], percentageBasis) ?? 0,
+    bottom: usedLength(style[`${prefix}-bottom`], percentageBasis) ?? 0,
+    left: usedLength(style[`${prefix}-left`], percentageBasis) ?? 0,
   };
+}
+
+function usedMargins(
+  style: ReturnType<typeof computedStyle>,
+  availableWidth: number,
+  borderBoxWidth: number,
+) {
+  const margin = edges(style, "margin", availableWidth);
+  const leftAuto = style["margin-left"] === "auto";
+  const rightAuto = style["margin-right"] === "auto";
+  const remaining = Math.max(
+    0,
+    availableWidth - borderBoxWidth - margin.left - margin.right,
+  );
+  if (leftAuto && rightAuto) {
+    margin.left = remaining / 2;
+    margin.right = remaining / 2;
+  } else if (leftAuto) {
+    margin.left = remaining;
+  } else if (rightAuto) {
+    margin.right = remaining;
+  }
+  return margin;
+}
+
+function usedLength(value: string, percentageBasis?: number): number | null {
+  const pixels = length(value);
+  if (pixels !== null) {
+    return pixels;
+  }
+  const percentage = /^(-?(?:\d+|\d*\.\d+))%$/u.exec(value)?.[1];
+  return percentage === undefined || percentageBasis === undefined
+    ? null
+    : (Number(percentage) / 100) * percentageBasis;
 }
 function borderEdges(style: ReturnType<typeof computedStyle>) {
   return {
