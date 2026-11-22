@@ -1,4 +1,4 @@
-import type { CSSStyleSheet, StyleSheetList } from "../cssom.js";
+import type { CSSStyleSheet, StyleSheetList } from "../cssom/index.js";
 import { DOMException } from "../dom-exception.js";
 import type { DOMRectList } from "../geometry.js";
 import { createDOMRectList, DOMRect } from "../geometry.js";

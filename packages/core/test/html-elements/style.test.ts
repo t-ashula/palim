@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CSS_LONGHAND_PROPERTIES } from "../../src/css-property-names.js";
+import { CSS_LONGHAND_PROPERTIES } from "../../src/css/constants.js";
 import { parseHTML, requireElement } from "../helper/dom.js";
 import type { HTMLElement } from "../public-test-api.js";
 

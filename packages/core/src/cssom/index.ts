@@ -1,18 +1,18 @@
-import { tokenizeCSS } from "./css-syntax.js";
-import { bindDOMInterface } from "./dom/binding.js";
-import type { Document, Element } from "./dom/nodes.js";
+import { tokenizeCSS } from "../css/syntax.js";
+import { bindDOMInterface } from "../dom/binding.js";
+import type { Document, Element } from "../dom/nodes.js";
 import {
   setAdoptedStyleSheetsProvider,
   setStyleSheetsProvider,
   ShadowRoot,
-} from "./dom/nodes.js";
-import { DOMException } from "./dom-exception.js";
-import type { CSSStyleProperties } from "./html-elements.js";
+} from "../dom/nodes.js";
+import { DOMException } from "../dom-exception.js";
+import type { CSSStyleProperties } from "../html-elements.js";
 import {
   createCSSStyleProperties,
   setHTMLLinkStyleSheetProvider,
   setHTMLStyleSheetProvider,
-} from "./html-elements.js";
+} from "../html-elements.js";
 
 const STYLE_SHEETS = new WeakMap<Element, CSSStyleSheet>();
 const STYLE_SHEET_LISTS = new WeakMap<Document | ShadowRoot, StyleSheetList>();

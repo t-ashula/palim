@@ -1,10 +1,10 @@
+import { asciiLowercase } from "../dom/conversions.js";
 import {
   CSS_LONGHAND_PROPERTIES,
   STANDARD_CSS_PROPERTIES,
-} from "./css-property-names.js";
-import type { CSSToken } from "./css-syntax.js";
-import { tokenizeCSS } from "./css-syntax.js";
-import { asciiLowercase } from "./dom/conversions.js";
+} from "./constants.js";
+import type { CSSToken } from "./syntax.js";
+import { tokenizeCSS } from "./syntax.js";
 
 const SUPPORTED_PROPERTIES = new Set<string>(STANDARD_CSS_PROPERTIES);
 

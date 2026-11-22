@@ -24,7 +24,7 @@ import {
   CSSStyleSheet,
   CSSSupportsRule,
   MediaList,
-} from "../src/cssom.js";
+} from "../../src/cssom/index.js";
 
 describe("containsTopLevelImportRule", () => {
   test("recognizes only top-level import rules", () => {

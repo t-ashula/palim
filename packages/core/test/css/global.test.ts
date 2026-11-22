@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { CSS } from "../src/css.js";
+import { CSS } from "../../src/css/global.js";
 
 describe("CSS", () => {
   test("escapes identifiers", () => {

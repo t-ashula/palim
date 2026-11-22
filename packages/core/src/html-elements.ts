@@ -1,18 +1,18 @@
 import {
+  CSS_SHORTHAND_PROPERTY_NAMES,
+  STANDARD_CSS_PROPERTIES,
+} from "./css/constants.js";
+import {
   cssPropertyIDLName,
   cssShorthandLonghands,
   expandCSSShorthand,
   isSupportedCSSProperty,
   parseCSSDeclarationValue,
   serializeCSSShorthand,
-} from "./css-properties.js";
-import {
-  CSS_SHORTHAND_PROPERTY_NAMES,
-  STANDARD_CSS_PROPERTIES,
-} from "./css-property-names.js";
-import type { CSSToken } from "./css-syntax.js";
-import { tokenizeCSS } from "./css-syntax.js";
-import type { CSSRule, CSSStyleSheet } from "./cssom.js";
+} from "./css/properties.js";
+import type { CSSToken } from "./css/syntax.js";
+import { tokenizeCSS } from "./css/syntax.js";
+import type { CSSRule, CSSStyleSheet } from "./cssom/index.js";
 import type { Document, DocumentFragment, DOMTokenList, Node } from "./dom.js";
 import {
   Element,

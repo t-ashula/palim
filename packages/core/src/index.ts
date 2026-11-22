@@ -33,20 +33,20 @@ export {
   MediaList,
   removeStyleSheetForElement,
   StyleSheetList,
-} from "./cssom.js";
-export { CSS } from "./css.js";
-export { cssPropertyIDLName, serializeCSSColor } from "./css-properties.js";
+} from "./cssom/index.js";
+export { CSS } from "./css/global.js";
+export { cssPropertyIDLName, serializeCSSColor } from "./css/properties.js";
 export {
   CSS_LONGHAND_PROPERTIES,
   CSS_SHORTHAND_PROPERTY_NAMES,
   CSS_SHORTHAND_PROPERTIES,
   STANDARD_CSS_PROPERTIES,
-} from "./css-property-names.js";
+} from "./css/constants.js";
 export type {
   CSSLonghandProperty,
   CSSShorthandProperty,
   StandardCSSProperty,
-} from "./css-property-names.js";
+} from "./css/constants.js";
 
 export {
   AbortController,
