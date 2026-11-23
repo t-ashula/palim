@@ -157,6 +157,7 @@
 
 ## Web IDL bindings
 
+- [ ] realm binding から API 固有の妥当性判定と例外条件を除き、JavaScript 値の Web IDL 型変換、`@palim/*` が提供する関数の呼び出し、戻り値・例外の page realm 値への変換だけを行う
 - [ ] argument conversion の網羅
 - [ ] 例外変換の網羅
 - [ ] property descriptor の網羅

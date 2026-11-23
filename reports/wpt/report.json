@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261123t044049769z-4108074",
+    "id": "20261123t100006278z-1148182",
     "state": "completed",
     "palim": {
-      "revision": "1cc9f68c5b54b5c73c82e4fe1f08398d3aa9bb74",
+      "revision": "da7598f2e3a5e4321bfa402b85b10cba67d9647b",
       "dirty": true,
-      "imageId": "sha256:d56b4e1a366a31c8c2ee053c5e8a5ee6f6601c17a20211fd50baad8c0d5db13c"
+      "imageId": "sha256:d6652d0a6fd3b8dd4ed96f85e50bd1ec20c542aa68bedffede988517aab7db83"
     },
-    "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-11-23T05:22:02.543Z",
+    "lastAttemptSequence": 2231,
+    "snapshotAt": "2026-11-23T11:09:08.107Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1333,
-    "fail": 508,
+    "pass": 1351,
+    "fail": 486,
     "skip": 248,
     "error": 37,
-    "timeout": 103,
+    "timeout": 107,
     "pending": 0
   },
   "areas": [
@@ -65,8 +65,8 @@
       "totals": {
         "total": 209,
         "executed": 209,
-        "pass": 109,
-        "fail": 84,
+        "pass": 112,
+        "fail": 81,
         "skip": 5,
         "error": 6,
         "timeout": 5,
@@ -78,11 +78,11 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 155,
-        "fail": 103,
+        "pass": 164,
+        "fail": 96,
         "skip": 0,
         "error": 4,
-        "timeout": 11,
+        "timeout": 9,
         "pending": 0
       }
     },
@@ -104,8 +104,8 @@
       "totals": {
         "total": 214,
         "executed": 214,
-        "pass": 54,
-        "fail": 50,
+        "pass": 55,
+        "fail": 49,
         "skip": 101,
         "error": 2,
         "timeout": 7,
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 329,
-        "fail": 56,
+        "pass": 330,
+        "fail": 55,
         "skip": 5,
         "error": 1,
         "timeout": 24,
@@ -143,11 +143,11 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 40,
-        "fail": 23,
+        "pass": 34,
+        "fail": 22,
         "skip": 3,
         "error": 2,
-        "timeout": 1,
+        "timeout": 8,
         "pending": 0
       }
     },
@@ -169,8 +169,8 @@
       "totals": {
         "total": 96,
         "executed": 96,
-        "pass": 57,
-        "fail": 31,
+        "pass": 60,
+        "fail": 28,
         "skip": 0,
         "error": 2,
         "timeout": 6,
@@ -195,8 +195,8 @@
       "totals": {
         "total": 70,
         "executed": 70,
-        "pass": 24,
-        "fail": 31,
+        "pass": 28,
+        "fail": 27,
         "skip": 1,
         "error": 12,
         "timeout": 2,
@@ -221,8 +221,8 @@
       "totals": {
         "total": 13,
         "executed": 13,
-        "pass": 7,
-        "fail": 2,
+        "pass": 8,
+        "fail": 1,
         "skip": 0,
         "error": 2,
         "timeout": 2,
@@ -247,8 +247,8 @@
       "totals": {
         "total": 317,
         "executed": 317,
-        "pass": 87,
-        "fail": 62,
+        "pass": 88,
+        "fail": 61,
         "skip": 132,
         "error": 5,
         "timeout": 31,
@@ -260,11 +260,11 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 57,
+        "pass": 58,
         "fail": 6,
         "skip": 0,
         "error": 0,
-        "timeout": 1,
+        "timeout": 0,
         "pending": 0
       }
     },
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 108014,
-    "pass": 102086,
-    "fail": 5529,
+    "total": 68865,
+    "pass": 63282,
+    "fail": 5180,
     "skip": 248,
     "error": 48,
-    "timeout": 103
+    "timeout": 107
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1327,
-      "fail": 458,
+      "pass": 1345,
+      "fail": 436,
       "skip": 209,
       "error": 35,
-      "timeout": 77,
+      "timeout": 81,
       "pending": 0
     },
     "areas": [
@@ -333,8 +333,8 @@
         "totals": {
           "total": 202,
           "executed": 202,
-          "pass": 109,
-          "fail": 80,
+          "pass": 112,
+          "fail": 77,
           "skip": 3,
           "error": 5,
           "timeout": 5,
@@ -346,11 +346,11 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 152,
-          "fail": 97,
+          "pass": 161,
+          "fail": 90,
           "skip": 0,
           "error": 4,
-          "timeout": 11,
+          "timeout": 9,
           "pending": 0
         }
       },
@@ -372,8 +372,8 @@
         "totals": {
           "total": 211,
           "executed": 211,
-          "pass": 54,
-          "fail": 49,
+          "pass": 55,
+          "fail": 48,
           "skip": 99,
           "error": 2,
           "timeout": 7,
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 329,
-          "fail": 56,
+          "pass": 330,
+          "fail": 55,
           "skip": 5,
           "error": 1,
           "timeout": 24,
@@ -411,11 +411,11 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 40,
-          "fail": 3,
+          "pass": 34,
+          "fail": 2,
           "skip": 0,
           "error": 2,
-          "timeout": 1,
+          "timeout": 8,
           "pending": 0
         }
       },
@@ -437,8 +437,8 @@
         "totals": {
           "total": 94,
           "executed": 94,
-          "pass": 57,
-          "fail": 29,
+          "pass": 60,
+          "fail": 26,
           "skip": 0,
           "error": 2,
           "timeout": 6,
@@ -463,8 +463,8 @@
         "totals": {
           "total": 70,
           "executed": 70,
-          "pass": 24,
-          "fail": 31,
+          "pass": 28,
+          "fail": 27,
           "skip": 1,
           "error": 12,
           "timeout": 2,
@@ -489,8 +489,8 @@
         "totals": {
           "total": 13,
           "executed": 13,
-          "pass": 7,
-          "fail": 2,
+          "pass": 8,
+          "fail": 1,
           "skip": 0,
           "error": 2,
           "timeout": 2,
@@ -515,8 +515,8 @@
         "totals": {
           "total": 242,
           "executed": 242,
-          "pass": 85,
-          "fail": 47,
+          "pass": 86,
+          "fail": 46,
           "skip": 100,
           "error": 5,
           "timeout": 5,
@@ -528,11 +528,11 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 57,
+          "pass": 58,
           "fail": 6,
           "skip": 0,
           "error": 0,
-          "timeout": 1,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 107566,
-      "pass": 102001,
-      "fail": 5233,
+      "total": 68417,
+      "pass": 63197,
+      "fail": 4884,
       "skip": 209,
       "error": 46,
-      "timeout": 77
+      "timeout": 81
     },
     "nonPassingTests": [
       {
@@ -616,16 +616,6 @@
         "message": "assert_equals: expected \".style0\" but got \"-\""
       },
       {
-        "url": "/css/cssom/CSSStyleSheet-constructable-baseURL.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"url(\\\"http://web-platform.test:8000/custom/path/example.png\\\")\" but got \"url(\\\"example.png\\\")\""
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html",
-        "status": "fail",
-        "message": "assert_equals: Should insert the sheet at the right position and not crash expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
-      },
-      {
         "url": "/css/cssom/CSSStyleSheet-constructable-invalidation.html",
         "status": "fail",
         "message": "assert_equals: Sheet should apply expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
@@ -638,7 +628,7 @@
       {
         "url": "/css/cssom/CSSStyleSheet-constructable.html",
         "status": "fail",
-        "message": "assert_true: expected true got false"
+        "message": "assert_equals: Style applies when connected expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-modify-after-removal.html",
@@ -654,16 +644,6 @@
         "url": "/css/cssom/CSSStyleSheet.html",
         "status": "fail",
         "message": "styleSheet.addRule is not a function. (In \"styleSheet.addRule(\"@media all\", \"#foo { color: red }\")\", it is undefined)"
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-001.html",
-        "status": "fail",
-        "message": "assert_equals: expected null but got Element node <link title=\"alt\" rel=\"stylesheet\" href=\"data:text/css,ht..."
-      },
-      {
-        "url": "/css/cssom/HTMLLinkElement-disabled-002.html",
-        "status": "fail",
-        "message": "assert_equals: expected null but got Element node <link title=\"alt\" rel=\"alternate stylesheet\" href=\"data:t..."
       },
       {
         "url": "/css/cssom/HTMLLinkElement-load-event.html",
@@ -801,14 +781,9 @@
         "message": "assert_equals: expected \"named:first\" but got \"named:First\""
       },
       {
-        "url": "/css/cssom/cssstyledeclaration-all-shorthand.html",
+        "url": "/css/cssom/cssom-setProperty-shorthand.html",
         "status": "fail",
-        "message": "assert_equals: expected \"revert\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/cssstyledeclaration-csstext-all-shorthand.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"--a: a; all: inherit; --b: b;\" but got \"--a: a; -webkit-text-fill-color: inherit; -webkit-text-stroke-color: inherit; -webkit-text-stroke-width: inherit; accent-color: inherit; align-content: inherit; align-items: inherit; align-self: inherit; alignment-baseline: inherit; anchor-name: inherit; anchor-scope: inherit; animation-composition: inherit; animation-delay-end: inherit; animation-delay-start: inherit; animation-direction: inherit; animation-duration: inherit; animation-fill-mode: inherit; animation-iteration-count: inherit; animation-name: inherit; animation-play-state: inherit; animation-range-center: inherit; animation-range-end: inherit; animation-range-start: inherit; animation-timeline: inherit; animation-timing-function: inherit; animation-trigger: inherit; appearance: inherit; aspect-ratio: inherit; backdrop-filter: inherit; backface-visibility: inherit; background-attachment: inherit; background-blend-mode: inherit; background-clip: inherit; background-color: inherit; background-image: inherit; background-origin: inherit; background-position-block: inherit; background-position-inline: inherit; background-position-x: inherit; background-position-y: inherit; background-repeat: inherit; background-repeat-block: inherit; background-repeat-inline: inherit; background-repeat-x: inherit; background-repeat-y: inherit; background-size: inherit; baseline-shift: inherit; baseline-source: inherit; block-ellipsis: inherit; block-size: inherit; block-step-align: inherit; block-step-insert: inherit; block-step-round: inherit; block-step-size: inherit; bookmark-label: inherit; bookmark-level: inherit; bookmark-state: inherit; border-block-end-clip: inherit; border-block-end: inherit; border-block-start-clip: inherit; border-block-start: inherit; border-bottom-clip: inherit; border-bottom-color: inherit; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; border-bottom-style: inherit; border-bottom-width: inherit; border-boundary: inherit; border-collapse: inherit; border-end-end-radius: inherit; border-end-start-radius: inherit; border-image-outset: inherit; border-image-repeat: inherit; border-image-slice: inherit; border-image-source: inherit; border-image-width: inherit; border-inline-end-clip: inherit; border-inline-end: inherit; border-inline-start-clip: inherit; border-inline-start: inherit; border-left-clip: inherit; border-left: inherit; border-limit: inherit; border-right-clip: inherit; border-right: inherit; border-shape: inherit; border-spacing: inherit; border-start-end-radius: inherit; border-start-start-radius: inherit; border-top-clip: inherit; border-top-color: inherit; border-top-left-radius: inherit; border-top-right-radius: inherit; border-top-style: inherit; border-top-width: inherit; bottom: inherit; box-decoration-break: inherit; box-shadow-blur: inherit; box-shadow-color: inherit; box-shadow-offset: inherit; box-shadow-position: inherit; box-shadow-spread: inherit; box-sizing: inherit; box-snap: inherit; break-after: inherit; break-before: inherit; break-inside: inherit; caption-side: inherit; caret-animation: inherit; caret-color: inherit; caret-shape: inherit; clear: inherit; clip: inherit; clip-path: inherit; clip-rule: inherit; color: inherit; color-interpolation: inherit; color-interpolation-filters: inherit; color-scheme: inherit; column-count: inherit; column-fill: inherit; column-gap: inherit; column-height: inherit; column-rule-break: inherit; column-rule-color: inherit; column-rule-inset-cap-end: inherit; column-rule-inset-cap-start: inherit; column-rule-inset-junction-end: inherit; column-rule-inset-junction-start: inherit; column-rule-style: inherit; column-rule-visibility-items: inherit; column-rule-width: inherit; column-span: inherit; column-wrap: inherit; contain: inherit; contain-intrinsic-block-size: inherit; contain-intrinsic-height: inherit; contain-intrinsic-inline-size: inherit; contain-intrinsic-width: inherit; container-name: inherit; container-type: inherit; content: inherit; content-visibility: inherit; continue: inherit; copy-into: inherit; corner-bottom-shape: inherit; corner-block-end-shape: inherit; corner-block-start-shape: inherit; corner-top-shape: inherit; counter-increment: inherit; counter-reset: inherit; counter-set: inherit; cue-after: inherit; cue-before: inherit; cursor: inherit; cx: inherit; cy: inherit; d: inherit; display: inherit; dominant-baseline: inherit; dynamic-range-limit: inherit; empty-cells: inherit; event-trigger: inherit; event-trigger-name: inherit; event-trigger-source: inherit; field-sizing: inherit; fill: inherit; fill-break: inherit; fill-color: inherit; fill-image: inherit; fill-opacity: inherit; fill-origin: inherit; fill-position: inherit; fill-repeat: inherit; fill-rule: inherit; fill-size: inherit; filter: inherit; fit-tolerance: inherit; flex-basis: inherit; flex-direction: inherit; flex-grow: inherit; flex-line-count: inherit; flex-shrink: inherit; flex-wrap: inherit; float: inherit; float-defer: inherit; float-offset: inherit; float-reference: inherit; flood-color: inherit; flood-opacity: inherit; flow-from: inherit; flow-into: inherit; font-family: inherit; font-feature-settings: inherit; font-kerning: inherit; font-language-override: inherit; font-optical-sizing: inherit; font-palette: inherit; font-size: inherit; font-size-adjust: inherit; font-style: inherit; font-synthesis-position: inherit; font-synthesis-small-caps: inherit; font-synthesis-style: inherit; font-synthesis-weight: inherit; font-variant-alternates: inherit; font-variant-caps: inherit; font-variant-east-asian: inherit; font-variant-emoji: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-position: inherit; font-variation-settings: inherit; font-weight: inherit; font-width: inherit; footnote-display: inherit; footnote-policy: inherit; forced-color-adjust: inherit; frame-sizing: inherit; glyph-orientation-vertical: inherit; grid-auto-columns: inherit; grid-auto-flow: inherit; grid-auto-rows: inherit; grid-column-end: inherit; grid-column-start: inherit; grid-row-end: inherit; grid-row-start: inherit; grid-template-areas: inherit; grid-template-columns: inherit; grid-template-rows: inherit; hanging-punctuation: inherit; hyphenate-character: inherit; hyphenate-limit-chars: inherit; hyphenate-limit-last: inherit; hyphenate-limit-lines: inherit; hyphenate-limit-zone: inherit; hyphens: inherit; image-animation: inherit; image-orientation: inherit; image-rendering: inherit; image-resolution: inherit; initial-letter: inherit; initial-letter-align: inherit; initial-letter-wrap: inherit; inline-size: inherit; inline-sizing: inherit; input-security: inherit; inset-block: inherit; inset-inline: inherit; interactivity: inherit; interest-delay: inherit; interpolate-size: inherit; isolation: inherit; justify-content: inherit; justify-items: inherit; justify-self: inherit; left: inherit; letter-spacing: inherit; lighting-color: inherit; line-break: inherit; line-fit-edge: inherit; line-grid: inherit; line-height: inherit; line-height-step: inherit; line-padding: inherit; line-snap: inherit; link-parameters: inherit; list-style-image: inherit; list-style-position: inherit; list-style-type: inherit; margin-block: inherit; margin-bottom: inherit; margin-break: inherit; margin-inline: inherit; margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-trim: inherit; marker-end: inherit; marker-mid: inherit; marker-side: inherit; marker-start: inherit; mask-border-mode: inherit; mask-border-outset: inherit; mask-border-repeat: inherit; mask-border-slice: inherit; mask-border-source: inherit; mask-border-width: inherit; mask-clip: inherit; mask-composite: inherit; mask-image: inherit; mask-mode: inherit; mask-origin: inherit; mask-position: inherit; mask-repeat: inherit; mask-size: inherit; mask-type: inherit; math-depth: inherit; math-shift: inherit; math-style: inherit; max-block-size: inherit; max-height: inherit; max-inline-size: inherit; max-lines: inherit; max-width: inherit; min-block-size: inherit; min-height: inherit; min-inline-size: inherit; min-intrinsic-sizing: inherit; min-width: inherit; mix-blend-mode: inherit; nav-down: inherit; nav-left: inherit; nav-right: inherit; nav-up: inherit; object-fit: inherit; object-position: inherit; object-view-box: inherit; offset-anchor: inherit; offset-distance: inherit; offset-path: inherit; offset-position: inherit; offset-rotate: inherit; opacity: inherit; order: inherit; orphans: inherit; outline-color: inherit; outline-offset: inherit; outline-style: inherit; outline-width: inherit; overflow-anchor: inherit; overflow-block: inherit; overflow-clip-margin-block-end: inherit; overflow-clip-margin-block-start: inherit; overflow-clip-margin-bottom: inherit; overflow-clip-margin-inline-end: inherit; overflow-clip-margin-inline-start: inherit; overflow-clip-margin-left: inherit; overflow-clip-margin-right: inherit; overflow-clip-margin-top: inherit; overflow-inline: inherit; overflow-wrap: inherit; overflow: inherit; overlay: inherit; overscroll-behavior-block: inherit; overscroll-behavior-inline: inherit; overscroll-behavior: inherit; padding-block: inherit; padding-bottom: inherit; padding-inline: inherit; padding-left: inherit; padding-right: inherit; padding-top: inherit; page: inherit; page-break-after: inherit; page-break-before: inherit; page-break-inside: inherit; paint-order: inherit; path-length: inherit; pause-after: inherit; pause-before: inherit; perspective: inherit; perspective-origin: inherit; pointer-events: inherit; pointer-timeline-axis: inherit; pointer-timeline-name: inherit; position: inherit; position-anchor: inherit; position-area: inherit; position-try-fallbacks: inherit; position-try-order: inherit; position-visibility: inherit; print-color-adjust: inherit; quotes: inherit; r: inherit; reading-flow: inherit; reading-order: inherit; region-fragment: inherit; resize: inherit; rest-after: inherit; rest-before: inherit; right: inherit; rotate: inherit; row-gap: inherit; row-rule-break: inherit; row-rule-color: inherit; row-rule-inset-cap-end: inherit; row-rule-inset-cap-start: inherit; row-rule-inset-junction-end: inherit; row-rule-inset-junction-start: inherit; row-rule-style: inherit; row-rule-visibility-items: inherit; row-rule-width: inherit; ruby-align: inherit; ruby-merge: inherit; ruby-overhang: inherit; ruby-position: inherit; rule-overlap: inherit; rx: inherit; ry: inherit; scale: inherit; scroll-axis-lock: inherit; scroll-behavior: inherit; scroll-initial-target: inherit; scroll-margin-block: inherit; scroll-margin-bottom: inherit; scroll-margin-inline: inherit; scroll-margin-left: inherit; scroll-margin-right: inherit; scroll-margin-top: inherit; scroll-marker-group: inherit; scroll-padding-block: inherit; scroll-padding-bottom: inherit; scroll-padding-inline: inherit; scroll-padding-left: inherit; scroll-padding-right: inherit; scroll-padding-top: inherit; scroll-snap-align: inherit; scroll-snap-stop: inherit; scroll-snap-type: inherit; scroll-target-group: inherit; scroll-timeline-axis: inherit; scroll-timeline-name: inherit; scrollbar-color: inherit; scrollbar-gutter: inherit; scrollbar-width: inherit; shape-image-threshold: inherit; shape-inside: inherit; shape-margin: inherit; shape-outside: inherit; shape-padding: inherit; shape-rendering: inherit; slider-orientation: inherit; spatial-navigation-action: inherit; spatial-navigation-contain: inherit; spatial-navigation-function: inherit; speak: inherit; speak-as: inherit; string-set: inherit; stroke: inherit; stroke-align: inherit; stroke-alignment: inherit; stroke-break: inherit; stroke-color: inherit; stroke-dash-corner: inherit; stroke-dash-justify: inherit; stroke-dashadjust: inherit; stroke-dasharray: inherit; stroke-dashcorner: inherit; stroke-dashoffset: inherit; stroke-image: inherit; stroke-linecap: inherit; stroke-linejoin: inherit; stroke-miterlimit: inherit; stroke-opacity: inherit; stroke-origin: inherit; stroke-position: inherit; stroke-repeat: inherit; stroke-size: inherit; stroke-width: inherit; tab-size: inherit; table-layout: inherit; text-align-all: inherit; text-align-last: inherit; text-anchor: inherit; text-autospace: inherit; text-autospace-size: inherit; text-box: inherit; text-box-edge: inherit; text-box-trim: inherit; text-combine-upright: inherit; text-decoration-color: inherit; text-decoration-inset: inherit; text-decoration-line: inherit; text-decoration-skip-box: inherit; text-decoration-skip-ink: inherit; text-decoration-skip-self: inherit; text-decoration-skip-spaces: inherit; text-decoration-style: inherit; text-decoration-thickness: inherit; text-emphasis-color: inherit; text-emphasis-position: inherit; text-emphasis-skip: inherit; text-emphasis-style: inherit; text-fit: inherit; text-group-align: inherit; text-indent: inherit; text-justify: inherit; text-orientation: inherit; text-overflow: inherit; text-rendering: inherit; text-shadow: inherit; text-size-adjust: inherit; text-spacing-trim: inherit; text-transform: inherit; text-underline-offset: inherit; text-underline-position: inherit; text-wrap-mode: inherit; text-wrap-style: inherit; timeline-scope: inherit; timeline-trigger-activation-range-end: inherit; timeline-trigger-activation-range-start: inherit; timeline-trigger-active-range-end: inherit; timeline-trigger-active-range-start: inherit; timeline-trigger-name: inherit; timeline-trigger-source: inherit; top: inherit; touch-action: inherit; transform: inherit; transform-box: inherit; transform-origin: inherit; transform-style: inherit; transition-behavior: inherit; transition-delay: inherit; transition-duration: inherit; transition-property: inherit; transition-timing-function: inherit; translate: inherit; trigger-scope: inherit; user-select: inherit; vector-effect: inherit; view-timeline-axis: inherit; view-timeline-inset: inherit; view-timeline-name: inherit; view-transition-class: inherit; view-transition-group: inherit; view-transition-name: inherit; view-transition-scope: inherit; visibility: inherit; voice-balance: inherit; voice-duration: inherit; voice-family: inherit; voice-pitch: inherit; voice-range: inherit; voice-rate: inherit; voice-stress: inherit; voice-volume: inherit; white-space-collapse: inherit; white-space-trim: inherit; widows: inherit; width: inherit; will-change: inherit; window-drag: inherit; word-break: inherit; word-space-transform: inherit; word-spacing: inherit; wrap-after: inherit; wrap-before: inherit; wrap-flow: inherit; wrap-inside: inherit; wrap-through: inherit; writing-mode: inherit; x: inherit; y: inherit; z-index: inherit; zoom: inherit; --b: b; height: inherit;\""
+        "message": "assert_true: can setPropertyValue with shorthand expected true got false"
       },
       {
         "url": "/css/cssom/cssstyledeclaration-csstext-setter.window.html",
@@ -818,7 +793,7 @@
       {
         "url": "/css/cssom/cssstyledeclaration-custom-properties.html",
         "status": "fail",
-        "message": "assert_equals: Should be after all the non-custom properties expected \"--foo\" but got \"zoom\""
+        "message": "assert_equals: Should be after all the non-custom properties expected \"--foo\" but got \"-webkit-text-stroke-width\""
       },
       {
         "url": "/css/cssom/cssstyledeclaration-nested.html",
@@ -827,13 +802,18 @@
       },
       {
         "url": "/css/cssom/cssstyledeclaration-registered-custom-properties.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_not_equals: got disallowed value -1"
       },
       {
         "url": "/css/cssom/delete-namespace-rule-when-child-rule-exists.html",
         "status": "fail",
         "message": "Rule index is outside the rule list"
+      },
+      {
+        "url": "/css/cssom/font-shorthand-serialization.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"font: 10px / 1 Ahem;\" but got \"font-style: normal; font-variant: normal; font-weight: normal; font-size: 10px; line-height: 1; font-family: Ahem;\""
       },
       {
         "url": "/css/cssom/font-variant-shorthand-serialization.html",
@@ -931,11 +911,6 @@
         "message": "assert_equals: expected \"23px\" but got \"17px\""
       },
       {
-        "url": "/css/cssom/getComputedStyle-property-order.html",
-        "status": "fail",
-        "message": "assert_array_equals: expected property 0 to be \"accent-color\" but got \"-webkit-text-fill-color\" (expected array [\"accent-color\", \"align-content\", \"align-items\", \"align-self\", \"alignment-baseline\", \"anchor-name\", \"anchor-scope\", \"animation-composition\", \"animation-delay-end\", \"animation-delay-start\", \"animation-direction\", \"animation-duration\", \"animation-fill-mode\", \"animation-iteration-count\", \"animation-name\", \"animation-play-state\", \"animation-range-center\", \"animation-range-end\", \"animation-range-start\", \"animation-timeline\", …] got [\"-webkit-text-fill-color\", \"-webkit-text-stroke-color\", \"-webkit-text-stroke-width\", \"accent-color\", \"align-content\", \"align-items\", \"align-self\", \"alignment-baseline\", \"anchor-name\", \"anchor-scope\", \"animation-composition\", \"animation-delay-end\", \"animation-delay-start\", \"animation-direction\", \"animation-duration\", \"animation-fill-mode\", \"animation-iteration-count\", \"animation-name\", \"animation-play-state\", \"animation-range-center\", …])"
-      },
-      {
         "url": "/css/cssom/getComputedStyle-pseudo-picker-icon.html",
         "status": "fail",
         "message": "assert_equals: expected \"13px\" but got \"\""
@@ -956,11 +931,6 @@
         "message": "assert_regexp_match: expected object \"/^rgb[a]?\\(/\" but got \"menu\""
       },
       {
-        "url": "/css/cssom/getComputedStyle-resolved-min-max-clamping.html",
-        "status": "fail",
-        "message": "assert_equals: non-replaced-inline: width with percentages returns percentages expected \"10%\" but got \"0px\""
-      },
-      {
         "url": "/css/cssom/getComputedStyle-resolved-min-size-auto.html",
         "status": "fail",
         "message": "assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected \"0px\" but got \"auto\""
@@ -974,11 +944,6 @@
         "url": "/css/cssom/getComputedStyle-root.html",
         "status": "fail",
         "message": "assert_equals: expected \"red\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/getComputedStyle-ruby-width-height.html",
-        "status": "fail",
-        "message": "assert_equals: width expected \"123px\" but got \"8px\""
       },
       {
         "url": "/css/cssom/getComputedStyle-shadow-host.html",
@@ -1031,11 +996,6 @@
         "message": "assert_own_property: CSSPageDescriptors should have property page-orientation expected property \"page-orientation\" missing"
       },
       {
-        "url": "/css/cssom/preferred-stylesheet-reversed-order.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(255, 0, 0)\""
-      },
-      {
         "url": "/css/cssom/rule-restrictions.html",
         "status": "fail",
         "message": "assert_equals: Transform doesn't quite apply to pages expected 1 but got 2"
@@ -1044,11 +1004,6 @@
         "url": "/css/cssom/selectorSerialize.html",
         "status": "fail",
         "message": "assert_equals: expected \":nth-child(3n)\" but got \":nth-child(  3n - 0)\""
-      },
-      {
-        "url": "/css/cssom/serialize-all-longhands.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
       },
       {
         "url": "/css/cssom/serialize-custom-props.html",
@@ -1083,7 +1038,12 @@
       {
         "url": "/css/cssom/style-background-position-longhands.html",
         "status": "fail",
-        "message": "assert_equals: x longhand expected \"left 10px\" but got \"\""
+        "message": "assert_equals: position shorthand expected \"10px 20px\" but got \"\""
+      },
+      {
+        "url": "/css/cssom/style-background-position.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"\" but got \"10 center\""
       },
       {
         "url": "/css/cssom/style-background-repeat.html",
@@ -1091,24 +1051,19 @@
         "message": "assert_equals: expected \"repeat\" but got \"repeat repeat\""
       },
       {
-        "url": "/css/cssom/style-background-shorthand-overwrite.html",
-        "status": "fail",
-        "message": "assert_equals: computed expected \"50% 0%\" but got \"\""
-      },
-      {
         "url": "/css/cssom/style-border-shorthand-var.html",
         "status": "fail",
         "message": "assert_equals: border expected \"\" but got \"0.1rem solid var(--my-color-value)\""
       },
       {
+        "url": "/css/cssom/style-font-shorthand.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"bold 4px sans-serif\" but got \"\""
+      },
+      {
         "url": "/css/cssom/style-set-custom-property-priority.html",
         "status": "fail",
         "message": "assert_equals: Value is green expected \"green\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/style-set-property.html",
-        "status": "fail",
-        "message": "assert_equals: expected \" \" but got \"\""
       },
       {
         "url": "/css/cssom/style-sheet-interfaces-001.html",
@@ -1143,7 +1098,7 @@
       {
         "url": "/css/cssom/variable-names.html",
         "status": "fail",
-        "message": "assert_equals: appears on specified style (before serialization/re-parsing) expected 1 but got 0"
+        "message": "assert_equals: appears on specified style (after serialization/re-parsing) expected 1 but got 0"
       },
       {
         "url": "/custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html",
@@ -1371,11 +1326,6 @@
         "message": "promise_test: Unhandled rejection with value: object \"TypeError: contentDocument.execCommand is not a function. (In \"contentDocument.execCommand('delete', false, null)\", it is undefined)\""
       },
       {
-        "url": "/custom-elements/reactions/Element.html",
-        "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
-      },
-      {
         "url": "/custom-elements/reactions/ElementContentEditable.html",
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [\"attributeChanged\"] length 1, got [] length 0"
@@ -1383,7 +1333,7 @@
       {
         "url": "/custom-elements/reactions/HTMLAnchorElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
+        "message": "assert_equals: expected \"world\" but got \"<custom-element>hello</custom-element>\""
       },
       {
         "url": "/custom-elements/reactions/HTMLElement.html",
@@ -1403,7 +1353,7 @@
       {
         "url": "/custom-elements/reactions/HTMLOutputElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
+        "message": "assert_equals: expected \"world\" but got \"<custom-element>hello</custom-element>\""
       },
       {
         "url": "/custom-elements/reactions/HTMLSelectElement.html",
@@ -1413,32 +1363,22 @@
       {
         "url": "/custom-elements/reactions/HTMLTableElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\"] length 1, got [\"constructed\", \"disconnected\"] length 2"
+        "message": "assert_equals: expected (object) null but got (undefined) undefined"
       },
       {
         "url": "/custom-elements/reactions/HTMLTableRowElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: row.deleteCell is not a function. (In \"row.deleteCell(0)\", it is undefined)\""
       },
       {
         "url": "/custom-elements/reactions/HTMLTableSectionElement.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
+        "message": "assert_equals: expected (object) Element node <thead><tr><td><custom-element>hello</custom-element></td... but got (undefined) undefined"
       },
       {
         "url": "/custom-elements/reactions/HTMLTitleElement.html",
         "status": "fail",
         "message": "assert_equals: expected 1 but got 2"
-      },
-      {
-        "url": "/custom-elements/reactions/Range.html",
-        "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"attributeChanged\"] length 2, got [\"constructed\", \"attributeChanged\", \"disconnected\"] length 3"
-      },
-      {
-        "url": "/custom-elements/reactions/ShadowRoot.html",
-        "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\"] length 1, got [\"constructed\", \"disconnected\"] length 2"
       },
       {
         "url": "/custom-elements/registries/CustomElementRegistry-upgrade.html",
@@ -1698,12 +1638,12 @@
       {
         "url": "/dom/events/Event-timestamp-high-resolution.html",
         "status": "fail",
-        "message": "\"performance\" is not defined"
+        "message": "undefined is not a constructor"
       },
       {
         "url": "/dom/events/Event-timestamp-high-resolution.https.html",
         "status": "fail",
-        "message": "\"performance\" is not defined"
+        "message": "undefined is not a constructor"
       },
       {
         "url": "/dom/events/EventListener-handleEvent-cross-realm.html",
@@ -2051,11 +1991,6 @@
         "message": "assert_implements: WheelEvent should be supported undefined"
       },
       {
-        "url": "/dom/events/passive-by-default-non-node.html",
-        "status": "fail",
-        "message": "\"performance\" is not defined"
-      },
-      {
         "url": "/dom/events/passive-by-default.html",
         "status": "fail",
         "message": "assert_equals: defaultPrevented expected false but got true"
@@ -2113,7 +2048,7 @@
       {
         "url": "/dom/events/scrolling/scroll-events-fired-once-per-frame-across-display-none.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
+        "message": "assert_equals: Should get exactly one scroll event expected 1 but got 0"
       },
       {
         "url": "/dom/events/scrolling/scrollIntoView-in-onscroll-to-sticky.html",
@@ -2606,11 +2541,6 @@
         "message": "assert_equals: expected (object) Element node <span></span> but got (undefined) undefined"
       },
       {
-        "url": "/dom/nodes/moveBefore/Node-moveBefore.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
-      },
-      {
         "url": "/dom/nodes/moveBefore/continue-css-animation-left.html",
         "status": "timeout",
         "message": "palim execution timed out"
@@ -2793,7 +2723,7 @@
       {
         "url": "/dom/nodes/moveBefore/stylesheet-no-refetch.html",
         "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: performance.getEntriesByName is not a function. (In \"performance.getEntriesByName(link.href)\", it is undefined)\""
       },
       {
         "url": "/dom/nodes/namespaced-attribute-mutations.html",
@@ -2826,6 +2756,16 @@
         "message": "Cannot convert undefined to object"
       },
       {
+        "url": "/dom/ranges/Range-compareBoundaryPoints.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
+        "url": "/dom/ranges/Range-comparePoint.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
         "url": "/dom/ranges/Range-extractContents-dynamic-end.html",
         "status": "fail",
         "message": "Cannot convert undefined to object"
@@ -2842,8 +2782,23 @@
       },
       {
         "url": "/dom/ranges/Range-insertNode.html",
-        "status": "fail",
-        "message": "assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function \"function() {\n                try {\n                    actualRange.insertNode(actualNode);\n                } catch (e) {\n                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {\n                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);\n                    }\n                    if (actualDoctype != actualIframe.contentDocument.firstChild) {\n                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);\n                    }\n                    throw e;\n                }\n            }\" did not throw"
+        "status": "timeout",
+        "message": "TestRunner hit external timeout (this may indicate a hang)"
+      },
+      {
+        "url": "/dom/ranges/Range-isPointInRange.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
+        "url": "/dom/ranges/Range-mutations-dataChange.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
+        "url": "/dom/ranges/Range-mutations-replaceData.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/ranges/Range-mutations-splitText.html",
@@ -2851,7 +2806,12 @@
         "message": "assert_equals: Wrong end container expected Text node \"U\" but got Text node \"vwxyzab\""
       },
       {
-        "url": "/dom/ranges/StaticRange-constructor.html",
+        "url": "/dom/ranges/Range-set.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
+        "url": "/dom/ranges/Range-surroundContents.html",
         "status": "timeout",
         "message": "palim execution timed out"
       },
@@ -2916,16 +2876,6 @@
         "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert undefined to object\""
       },
       {
-        "url": "/domparsing/stream-html-abort-unblocks-rendering-defer.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
-      },
-      {
-        "url": "/domparsing/stream-html-abort-unblocks-rendering.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
-      },
-      {
         "url": "/domparsing/stream-html-custom-element-sanitizer.html",
         "status": "fail",
         "message": "assert_false: Constructor should not be called for stripped elements expected false got true"
@@ -2969,11 +2919,6 @@
         "url": "/domparsing/stream-html-sanitizer.html",
         "status": "fail",
         "message": "assert_throws_js: function \"_ => {\n          placeholder[method]({sanitizer: {elements: [\"div\"], removeElements: [\"div\"]}});\n        }\" threw object \"Error: Invalid SanitizerConfig\" (\"Error\") expected instance of function \"function TypeError() { [native code] }\" (\"TypeError\")"
-      },
-      {
-        "url": "/domparsing/stream-html-stylesheet-does-not-block-scripts.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"performance\" is not defined\""
       },
       {
         "url": "/domparsing/stream-html-unsafe.html",
@@ -3176,29 +3121,14 @@
         "message": "assert_equals: assignment to .name should change content attribute expected \"bar\" but got \"foo\""
       },
       {
-        "url": "/html/dom/elements/the-innertext-and-outertext-properties/dynamic-getter.html",
-        "status": "fail",
-        "message": "assert_equals: innerText expected \"ABC\" but got \"abc\""
-      },
-      {
-        "url": "/html/dom/elements/the-innertext-and-outertext-properties/getter-first-letter-marker-multicol.html",
-        "status": "fail",
-        "message": "assert_equals: outerText expected (string) \"PASS\" but got (undefined) undefined"
-      },
-      {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/getter.html",
         "status": "fail",
-        "message": "assert_equals: outerText expected (string) \"abc\" but got (undefined) undefined"
-      },
-      {
-        "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-setter.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"abc<br>def\" but got \"abc\\ndef\""
+        "message": "assert_equals: innerText expected \"abc  def\" but got \"abc def\""
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-whitespace-pre-line.html",
         "status": "fail",
-        "message": "assert_equals: expected \"\\none\\ntwo\\n\\nthree\\nfour\\n\" but got \"\\n one\\n  two\\n    \\n   three\\n    four\\n\""
+        "message": "assert_equals: expected \"\\none\\ntwo\\n\\nthree\\nfour\" but got \"one\\ntwo\\nthree\\nfour\""
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal",
@@ -3261,14 +3191,9 @@
         "message": "TypeError: Cannot convert null to object"
       },
       {
-        "url": "/html/dom/elements/the-innertext-and-outertext-properties/multiple-text-nodes.window.html",
-        "status": "fail",
-        "message": "assert_equals: outerText expected (string) \"X Y\" but got (undefined) undefined"
-      },
-      {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/outertext-setter.html",
         "status": "fail",
-        "message": "assert_equals: expected \"A Replaced\" but got \"A <span id=\\\"testReplacePrevious\\\">B</span>\""
+        "message": "assert_equals: Creates text node for the empty string expected 1 but got 0"
       },
       {
         "url": "/html/syntax/parsing/DOMContentLoaded-defer.html",
@@ -3446,11 +3371,6 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-CEReactions.html",
-        "status": "fail",
-        "message": "assert_equals: myElement1.numDisconnectedCallback after first setHTMLUnsafe. expected 0 but got 1"
-      },
-      {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-runScripts.html",
         "status": "fail",
         "message": "runScripts should not be accessed"
@@ -3508,7 +3428,7 @@
       {
         "url": "/sanitizer-api/sethtml-custom-element-reactions.html",
         "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [\"constructed\", \"connected\"] length 2, got [\"constructed\", \"disconnected\", \"connected\"] length 3"
+        "message": "assert_array_equals: expected property 1 to be \"connected\" but got \"disconnected\" (expected array [\"constructed\", \"connected\", \"disconnected\"] got [\"constructed\", \"disconnected\", \"connected\"])"
       },
       {
         "url": "/sanitizer-api/sethtml-form-owner.html",
@@ -3674,11 +3594,6 @@
         "url": "/shadow-dom/declarative/declarative-shadow-dom-slot-assignment.html",
         "status": "fail",
         "message": "assert_equals: Missing attribute should map to named expected \"named\" but got \"\""
-      },
-      {
-        "url": "/shadow-dom/declarative/declarative-shadow-dom-write-to-iframe.html",
-        "status": "fail",
-        "message": "assert_equals: div should still contain text expected \"Test\" but got \"\\n      \\n      Test\\n    \""
       },
       {
         "url": "/shadow-dom/declarative/declarative-with-disabled-shadow.html",
@@ -4374,11 +4289,6 @@
         "url": "/shadow-dom/wheel-event-related-target.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
-        "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
