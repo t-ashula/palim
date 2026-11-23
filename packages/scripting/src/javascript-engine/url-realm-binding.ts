@@ -9,7 +9,7 @@ import type {
 import type { BlobRealmBindingContext } from "./blob-realm-binding-context.js";
 import { RealmBindingContext } from "./realm-binding-context.js";
 import { URLRealmBindingContext } from "./url-realm-binding-context.js";
-import { installURLInterfaces } from "./url-realm-interface-installer.js";
+import { installURLInterfaces } from "./url-realm-interfaces.js";
 
 export interface BlobURLRealmBindingOptions {
   readonly blobs: BlobRealmBindingContext;

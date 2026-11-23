@@ -9,7 +9,7 @@ import { CSSStyleSheet, DocumentType, Text } from "@palim/core";
 import type { EngineObject, EngineResult, EngineValue } from "./adapter.js";
 import { FORWARD_PROXY_TRAP, normal, thrown } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
-import { createRealmHTMLWritableStream } from "./dom-realm-html-streaming-interface.js";
+import { createRealmHTMLWritableStream } from "./dom-realm-html-streaming.js";
 
 interface AdoptedStyleSheetsArray {
   readonly target: EngineObject;

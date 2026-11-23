@@ -1,13 +1,13 @@
 export {
   installInterfaces,
   installNodeFilter,
-} from "./dom-realm-interface-constructors.js";
+} from "./dom-realm-constructors.js";
 
 export {
   installEventTargetMembers,
   installAbortMembers,
   installEventMembers,
-} from "./dom-realm-event-interfaces.js";
+} from "./dom-realm-event-members.js";
 
 export {
   installNodeMembers,
@@ -18,7 +18,7 @@ export {
   installDocumentFragmentMembers,
   installDocumentTypeMembers,
   installDOMImplementationMembers,
-} from "./dom-realm-node-interfaces.js";
+} from "./dom-realm-node-members.js";
 
 export {
   installForeignAnchorMembers,
@@ -41,14 +41,14 @@ export {
   installHTMLScriptElementMembers,
   installHTMLSlotElementMembers,
   installHTMLStyleElementMembers,
-} from "./dom-realm-html-interfaces.js";
+} from "./dom-realm-html-members.js";
 
 export {
   installDOMParserMembers,
   installXMLSerializerMembers,
-} from "./dom-realm-parsing-interfaces.js";
+} from "./dom-realm-parsing-members.js";
 
-export { installSanitizerMembers } from "./dom-realm-sanitizer-interface.js";
+export { installSanitizerMembers } from "./dom-realm-sanitizer-members.js";
 
 export {
   installHTMLCollectionMembers,
@@ -57,14 +57,14 @@ export {
   installDOMTokenListMembers,
   installCSSStyleDeclarationMembers,
   installCSSStylePropertiesMembers,
-} from "./dom-realm-collection-interfaces.js";
+} from "./dom-realm-collection-members.js";
 
 export {
   installNodeIteratorMembers,
   installTreeWalkerMembers,
-} from "./dom-realm-traversal-interfaces.js";
+} from "./dom-realm-traversal-members.js";
 
-export { installRangeMembers } from "./dom-realm-range-interfaces.js";
-export { installSelectionMembers } from "./dom-realm-selection-interface.js";
-export { installMutationObserverMembers } from "./dom-realm-mutation-observer-interface.js";
-export { installCustomElementRegistryMembers } from "./dom-realm-custom-element-interface.js";
+export { installRangeMembers } from "./dom-realm-range-members.js";
+export { installSelectionMembers } from "./dom-realm-selection-members.js";
+export { installMutationObserverMembers } from "./dom-realm-mutation-observer-members.js";
+export { installCustomElementRegistryMembers } from "./dom-realm-custom-element-registry-members.js";

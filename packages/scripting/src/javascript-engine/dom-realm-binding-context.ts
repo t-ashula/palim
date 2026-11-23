@@ -143,7 +143,7 @@ import type { HTMLElementInterfaceConstructor } from "./html-element-interface-c
 import { htmlElementInterfaceConstructors } from "./html-element-interface-constructors.js";
 import type { RealmBindingContext } from "./realm-binding-context.js";
 import type { CallbackRecord } from "./realm-execution-runtime.js";
-import type { TrustedTypesRealmAccess } from "./trusted-types-realm-interface-installer.js";
+import type { TrustedTypesRealmAccess } from "./trusted-types-realm-interfaces.js";
 
 const DATA_PROPERTY = {
   configurable: true,

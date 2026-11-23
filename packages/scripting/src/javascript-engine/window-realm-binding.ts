@@ -9,12 +9,12 @@ import type {
   EngineValue,
   JavaScriptEngineAdapter,
 } from "./adapter.js";
-import { installBlobInterfaces } from "./blob-realm-interface-installer.js";
+import { installBlobInterfaces } from "./blob-realm-interfaces.js";
 import type { DOMRealmBinding } from "./dom-realm-binding.js";
-import { installFormDataInterface } from "./form-data-realm-interface-installer.js";
+import { installFormDataInterface } from "./form-data-realm-interfaces.js";
 import type { RealmBindingContext } from "./realm-binding-context.js";
 import type { RealmExecutionRuntime } from "./realm-execution-runtime.js";
-import { installTrustedTypesInterfaces } from "./trusted-types-realm-interface-installer.js";
+import { installTrustedTypesInterfaces } from "./trusted-types-realm-interfaces.js";
 import type { URLRealmBinding } from "./url-realm-binding.js";
 import { WindowRealmBindingContext } from "./window-realm-binding-context.js";
 import { installCSS } from "./window-realm-css.js";
@@ -26,7 +26,7 @@ import {
   installTimers,
   installWindowInterface,
   installWindowMembers,
-} from "./window-realm-interface-installers.js";
+} from "./window-realm-interfaces.js";
 
 export class WindowRealmBinding {
   readonly #binding: WindowRealmBindingContext;

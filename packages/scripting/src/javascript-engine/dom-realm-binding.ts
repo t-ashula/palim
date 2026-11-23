@@ -18,9 +18,9 @@ import type {
   JavaScriptEngineAdapter,
 } from "./adapter.js";
 import { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
-import { installDOMRealmInterfaces } from "./dom-realm-installer.js";
+import { installDOMRealmInterfaces } from "./dom-realm-interfaces.js";
 import { RealmBindingContext } from "./realm-binding-context.js";
-import type { TrustedTypesRealmAccess } from "./trusted-types-realm-interface-installer.js";
+import type { TrustedTypesRealmAccess } from "./trusted-types-realm-interfaces.js";
 
 export type RealmExceptionReporter = (value: EngineValue) => void;
 export type DOMRealmInterfaceInstaller = (

@@ -28,21 +28,21 @@ export {
 export { DOMRealmBinding } from "./javascript-engine/dom-realm-binding.js";
 export type { DOMRealmBindingContext } from "./javascript-engine/dom-realm-binding-context.js";
 export { BlobRealmBindingContext } from "./javascript-engine/blob-realm-binding-context.js";
-export { installBlobInterfaces } from "./javascript-engine/blob-realm-interface-installer.js";
+export { installBlobInterfaces } from "./javascript-engine/blob-realm-interfaces.js";
 export { FormDataRealmBindingContext } from "./javascript-engine/form-data-realm-binding-context.js";
-export { installFormDataInterface } from "./javascript-engine/form-data-realm-interface-installer.js";
+export { installFormDataInterface } from "./javascript-engine/form-data-realm-interfaces.js";
 export {
   installAbortMembers,
   installEventMembers,
   installEventTargetMembers,
-} from "./javascript-engine/dom-realm-interface-installers.js";
+} from "./javascript-engine/dom-realm-members.js";
 export { RealmBindingContext } from "./javascript-engine/realm-binding-context.js";
 export { RealmExecutionRuntime } from "./javascript-engine/realm-execution-runtime.js";
 export { URLRealmBinding } from "./javascript-engine/url-realm-binding.js";
 export type { WindowEnvironmentSettings } from "./javascript-engine/window-classic-script.js";
 export type { WindowRealmBinding } from "./javascript-engine/window-realm-binding.js";
 export { createWindowScripting } from "./window-scripting.js";
-export { installWritableStreamRealm } from "./javascript-engine/writable-stream-realm.js";
+export { installWritableStreamRealm } from "./javascript-engine/writable-stream-realm-interfaces.js";
 export {
   realmResultToEngine,
   ScriptingWindowRealmInstaller,

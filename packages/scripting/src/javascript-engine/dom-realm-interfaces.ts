@@ -1,7 +1,7 @@
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
-import { installCSSOMMembers } from "./dom-realm-cssom-interfaces.js";
-import { installGeometryInterfaces } from "./dom-realm-geometry-interfaces.js";
-import { installHTMLStreamingInterfaces } from "./dom-realm-html-streaming-interface.js";
+import { installCSSOMMembers } from "./dom-realm-cssom-members.js";
+import { installGeometryInterfaces } from "./dom-realm-geometry-members.js";
+import { installHTMLStreamingInterfaces } from "./dom-realm-html-streaming.js";
 import {
   installAbortMembers,
   installAttrMembers,
@@ -50,8 +50,8 @@ import {
   installSelectionMembers,
   installTreeWalkerMembers,
   installXMLSerializerMembers,
-} from "./dom-realm-interface-installers.js";
-import { installWritableStreamRealm } from "./writable-stream-realm.js";
+} from "./dom-realm-members.js";
+import { installWritableStreamRealm } from "./writable-stream-realm-interfaces.js";
 
 export function installDOMRealmInterfaces(
   binding: DOMRealmBindingContext,
