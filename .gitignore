@@ -12,3 +12,4 @@ conformance/*/*/
 tmp/*
 
 !.keep
+.vscode/
