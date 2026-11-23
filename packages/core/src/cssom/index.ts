@@ -220,6 +220,7 @@ export class CSSStyleRule extends CSSRule {
   }
 
   private updateRuleText(): void {
+    this.declarations = this.style.cssText;
     super.cssText = serializeStyleRule(this.selector, this.declarations);
   }
 }

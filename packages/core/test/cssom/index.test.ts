@@ -206,7 +206,7 @@ describe("CSSStyleRule", () => {
     rule.selectorText = "article";
 
     expect(rule.selectorText).toBe("article");
-    expect(rule.cssText).toBe("article { display: block }");
+    expect(rule.cssText).toBe("article { display: block; }");
   });
 
   test("ignores an empty selector", () => {
@@ -224,7 +224,7 @@ describe("CSSStyleRule", () => {
     rule.cssText = "article { display: none }";
 
     expect(rule.selectorText).toBe("article");
-    expect(rule.cssText).toBe("article { display: none }");
+    expect(rule.cssText).toBe("article { display: none; }");
   });
 
   test("ignores invalid style rule text", () => {
