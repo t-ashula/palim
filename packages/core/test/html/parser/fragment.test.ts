@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { callbackSuccess } from "../../../src/callback-result.js";
+import {
+  CustomElementRegistry,
+  setDocumentCustomElementRegistry,
+} from "../../../src/dom/custom-elements.js";
+import { createCustomHTMLElementBase } from "../../../src/html-elements.js";
 import { expectDOMException } from "../../helper/assertions.js";
 import {
   parseHTML as parse,
@@ -8,6 +14,68 @@ import {
 import { HTMLTemplateElement } from "../../public-test-api.js";
 
 describe("HTML fragment insertion", () => {
+  it("does not disconnect custom elements while producing a fragment", () => {
+    const document = parse("<main><div id=target></div></main>");
+    const registry = new CustomElementRegistry();
+    const reactions: string[] = [];
+    setDocumentCustomElementRegistry(document, registry);
+    registry.define({
+      name: "x-fragment-reactions",
+      localName: "x-fragment-reactions",
+      construct: (ownerDocument, localName, prefix) => {
+        reactions.push("constructed");
+        return callbackSuccess(
+          createCustomHTMLElementBase(ownerDocument, localName, prefix),
+        );
+      },
+      connectedCallback: () => reactions.push("connected"),
+      disconnectedCallback: () => reactions.push("disconnected"),
+      connectedMoveCallback: null,
+      observedAttributes: ["data-value"],
+      attributeChangedCallback: () => reactions.push("attributeChanged"),
+    });
+    const target = select(document, "#target");
+
+    target.innerHTML =
+      '<x-fragment-reactions data-value="inner"></x-fragment-reactions>';
+    expect(reactions).toEqual(["constructed", "attributeChanged", "connected"]);
+    target.firstElementChild?.remove();
+    reactions.length = 0;
+
+    const outerTarget = document.createElement("div");
+    target.append(outerTarget);
+    outerTarget.outerHTML =
+      '<x-fragment-reactions data-value="outer"></x-fragment-reactions>';
+    expect(reactions).toEqual(["constructed", "attributeChanged", "connected"]);
+    target.firstElementChild?.remove();
+    reactions.length = 0;
+
+    target.insertAdjacentHTML(
+      "beforeend",
+      '<x-fragment-reactions data-value="adjacent"></x-fragment-reactions>',
+    );
+    expect(reactions).toEqual(["constructed", "attributeChanged", "connected"]);
+    target.firstElementChild?.remove();
+    reactions.length = 0;
+
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    const fragment = range.createContextualFragment(
+      '<x-fragment-reactions data-value="range"></x-fragment-reactions>',
+    );
+    expect(reactions).toEqual(["constructed", "attributeChanged"]);
+
+    target.append(fragment);
+    expect(reactions).toEqual(["constructed", "attributeChanged", "connected"]);
+    target.firstElementChild?.remove();
+    expect(reactions).toEqual([
+      "constructed",
+      "attributeChanged",
+      "connected",
+      "disconnected",
+    ]);
+  });
+
   it("uses the element and its ancestors as the innerHTML context", () => {
     const document = parse(
       "<!doctype html><form><div id=target><span></span></div></form>",

@@ -585,7 +585,12 @@ class TreeBuilder {
     const fragment = createDocumentFragment(this.document);
     const root = this.document.documentElement;
     while (root?.firstChild !== null && root?.firstChild !== undefined) {
-      appendNode(fragment, root.firstChild);
+      const child = root.firstChild;
+      removeNode(child, {
+        suppressObservers: true,
+        suppressCustomElementReactions: true,
+      });
+      appendNode(fragment, child);
     }
     if (this.#context instanceof Element) {
       const document = this.#context.ownerDocument;

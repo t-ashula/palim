@@ -672,7 +672,7 @@ export class Node extends EventTarget {
     const removedNodes: Node[] = [];
     if (child.parentNode !== null) {
       removedNodes.push(child);
-      removeNode(child, true);
+      removeNode(child, { suppressObservers: true });
     }
     const nodes = insertionNodes(node);
     insertNodes(node, this, reference, true);
@@ -754,15 +754,21 @@ export function insertNodeBefore(
   invalidateDescendantText(parentImplementation);
 }
 
-export function removeNode(node: Node, suppressObservers = false): void {
+export interface RemoveNodeOptions {
+  readonly suppressObservers?: boolean;
+  readonly suppressCustomElementReactions?: boolean;
+}
+
+export function removeNode(node: Node, options: RemoveNodeOptions = {}): void {
   const implementation = nodeImplementation(node);
   if (implementation.parent === null) {
     return;
   }
   const removedNodes = shadowIncludingInclusiveDescendantNodes(node);
-  const disconnectedCustomElements = node.isConnected
-    ? shadowIncludingInclusiveDescendantElements(node)
-    : [];
+  const disconnectedCustomElements =
+    node.isConnected && options.suppressCustomElementReactions !== true
+      ? shadowIncludingInclusiveDescendantElements(node)
+      : [];
   preRemoveLiveRanges(node);
   preRemoveNodeIterators(node);
   const parent = implementation.parent;
@@ -784,7 +790,12 @@ export function removeNode(node: Node, suppressObservers = false): void {
   }
   const index = parent.children.indexOf(implementation);
   if (index >= 0) {
-    removeChildImplementation(parent, implementation, index, suppressObservers);
+    removeChildImplementation(
+      parent,
+      implementation,
+      index,
+      options.suppressObservers === true,
+    );
     invalidateDescendantText(parent);
   }
   for (const [removedIndex, removedNode] of removedNodes.entries()) {
@@ -793,7 +804,7 @@ export function removeNode(node: Node, suppressObservers = false): void {
   for (const element of disconnectedCustomElements) {
     enqueueCustomElementDisconnectedReaction(element);
   }
-  if (!suppressObservers) {
+  if (options.suppressObservers !== true) {
     updateFormAssociatedCustomElements(nodeInterface(document));
   }
   document.childrenChangedSteps?.(oldParent);
@@ -5421,7 +5432,7 @@ function insertNodes(
   }
   if (node instanceof DocumentFragment) {
     for (const inserted of nodes) {
-      removeNode(inserted, true);
+      removeNode(inserted, { suppressObservers: true });
     }
     queueTreeMutationRecord(node, [], nodes, null, null);
   }
@@ -5568,7 +5579,7 @@ function replaceAll(node: Node | null, parent: Node): void {
   const removedNodes = childNodes(parent);
   const addedNodes = node === null ? [] : insertionNodes(node);
   for (const child of childNodes(parent)) {
-    removeNode(child, true);
+    removeNode(child, { suppressObservers: true });
   }
   if (node !== null) {
     insertNodes(node, parent, null, true);
