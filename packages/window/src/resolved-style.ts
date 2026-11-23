@@ -1,6 +1,5 @@
 import type { CSSComputedValues, Element } from "@palim/core";
 import { computedStyle } from "@palim/core";
-import type { DocumentLayout } from "@palim/layout";
 import { documentLayout } from "@palim/layout";
 
 export function resolvedStyle(
@@ -30,64 +29,13 @@ export function resolvedStyle(
   values["margin-right"] = pixels(used.marginRight);
   values["margin-bottom"] = pixels(used.marginBottom);
   values["margin-left"] = pixels(used.marginLeft);
-  resolveInsets(element, values, layout);
+  for (const name of ["top", "right", "bottom", "left"] as const) {
+    const value = used[name];
+    if (value !== null) {
+      values[name] = pixels(value);
+    }
+  }
   return Object.freeze(values) as CSSComputedValues;
-}
-
-function resolveInsets(
-  element: Element,
-  values: Record<string, string>,
-  layout: DocumentLayout,
-): void {
-  const parent = element.parentElement;
-  const containing = parent === null ? null : layout.usedValues(parent);
-  const horizontalBasis = containing?.width;
-  const verticalBasis = containing?.height;
-  const left = resolvedInset(values.left ?? "auto", horizontalBasis);
-  const right = resolvedInset(values.right ?? "auto", horizontalBasis);
-  const top = resolvedInset(values.top ?? "auto", verticalBasis);
-  const bottom = resolvedInset(values.bottom ?? "auto", verticalBasis);
-  const position = values.position;
-  const resolvesAutoOpposite = position === "relative" || position === "sticky";
-  assignInsetPair(values, "left", "right", left, right, resolvesAutoOpposite);
-  assignInsetPair(values, "top", "bottom", top, bottom, resolvesAutoOpposite);
-}
-
-function assignInsetPair(
-  values: Record<string, string>,
-  startName: "left" | "top",
-  endName: "right" | "bottom",
-  start: number | null,
-  end: number | null,
-  resolvesAutoOpposite: boolean,
-): void {
-  if (start !== null) {
-    values[startName] = pixels(start);
-    if (end !== null) {
-      values[endName] = pixels(end);
-    } else if (resolvesAutoOpposite) {
-      values[endName] = pixels(-start);
-    }
-  } else if (end !== null) {
-    if (resolvesAutoOpposite) {
-      values[startName] = pixels(-end);
-    }
-    values[endName] = pixels(end);
-  }
-}
-
-function resolvedInset(value: string, percentageBasis?: number): number | null {
-  if (value === "0") {
-    return 0;
-  }
-  const length = /^(-?(?:\d+|\d*\.\d+))px$/u.exec(value)?.[1];
-  if (length !== undefined) {
-    return Number(length);
-  }
-  const percentage = /^(-?(?:\d+|\d*\.\d+))%$/u.exec(value)?.[1];
-  return percentage === undefined || percentageBasis === undefined
-    ? null
-    : (Number(percentage) / 100) * percentageBasis;
 }
 
 function pixels(value: number): string {

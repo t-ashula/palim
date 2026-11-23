@@ -83,6 +83,24 @@ test("hit tests normal-flow boxes from front to back", () => {
   expect(layout.elementsFromPoint(101, 10)).toEqual([]);
 });
 
+test("computes box sizing, size constraints, and inset used values", () => {
+  const document = parse(
+    '<main style="width: 200px; height: 100px"><div style="box-sizing: border-box; width: 80%; min-width: 180px; max-width: 190px; padding: 10px; border: 5px solid; position: relative; left: 25%; top: 50%"></div></main>',
+  );
+  const element = required(document, "div");
+  const used = layoutDocument(document, {
+    width: 400,
+    height: 300,
+  }).usedValues(element);
+  expect(used).toMatchObject({
+    width: 150,
+    left: 50,
+    right: -50,
+    top: 50,
+    bottom: -50,
+  });
+});
+
 function parse(source: string): Document {
   return new DOMParser().parseFromString(source, "text/html");
 }

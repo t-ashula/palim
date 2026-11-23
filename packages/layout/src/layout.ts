@@ -24,6 +24,10 @@ export interface CSSUsedValues {
   readonly marginRight: number;
   readonly marginBottom: number;
   readonly marginLeft: number;
+  readonly top: number | null;
+  readonly right: number | null;
+  readonly bottom: number | null;
+  readonly left: number | null;
 }
 export interface DocumentLayout {
   readonly viewport: LayoutViewport;
@@ -179,7 +183,14 @@ export function layoutDocument(
 ): DocumentLayout {
   const result = new LayoutResult(document, viewport);
   if (document.documentElement !== null) {
-    layoutBlock(document.documentElement, 0, 0, viewport.width, result);
+    layoutBlock(
+      document.documentElement,
+      0,
+      0,
+      viewport.width,
+      viewport.height,
+      result,
+    );
   }
   return result;
 }
@@ -189,6 +200,7 @@ function layoutBlock(
   x: number,
   y: number,
   availableWidth: number,
+  availableHeight: number | undefined,
   result: LayoutResult,
 ): number {
   const style = computedStyle(element);
@@ -197,16 +209,23 @@ function layoutBlock(
   }
   const padding = edges(style, "padding", availableWidth);
   const border = borderEdges(style);
-  const width =
-    usedLength(styleValue(style, "width"), availableWidth) ??
-    Math.max(
-      0,
-      availableWidth -
-        padding.left -
-        padding.right -
-        border.left -
-        border.right,
-    );
+  const horizontalEdges =
+    padding.left + padding.right + border.left + border.right;
+  const specifiedWidth = usedLength(styleValue(style, "width"), availableWidth);
+  const width = clampSize(
+    contentBoxSize(specifiedWidth, horizontalEdges, style["box-sizing"]) ??
+      Math.max(0, availableWidth - horizontalEdges),
+    contentBoxSize(
+      usedLength(styleValue(style, "min-width"), availableWidth),
+      horizontalEdges,
+      style["box-sizing"],
+    ),
+    contentBoxSize(
+      usedLength(styleValue(style, "max-width"), availableWidth),
+      horizontalEdges,
+      style["box-sizing"],
+    ),
+  );
   const margin = usedMargins(
     style,
     availableWidth,
@@ -215,15 +234,34 @@ function layoutBlock(
   const boxX = x + margin.left;
   const contentX = boxX + border.left + padding.left;
   const contentY = y + margin.top + border.top + padding.top;
+  const verticalEdges =
+    padding.top + padding.bottom + border.top + border.bottom;
+  const specifiedHeight = contentBoxSize(
+    usedLength(styleValue(style, "height"), availableHeight),
+    verticalEdges,
+    style["box-sizing"],
+  );
   const childrenHeight = layoutChildren(
     element,
     contentX,
     contentY,
     width,
+    specifiedHeight ?? availableHeight,
     result,
   );
-  const contentHeight =
-    usedLength(styleValue(style, "height")) ?? childrenHeight;
+  const contentHeight = clampSize(
+    specifiedHeight ?? childrenHeight,
+    contentBoxSize(
+      usedLength(styleValue(style, "min-height"), availableHeight),
+      verticalEdges,
+      style["box-sizing"],
+    ),
+    contentBoxSize(
+      usedLength(styleValue(style, "max-height"), availableHeight),
+      verticalEdges,
+      style["box-sizing"],
+    ),
+  );
   const boxWidth =
     width + padding.left + padding.right + border.left + border.right;
   const boxHeight =
@@ -244,6 +282,7 @@ function layoutBlock(
     marginRight: margin.right,
     marginBottom: margin.bottom,
     marginLeft: margin.left,
+    ...usedInsets(style, availableWidth, availableHeight),
   });
   return margin.top + boxHeight + margin.bottom;
 }
@@ -253,6 +292,7 @@ function layoutChildren(
   x: number,
   y: number,
   width: number,
+  height: number | undefined,
   result: LayoutResult,
 ): number {
   let cursorY = y;
@@ -271,7 +311,7 @@ function layoutChildren(
           cursorX = x;
           lineHeight = 0;
         }
-        cursorY += layoutBlock(child, x, cursorY, width, result);
+        cursorY += layoutBlock(child, x, cursorY, width, height, result);
         continue;
       }
       const metrics = fontMetrics(child);
@@ -302,6 +342,7 @@ function layoutChildren(
         marginRight: 0,
         marginBottom: 0,
         marginLeft: 0,
+        ...usedInsets(style, width, height),
       });
       cursorX += childWidth;
       lineHeight = Math.max(lineHeight, childHeight);
@@ -402,6 +443,52 @@ function usedLength(value: string, percentageBasis?: number): number | null {
     ? null
     : (Number(percentage) / 100) * percentageBasis;
 }
+
+function contentBoxSize(
+  value: number | null,
+  edges: number,
+  boxSizing: string,
+): number | null {
+  return value === null
+    ? null
+    : Math.max(0, boxSizing === "border-box" ? value - edges : value);
+}
+
+function clampSize(
+  value: number,
+  minimum: number | null,
+  maximum: number | null,
+): number {
+  return Math.max(
+    minimum ?? 0,
+    Math.min(value, maximum ?? Number.POSITIVE_INFINITY),
+  );
+}
+
+function usedInsets(
+  style: CSSComputedValues,
+  horizontalBasis: number,
+  verticalBasis: number | undefined,
+): Pick<CSSUsedValues, "top" | "right" | "bottom" | "left"> {
+  let left = usedLength(style.left, horizontalBasis);
+  let right = usedLength(style.right, horizontalBasis);
+  let top = usedLength(style.top, verticalBasis);
+  let bottom = usedLength(style.bottom, verticalBasis);
+  if (style.position === "relative" || style.position === "sticky") {
+    if (left !== null && right === null) {
+      right = -left;
+    } else if (left === null && right !== null) {
+      left = -right;
+    }
+    if (top !== null && bottom === null) {
+      bottom = -top;
+    } else if (top === null && bottom !== null) {
+      top = -bottom;
+    }
+  }
+  return { top, right, bottom, left };
+}
+
 function borderEdges(style: CSSComputedValues) {
   return {
     top: visibleBorderWidth(style, "top"),
