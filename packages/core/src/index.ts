@@ -47,6 +47,7 @@ export {
   serializeCSSColor,
 } from "@palim/css";
 export type {
+  CSSComputedValues,
   CSSLonghandProperty,
   CSSNumericResolver,
   CSSNumericToken,
@@ -56,10 +57,7 @@ export type {
   StandardCSSProperty,
 } from "@palim/css";
 export { computedStyle } from "./css/computed-style.js";
-export type {
-  ComputedStyle,
-  CSSComputedProperty,
-} from "./css/computed-style.js";
+export type { CSSComputedProperty } from "./css/computed-style.js";
 
 export {
   AbortController,

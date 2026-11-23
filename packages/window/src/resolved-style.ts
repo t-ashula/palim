@@ -1,11 +1,12 @@
-import type { ComputedStyle, Element } from "@palim/core";
+import type { CSSComputedValues, Element } from "@palim/core";
 import { computedStyle } from "@palim/core";
+import type { DocumentLayout } from "@palim/layout";
 import { documentLayout } from "@palim/layout";
 
 export function resolvedStyle(
   element: Element,
   pseudoElement: string | null = null,
-): ComputedStyle {
+): CSSComputedValues {
   const computed = computedStyle(element, pseudoElement);
   if (pseudoElement !== null || Object.keys(computed).length === 0) {
     return computed;
@@ -30,13 +31,13 @@ export function resolvedStyle(
   values["margin-bottom"] = pixels(used.marginBottom);
   values["margin-left"] = pixels(used.marginLeft);
   resolveInsets(element, values, layout);
-  return Object.freeze(values) as ComputedStyle;
+  return Object.freeze(values) as CSSComputedValues;
 }
 
 function resolveInsets(
   element: Element,
   values: Record<string, string>,
-  layout: NonNullable<ReturnType<typeof documentLayout>>,
+  layout: DocumentLayout,
 ): void {
   const parent = element.parentElement;
   const containing = parent === null ? null : layout.usedValues(parent);

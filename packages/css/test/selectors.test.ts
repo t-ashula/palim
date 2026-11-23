@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+
+import { parseCSSSelectors } from "../src/selectors.js";
+
+describe("CSS selectors", () => {
+  it("parses selector syntax without DOM objects", () => {
+    expect(parseCSSSelectors("main > .notice:first-child")).toEqual([
+      {
+        compounds: [
+          {
+            selectors: [
+              { kind: "type", name: "main", namespace: "unspecified" },
+            ],
+          },
+          {
+            selectors: [
+              { kind: "class", value: "notice" },
+              { kind: "pseudo-class", name: "first-child" },
+            ],
+          },
+        ],
+        combinators: ["child"],
+        leading: null,
+      },
+    ]);
+  });
+
+  it("rejects invalid selector syntax", () => {
+    expect(() => parseCSSSelectors("main,,aside")).toThrow(SyntaxError);
+  });
+});

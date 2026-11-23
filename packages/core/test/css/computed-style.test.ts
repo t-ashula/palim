@@ -241,7 +241,7 @@ describe("computedStyle", () => {
     expect(style.width).toBe("20px");
     expect(style.height).toBe("32px");
     expect(style["font-size"]).toBe("30px");
-    expect(style["min-width"]).toBe("0px");
+    expect(style["min-width"]).toBe("auto");
     expect(style["border-top-width"]).toBe("5px");
     expect(style["outline-color"]).toBe("rgb(0, 0, 0)");
     expect(Object.keys(style)).not.toContain("src");

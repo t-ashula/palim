@@ -72,3 +72,29 @@ export {
   serializeCSSKeyframesName,
 } from "./stylesheet.js";
 export type { CSSKeyframeRuleData, CSSRuleData } from "./stylesheet.js";
+export {
+  computeCSSValues,
+  cssSelectorSpecificity,
+  parseCSSPseudoElement,
+  selectCSSCascadeCandidate,
+  splitCSSPseudoSelector,
+} from "./style-computation.js";
+export { parseCSSSelectors } from "./selectors.js";
+export type {
+  AttributeSelector,
+  Combinator,
+  ComplexSelector,
+  CompoundSelector,
+  DirectionPseudoClass,
+  LanguagePseudoClass,
+  NamespaceConstraint,
+  NthPseudoClass,
+  PlainPseudoClass,
+  SimpleSelector,
+} from "./selectors.js";
+export type {
+  CSSCascadeCandidate,
+  CSSComputedProperty,
+  CSSComputedValues,
+  CSSCustomProperty,
+} from "./style-computation.js";

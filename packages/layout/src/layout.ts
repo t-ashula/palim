@@ -1,4 +1,4 @@
-import type { Document, Element } from "@palim/core";
+import type { CSSComputedValues, Document, Element } from "@palim/core";
 import {
   computedStyle,
   DOMRect,
@@ -355,7 +355,7 @@ function length(value: string): number | null {
   return match?.[1] === undefined ? null : Number(match[1]);
 }
 function edges(
-  style: ReturnType<typeof computedStyle>,
+  style: CSSComputedValues,
   prefix: "margin" | "padding",
   percentageBasis?: number,
 ) {
@@ -370,7 +370,7 @@ function edges(
 }
 
 function usedMargins(
-  style: ReturnType<typeof computedStyle>,
+  style: CSSComputedValues,
   availableWidth: number,
   borderBoxWidth: number,
 ) {
@@ -402,7 +402,7 @@ function usedLength(value: string, percentageBasis?: number): number | null {
     ? null
     : (Number(percentage) / 100) * percentageBasis;
 }
-function borderEdges(style: ReturnType<typeof computedStyle>) {
+function borderEdges(style: CSSComputedValues) {
   return {
     top: visibleBorderWidth(style, "top"),
     right: visibleBorderWidth(style, "right"),
@@ -412,7 +412,7 @@ function borderEdges(style: ReturnType<typeof computedStyle>) {
 }
 
 function visibleBorderWidth(
-  style: ReturnType<typeof computedStyle>,
+  style: CSSComputedValues,
   side: "top" | "right" | "bottom" | "left",
 ): number {
   const borderStyle = style[`border-${side}-style`];
@@ -422,8 +422,8 @@ function visibleBorderWidth(
 }
 
 function styleValue(
-  style: ReturnType<typeof computedStyle>,
-  property: keyof ReturnType<typeof computedStyle>,
+  style: CSSComputedValues,
+  property: keyof CSSComputedValues,
 ): string {
   const value = style[property];
   if (value === undefined) {
@@ -432,7 +432,7 @@ function styleValue(
   return value;
 }
 
-function whiteSpaceValue(style: ReturnType<typeof computedStyle>): string {
+function whiteSpaceValue(style: CSSComputedValues): string {
   const collapse = styleValue(style, "white-space-collapse");
   const wrap = styleValue(style, "text-wrap-mode");
   if (collapse === "preserve") {

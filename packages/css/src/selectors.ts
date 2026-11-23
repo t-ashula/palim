@@ -1,0 +1,904 @@
+import type { CSSToken } from "./syntax.js";
+import { tokenizeCSS } from "./syntax.js";
+
+export type NamespaceConstraint = "unspecified" | "any" | "none";
+export type Combinator = "descendant" | "child" | "adjacent" | "sibling";
+
+export interface ComplexSelector {
+  readonly compounds: readonly CompoundSelector[];
+  readonly combinators: readonly Combinator[];
+  readonly leading: Combinator | null;
+}
+
+export interface CompoundSelector {
+  readonly selectors: readonly SimpleSelector[];
+}
+
+export interface TypeSelector {
+  readonly kind: "type";
+  readonly name: string;
+  readonly namespace: NamespaceConstraint;
+}
+
+export interface UniversalSelector {
+  readonly kind: "universal";
+  readonly namespace: NamespaceConstraint;
+}
+
+export interface IdSelector {
+  readonly kind: "id";
+  readonly value: string;
+}
+
+export interface ClassSelector {
+  readonly kind: "class";
+  readonly value: string;
+}
+
+export interface AttributeSelector {
+  readonly kind: "attribute";
+  readonly name: string;
+  readonly namespace: NamespaceConstraint;
+  readonly operator: "=" | "~=" | "|=" | "^=" | "$=" | "*=" | null;
+  readonly value: string | null;
+  readonly modifier: "i" | "s" | null;
+}
+
+export interface PlainPseudoClass {
+  readonly kind: "pseudo-class";
+  readonly name: string;
+}
+
+export interface SelectorPseudoClass {
+  readonly kind: "selector-pseudo-class";
+  readonly name: "is" | "where" | "not" | "host" | "host-context";
+  readonly selectors: readonly ComplexSelector[];
+}
+
+export interface RelativePseudoClass {
+  readonly kind: "relative-pseudo-class";
+  readonly name: "has";
+  readonly selectors: readonly ComplexSelector[];
+}
+
+export interface NthPseudoClass {
+  readonly kind: "nth-pseudo-class";
+  readonly name:
+    "nth-child" | "nth-last-child" | "nth-of-type" | "nth-last-of-type";
+  readonly a: number;
+  readonly b: number;
+  readonly of: readonly ComplexSelector[] | null;
+}
+
+export interface LanguagePseudoClass {
+  readonly kind: "language-pseudo-class";
+  readonly languages: readonly string[];
+}
+
+export interface DirectionPseudoClass {
+  readonly kind: "direction-pseudo-class";
+  readonly direction: "ltr" | "rtl";
+}
+
+export interface PseudoElementSelector {
+  readonly kind: "pseudo-element";
+  readonly name: string;
+}
+
+export type SimpleSelector =
+  | TypeSelector
+  | UniversalSelector
+  | IdSelector
+  | ClassSelector
+  | AttributeSelector
+  | PlainPseudoClass
+  | SelectorPseudoClass
+  | RelativePseudoClass
+  | NthPseudoClass
+  | LanguagePseudoClass
+  | DirectionPseudoClass
+  | PseudoElementSelector;
+
+const SIMPLE_PSEUDO_CLASSES = new Set([
+  "active",
+  "any-link",
+  "autofill",
+  "buffering",
+  "checked",
+  "default",
+  "defined",
+  "disabled",
+  "empty",
+  "enabled",
+  "first-child",
+  "first-of-type",
+  "focus",
+  "focus-visible",
+  "focus-within",
+  "fullscreen",
+  "host",
+  "hover",
+  "in-range",
+  "indeterminate",
+  "invalid",
+  "last-child",
+  "last-of-type",
+  "link",
+  "modal",
+  "muted",
+  "only-child",
+  "only-of-type",
+  "open",
+  "optional",
+  "out-of-range",
+  "paused",
+  "picture-in-picture",
+  "placeholder-shown",
+  "playing",
+  "popover-open",
+  "read-only",
+  "read-write",
+  "required",
+  "root",
+  "scope",
+  "seeking",
+  "stalled",
+  "target",
+  "unchecked",
+  "user-invalid",
+  "user-valid",
+  "valid",
+  "visited",
+  "volume-locked",
+]);
+
+const SIMPLE_PSEUDO_ELEMENTS = new Set([
+  "after",
+  "backdrop",
+  "before",
+  "checkmark",
+  "details-content",
+  "file-selector-button",
+  "first-letter",
+  "first-line",
+  "grammar-error",
+  "marker",
+  "picker-icon",
+  "placeholder",
+  "selection",
+  "spelling-error",
+  "target-text",
+]);
+
+const LEGACY_PSEUDO_ELEMENTS = new Set([
+  "after",
+  "before",
+  "first-letter",
+  "first-line",
+]);
+
+const FUNCTIONAL_PSEUDO_ELEMENTS = new Set([
+  "cue",
+  "cue-region",
+  "highlight",
+  "part",
+  "slotted",
+  "view-transition-group",
+  "view-transition-image-pair",
+  "view-transition-new",
+  "view-transition-old",
+]);
+
+export function parseCSSSelectors(input: string): readonly ComplexSelector[] {
+  const tokens = tokenizeCSS(input);
+  if (tokens.some((token) => token.type === "bad-string")) {
+    throw selectorSyntaxError();
+  }
+  return parseSelectorList(tokens, {
+    grammar: "complex",
+    errorHandling: "strict",
+    hasContext: "outside",
+  });
+}
+
+type SelectorListGrammar = "complex" | "complex-real" | "relative-real";
+type SelectorListErrorHandling = "strict" | "forgiving";
+type HasContext = "outside" | "inside";
+
+export interface SelectorListParseOptions {
+  readonly grammar: SelectorListGrammar;
+  readonly errorHandling: SelectorListErrorHandling;
+  readonly hasContext: HasContext;
+}
+
+function parseSelectorList(
+  tokens: readonly CSSToken[],
+  options: SelectorListParseOptions,
+): readonly ComplexSelector[] {
+  const selectors: ComplexSelector[] = [];
+  for (const part of splitSelectorList(tokens)) {
+    if (onlyWhitespace(part)) {
+      if (options.errorHandling === "forgiving") {
+        continue;
+      }
+      throw selectorSyntaxError();
+    }
+    try {
+      const parser = new SelectorParser(part, options);
+      selectors.push(parser.parseComplex());
+      parser.finish();
+    } catch (error) {
+      if (
+        options.errorHandling === "strict" ||
+        !(error instanceof SyntaxError)
+      ) {
+        throw error;
+      }
+    }
+  }
+  if (options.errorHandling === "strict" && selectors.length === 0) {
+    throw selectorSyntaxError();
+  }
+  return selectors;
+}
+
+class SelectorParser {
+  readonly #tokens: readonly CSSToken[];
+  readonly #options: SelectorListParseOptions;
+  #position = 0;
+
+  constructor(tokens: readonly CSSToken[], options: SelectorListParseOptions) {
+    this.#tokens = tokens;
+    this.#options = options;
+  }
+
+  parseComplex(): ComplexSelector {
+    this.#skipWhitespace();
+    let leading: Combinator | null = null;
+    if (this.#isCombinator()) {
+      if (this.#options.grammar !== "relative-real") {
+        throw selectorSyntaxError();
+      }
+      leading = this.#consumeCombinator();
+      this.#skipWhitespace();
+    }
+
+    const compounds: CompoundSelector[] = [this.#parseCompound()];
+    const combinators: Combinator[] = [];
+    for (;;) {
+      const hadWhitespace = this.#skipWhitespace();
+      if (this.#done()) {
+        break;
+      }
+      if (hasPseudoElement(compounds.at(-1))) {
+        throw selectorSyntaxError();
+      }
+      let combinator: Combinator;
+      if (this.#isCombinator()) {
+        combinator = this.#consumeCombinator();
+        this.#skipWhitespace();
+      } else if (hadWhitespace) {
+        combinator = "descendant";
+      } else {
+        throw selectorSyntaxError();
+      }
+      if (this.#done()) {
+        throw selectorSyntaxError();
+      }
+      combinators.push(combinator);
+      compounds.push(this.#parseCompound());
+    }
+    return { compounds, combinators, leading };
+  }
+
+  finish(): void {
+    this.#skipWhitespace();
+    if (!this.#done()) {
+      throw selectorSyntaxError();
+    }
+  }
+
+  #parseCompound(): CompoundSelector {
+    const selectors: SimpleSelector[] = [];
+    const type = this.#parseTypeSelector();
+    if (type !== null) {
+      selectors.push(type);
+    }
+
+    let pseudoElementName: string | null = null;
+    for (;;) {
+      const token = this.#peek();
+      let selector: SimpleSelector | null = null;
+      if (token?.type === "hash" && token.id) {
+        this.#position += 1;
+        selector = { kind: "id", value: token.value };
+      } else if (isDelim(token, ".")) {
+        this.#position += 1;
+        const name = this.#consume("ident");
+        selector = { kind: "class", value: name.value };
+      } else if (token?.type === "open-square") {
+        this.#position += 1;
+        selector = parseAttributeSelector(this.#takeBracketContents());
+      } else if (token?.type === "colon") {
+        selector = this.#parsePseudo();
+      }
+
+      if (selector === null) {
+        break;
+      }
+      if (selector.kind === "pseudo-element") {
+        if (this.#options.grammar !== "complex") {
+          throw selectorSyntaxError();
+        }
+        if (
+          pseudoElementName !== null &&
+          !(
+            selector.name === "marker" &&
+            ["before", "after"].includes(pseudoElementName)
+          )
+        ) {
+          throw selectorSyntaxError();
+        }
+        pseudoElementName = selector.name;
+      } else if (
+        pseudoElementName !== null &&
+        !isPseudoElementPseudoClass(selector)
+      ) {
+        throw selectorSyntaxError();
+      }
+      selectors.push(selector);
+    }
+
+    if (selectors.length === 0) {
+      throw selectorSyntaxError();
+    }
+    return { selectors };
+  }
+
+  #parseTypeSelector(): TypeSelector | UniversalSelector | null {
+    const first = this.#peek();
+    if (first === undefined) {
+      return null;
+    }
+
+    if (isDelim(first, "|")) {
+      this.#position += 1;
+      return this.#consumeTypeName("none");
+    }
+
+    const second = this.#peek(1);
+    if (first.type === "ident") {
+      if (isDelim(second, "|")) {
+        this.#position += 2;
+        throw selectorSyntaxError();
+      }
+      this.#position += 1;
+      return { kind: "type", name: first.value, namespace: "unspecified" };
+    }
+
+    if (!isDelim(first, "*")) {
+      return null;
+    }
+    if (isDelim(second, "|")) {
+      this.#position += 2;
+      return this.#consumeTypeName("any");
+    }
+    this.#position += 1;
+    return { kind: "universal", namespace: "unspecified" };
+  }
+
+  #consumeTypeName(
+    namespace: NamespaceConstraint,
+  ): TypeSelector | UniversalSelector {
+    const token = this.#peek();
+    if (token?.type === "ident") {
+      this.#position += 1;
+      return { kind: "type", name: token.value, namespace };
+    }
+    if (isDelim(token, "*")) {
+      this.#position += 1;
+      return { kind: "universal", namespace };
+    }
+    throw selectorSyntaxError();
+  }
+
+  #parsePseudo(): SimpleSelector {
+    this.#consume("colon");
+    const pseudoElement = this.#peek()?.type === "colon";
+    if (pseudoElement) {
+      this.#position += 1;
+    }
+    const token = this.#peek();
+    if (token?.type === "ident") {
+      this.#position += 1;
+      const name = asciiLower(token.value);
+      if (pseudoElement || LEGACY_PSEUDO_ELEMENTS.has(name)) {
+        if (!SIMPLE_PSEUDO_ELEMENTS.has(name)) {
+          throw selectorSyntaxError();
+        }
+        return { kind: "pseudo-element", name };
+      }
+      if (!SIMPLE_PSEUDO_CLASSES.has(name)) {
+        throw selectorSyntaxError();
+      }
+      return { kind: "pseudo-class", name };
+    }
+
+    if (token?.type !== "function") {
+      throw selectorSyntaxError();
+    }
+    this.#position += 1;
+    const name = asciiLower(token.value);
+    const contents = this.#takeFunctionContents();
+    if (pseudoElement) {
+      if (!FUNCTIONAL_PSEUDO_ELEMENTS.has(name) || onlyWhitespace(contents)) {
+        throw selectorSyntaxError();
+      }
+      return { kind: "pseudo-element", name };
+    }
+    return this.#parseFunctionalPseudoClass(name, contents);
+  }
+
+  #parseFunctionalPseudoClass(
+    name: string,
+    contents: readonly CSSToken[],
+  ): SimpleSelector {
+    if (name === "is" || name === "where") {
+      return {
+        kind: "selector-pseudo-class",
+        name,
+        selectors: parseSelectorList(contents, {
+          grammar: "complex-real",
+          errorHandling: "forgiving",
+          hasContext: this.#options.hasContext,
+        }),
+      };
+    }
+    if (name === "not") {
+      return {
+        kind: "selector-pseudo-class",
+        name,
+        selectors: parseSelectorList(contents, {
+          grammar: "complex-real",
+          errorHandling: "strict",
+          hasContext: this.#options.hasContext,
+        }),
+      };
+    }
+    if (name === "has") {
+      if (this.#options.hasContext === "inside") {
+        throw selectorSyntaxError();
+      }
+      return {
+        kind: "relative-pseudo-class",
+        name,
+        selectors: parseSelectorList(contents, {
+          grammar: "relative-real",
+          errorHandling: "strict",
+          hasContext: "inside",
+        }),
+      };
+    }
+    if (
+      name === "nth-child" ||
+      name === "nth-last-child" ||
+      name === "nth-of-type" ||
+      name === "nth-last-of-type"
+    ) {
+      const nth = parseNth(contents, name, this.#options.hasContext);
+      return { kind: "nth-pseudo-class", name, ...nth };
+    }
+    if (name === "lang") {
+      return {
+        kind: "language-pseudo-class",
+        languages: parseLanguages(contents),
+      };
+    }
+    if (name === "dir") {
+      const value = trimTokens(contents);
+      if (
+        value.length !== 1 ||
+        value[0]?.type !== "ident" ||
+        !["ltr", "rtl"].includes(asciiLower(value[0].value))
+      ) {
+        throw selectorSyntaxError();
+      }
+      return {
+        kind: "direction-pseudo-class",
+        direction: asciiLower(value[0].value) as "ltr" | "rtl",
+      };
+    }
+    if (name === "host" || name === "host-context") {
+      return {
+        kind: "selector-pseudo-class",
+        name,
+        selectors: parseSelectorList(contents, {
+          grammar: "complex-real",
+          errorHandling: "strict",
+          hasContext: this.#options.hasContext,
+        }),
+      };
+    }
+    throw selectorSyntaxError();
+  }
+
+  #takeFunctionContents(): readonly CSSToken[] {
+    const result: CSSToken[] = [];
+    let depth = 1;
+    while (!this.#done()) {
+      const token = this.#tokens[this.#position++];
+      if (token === undefined) {
+        break;
+      }
+      if (token.type === "function" || token.type === "open-paren") {
+        depth += 1;
+      } else if (token.type === "close-paren") {
+        depth -= 1;
+        if (depth === 0) {
+          return result;
+        }
+      }
+      result.push(token);
+    }
+    throw selectorSyntaxError();
+  }
+
+  #takeBracketContents(): readonly CSSToken[] {
+    const result: CSSToken[] = [];
+    while (!this.#done()) {
+      const token = this.#tokens[this.#position++];
+      if (token?.type === "close-square") {
+        return result;
+      }
+      if (token === undefined || token.type === "open-square") {
+        throw selectorSyntaxError();
+      }
+      result.push(token);
+    }
+    throw selectorSyntaxError();
+  }
+
+  #isCombinator(): boolean {
+    const token = this.#peek();
+    return isDelim(token, ">") || isDelim(token, "+") || isDelim(token, "~");
+  }
+
+  #consumeCombinator(): Combinator {
+    const token = this.#tokens[this.#position++];
+    if (isDelim(token, ">")) {
+      return "child";
+    }
+    if (isDelim(token, "+")) {
+      return "adjacent";
+    }
+    if (isDelim(token, "~")) {
+      return "sibling";
+    }
+    throw selectorSyntaxError();
+  }
+
+  #skipWhitespace(): boolean {
+    const start = this.#position;
+    while (this.#peek()?.type === "whitespace") {
+      this.#position += 1;
+    }
+    return this.#position !== start;
+  }
+
+  #consume<Type extends CSSToken["type"]>(
+    type: Type,
+  ): Extract<CSSToken, { readonly type: Type }> {
+    const token = this.#tokens[this.#position];
+    if (token?.type !== type) {
+      throw selectorSyntaxError();
+    }
+    this.#position += 1;
+    return token as Extract<CSSToken, { readonly type: Type }>;
+  }
+
+  #peek(offset = 0): CSSToken | undefined {
+    return this.#tokens[this.#position + offset];
+  }
+
+  #done(): boolean {
+    return this.#position >= this.#tokens.length;
+  }
+}
+
+function parseAttributeSelector(
+  source: readonly CSSToken[],
+): AttributeSelector {
+  const tokens = trimTokens(source);
+  let position = 0;
+  let namespace: NamespaceConstraint = "none";
+
+  if (isDelim(tokens[position], "|")) {
+    namespace = "none";
+    position += 1;
+  } else if (
+    (tokens[position]?.type === "ident" || isDelim(tokens[position], "*")) &&
+    isDelim(tokens[position + 1], "|") &&
+    !isDelim(tokens[position + 2], "=")
+  ) {
+    if (tokens[position]?.type === "ident") {
+      throw selectorSyntaxError();
+    }
+    namespace = "any";
+    position += 2;
+  }
+
+  const nameToken = tokens[position];
+  if (nameToken?.type !== "ident") {
+    throw selectorSyntaxError();
+  }
+  position += 1;
+  position = skipWhitespace(tokens, position);
+  if (position === tokens.length) {
+    return {
+      kind: "attribute",
+      name: nameToken.value,
+      namespace,
+      operator: null,
+      value: null,
+      modifier: null,
+    };
+  }
+
+  let operator: AttributeSelector["operator"] = null;
+  if (isDelim(tokens[position], "=")) {
+    operator = "=";
+    position += 1;
+  } else if (
+    ["~", "|", "^", "$", "*"].some((value) =>
+      isDelim(tokens[position], value),
+    ) &&
+    isDelim(tokens[position + 1], "=")
+  ) {
+    operator = `${(tokens[position] as { readonly value: string }).value}=` as
+      "~=" | "|=" | "^=" | "$=" | "*=";
+    position += 2;
+  } else {
+    throw selectorSyntaxError();
+  }
+
+  position = skipWhitespace(tokens, position);
+  const valueToken = tokens[position];
+  if (valueToken?.type !== "ident" && valueToken?.type !== "string") {
+    throw selectorSyntaxError();
+  }
+  const value = valueToken.value;
+  position += 1;
+  position = skipWhitespace(tokens, position);
+
+  let modifier: "i" | "s" | null = null;
+  const modifierToken = tokens[position];
+  if (modifierToken?.type === "ident") {
+    const normalized = asciiLower(modifierToken.value);
+    if (normalized !== "i" && normalized !== "s") {
+      throw selectorSyntaxError();
+    }
+    modifier = normalized;
+    position += 1;
+    position = skipWhitespace(tokens, position);
+  }
+  if (position !== tokens.length) {
+    throw selectorSyntaxError();
+  }
+  return {
+    kind: "attribute",
+    name: nameToken.value,
+    namespace,
+    operator,
+    value,
+    modifier,
+  };
+}
+
+function parseNth(
+  source: readonly CSSToken[],
+  name: NthPseudoClass["name"],
+  hasContext: HasContext,
+): Pick<NthPseudoClass, "a" | "b" | "of"> {
+  const tokens = trimTokens(source);
+  let ofIndex = -1;
+  let depth = 0;
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    if (token?.type === "function" || token?.type === "open-paren") {
+      depth += 1;
+    } else if (token?.type === "close-paren") {
+      depth -= 1;
+    } else if (
+      depth === 0 &&
+      token?.type === "ident" &&
+      asciiLower(token.value) === "of"
+    ) {
+      ofIndex = index;
+      break;
+    }
+  }
+
+  const formulaTokens = ofIndex < 0 ? tokens : tokens.slice(0, ofIndex);
+  const formula = formulaTokens
+    .filter((token) => token.type !== "whitespace")
+    .map(nthTokenText)
+    .join("")
+    .toLowerCase();
+  let a: number;
+  let b: number;
+  if (formula === "odd") {
+    a = 2;
+    b = 1;
+  } else if (formula === "even") {
+    a = 2;
+    b = 0;
+  } else if (/^[+-]?\d+$/.test(formula)) {
+    a = 0;
+    b = Number(formula);
+  } else {
+    const match = /^([+-]?\d*)n(?:([+-]\d+))?$/.exec(formula);
+    if (match === null) {
+      throw selectorSyntaxError();
+    }
+    const coefficient = match[1] ?? "";
+    a =
+      coefficient === "" || coefficient === "+"
+        ? 1
+        : coefficient === "-"
+          ? -1
+          : Number(coefficient);
+    b = match[2] === undefined ? 0 : Number(match[2]);
+  }
+
+  let of: readonly ComplexSelector[] | null = null;
+  if (ofIndex >= 0) {
+    if (name === "nth-of-type" || name === "nth-last-of-type") {
+      throw selectorSyntaxError();
+    }
+    of = parseSelectorList(tokens.slice(ofIndex + 1), {
+      grammar: "complex-real",
+      errorHandling: "strict",
+      hasContext,
+    });
+  }
+  return { a, b, of };
+}
+
+function nthTokenText(token: CSSToken): string {
+  switch (token.type) {
+    case "ident":
+      return token.value;
+    case "dimension":
+      return `${String(token.value)}${token.unit}`;
+    case "number":
+      return token.raw;
+    case "delim":
+      return token.value;
+    default:
+      return token.raw;
+  }
+}
+
+function parseLanguages(tokens: readonly CSSToken[]): readonly string[] {
+  const languages: string[] = [];
+  for (const part of splitSelectorList(tokens)) {
+    const value = trimTokens(part);
+    if (
+      value.length !== 1 ||
+      (value[0]?.type !== "ident" && value[0]?.type !== "string")
+    ) {
+      throw selectorSyntaxError();
+    }
+    languages.push(value[0].value);
+  }
+  if (languages.length === 0) {
+    throw selectorSyntaxError();
+  }
+  return languages;
+}
+
+function splitSelectorList(
+  tokens: readonly CSSToken[],
+): readonly (readonly CSSToken[])[] {
+  const result: CSSToken[][] = [];
+  let current: CSSToken[] = [];
+  let parentheses = 0;
+  let brackets = 0;
+  for (const token of tokens) {
+    if (token.type === "function" || token.type === "open-paren") {
+      parentheses += 1;
+    } else if (token.type === "close-paren") {
+      parentheses -= 1;
+    } else if (token.type === "open-square") {
+      brackets += 1;
+    } else if (token.type === "close-square") {
+      brackets -= 1;
+    }
+    if (parentheses < 0 || brackets < 0) {
+      throw selectorSyntaxError();
+    }
+    if (token.type === "comma" && parentheses === 0 && brackets === 0) {
+      result.push(current);
+      current = [];
+    } else {
+      current.push(token);
+    }
+  }
+  result.push(current);
+  return result;
+}
+
+function trimTokens(tokens: readonly CSSToken[]): readonly CSSToken[] {
+  let start = 0;
+  let end = tokens.length;
+  while (tokens[start]?.type === "whitespace") {
+    start += 1;
+  }
+  while (tokens[end - 1]?.type === "whitespace") {
+    end -= 1;
+  }
+  return tokens.slice(start, end);
+}
+
+function onlyWhitespace(tokens: readonly CSSToken[]): boolean {
+  return tokens.every((token) => token.type === "whitespace");
+}
+
+function skipWhitespace(tokens: readonly CSSToken[], start: number): number {
+  let position = start;
+  while (tokens[position]?.type === "whitespace") {
+    position += 1;
+  }
+  return position;
+}
+
+function isDelim(
+  token: CSSToken | undefined,
+  value: string,
+): token is Extract<CSSToken, { readonly type: "delim" }> {
+  return token?.type === "delim" && token.value === value;
+}
+
+function asciiLower(value: string): string {
+  return value.replace(/[A-Z]/g, (character) => character.toLowerCase());
+}
+
+function selectorSyntaxError(): SyntaxError {
+  return new SyntaxError("The selector is invalid.");
+}
+
+function hasPseudoElement(compound: CompoundSelector | undefined): boolean {
+  return (
+    compound?.selectors.some(
+      (selector) => selector.kind === "pseudo-element",
+    ) ?? false
+  );
+}
+
+function isPseudoElementPseudoClass(selector: SimpleSelector): boolean {
+  if (selector.kind === "selector-pseudo-class") {
+    if (selector.name === "is" || selector.name === "where") {
+      return true;
+    }
+    return (
+      selector.name === "not" &&
+      selector.selectors.every(isPseudoElementComplexSelector)
+    );
+  }
+  return (
+    selector.kind === "pseudo-class" &&
+    ["active", "focus", "focus-visible", "focus-within", "hover"].includes(
+      selector.name,
+    )
+  );
+}
+
+function isPseudoElementComplexSelector(selector: ComplexSelector): boolean {
+  return (
+    selector.leading === null &&
+    selector.combinators.length === 0 &&
+    selector.compounds.length === 1 &&
+    (selector.compounds[0]?.selectors.every(isPseudoElementPseudoClass) ??
+      false)
+  );
+}
