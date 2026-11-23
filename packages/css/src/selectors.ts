@@ -204,14 +204,20 @@ export function parseCSSSelectors(input: string): readonly ComplexSelector[] {
 export function parseCSSPseudoElement(
   value: string | null,
 ): string | null | undefined {
-  if (value === null || value === "" || !value.startsWith(":")) {return null;}
+  if (value === null || value === "" || !value.startsWith(":")) {
+    return null;
+  }
   const decoded = decodeCSSIdentifierEscapes(value).toLowerCase();
   const simple = /^(:{1,2})([a-z][a-z0-9-]*)$/u.exec(decoded);
   if (simple !== null) {
     const colons = simple[1];
     const name = simple[2];
-    if (name === undefined || colons === undefined) {return undefined;}
-    if (name === "before" || name === "after") {return `::${name}`;}
+    if (name === undefined || colons === undefined) {
+      return undefined;
+    }
+    if (name === "before" || name === "after") {
+      return `::${name}`;
+    }
     return colons === "::" && SUPPORTED_COMPUTED_PSEUDO_ELEMENTS.has(name)
       ? `::${name}`
       : undefined;
@@ -232,7 +238,9 @@ export function splitCSSPseudoSelector(selector: string): {
   readonly pseudo: string | null | undefined;
 } {
   const pseudoStart = selector.lastIndexOf(":");
-  if (pseudoStart < 0) {return { elementSelector: selector, pseudo: null };}
+  if (pseudoStart < 0) {
+    return { elementSelector: selector, pseudo: null };
+  }
   const firstColon =
     selector[pseudoStart - 1] === ":" ? pseudoStart - 1 : pseudoStart;
   return {
