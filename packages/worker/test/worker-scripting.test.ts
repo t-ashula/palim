@@ -5,6 +5,7 @@ import { Engine262Adapter } from "@palim/engine262";
 import {
   createExtensionHostServices,
   fetchPolyfill,
+  performancePolyfill,
   xmlHttpRequestPolyfill,
 } from "@palim/polyfills";
 import { WindowScriptingEnvironment } from "@palim/scripting";
@@ -304,6 +305,62 @@ it("installs Fetch selected for a Dedicated Worker", async () => {
     "https://example.test/workers/data.txt",
     expect.any(Object),
   );
+});
+
+it("installs Performance selected for a Dedicated Worker", async () => {
+  let now = 40;
+  const performanceExtension = performancePolyfill({
+    timeOrigin: 10,
+    now: () => {
+      now += 2;
+      return now;
+    },
+  });
+  const { environment, loader } = createEnvironment(
+    {
+      "https://example.test/workers/performance.js": `
+        postMessage({
+          globals: [typeof Performance, typeof performance],
+          instance: performance instanceof Performance,
+          eventTarget: performance instanceof EventTarget,
+          timeOrigin: performance.timeOrigin,
+          now: performance.now(),
+        });
+      `,
+    },
+    { dedicated: [performanceExtension] },
+  );
+
+  await loader.loadHTML(
+    `
+      <!doctype html><body>
+      <script>
+        const worker = new Worker("/workers/performance.js");
+        worker.onmessage = event => {
+          document.body.dataset.performance = JSON.stringify(event.data);
+        };
+      </script>
+    `,
+    environment,
+  );
+  await waitFor(
+    () =>
+      environment.window.document.body?.getAttribute("data-performance") !==
+      null,
+  );
+
+  expect(
+    JSON.parse(
+      environment.window.document.body?.getAttribute("data-performance") ??
+        "null",
+    ),
+  ).toEqual({
+    globals: ["function", "object"],
+    instance: true,
+    eventTarget: true,
+    timeOrigin: 10,
+    now: 42,
+  });
 });
 
 it("installs XMLHttpRequest selected for a Dedicated Worker", async () => {

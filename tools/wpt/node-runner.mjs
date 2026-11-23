@@ -1,4 +1,8 @@
-import { fetchPolyfill, xmlHttpRequestPolyfill } from "@palim/polyfills";
+import {
+  fetchPolyfill,
+  performancePolyfill,
+  xmlHttpRequestPolyfill,
+} from "@palim/polyfills";
 import { open } from "palim";
 
 const url = process.argv[2];
@@ -22,13 +26,17 @@ console.log = (...data) => {
 
 const fetchExtension = fetchPolyfill();
 const xhrExtension = xmlHttpRequestPolyfill();
+const performanceExtension = performancePolyfill({
+  timeOrigin: 0,
+  now: Date.now,
+});
 const { window } = await open(url, {
   scripting: "enabled",
-  extensions: [fetchExtension, xhrExtension],
+  extensions: [fetchExtension, xhrExtension, performanceExtension],
   workerExtensions: {
-    dedicated: [fetchExtension, xhrExtension],
-    shared: [fetchExtension, xhrExtension],
-    service: [fetchExtension],
+    dedicated: [fetchExtension, xhrExtension, performanceExtension],
+    shared: [fetchExtension, xhrExtension, performanceExtension],
+    service: [fetchExtension, performanceExtension],
   },
 });
 

@@ -142,6 +142,7 @@ export interface WindowRealmInstaller {
     length: number,
     callback: RealmHostFunction,
   ): RealmCallable;
+  defineGlobalProperty(name: string, value: RealmValue): void;
   defineInterface(
     name: string,
     length: number,
@@ -226,11 +227,14 @@ export function realmThrow(value: RealmValue): RealmResult<never> {
 }
 
 export { fetchPolyfill } from "./fetch.js";
+export { performancePolyfill } from "./performance.js";
 export { xmlHttpRequestPolyfill } from "./xml-http-request.js";
 export { hostNetworkService } from "./network.js";
+export { hostPerformanceClockService } from "./performance-clock.js";
 export type {
   HostCancellation,
   HostNetwork,
   HostNetworkRequest,
   HostNetworkResponse,
 } from "./network.js";
+export type { HostPerformanceClock } from "./performance-clock.js";

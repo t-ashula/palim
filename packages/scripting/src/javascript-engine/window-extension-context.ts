@@ -272,6 +272,15 @@ export class ScriptingWindowRealmInstaller implements WindowRealmInstaller {
     return toRealmValue(callable) as RealmCallable;
   }
 
+  defineGlobalProperty(name: string, value: RealmValue): void {
+    this.context.dataProperty(
+      this.context.engine.globalObject(this.context.realm),
+      name,
+      toEngineValue(value),
+      { configurable: true, enumerable: true, writable: true },
+    );
+  }
+
   defineInterface(
     name: string,
     length: number,
