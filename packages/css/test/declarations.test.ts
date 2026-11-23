@@ -37,4 +37,18 @@ describe("CSS declarations", () => {
       value: "1px 2px",
     });
   });
+
+  it("reads a nested shorthand from declarations set by all", () => {
+    const declarations = setCSSDeclaration([], "all", "revert", false);
+    expect(cssDeclarationValue(declarations, "font")?.value).toBe("revert");
+  });
+
+  it("serializes all around custom properties and excluded longhands", () => {
+    const declarations = parseCSSDeclarations(
+      "--a: a; all: inherit; --b: b; direction: rtl; unicode-bidi: plaintext",
+    );
+    expect(serializeCSSDeclarations(declarations)).toBe(
+      "--a: a; all: inherit; --b: b; direction: rtl; unicode-bidi: plaintext;",
+    );
+  });
 });

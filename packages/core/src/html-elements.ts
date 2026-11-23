@@ -48,6 +48,7 @@ import {
 } from "./dom/custom-elements.js";
 import { EventTargetImplementation } from "./dom/event-implementation.js";
 import {
+  currentStyleRevision,
   documentImplementation,
   elementImplementation,
   nodeImplementation,
@@ -121,6 +122,10 @@ const CSS_STYLE_DECLARATION_CONSTRUCTION = Symbol(
 const CSS_STYLE_DECLARATION_TARGETS = new WeakMap<
   CSSStyleDeclaration,
   CSSStyleDeclarationTarget
+>();
+const CSS_STYLE_DECLARATION_CACHE = new WeakMap<
+  CSSStyleDeclaration,
+  { readonly source: string; readonly declarations: readonly CSSDeclaration[] }
 >();
 const IFRAME_CONTENT_WINDOWS = new WeakMap<HTMLIFrameElement, Window>();
 
@@ -5769,20 +5774,38 @@ export function createCSSStyleProperties(
 export function createReadonlyCSSStyleProperties(
   read: () => object,
 ): CSSStyleProperties {
+  let cachedRevision = -1;
+  let cachedDeclarations: CSSDeclaration[] = [];
   return createCSSStylePropertiesForTarget({
     read: () => "",
     write: () => undefined,
     parentRule: null,
     readOnly: true,
-    declarations: () =>
-      (Object.entries(read()) as [string, string][])
-        .sort(([left], [right]) => left.localeCompare(right))
+    declarations: () => {
+      const currentRevision = currentStyleRevision();
+      if (cachedRevision === currentRevision) {
+        return cachedDeclarations;
+      }
+      cachedRevision = currentRevision;
+      cachedDeclarations = (Object.entries(read()) as [string, string][])
+        .sort(([left], [right]) => compareCSSPropertyNames(left, right))
         .map(([name, value]) => ({
           name,
           value,
           important: false,
-        })),
+        }));
+      return cachedDeclarations;
+    },
   });
+}
+
+function compareCSSPropertyNames(left: string, right: string): number {
+  const leftPrefixed = left.startsWith("-");
+  const rightPrefixed = right.startsWith("-");
+  if (leftPrefixed !== rightPrefixed) {
+    return leftPrefixed ? 1 : -1;
+  }
+  return left < right ? -1 : left > right ? 1 : 0;
 }
 
 function createCSSStylePropertiesForTarget(
@@ -5897,9 +5920,17 @@ function cssStyleDeclarationTarget(
 
 function styleDeclarations(declaration: CSSStyleDeclaration): CSSDeclaration[] {
   const target = cssStyleDeclarationTarget(declaration);
-  return target.declarations === undefined
-    ? parseCSSDeclarations(target.read())
-    : [...target.declarations()];
+  if (target.declarations !== undefined) {
+    return [...target.declarations()];
+  }
+  const source = target.read();
+  const cached = CSS_STYLE_DECLARATION_CACHE.get(declaration);
+  if (cached?.source === source) {
+    return [...cached.declarations];
+  }
+  const declarations = parseCSSDeclarations(source);
+  CSS_STYLE_DECLARATION_CACHE.set(declaration, { source, declarations });
+  return [...declarations];
 }
 
 function ensureStyleDeclarationMutable(declaration: CSSStyleDeclaration): void {
@@ -5919,6 +5950,12 @@ function setStyleDeclarations(
   const serialized = serializeCSSDeclarations(declarations);
   if (target.read() !== serialized) {
     target.write(serialized);
+  }
+  if (target.declarations === undefined) {
+    CSS_STYLE_DECLARATION_CACHE.set(declaration, {
+      source: serialized,
+      declarations: [...declarations],
+    });
   }
 }
 

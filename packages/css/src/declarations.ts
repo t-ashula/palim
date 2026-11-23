@@ -11,6 +11,7 @@ import {
 } from "./definitions.js";
 import { isValidCSSMathLength } from "./math.js";
 import {
+  cssShorthandComponentLonghands,
   cssShorthandLonghands,
   expandCSSShorthand,
   serializeCSSShorthand,
@@ -19,6 +20,15 @@ import type { CSSToken } from "./syntax.js";
 import { matchCSSGrammar, tokenizeCSS } from "./syntax.js";
 
 const SUPPORTED_PROPERTIES = new Set<string>(STANDARD_CSS_PROPERTIES);
+const SHORTHANDS_BY_LONGHAND = new Map<string, readonly string[]>();
+for (const shorthand of CSS_SHORTHAND_PROPERTY_NAMES) {
+  for (const longhand of cssShorthandLonghands(shorthand) ?? []) {
+    SHORTHANDS_BY_LONGHAND.set(longhand, [
+      ...(SHORTHANDS_BY_LONGHAND.get(longhand) ?? []),
+      shorthand,
+    ]);
+  }
+}
 const CSS_WIDE_KEYWORDS = new Set([
   "initial",
   "inherit",
@@ -177,9 +187,8 @@ export function serializeCSSDeclarations(
     if (emitted.has(declaration.name)) {
       continue;
     }
-    const shorthand = CSS_SHORTHAND_PROPERTY_NAMES.find(
+    const shorthand = (SHORTHANDS_BY_LONGHAND.get(declaration.name) ?? []).find(
       (candidate) =>
-        cssShorthandLonghands(candidate)?.includes(declaration.name) === true &&
         shorthandLonghandsAreConsecutive(declarations, candidate) &&
         cssDeclarationValue(declarations, candidate) !== null,
     );
@@ -211,13 +220,12 @@ export function cssDeclarationValue(
   if (declaration !== undefined) {
     return declaration;
   }
-  const longhands = cssShorthandLonghands(name);
+  const longhands = cssShorthandComponentLonghands(name);
   if (longhands === null) {
     return null;
   }
-  const components = longhands.map((longhand) =>
-    declarations.find((item) => item.name === longhand),
-  );
+  const byName = new Map(declarations.map((item) => [item.name, item]));
+  const components = longhands.map((longhand) => byName.get(longhand));
   const first = components[0];
   if (
     first === undefined ||
@@ -227,7 +235,12 @@ export function cssDeclarationValue(
   }
   const value = serializeCSSShorthand(
     name,
-    components.map((component) => component?.value ?? ""),
+    new Map(
+      longhands.map((longhand, index) => [
+        longhand,
+        components[index]?.value ?? "",
+      ]),
+    ),
   );
   return value === null ? null : { name, value, important: first.important };
 }
@@ -275,9 +288,9 @@ function replaceCSSDeclaration(
   const replacements =
     longhands === null || values === null
       ? [{ name, value, important }]
-      : longhands.map((longhand, index) => ({
+      : longhands.map((longhand) => ({
           name: longhand,
-          value: values[index] ?? "",
+          value: values.get(longhand) ?? "",
           important,
         }));
   for (const replacement of replacements) {
@@ -295,6 +308,9 @@ function shorthandLonghandsAreConsecutive(
   declarations: readonly CSSDeclaration[],
   shorthand: string,
 ): boolean {
+  if (shorthand === "all") {
+    return true;
+  }
   const longhands = cssShorthandLonghands(shorthand);
   if (longhands === null) {
     return false;
@@ -311,17 +327,25 @@ function shorthandLonghandsAreConsecutive(
 function declarationComponent(
   tokens: readonly CSSToken[],
 ): readonly CSSToken[] {
-  let remainder = trimWhitespace(tokens);
+  let remainder = trimLeadingWhitespace(tokens);
   while (remainder[0]?.type === "at-keyword") {
     const blockEnd = firstTopLevelBlockEnd(remainder);
     if (blockEnd < 0) {
       return [];
     }
-    remainder = trimWhitespace(remainder.slice(blockEnd + 1));
+    remainder = trimLeadingWhitespace(remainder.slice(blockEnd + 1));
   }
   const colon = topLevelTokenIndex(remainder, "colon");
   const blockEnd = firstTopLevelBlockEnd(remainder);
   return blockEnd >= 0 && (colon < 0 || blockEnd < colon) ? [] : remainder;
+}
+
+function trimLeadingWhitespace(tokens: readonly CSSToken[]): CSSToken[] {
+  let start = 0;
+  while (tokens[start]?.type === "whitespace") {
+    start += 1;
+  }
+  return tokens.slice(start);
 }
 
 function firstTopLevelBlockEnd(tokens: readonly CSSToken[]): number {

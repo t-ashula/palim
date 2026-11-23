@@ -90,6 +90,14 @@ describe("HTMLElement style", () => {
     expect(element.getAttribute("style")).toBe("");
   });
 
+  it("preserves a whitespace-only custom property value", () => {
+    const element = styledElement();
+
+    element.style.setProperty("--custom", " ");
+
+    expect(element.style.getPropertyValue("--custom")).toBe(" ");
+  });
+
   it("parses declarations around nested rules and at-rules", () => {
     const element = styledElement();
 

@@ -591,6 +591,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
       const constructorDocument = binding.associatedDocument;
       let baseURL = constructorDocument?.baseURI ?? null;
       let media = "";
+      let disabled = false;
       const optionsValue = argumentsList[0];
       if (
         optionsValue !== undefined &&
@@ -654,6 +655,17 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
           }
           media = converted.value;
         }
+        const disabledValue = binding.engine.get(
+          binding.realm,
+          options,
+          "disabled",
+        );
+        if (disabledValue.type === "throw") {
+          return disabledValue;
+        }
+        if (!binding.engine.isUndefined(disabledValue.value)) {
+          disabled = binding.engine.toBoolean(disabledValue.value);
+        }
       }
       const sheet = new CSSStyleSheet(
         null,
@@ -661,6 +673,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
         baseURL,
       );
       sheet.media.mediaText = media;
+      sheet.disabled = disabled;
       return normal(binding.wrap(sheet));
     },
   );

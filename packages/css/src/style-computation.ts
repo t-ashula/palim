@@ -76,7 +76,25 @@ export function computeCSSValues(
       values,
     );
   }
-  return Object.freeze(values) as CSSComputedValues;
+  const ordered: Record<string, string> = {};
+  for (const property of [...CSS_LONGHAND_PROPERTIES].sort(
+    comparePropertyNames,
+  )) {
+    ordered[property] = values[property] ?? "";
+  }
+  for (const property of Object.keys(customProperties).sort()) {
+    ordered[property] = customProperties[property as CSSCustomProperty] ?? "";
+  }
+  return Object.freeze(ordered) as CSSComputedValues;
+}
+
+function comparePropertyNames(left: string, right: string): number {
+  const leftPrefixed = left.startsWith("-");
+  const rightPrefixed = right.startsWith("-");
+  if (leftPrefixed !== rightPrefixed) {
+    return leftPrefixed ? 1 : -1;
+  }
+  return left < right ? -1 : left > right ? 1 : 0;
 }
 
 function compareCandidate(
@@ -206,6 +224,12 @@ function computedValue(
 ): string {
   const specified =
     property === "font-size" && value === "medium" ? "16px" : value;
+  if (property === "background-position-x") {
+    return { left: "0%", center: "50%", right: "100%" }[specified] ?? specified;
+  }
+  if (property === "background-position-y") {
+    return { top: "0%", center: "50%", bottom: "100%" }[specified] ?? specified;
+  }
   if (property === "color" || property === "background-color") {
     const currentColor =
       property === "color"

@@ -65,4 +65,15 @@ describe("CSS style computation", () => {
     expect(values.width).toBe("50%");
     expect(values["min-width"]).toBe("auto");
   });
+
+  it("orders standard properties before vendor-prefixed properties", () => {
+    const names = Object.keys(computeCSSValues(new Map(), null));
+    const expected = [...names].sort((left, right) => {
+      if (left.startsWith("-") !== right.startsWith("-")) {
+        return left.startsWith("-") ? 1 : -1;
+      }
+      return left < right ? -1 : left > right ? 1 : 0;
+    });
+    expect(names).toEqual(expected);
+  });
 });

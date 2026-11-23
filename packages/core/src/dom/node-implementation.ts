@@ -100,6 +100,16 @@ export class DocumentImplementation extends NodeImplementation {
   }
 }
 
+let styleRevision = 0;
+
+export function currentStyleRevision(): number {
+  return styleRevision;
+}
+
+export function invalidateStyle(): void {
+  styleRevision += 1;
+}
+
 export class DocumentTypeImplementation extends NodeImplementation {
   constructor(
     document: DocumentImplementation,

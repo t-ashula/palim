@@ -126,13 +126,18 @@ describe("Window", () => {
     expect(style.getPropertyValue("display")).toBe("none");
     expect(style.getPropertyValue("width")).toBe("30px");
 
+    element.setAttribute("style", "display: block; width: 40px");
+
+    expect(style.getPropertyValue("display")).toBe("block");
+    expect(style.getPropertyValue("width")).toBe("40px");
+
     expect(() => {
       style.setProperty("width", "10px");
     }).toThrow(expect.objectContaining({ name: "NoModificationAllowedError" }));
     expect(() => {
       (style as unknown as Record<string, string>).webkitTransition = "";
     }).toThrow(expect.objectContaining({ name: "NoModificationAllowedError" }));
-    expect(style.getPropertyValue("width")).toBe("30px");
+    expect(style.getPropertyValue("width")).toBe("40px");
   });
 
   it("passes the pseudo-element argument to computed style calculation", () => {

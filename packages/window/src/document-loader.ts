@@ -747,8 +747,9 @@ export class WindowDocumentLoader {
 
   #processLinkElement(element: HTMLLinkElement): void {
     const key = stylesheetLinkKey(element);
-    if (!element.isConnected || key === null) {
+    if (!element.isConnected || key === null || element.disabled) {
       this.#invalidateLinkElement(element);
+      removeStyleSheetForElement(element);
       return;
     }
     const current = this.#linkElementStates.get(element);

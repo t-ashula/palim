@@ -204,6 +204,10 @@ class WindowPlatform extends EventTarget implements Window {
   }
 
   getComputedStyle(element: Element, pseudoElement: string | null = null) {
+    const document = element.ownerDocument;
+    if (document === null) {
+      throw new TypeError("Element has no owner document");
+    }
     return createReadonlyCSSStyleProperties(() =>
       resolvedStyle(element, pseudoElement),
     );

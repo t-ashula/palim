@@ -202,10 +202,10 @@ describe("open", () => {
     ).toBe("rgb(0, 128, 0)");
 
     link.disabled = true;
-    expect(link.sheet).toBe(sheet);
-    expect(sheet.ownerNode).toBe(link);
-    expect(sheet.disabled).toBe(true);
-    expect(context.window.document.styleSheets.length).toBe(1);
+    expect(link.sheet).toBeNull();
+    expect(sheet.ownerNode).toBeNull();
+    expect(sheet.disabled).toBe(false);
+    expect(context.window.document.styleSheets.length).toBe(0);
     expect(
       context.window
         .getComputedStyle(root)
@@ -213,9 +213,21 @@ describe("open", () => {
     ).toBe("rgba(0, 0, 0, 0)");
 
     link.disabled = false;
-    expect(link.sheet).toBe(sheet);
-    expect(sheet.disabled).toBe(false);
-    expect(loadedURLs).toEqual(["https://example.test/main.css"]);
+    await new Promise<void>((resolve) => {
+      link.addEventListener(
+        "load",
+        () => {
+          resolve();
+        },
+        { once: true },
+      );
+    });
+    expect(link.sheet).not.toBe(sheet);
+    expect(link.sheet?.disabled).toBe(false);
+    expect(loadedURLs).toEqual([
+      "https://example.test/main.css",
+      "https://example.test/main.css",
+    ]);
   });
 
   it("loads link style sheet imports before firing load", async () => {

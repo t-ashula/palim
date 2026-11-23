@@ -12,6 +12,7 @@ import {
 } from "@palim/css";
 
 import { bindDOMInterface } from "../dom/binding.js";
+import { invalidateStyle } from "../dom/node-implementation.js";
 import type { Document, Element } from "../dom/nodes.js";
 import {
   setAdoptedStyleSheetsProvider,
@@ -813,6 +814,7 @@ export class CSSStyleSheet {
   readonly type = "text/css";
   readonly ownerRule: CSSImportRule | null;
   readonly originClean: boolean;
+  readonly styleSetOrder = nextStyleSetOrder++;
 
   constructor(
     ownerNode: Element | null = null,
@@ -873,6 +875,7 @@ export class CSSStyleSheet {
       return;
     }
     this.#disabled = value;
+    invalidateStyle();
     this.#changeSteps?.();
   }
 
@@ -923,6 +926,7 @@ export class CSSStyleSheet {
     }
     validateTopLevelRuleInsertion(this.#rules, parsed, insertionIndex);
     this.#rules.splice(insertionIndex, 0, parsed);
+    invalidateStyle();
     this.updateOwnerNode();
     this.#changeSteps?.();
     return insertionIndex;
@@ -952,6 +956,7 @@ export class CSSStyleSheet {
       );
     }
     this.#rules.splice(deletionIndex, 1)[0]?.detachFromStyleSheet();
+    invalidateStyle();
     this.updateOwnerNode();
     this.#changeSteps?.();
   }
@@ -968,6 +973,7 @@ export class CSSStyleSheet {
       rule.detachFromStyleSheet();
     }
     this.#rules.splice(0, this.#rules.length, ...replacement);
+    invalidateStyle();
     this.#changeSteps?.();
   }
 
@@ -979,6 +985,7 @@ export class CSSStyleSheet {
   }
 
   ruleChanged(_rule: CSSRule): void {
+    invalidateStyle();
     this.updateOwnerNode();
     this.#changeSteps?.();
   }
@@ -1020,6 +1027,12 @@ export class CSSStyleSheet {
       ? (this.ownerNode.textContent ?? "")
       : null;
   }
+}
+
+let nextStyleSetOrder = 0;
+
+export function styleSheetSetOrder(sheet: CSSStyleSheet): number {
+  return sheet.styleSetOrder;
 }
 
 export class StyleSheetList implements Iterable<CSSStyleSheet> {
@@ -1172,6 +1185,7 @@ export function setAdoptedStyleSheetsForRoot(
   }
   const target = adoptedStyleSheetsForRoot(root);
   target.splice(0, target.length, ...sheets);
+  invalidateStyle();
 }
 
 setHTMLStyleSheetProvider(styleSheetForElement);

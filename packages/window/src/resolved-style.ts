@@ -23,8 +23,10 @@ export function resolvedStyle(
     return computed;
   }
   const values = { ...computed } as Record<string, string>;
-  values.width = pixels(used.width);
-  values.height = pixels(used.height);
+  if (hasResolvedBoxSize(element, computed.display)) {
+    values.width = pixels(used.width);
+    values.height = pixels(used.height);
+  }
   values["margin-top"] = pixels(used.marginTop);
   values["margin-right"] = pixels(used.marginRight);
   values["margin-bottom"] = pixels(used.marginBottom);
@@ -37,6 +39,24 @@ export function resolvedStyle(
   }
   return Object.freeze(values) as CSSComputedValues;
 }
+
+function hasResolvedBoxSize(element: Element, display: string): boolean {
+  if (display === "none" || display === "contents") {
+    return false;
+  }
+  return display !== "inline" || replacedElementNames.has(element.localName);
+}
+
+const replacedElementNames = new Set([
+  "audio",
+  "canvas",
+  "embed",
+  "iframe",
+  "img",
+  "input",
+  "object",
+  "video",
+]);
 
 function pixels(value: number): string {
   return `${String(Object.is(value, -0) ? 0 : value)}px`;

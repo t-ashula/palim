@@ -82,6 +82,7 @@ import {
   ElementImplementation,
   elementImplementation,
   elementInterface,
+  invalidateStyle,
   NodeImplementation,
   nodeImplementation,
   nodeInterface,
@@ -767,6 +768,7 @@ export function removeNode(node: Node, suppressObservers = false): void {
   const parent = implementation.parent;
   const oldParent = nodeInterface(parent);
   const document = nodeDocumentImplementation(implementation);
+  invalidateStyle();
   const focusedArea = document.focusedArea;
   if (
     focusedArea !== null &&
@@ -1810,6 +1812,7 @@ function notifyAttributeChange(
   newValue: string | null,
   namespace: string | null,
 ): void {
+  invalidateStyle();
   queueAttributeMutationRecord(element, localName, namespace, oldValue);
   enqueueCustomElementAttributeChangedReaction(
     element,
@@ -5447,6 +5450,7 @@ function insertNodes(
     queueTreeMutationRecord(parent, nodes, [], previousSibling, child);
   }
   documentImplementationValue.childrenChangedSteps?.(parent);
+  invalidateStyle();
   const staticNodeList = nodes.flatMap(shadowIncludingInclusiveDescendantNodes);
   for (const connectedNode of staticNodeList) {
     if (connectedNode.isConnected) {

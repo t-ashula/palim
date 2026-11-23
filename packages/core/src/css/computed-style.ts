@@ -12,9 +12,11 @@ import {
   CSSLayerBlockRule,
   CSSMediaRule,
   CSSStyleRule,
+  styleSheetSetOrder,
 } from "../cssom/index.js";
 import type { Element } from "../dom/nodes.js";
 import { Document as DOMDocument, ShadowRoot } from "../dom/nodes.js";
+import { URL } from "../url/index.js";
 
 interface Declaration {
   readonly name: string;
@@ -228,9 +230,10 @@ function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
   const rules: StyleRule[] = [];
   let order = 0;
   const treeSheets = [...root.styleSheets];
-  const preferredTitle = treeSheets.find(
-    (sheet) => sheet.title !== null,
-  )?.title;
+  const preferredTitle = treeSheets
+    .filter((sheet) => sheet.title !== null)
+    .sort((left, right) => styleSheetSetOrder(left) - styleSheetSetOrder(right))
+    .at(0)?.title;
   const activeTreeSheets = treeSheets.filter(
     (sheet) =>
       sheet.title === null ||
@@ -291,7 +294,10 @@ function declarationsForStyleRule(rule: CSSStyleRule): readonly Declaration[] {
     if (name === "") {
       continue;
     }
-    const value = rule.style.getPropertyValue(name);
+    const value = resolveCSSURLs(
+      rule.style.getPropertyValue(name),
+      rule.parentStyleSheet?.baseURL ?? null,
+    );
     declarations.push({
       name:
         name === "background" && isColorValue(value)
@@ -307,5 +313,30 @@ function declarationsForStyleRule(rule: CSSStyleRule): readonly Declaration[] {
 function isColorValue(value: string): boolean {
   return /^(?:transparent|black|white|red|green|blue|#[0-9a-f]{3}|#[0-9a-f]{6})$/u.test(
     value,
+  );
+}
+
+function resolveCSSURLs(value: string, baseURL: string | null): string {
+  if (baseURL === null) {
+    return value;
+  }
+  return value.replace(
+    /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"\s][^)]*))\s*\)/giu,
+    (
+      match,
+      doubleQuoted: string | undefined,
+      singleQuoted: string | undefined,
+      unquoted: string | undefined,
+    ) => {
+      const url = doubleQuoted ?? singleQuoted ?? unquoted?.trim();
+      if (url === undefined || url === "") {
+        return match;
+      }
+      try {
+        return `url(${JSON.stringify(new URL(url, baseURL).href)})`;
+      } catch {
+        return match;
+      }
+    },
   );
 }
