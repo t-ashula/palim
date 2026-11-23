@@ -118,7 +118,7 @@ export function parseCSSRule(
   }
   if (/^@(?:-webkit-)?keyframes\b/iu.test(text) && hasBalancedBlock(text)) {
     const opening = text.indexOf("{");
-    const name = serializeCSSKeyframesName(
+    const name = normalizeCSSKeyframesName(
       text.slice(0, opening).replace(/^@(?:-webkit-)?keyframes\s*/iu, ""),
     );
     return name === null
@@ -134,10 +134,12 @@ export function parseCSSRule(
   if (/^@page(?:\s|\{|$)/iu.test(text) && hasBalancedBlock(text)) {
     const opening = text.indexOf("{");
     const selector = text.slice("@page".length, opening).trim();
-    return selector === "" || isValidCSSPageSelector(selector)
+    const serializedSelector =
+      selector === "" ? "" : serializeCSSPageSelector(selector);
+    return serializedSelector !== null
       ? {
           kind: "page",
-          selector,
+          selector: serializedSelector,
           declarations: text.slice(opening + 1, -1).trim(),
         }
       : null;
@@ -427,7 +429,7 @@ export function serializeCSSKeyframeSelector(source: string): string | null {
   return serialized.join(", ");
 }
 
-export function serializeCSSKeyframesName(source: string): string | null {
+export function normalizeCSSKeyframesName(source: string): string | null {
   const name = source.trim();
   const match = /^(?:"([^"]*)"|'([^']*)')$/u.exec(name);
   if (match !== null) {
@@ -437,21 +439,61 @@ export function serializeCSSKeyframesName(source: string): string | null {
   return isCSSIdentifier(name) ? name : null;
 }
 
+export function serializeCSSKeyframesName(name: string): string {
+  return /^(?:none|default|initial|inherit|unset|revert|revert-layer)$/iu.test(
+    name,
+  )
+    ? serializeCSSString(name)
+    : name;
+}
+
+function serializeCSSString(value: string): string {
+  let serialized = '"';
+  for (const character of value) {
+    const codePoint = character.codePointAt(0) ?? 0;
+    if (character === '"' || character === "\\") {
+      serialized += `\\${character}`;
+    } else if (
+      codePoint === 0 ||
+      (codePoint >= 0x1 && codePoint <= 0x1f) ||
+      codePoint === 0x7f
+    ) {
+      serialized += `\\${codePoint === 0 ? "fffd" : codePoint.toString(16)} `;
+    } else {
+      serialized += character;
+    }
+  }
+  return `${serialized}"`;
+}
+
 function isCSSIdentifier(value: string): boolean {
   return /^-?(?:[_a-z]|[^\0-\x7f])(?:[_a-z0-9-]|[^\0-\x7f])*$/iu.test(value);
 }
 
 export function isValidCSSPageSelector(value: string): boolean {
-  return value
-    .split(",")
-    .map((selector) => selector.trim())
-    .every(
+  return serializeCSSPageSelector(value) !== null;
+}
+
+export function serializeCSSPageSelector(value: string): string | null {
+  const selectors = value.split(",").map((selector) => selector.trim());
+  if (
+    selectors.some(
       (selector) =>
-        selector !== "" &&
-        /^(?:[-_a-z][-_a-z0-9]*)?(?::(?:left|right|first|blank))*$/iu.test(
+        selector === "" ||
+        !/^(?:[-_a-z][-_a-z0-9]*)?(?::(?:left|right|first|blank))*$/iu.test(
           selector,
         ),
-    );
+    )
+  ) {
+    return null;
+  }
+  return selectors
+    .map((selector) =>
+      selector.replace(/:(?:left|right|first|blank)/giu, (pseudoPage) =>
+        pseudoPage.toLowerCase(),
+      ),
+    )
+    .join(", ");
 }
 
 function hasBalancedBlock(source: string): boolean {

@@ -4,6 +4,8 @@ import {
   parseCSSKeyframeRuleList,
   parseCSSRule,
   parseCSSRuleList,
+  serializeCSSKeyframesName,
+  serializeCSSPageSelector,
 } from "../src/stylesheet.js";
 
 describe("CSS stylesheet syntax", () => {
@@ -49,5 +51,28 @@ describe("CSS stylesheet syntax", () => {
       { keyText: "0%", declarations: "opacity: 0" },
       { keyText: "100%", declarations: "opacity: 1" },
     ]);
+  });
+
+  it("serializes keyframes names", () => {
+    expect(serializeCSSKeyframesName("fade")).toBe("fade");
+    expect(serializeCSSKeyframesName("default")).toBe('"default"');
+    expect(serializeCSSKeyframesName("INITIAL")).toBe('"INITIAL"');
+  });
+
+  it("serializes page selectors", () => {
+    expect(serializeCSSPageSelector("Named:First")).toBe("Named:first");
+    expect(serializeCSSPageSelector(":LEFT, Chapter:Right:BLANK")).toBe(
+      ":left, Chapter:right:blank",
+    );
+    expect(serializeCSSPageSelector("named:unknown")).toBeNull();
+    expect(serializeCSSPageSelector("named,,other")).toBeNull();
+  });
+
+  it("normalizes page selectors while parsing rules", () => {
+    expect(parseCSSRule("@page Named:First { margin: 1px }")).toEqual({
+      kind: "page",
+      selector: "Named:first",
+      declarations: "margin: 1px",
+    });
   });
 });

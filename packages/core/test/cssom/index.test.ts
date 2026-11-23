@@ -116,6 +116,13 @@ describe("typed CSS rules", () => {
     const page = sheet.cssRules.item(2);
     expect(page).toBeInstanceOf(CSSPageRule);
     expect((page as CSSPageRule).selectorText).toBe(":first");
+
+    const pageRule = page as CSSPageRule;
+    pageRule.selectorText = "Named:First";
+    expect(pageRule.selectorText).toBe("Named:first");
+    expect(pageRule.cssText).toBe("@page Named:first { margin: 1px; }");
+    pageRule.selectorText = "Named:unknown";
+    expect(pageRule.selectorText).toBe("Named:first");
   });
 
   test("parses and mutates keyframes rules", () => {
@@ -151,6 +158,10 @@ describe("typed CSS rules", () => {
     rule.name = "initial";
     expect(rule.name).toBe("initial");
     expect(rule.cssText).toContain('@keyframes "initial"');
+
+    rule.name = "default";
+    expect(rule.name).toBe("default");
+    expect(rule.cssText).toContain('@keyframes "default"');
   });
 
   test("parses counter style and font feature values rules", () => {

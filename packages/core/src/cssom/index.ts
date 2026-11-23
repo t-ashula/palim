@@ -1,13 +1,14 @@
 import type { CSSRuleData } from "@palim/css";
 import {
-  isValidCSSPageSelector,
   isValidCSSStyleRuleSelector,
+  normalizeCSSKeyframesName,
   parseCSSKeyframeRule,
   parseCSSKeyframeRuleList,
   parseCSSRule,
   parseCSSRuleList,
   serializeCSSKeyframeSelector as serializeKeyframeSelector,
-  serializeCSSKeyframesName as serializeKeyframesName,
+  serializeCSSKeyframesName,
+  serializeCSSPageSelector as serializePageSelector,
   tokenizeCSS,
 } from "@palim/css";
 
@@ -293,7 +294,13 @@ export class CSSPageRule extends CSSDeclarationRule {
     parentStyleSheet: CSSStyleSheet | null = null,
     parentRule: CSSRule | null = null,
   ) {
-    super("@page", selectorText, declarations, parentStyleSheet, parentRule);
+    super(
+      "@page",
+      serializePageSelector(selectorText) ?? selectorText,
+      declarations,
+      parentStyleSheet,
+      parentRule,
+    );
   }
 
   get selectorText(): string {
@@ -302,10 +309,11 @@ export class CSSPageRule extends CSSDeclarationRule {
 
   set selectorText(value: string) {
     const selector = value.trim();
-    if (selector !== "" && !isValidCSSPageSelector(selector)) {
+    const serialized = selector === "" ? "" : serializePageSelector(selector);
+    if (serialized === null) {
       return;
     }
-    this.rulePrelude = selector;
+    this.rulePrelude = serialized;
   }
 }
 
@@ -357,7 +365,7 @@ export class CSSKeyframesRule extends CSSRule {
     parentRule: CSSRule | null = null,
   ) {
     super("", parentStyleSheet, parentRule);
-    this.#name = serializeKeyframesName(name) ?? name;
+    this.#name = normalizeCSSKeyframesName(name) ?? name;
     this.#rules = parseKeyframeRuleList(block, parentStyleSheet, this);
   }
 
@@ -366,7 +374,7 @@ export class CSSKeyframesRule extends CSSRule {
   }
 
   set name(value: string) {
-    const name = serializeKeyframesName(value);
+    const name = normalizeCSSKeyframesName(value);
     if (name !== null) {
       this.#name = name;
       this.parentStyleSheet?.ruleChanged(this);
@@ -410,11 +418,7 @@ export class CSSKeyframesRule extends CSSRule {
   }
 
   override get cssText(): string {
-    const name = /^(none|initial|inherit|unset|revert|revert-layer)$/iu.test(
-      this.name,
-    )
-      ? JSON.stringify(this.name)
-      : this.name;
+    const name = serializeCSSKeyframesName(this.name);
     return `@keyframes ${name} { ${serializeRules(this.#rules)} }`;
   }
 

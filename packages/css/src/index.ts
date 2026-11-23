@@ -68,8 +68,10 @@ export {
   parseCSSKeyframeRuleList,
   parseCSSRule,
   parseCSSRuleList,
+  normalizeCSSKeyframesName,
   serializeCSSKeyframeSelector,
   serializeCSSKeyframesName,
+  serializeCSSPageSelector,
 } from "./stylesheet.js";
 export type { CSSKeyframeRuleData, CSSRuleData } from "./stylesheet.js";
 export {
