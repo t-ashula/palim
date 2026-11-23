@@ -1,18 +1,15 @@
 import type { CustomElementRegistry } from "@palim/core";
 import {
+  customElementDefinitionForName,
+  DOMException as HostDOMException,
   initializeCustomElementRegistry,
   isKnownHTMLElementLocalName,
-  isValidCustomElementName,
+  runCustomElementDefinition,
   upgradeCustomElements,
 } from "@palim/core";
 
-import type {
-  EngineCallable,
-  EngineObject,
-  EngineResult,
-  EngineValue,
-} from "./adapter.js";
-import { normal, thrown } from "./adapter.js";
+import type { EngineCallable, EngineObject, EngineValue } from "./adapter.js";
+import { normal } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 
 interface PromiseCapability {
@@ -25,8 +22,6 @@ const whenDefinedMaps = new WeakMap<
   DOMRealmBindingContext,
   WeakMap<CustomElementRegistry, Map<string, PromiseCapability>>
 >();
-const definingRegistries = new WeakSet<CustomElementRegistry>();
-
 export function installCustomElementRegistryMembers(
   binding: DOMRealmBindingContext,
 ): void {
@@ -53,33 +48,6 @@ export function installCustomElementRegistryMembers(
       if (constructor === null) {
         return binding.typeError("Custom element constructor is not callable");
       }
-      if (!isValidCustomElementName(name.value)) {
-        return thrown(
-          binding.createDOMException(
-            "The custom element name is invalid",
-            "SyntaxError",
-          ),
-        );
-      }
-      if (
-        registry.definition(name.value) !== null ||
-        registry.definitionForConstructor(constructor) !== null
-      ) {
-        return thrown(
-          binding.createDOMException(
-            "The custom element name or constructor is already defined",
-            "NotSupportedError",
-          ),
-        );
-      }
-      if (definingRegistries.has(registry)) {
-        return thrown(
-          binding.createDOMException(
-            "A custom element definition is already running",
-            "NotSupportedError",
-          ),
-        );
-      }
       const options = binding.engine.asObject(
         argumentsList[2] ?? binding.engine.fromPrimitive(undefined),
       );
@@ -101,32 +69,27 @@ export function installCustomElementRegistryMembers(
           if (extendsName.type === "throw") {
             return extendsName;
           }
-          if (
-            isValidCustomElementName(extendsName.value) ||
-            !isKnownHTMLElementLocalName(extendsName.value)
-          ) {
-            return thrown(
-              binding.createDOMException(
-                "The extended element is not a customizable built-in element",
-                "NotSupportedError",
-              ),
-            );
-          }
           localName = extendsName.value;
         }
       }
-      definingRegistries.add(registry);
-      let result: EngineResult<EngineValue>;
-      try {
-        result = binding.defineCustomElement(
+      const result = binding.domOperationResult(() =>
+        runCustomElementDefinition(
           registry,
-          name.value,
-          localName,
-          constructor,
-        );
-      } finally {
-        definingRegistries.delete(registry);
-      }
+          {
+            name: name.value,
+            localName,
+            constructorIdentity: constructor,
+            knownLocalName: isKnownHTMLElementLocalName(localName),
+          },
+          () =>
+            binding.defineCustomElement(
+              registry,
+              name.value,
+              localName,
+              constructor,
+            ),
+        ),
+      );
       if (result.type === "normal") {
         binding.upgradeCustomElementDefinition(registry, name.value);
         const capability = whenDefinedMap(binding, registry).get(name.value);
@@ -197,19 +160,22 @@ export function installCustomElementRegistryMembers(
       if (name.type === "throw") {
         return name;
       }
-      if (!isValidCustomElementName(name.value)) {
+      let definition;
+      try {
+        definition = customElementDefinitionForName(registry, name.value);
+      } catch (error: unknown) {
         const capability = createPromiseCapability(binding);
-        settle(
-          binding,
-          capability.reject,
-          binding.createDOMException(
-            "The custom element name is invalid",
-            "SyntaxError",
-          ),
-        );
-        return normal(capability.promise);
+        if (error instanceof HostDOMException) {
+          settle(
+            binding,
+            capability.reject,
+            binding.createDOMException(error.message, error.name),
+          );
+          return normal(capability.promise);
+        }
+        throw error;
       }
-      const constructor = registry.definition(name.value)?.constructorIdentity;
+      const constructor = definition?.constructorIdentity;
       if (constructor !== undefined) {
         const capability = createPromiseCapability(binding);
         settle(binding, capability.resolve, constructor as EngineValue);

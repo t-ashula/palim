@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import {
   containsTopLevelImportRule,
+  createConstructedCSSStyleSheet,
   createImportedCSSStyleSheet,
   CSSConditionRule,
   CSSContainerRule,
@@ -347,6 +348,30 @@ describe("MediaList", () => {
 });
 
 describe("CSSStyleSheet", () => {
+  test("validates and initializes constructed stylesheet options", () => {
+    const document = new DOMParser().parseFromString(
+      "<base href='https://example.test/root/'>",
+      "text/html",
+    );
+    const sheet = createConstructedCSSStyleSheet(document, {
+      baseURL: "styles/main.css",
+      media: "screen",
+      disabled: true,
+    });
+
+    expect(sheet.baseURL).toBe("https://example.test/root/styles/main.css");
+    expect(sheet.media.mediaText).toBe("screen");
+    expect(sheet.disabled).toBe(true);
+    expect(() =>
+      createConstructedCSSStyleSheet(document, {
+        baseURL: "https://user:password@example.test/style.css",
+      }),
+    ).toThrow(expect.objectContaining({ name: "NotAllowedError" }));
+    expect(() =>
+      createConstructedCSSStyleSheet(null, { baseURL: "relative.css" }),
+    ).toThrow(expect.objectContaining({ name: "NotAllowedError" }));
+  });
+
   test("starts with an empty stable rule list", () => {
     const sheet = new CSSStyleSheet();
 

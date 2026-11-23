@@ -26,6 +26,7 @@ import {
   setHTMLLinkStyleSheetProvider,
   setHTMLStyleSheetProvider,
 } from "../html-elements.js";
+import { URL } from "../url/index.js";
 
 const STYLE_SHEETS = new WeakMap<Element, CSSStyleSheet>();
 const STYLE_SHEET_LISTS = new WeakMap<Document | ShadowRoot, StyleSheetList>();
@@ -1027,6 +1028,41 @@ export class CSSStyleSheet {
       ? (this.ownerNode.textContent ?? "")
       : null;
   }
+}
+
+export interface ConstructedCSSStyleSheetOptions {
+  readonly baseURL?: string;
+  readonly media?: string;
+  readonly disabled?: boolean;
+}
+
+export function createConstructedCSSStyleSheet(
+  constructorDocument: Document | null,
+  options: ConstructedCSSStyleSheetOptions = {},
+): CSSStyleSheet {
+  let baseURL = constructorDocument?.baseURI ?? null;
+  if (options.baseURL !== undefined) {
+    let parsed: URL;
+    try {
+      parsed = new URL(options.baseURL, constructorDocument?.baseURI);
+    } catch {
+      throw new DOMException(
+        "The stylesheet base URL is invalid",
+        "NotAllowedError",
+      );
+    }
+    if (parsed.username !== "" || parsed.password !== "") {
+      throw new DOMException(
+        "The stylesheet base URL must not contain credentials",
+        "NotAllowedError",
+      );
+    }
+    baseURL = parsed.href;
+  }
+  const sheet = new CSSStyleSheet(null, constructorDocument, baseURL);
+  sheet.media.mediaText = options.media ?? "";
+  sheet.disabled = options.disabled ?? false;
+  return sheet;
 }
 
 let nextStyleSetOrder = 0;

@@ -2,9 +2,9 @@ import {
   AbortController,
   associateDOMParser,
   Comment,
+  createConstructedCSSStyleSheet,
   createStaticRange,
   CSSRule,
-  CSSStyleSheet,
   CustomEvent,
   Document,
   DocumentFragment,
@@ -24,10 +24,9 @@ import {
   PromiseRejectionEvent,
   Sanitizer,
   Text,
-  URL,
 } from "@palim/core";
 
-import { normal, thrown } from "./adapter.js";
+import { normal } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 import { htmlElementInterfaceConstructors } from "./html-element-interface-constructors.js";
 
@@ -224,20 +223,14 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
       if (configuration.type === "throw") {
         return configuration;
       }
-      try {
+      return binding.context.typeErrorOperation(() => {
         const object = binding.engine.createObject(
           binding.realm,
           binding.sanitizerPrototype,
         );
         binding.setSanitizer(object, new Sanitizer(configuration.value));
         return normal(object);
-      } catch (error: unknown) {
-        return error instanceof TypeError
-          ? binding.typeError(error.message)
-          : (() => {
-              throw error;
-            })();
-      }
+      });
     },
   );
   binding.installInterface("XMLDocument", binding.xmlDocumentPrototype);
@@ -589,7 +582,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
     0,
     (_thisValue, argumentsList) => {
       const constructorDocument = binding.associatedDocument;
-      let baseURL = constructorDocument?.baseURI ?? null;
+      let baseURL: string | undefined;
       let media = "";
       let disabled = false;
       const optionsValue = argumentsList[0];
@@ -618,28 +611,7 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
           if (converted.type === "throw") {
             return converted;
           }
-          try {
-            const parsed = new URL(
-              converted.value,
-              constructorDocument?.baseURI,
-            );
-            if (parsed.username !== "" || parsed.password !== "") {
-              return thrown(
-                binding.createDOMException(
-                  "The stylesheet base URL must not contain credentials",
-                  "NotAllowedError",
-                ),
-              );
-            }
-            baseURL = parsed.href;
-          } catch {
-            return thrown(
-              binding.createDOMException(
-                "The stylesheet base URL is invalid",
-                "NotAllowedError",
-              ),
-            );
-          }
+          baseURL = converted.value;
         }
         const mediaValue = binding.engine.get(binding.realm, options, "media");
         if (mediaValue.type === "throw") {
@@ -667,14 +639,17 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
           disabled = binding.engine.toBoolean(disabledValue.value);
         }
       }
-      const sheet = new CSSStyleSheet(
-        null,
-        binding.associatedDocument,
-        baseURL,
+      return binding.domOperationResult(() =>
+        normal(
+          binding.wrap(
+            createConstructedCSSStyleSheet(constructorDocument, {
+              ...(baseURL === undefined ? {} : { baseURL }),
+              media,
+              disabled,
+            }),
+          ),
+        ),
       );
-      sheet.media.mediaText = media;
-      sheet.disabled = disabled;
-      return normal(binding.wrap(sheet));
     },
   );
   binding.interfaceTag(binding.mediaListPrototype, "MediaList");

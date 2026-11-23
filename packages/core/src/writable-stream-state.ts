@@ -78,21 +78,22 @@ export class WritableStreamState<Chunk> {
     this.#performClose();
   }
 
-  abort(reason?: unknown, requireUnlocked = false): void {
+  abort(reason?: unknown, requireUnlocked = false): boolean {
     if (requireUnlocked && this.#locked) {
       throw new TypeError("The WritableStream is locked");
     }
     if (this.#status !== "writable") {
-      return;
+      return false;
     }
     this.#status = "errored";
     this.#error = reason;
     this.#queuedOperations.length = 0;
     if (this.#performing) {
       this.#abortPending = true;
-      return;
+      return true;
     }
     this.#performAbort(reason);
+    return true;
   }
 
   fail(error: unknown): void {

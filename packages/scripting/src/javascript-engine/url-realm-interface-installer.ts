@@ -94,20 +94,15 @@ function installInterfaces(state: URLInterfaceInstallationState): EngineObject {
       if (base.type === "throw") {
         return base;
       }
-      try {
-        return normal(
+      return state.context.typeErrorOperation(() =>
+        normal(
           state.domain.wrapURL(
             base.value === undefined
               ? new URL(input.value)
               : new URL(input.value, base.value),
           ),
-        );
-      } catch (error: unknown) {
-        if (error instanceof TypeError) {
-          return state.context.typeError(error.message);
-        }
-        throw error;
-      }
+        ),
+      );
     },
   );
   state.context.installInterface(
@@ -217,15 +212,10 @@ function installURLMembers(state: URLInterfaceInstallationState): void {
         if (value.type === "throw") {
           return value;
         }
-        try {
+        return state.context.typeErrorOperation(() => {
           url[name] = value.value;
           return state.context.undefined();
-        } catch (error: unknown) {
-          if (error instanceof TypeError) {
-            return state.context.typeError(error.message);
-          }
-          throw error;
-        }
+        });
       },
     );
   }

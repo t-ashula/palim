@@ -133,6 +133,18 @@ describe("DOMRealmBinding", () => {
     }).not.toThrow();
   });
 
+  it("validates constructable stylesheet options in core", () => {
+    const { engine, realm } = createTestRealm("");
+
+    expect(() => {
+      evaluate(
+        engine,
+        realm,
+        fixture("validates-constructable-stylesheet-options.js"),
+      );
+    }).not.toThrow();
+  });
+
   it("constructs independent custom element registries", () => {
     const { engine, realm } = createTestRealm("");
 

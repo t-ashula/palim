@@ -26,14 +26,13 @@ export function installMutationObserverMembers(
       if (options.type === "throw") {
         return options;
       }
-      try {
-        observer.observe(target, options.value);
-      } catch (error) {
-        return binding.typeError(
-          error instanceof Error ? error.message : "Invalid observer options",
-        );
-      }
-      return binding.undefined();
+      return binding.domOperationResult(
+        () => {
+          observer.observe(target, options.value);
+          return binding.undefined();
+        },
+        { typeError: true },
+      );
     },
   );
   binding.method(

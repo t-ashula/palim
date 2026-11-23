@@ -9,6 +9,26 @@ target.addEventListener("signal", listener, {
 });
 target.dispatchEvent(new Event("signal"));
 controller.abort();
+const firstReason = controller.signal.reason;
+controller.abort(new Error("replacement"));
+if (
+  !(firstReason instanceof DOMException) ||
+  firstReason.name !== "AbortError"
+) {
+  throw new Error("default abort reason was not a realm AbortError");
+}
+if (controller.signal.reason !== firstReason) {
+  throw new Error("a repeated abort replaced the first reason");
+}
+let thrownReason;
+try {
+  controller.signal.throwIfAborted();
+} catch (error) {
+  thrownReason = error;
+}
+if (thrownReason !== firstReason) {
+  throw new Error("throwIfAborted did not throw the stored reason");
+}
 target.dispatchEvent(new Event("signal"));
 target.addEventListener("signal", listener, {
   signal: controller.signal,

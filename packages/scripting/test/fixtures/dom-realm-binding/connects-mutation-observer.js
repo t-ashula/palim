@@ -108,3 +108,13 @@ if (characterRecords[0].target !== text)
 if (characterRecords[0].oldValue !== "before") {
   throw new Error("wrong character data old value");
 }
+
+let invalidOptionsError;
+try {
+  new MutationObserver(() => {}).observe(root, {});
+} catch (error) {
+  invalidOptionsError = error;
+}
+if (!(invalidOptionsError instanceof TypeError)) {
+  throw new Error("invalid observer options did not throw a realm TypeError");
+}

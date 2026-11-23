@@ -195,6 +195,17 @@ export class RealmBindingContext {
     return thrown(this.engine.createTypeError(this.realm, message));
   }
 
+  typeErrorOperation<T>(callback: () => EngineResult<T>): EngineResult<T> {
+    try {
+      return callback();
+    } catch (error: unknown) {
+      if (error instanceof TypeError) {
+        return thrown(this.engine.createTypeError(this.realm, error.message));
+      }
+      throw error;
+    }
+  }
+
   invalidReceiver(interfaceName: string, member: string): EngineResult<never> {
     return this.typeError(`Invalid ${interfaceName} receiver for ${member}`);
   }

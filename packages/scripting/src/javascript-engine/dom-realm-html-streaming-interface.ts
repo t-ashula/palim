@@ -74,10 +74,11 @@ export function installHTMLStreamingInterfaces(
       if (stream === null || state === undefined || state === null) {
         return binding.typeError("Invalid WritableStream receiver");
       }
-      if (state.locked) {
-        return binding.typeError("The WritableStream is locked");
+      try {
+        state.acquireWriter();
+      } catch (error: unknown) {
+        return thrown(streamErrorValue(binding, error));
       }
-      state.acquireWriter();
       const writer = binding.engine.createObject(
         binding.realm,
         binding.writableStreamDefaultWriterPrototype,
@@ -95,16 +96,12 @@ export function installHTMLStreamingInterfaces(
       if (state === null) {
         return binding.typeError("Invalid WritableStream receiver");
       }
-      if (state.locked) {
-        return rejectedTypeError(binding, "The WritableStream is locked");
-      }
       const reason =
         argumentsList[0] ?? binding.engine.fromPrimitive(undefined);
-      if (state.status === "writable") {
-        realmErrors.set(state, reason);
-      }
       return streamOperation(binding, state, () => {
-        state.abort(reason, true);
+        if (state.abort(reason, true)) {
+          realmErrors.set(state, reason);
+        }
       });
     },
   );
@@ -167,7 +164,14 @@ export function installHTMLStreamingInterfaces(
       if (state.status !== "writable") {
         return state.status === "errored"
           ? promise(binding, "reject", errorValue(binding, state))
-          : rejectedTypeError(binding, "The HTML stream is closed");
+          : promise(
+              binding,
+              "reject",
+              binding.engine.createTypeError(
+                binding.realm,
+                "The HTML stream is closed",
+              ),
+            );
       }
       const trustedHTMLSink = trustedHTMLSinks.get(state);
       const converted = binding.trustedHTMLArgument(
@@ -216,11 +220,10 @@ export function installHTMLStreamingInterfaces(
       }
       const reason =
         argumentsList[0] ?? binding.engine.fromPrimitive(undefined);
-      if (state.status === "writable") {
-        realmErrors.set(state, reason);
-      }
       return streamOperation(binding, state, () => {
-        state.abort(reason);
+        if (state.abort(reason)) {
+          realmErrors.set(state, reason);
+        }
       });
     },
   );
@@ -306,7 +309,11 @@ function streamOperation(
     callback();
     return promise(binding, "resolve", binding.engine.fromPrimitive(undefined));
   } catch (error: unknown) {
-    const value = streamErrorValue(binding, error);
+    const existing = realmErrors.get(state);
+    const value =
+      error === state.error && existing !== undefined
+        ? existing
+        : streamErrorValue(binding, error);
     realmErrors.set(state, value);
     return promise(binding, "reject", value);
   }
@@ -337,17 +344,6 @@ function streamErrorValue(
     return binding.engine.createTypeError(binding.realm, error.message);
   }
   throw error;
-}
-
-function rejectedTypeError(
-  binding: DOMRealmBindingContext,
-  message: string,
-): EngineResult<EngineValue> {
-  return promise(
-    binding,
-    "reject",
-    binding.engine.createTypeError(binding.realm, message),
-  );
 }
 
 function promise(

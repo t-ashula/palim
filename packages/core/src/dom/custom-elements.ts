@@ -74,6 +74,7 @@ const QUEUED_BACKUP_REACTIONS = new WeakSet<CustomElementReactionScheduler>();
 const FORM_OWNERS = new WeakMap<Element, Element>();
 const FORM_DISABLED_STATES = new WeakMap<Element, boolean>();
 const REACTIONS_STACK: Element[][] = [];
+const DEFINING_REGISTRIES = new WeakSet<CustomElementRegistry>();
 let formOwnerForCustomElement: (element: Element) => Element | null = () =>
   null;
 let disabledForCustomElement: (element: Element) => boolean = () => false;
@@ -91,9 +92,13 @@ export class CustomElementRegistry {
         "SyntaxError",
       );
     }
-    if (this.#definitions.has(definition.name)) {
+    if (
+      this.#definitions.has(definition.name) ||
+      (definition.constructorIdentity !== undefined &&
+        this.definitionForConstructor(definition.constructorIdentity) !== null)
+    ) {
       throw new DOMException(
-        "The custom element name is already defined",
+        "The custom element name or constructor is already defined",
         "NotSupportedError",
       );
     }
@@ -145,6 +150,63 @@ export class CustomElementRegistry {
   associatedElements(): readonly Element[] {
     return [...this.#associatedElements];
   }
+}
+
+export interface CustomElementDefinitionCandidate {
+  readonly name: string;
+  readonly localName: string;
+  readonly constructorIdentity: object;
+  readonly knownLocalName: boolean;
+}
+
+export function runCustomElementDefinition<T>(
+  registry: CustomElementRegistry,
+  candidate: CustomElementDefinitionCandidate,
+  define: () => T,
+): T {
+  if (!isValidCustomElementName(candidate.name)) {
+    throw new DOMException("The custom element name is invalid", "SyntaxError");
+  }
+  if (
+    registry.definition(candidate.name) !== null ||
+    registry.definitionForConstructor(candidate.constructorIdentity) !== null
+  ) {
+    throw new DOMException(
+      "The custom element name or constructor is already defined",
+      "NotSupportedError",
+    );
+  }
+  if (DEFINING_REGISTRIES.has(registry)) {
+    throw new DOMException(
+      "A custom element definition is already running",
+      "NotSupportedError",
+    );
+  }
+  if (
+    candidate.localName !== candidate.name &&
+    (isValidCustomElementName(candidate.localName) || !candidate.knownLocalName)
+  ) {
+    throw new DOMException(
+      "The extended element is not a customizable built-in element",
+      "NotSupportedError",
+    );
+  }
+  DEFINING_REGISTRIES.add(registry);
+  try {
+    return define();
+  } finally {
+    DEFINING_REGISTRIES.delete(registry);
+  }
+}
+
+export function customElementDefinitionForName(
+  registry: CustomElementRegistry,
+  name: string,
+): CustomElementDefinition | null {
+  if (!isValidCustomElementName(name)) {
+    throw new DOMException("The custom element name is invalid", "SyntaxError");
+  }
+  return registry.definition(name);
 }
 
 export function documentCustomElementRegistry(

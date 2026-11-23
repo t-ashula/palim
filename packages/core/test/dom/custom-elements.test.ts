@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import { callbackFailure, callbackSuccess } from "../../src/callback-result.js";
 import {
+  customElementDefinitionForName,
   CustomElementRegistry,
   customElementRegistryForNode,
   customElementRegistryStateForNode,
   initializeCustomElementRegistry,
+  runCustomElementDefinition,
   runCustomElementReactions,
   setDocumentCustomElementRegistry,
   upgradeCustomElements,
@@ -15,6 +17,62 @@ import { createCustomHTMLElementBase } from "../../src/html-elements.js";
 import { parseHTML } from "../helper/dom.js";
 
 describe("custom element reactions", () => {
+  it("validates definition candidates around the definition operation", () => {
+    const registry = new CustomElementRegistry();
+    const constructorIdentity = {};
+
+    expect(() => {
+      runCustomElementDefinition(
+        registry,
+        {
+          name: "invalid",
+          localName: "invalid",
+          constructorIdentity,
+          knownLocalName: false,
+        },
+        () => undefined,
+      );
+    }).toThrow(expect.objectContaining({ name: "SyntaxError" }));
+    expect(() => {
+      runCustomElementDefinition(
+        registry,
+        {
+          name: "x-button",
+          localName: "unknown-element",
+          constructorIdentity,
+          knownLocalName: false,
+        },
+        () => undefined,
+      );
+    }).toThrow(expect.objectContaining({ name: "NotSupportedError" }));
+    expect(() => {
+      runCustomElementDefinition(
+        registry,
+        {
+          name: "x-outer",
+          localName: "x-outer",
+          constructorIdentity,
+          knownLocalName: false,
+        },
+        () => {
+          runCustomElementDefinition(
+            registry,
+            {
+              name: "x-inner",
+              localName: "x-inner",
+              constructorIdentity: {},
+              knownLocalName: false,
+            },
+            () => undefined,
+          );
+        },
+      );
+    }).toThrow(expect.objectContaining({ name: "NotSupportedError" }));
+    expect(() => customElementDefinitionForName(registry, "invalid")).toThrow(
+      expect.objectContaining({ name: "SyntaxError" }),
+    );
+  });
+
   it("uses a backup queue outside operations and preserves nested order", () => {
     const document = parseHTML();
     const registry = new CustomElementRegistry();

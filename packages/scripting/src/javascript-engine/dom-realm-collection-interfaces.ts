@@ -365,14 +365,9 @@ export function installDOMTokenListMembers(
       if (token.type === "throw") {
         return token;
       }
-      try {
-        return binding.primitive(list.supports(token.value));
-      } catch (error: unknown) {
-        if (error instanceof TypeError) {
-          return binding.typeError(error.message);
-        }
-        throw error;
-      }
+      return binding.context.typeErrorOperation(() =>
+        binding.primitive(list.supports(token.value)),
+      );
     },
   );
 

@@ -274,7 +274,6 @@ export class DOMRealmBindingContext {
   readonly implementations = new WeakMap<EngineObject, object>();
   readonly customEventDetails = new WeakMap<CustomEvent, EngineValue>();
   readonly mouseEventViews = new WeakMap<MouseEvent, EngineValue>();
-  readonly abortSignalReasons = new WeakMap<AbortSignal, EngineValue>();
   readonly errorEventErrors = new WeakMap<ErrorEvent, EngineValue>();
   readonly promiseRejectionEventPromises = new WeakMap<
     PromiseRejectionEvent,
@@ -1076,6 +1075,8 @@ export class DOMRealmBindingContext {
     let formResetCallback: ((element: Element) => void) | null = null;
     let formDisabledCallback:
       ((element: Element, disabled: boolean) => void) | null = null;
+    let formStateRestoreCallback:
+      ((element: Element, state: unknown, mode: string) => void) | null = null;
     if (formAssociated) {
       const callbackValue = this.engine.get(
         this.realm,
@@ -1137,6 +1138,37 @@ export class DOMRealmBindingContext {
         formDisabledCallback = (element, disabled) => {
           this.context.invokeCallback(record.value, this.wrap(element), [
             this.engine.fromPrimitive(disabled),
+          ]);
+        };
+      }
+      const formStateRestoreCallbackValue = this.engine.get(
+        this.realm,
+        prototype,
+        "formStateRestoreCallback",
+      );
+      if (formStateRestoreCallbackValue.type === "throw") {
+        return formStateRestoreCallbackValue;
+      }
+      if (!this.engine.isUndefined(formStateRestoreCallbackValue.value)) {
+        const callable = this.engine.asCallable(
+          formStateRestoreCallbackValue.value,
+        );
+        if (callable === null) {
+          return thrown(
+            this.engine.createTypeError(
+              this.realm,
+              "formStateRestoreCallback is not callable",
+            ),
+          );
+        }
+        const record = this.reportingCallback(callable);
+        if (record.type === "throw") {
+          return record;
+        }
+        formStateRestoreCallback = (element, state, mode) => {
+          this.context.invokeCallback(record.value, this.wrap(element), [
+            state as EngineValue,
+            this.engine.fromPrimitive(mode),
           ]);
         };
       }
@@ -1211,6 +1243,7 @@ export class DOMRealmBindingContext {
         formAssociatedCallback,
         formDisabledCallback,
         formResetCallback,
+        formStateRestoreCallback,
         disabledFeatures: disabledFeatures.value,
         observedAttributes,
         attributeChangedCallback,
@@ -2225,12 +2258,16 @@ export class DOMRealmBindingContext {
 
   domOperationResult(
     callback: () => EngineResult<EngineValue>,
+    options: { readonly typeError?: boolean } = {},
   ): EngineResult<EngineValue> {
     try {
       return callback();
     } catch (error: unknown) {
       if (error instanceof HostDOMException) {
         return thrown(this.createDOMException(error.message, error.name));
+      }
+      if (options.typeError === true && error instanceof TypeError) {
+        return thrown(this.engine.createTypeError(this.realm, error.message));
       }
       throw error;
     }

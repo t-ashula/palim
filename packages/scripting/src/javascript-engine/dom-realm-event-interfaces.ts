@@ -1,5 +1,6 @@
 import { eventImplementation, FocusEvent, MouseEvent } from "@palim/core";
 
+import type { EngineValue } from "./adapter.js";
 import { normal, thrown } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 
@@ -130,10 +131,7 @@ export function installAbortMembers(binding: DOMRealmBindingContext): void {
     if (signal === null) {
       return binding.typeError("Invalid AbortSignal receiver");
     }
-    return normal(
-      binding.abortSignalReasons.get(signal) ??
-        binding.engine.fromPrimitive(undefined),
-    );
+    return normal(signal.reason as EngineValue);
   });
   binding.method(
     binding.abortSignalPrototype,
@@ -144,13 +142,12 @@ export function installAbortMembers(binding: DOMRealmBindingContext): void {
       if (signal === null) {
         return binding.typeError("Invalid AbortSignal receiver");
       }
-      if (!signal.aborted) {
+      try {
+        signal.throwIfAborted();
         return binding.undefined();
+      } catch (error: unknown) {
+        return thrown(error as EngineValue);
       }
-      return thrown(
-        binding.abortSignalReasons.get(signal) ??
-          binding.engine.fromPrimitive(undefined),
-      );
     },
   );
   binding.attribute(binding.abortControllerPrototype, "signal", (thisValue) => {
@@ -168,9 +165,6 @@ export function installAbortMembers(binding: DOMRealmBindingContext): void {
       if (controller === null) {
         return binding.typeError("Invalid AbortController receiver");
       }
-      if (controller.signal.aborted) {
-        return binding.undefined();
-      }
       const reason =
         argumentsList.length === 0
           ? binding.createDOMException(
@@ -181,8 +175,7 @@ export function installAbortMembers(binding: DOMRealmBindingContext): void {
       if (reason === undefined) {
         return binding.typeError("Missing abort reason");
       }
-      binding.abortSignalReasons.set(controller.signal, reason);
-      controller.abort();
+      controller.abort(reason);
       return binding.undefined();
     },
   );
