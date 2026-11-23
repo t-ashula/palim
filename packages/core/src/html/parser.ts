@@ -34,7 +34,6 @@ import {
   insertNodeBefore,
   markDeclarativeNullRegistryShadowRoot,
   markDeclarativeShadowRoot,
-  removeAttributeNode,
   removeNode,
   setAttributes,
   setDocumentParseErrors,
@@ -87,6 +86,11 @@ interface TreeBuilderOptions {
     readonly parent: Node;
     readonly reference: Node | null;
   };
+}
+
+interface ActiveFormattingEntry {
+  readonly element: Element;
+  readonly token: Extract<Token, { type: "StartTag" }>;
 }
 
 const htmlFragmentParser: FragmentParser = {
@@ -398,7 +402,7 @@ class TreeBuilder {
   readonly #streamingDocument: boolean;
   readonly #scripting: boolean;
   readonly #stack: Element[] = [];
-  readonly #formatting: (Element | null)[] = [];
+  readonly #formatting: (ActiveFormattingEntry | null)[] = [];
   readonly #templateModes: Mode[] = [];
   readonly #sanitizerRedirections = new WeakMap<
     Element,
@@ -408,7 +412,6 @@ class TreeBuilder {
     Element,
     "keep" | "remove" | "replace"
   >();
-  readonly #sourceAttributes = new WeakMap<Element, readonly AttributeData[]>();
   readonly #templatesInSanitizerRedirection = new WeakSet<Element>();
   #mode: Mode = "initial";
   #originalMode: Mode = "initial";
@@ -1550,7 +1553,7 @@ class TreeBuilder {
         }
         this.#reconstructFormatting(foster);
         const element = this.#insert(token, true, foster);
-        this.#pushFormatting(element);
+        this.#pushFormatting(element, token);
       } else if (["applet", "marquee", "object"].includes(name)) {
         this.#reconstructFormatting(foster);
         this.#insert(token, true, foster);
@@ -2674,7 +2677,6 @@ class TreeBuilder {
             ),
       ),
     );
-    this.#sourceAttributes.set(element, attributes);
     return element;
   }
 
@@ -3302,34 +3304,38 @@ class TreeBuilder {
 
   #activeFormatting(name: string): Element | null {
     for (let index = this.#formatting.length - 1; index >= 0; index -= 1) {
-      const element = this.#formatting[index];
-      if (element === null) {
+      const entry = this.#formatting[index];
+      if (entry === null) {
         return null;
       }
-      if (element?.localName === name) {
-        return element;
+      if (entry?.element.localName === name) {
+        return entry.element;
       }
     }
     return null;
   }
 
-  #pushFormatting(element: Element): void {
-    const elementAttributes = this.#formattingAttributes(element);
+  #pushFormatting(
+    element: Element,
+    token: Extract<Token, { type: "StartTag" }>,
+  ): void {
+    const elementAttributes = this.#formattingAttributes(token);
     const matching: number[] = [];
     for (let index = this.#formatting.length - 1; index >= 0; index -= 1) {
-      const candidate = this.#formatting[index];
-      if (candidate === null) {
+      const entry = this.#formatting[index];
+      if (entry === null) {
         break;
       }
-      if (candidate === undefined) {
+      if (entry === undefined) {
         continue;
       }
+      const candidate = entry.element;
+      const candidateAttributes = this.#formattingAttributes(entry.token);
       if (
         candidate.localName === element.localName &&
         candidate.namespaceURI === element.namespaceURI &&
-        this.#formattingAttributes(candidate).length ===
-          elementAttributes.length &&
-        this.#formattingAttributes(candidate).every((attribute) =>
+        candidateAttributes.length === elementAttributes.length &&
+        candidateAttributes.every((attribute) =>
           elementAttributes.some(
             (other) =>
               (other.namespaceURI ?? null) ===
@@ -3349,20 +3355,16 @@ class TreeBuilder {
         this.#formatting.splice(earliest, 1);
       }
     }
-    this.#formatting.push(element);
+    this.#formatting.push({ element, token });
   }
 
-  #formattingAttributes(element: Element): readonly AttributeData[] {
-    return (
-      this.#sourceAttributes.get(element) ??
-      attributeNodes(element).map((attribute) => ({
-        name: attribute.name,
-        value: attribute.value,
-        localName: attribute.localName,
-        namespaceURI: attribute.namespaceURI,
-        prefix: attribute.prefix,
-      }))
-    );
+  #formattingAttributes(
+    token: Extract<Token, { type: "StartTag" }>,
+  ): readonly AttributeData[] {
+    return Object.entries(token.attributes).map(([name, value]) => ({
+      name,
+      value,
+    }));
   }
 
   #removeFromStack(element: Element): void {
@@ -3373,30 +3375,24 @@ class TreeBuilder {
   }
 
   #removeFromFormatting(element: Element): void {
-    const index = this.#formatting.indexOf(element);
+    const index = this.#formatting.findIndex(
+      (entry) => entry?.element === element,
+    );
     if (index >= 0) {
       this.#formatting.splice(index, 1);
     }
   }
 
-  #cloneElement(element: Element): Element {
-    const clone = cloneNodeIntoDocument(element, this.document, false);
-    if (!(clone instanceof Element)) {
-      throw new TypeError("Element clone has an unexpected interface");
-    }
-    const sourceAttributes = this.#sourceAttributes.get(element);
-    if (sourceAttributes !== undefined) {
-      for (const attribute of attributeNodes(clone)) {
-        removeAttributeNode(clone, attribute);
-      }
-      setAttributes(clone, sourceAttributes);
-      this.#sourceAttributes.set(clone, sourceAttributes);
-    }
-    const action = this.#sanitizerActions.get(element);
+  #recreateFormattingElement(entry: ActiveFormattingEntry): Element {
+    const element = this.#element(
+      entry.token,
+      entry.element.namespaceURI ?? HTML_NAMESPACE,
+    );
+    const action = this.#sanitizerActions.get(entry.element);
     if (action !== undefined) {
-      this.#sanitizerActions.set(clone, action);
+      this.#sanitizerActions.set(element, action);
     }
-    return clone;
+    return element;
   }
 
   #appendToElement(parent: Element, node: Node): void {
@@ -3453,7 +3449,9 @@ class TreeBuilder {
       if (commonAncestor === undefined) {
         return;
       }
-      let bookmark = this.#formatting.indexOf(formattingElement);
+      let bookmark = this.#formatting.findIndex(
+        (entry) => entry?.element === formattingElement,
+      );
       let lastNode: Element = furthestBlock;
       let nodeIndex = this.#stack.indexOf(furthestBlock);
 
@@ -3463,23 +3461,30 @@ class TreeBuilder {
         if (node === undefined || node === formattingElement) {
           break;
         }
-        const formattingIndex = this.#formatting.indexOf(node);
+        let formattingIndex = this.#formatting.findIndex(
+          (entry) => entry?.element === node,
+        );
         if (inner > 3 && formattingIndex >= 0) {
           this.#formatting.splice(formattingIndex, 1);
+          formattingIndex = -1;
         }
-        if (!this.#formatting.includes(node)) {
+        if (formattingIndex < 0) {
           this.#stack.splice(nodeIndex, 1);
           continue;
         }
 
-        const replacement = this.#cloneElement(node);
-        const activeIndex = this.#formatting.indexOf(node);
-        if (activeIndex >= 0) {
-          this.#formatting[activeIndex] = replacement;
+        const entry = this.#formatting[formattingIndex];
+        if (entry === null || entry === undefined) {
+          continue;
         }
+        const replacement = this.#recreateFormattingElement(entry);
+        this.#formatting[formattingIndex] = {
+          element: replacement,
+          token: entry.token,
+        };
         this.#stack[nodeIndex] = replacement;
         if (lastNode === furthestBlock) {
-          bookmark = activeIndex + 1;
+          bookmark = formattingIndex + 1;
         }
         this.#appendToElement(replacement, lastNode);
         lastNode = replacement;
@@ -3495,20 +3500,31 @@ class TreeBuilder {
         this.#appendToElement(commonAncestor, lastNode);
       }
 
-      const replacement = this.#cloneElement(formattingElement);
+      const formattingEntry = this.#formatting.find(
+        (entry) => entry?.element === formattingElement,
+      );
+      if (formattingEntry === null || formattingEntry === undefined) {
+        return;
+      }
+      const replacement = this.#recreateFormattingElement(formattingEntry);
       for (const child of childNodes(furthestBlock)) {
         this.#appendToElement(replacement, child);
       }
       this.#appendToElement(furthestBlock, replacement);
 
-      const oldFormattingIndex = this.#formatting.indexOf(formattingElement);
+      const oldFormattingIndex = this.#formatting.findIndex(
+        (entry) => entry?.element === formattingElement,
+      );
       if (oldFormattingIndex >= 0) {
         this.#formatting.splice(oldFormattingIndex, 1);
         if (oldFormattingIndex < bookmark) {
           bookmark -= 1;
         }
       }
-      this.#formatting.splice(bookmark, 0, replacement);
+      this.#formatting.splice(bookmark, 0, {
+        element: replacement,
+        token: formattingEntry.token,
+      });
       this.#removeFromStack(formattingElement);
       const furthestIndex = this.#stack.indexOf(furthestBlock);
       this.#stack.splice(furthestIndex + 1, 0, replacement);
@@ -3518,25 +3534,33 @@ class TreeBuilder {
   #reconstructFormatting(foster = false): void {
     let index = this.#formatting.length - 1;
     const last = this.#formatting[index];
-    if (last === undefined || last === null || this.#stack.includes(last)) {
+    if (
+      last === undefined ||
+      last === null ||
+      this.#stack.includes(last.element)
+    ) {
       return;
     }
     while (index > 0) {
       const item = this.#formatting[index - 1];
-      if (item === null || item === undefined || this.#stack.includes(item)) {
+      if (
+        item === null ||
+        item === undefined ||
+        this.#stack.includes(item.element)
+      ) {
         break;
       }
       index -= 1;
     }
     for (; index < this.#formatting.length; index += 1) {
-      const old = this.#formatting[index];
-      if (old === null || old === undefined) {
+      const entry = this.#formatting[index];
+      if (entry === null || entry === undefined) {
         continue;
       }
-      const clone = this.#cloneElement(old);
-      this.#insertNode(clone, foster);
-      this.#stack.push(clone);
-      this.#formatting[index] = clone;
+      const element = this.#recreateFormattingElement(entry);
+      this.#insertNode(element, foster);
+      this.#stack.push(element);
+      this.#formatting[index] = { element, token: entry.token };
     }
   }
 
