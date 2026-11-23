@@ -61,3 +61,14 @@ export {
 } from "./shorthands.js";
 export { tokenizeCSS } from "./syntax.js";
 export type { CSSToken } from "./syntax.js";
+export {
+  isValidCSSPageSelector,
+  isValidCSSStyleRuleSelector,
+  parseCSSKeyframeRule,
+  parseCSSKeyframeRuleList,
+  parseCSSRule,
+  parseCSSRuleList,
+  serializeCSSKeyframeSelector,
+  serializeCSSKeyframesName,
+} from "./stylesheet.js";
+export type { CSSKeyframeRuleData, CSSRuleData } from "./stylesheet.js";

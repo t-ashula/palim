@@ -1,4 +1,15 @@
-import { tokenizeCSS } from "@palim/css";
+import type { CSSRuleData } from "@palim/css";
+import {
+  isValidCSSPageSelector,
+  isValidCSSStyleRuleSelector,
+  parseCSSKeyframeRule,
+  parseCSSKeyframeRuleList,
+  parseCSSRule,
+  parseCSSRuleList,
+  serializeCSSKeyframeSelector as serializeKeyframeSelector,
+  serializeCSSKeyframesName as serializeKeyframesName,
+  tokenizeCSS,
+} from "@palim/css";
 
 import { bindDOMInterface } from "../dom/binding.js";
 import type { Document, Element } from "../dom/nodes.js";
@@ -184,7 +195,7 @@ export class CSSStyleRule extends CSSRule {
 
   set selectorText(value: string) {
     const selector = value.trim();
-    if (!isValidStyleRuleSelector(selector)) {
+    if (!isValidCSSStyleRuleSelector(selector)) {
       return;
     }
     this.selector = selector;
@@ -192,8 +203,8 @@ export class CSSStyleRule extends CSSRule {
   }
 
   override set cssText(value: string) {
-    const parsed = parseStyleRule(value);
-    if (parsed === null) {
+    const parsed = parseCSSRule(value, { nested: this.parentRule !== null });
+    if (parsed?.kind !== "style") {
       return;
     }
     this.selector = parsed.selector;
@@ -289,7 +300,7 @@ export class CSSPageRule extends CSSDeclarationRule {
 
   set selectorText(value: string) {
     const selector = value.trim();
-    if (selector !== "" && !isValidPageSelector(selector)) {
+    if (selector !== "" && !isValidCSSPageSelector(selector)) {
       return;
     }
     this.rulePrelude = selector;
@@ -1237,38 +1248,13 @@ function parseRuleList(
   parentRule: CSSRule | null = null,
   ignoreImportRules = false,
 ): CSSRule[] {
-  const rules: CSSRule[] = [];
-  let start = 0;
-  let depth = 0;
-  for (let index = 0; index < source.length; index += 1) {
-    const character = source[index];
-    if (character === "{") {
-      depth += 1;
-    } else if (character === ";" && depth === 0) {
-      const statement = source.slice(start, index + 1).trim();
-      if (!ignoreImportRules || !/^@import\b/iu.test(statement)) {
-        const rule = createRule(statement, sheet, parentRule);
-        if (rule !== null) {
-          rules.push(rule);
-        }
-      }
-      start = index + 1;
-    } else if (character === "}") {
-      depth -= 1;
-      if (depth === 0) {
-        const rule = createRule(
-          source.slice(start, index + 1).trim(),
-          sheet,
-          parentRule,
-        );
-        if (rule !== null) {
-          rules.push(rule);
-        }
-        start = index + 1;
-      }
-    }
-  }
-  return rules;
+  return parseCSSRuleList(source, {
+    nested: parentRule !== null,
+    ignoreImportRules,
+  }).flatMap((data) => {
+    const rule = createRuleFromData(data, sheet, parentRule);
+    return rule === null ? [] : [rule];
+  });
 }
 
 function createRule(
@@ -1276,158 +1262,76 @@ function createRule(
   sheet: CSSStyleSheet | null,
   parentRule: CSSRule | null = null,
 ): CSSRule | null {
-  if (sheet !== null && parentRule === null && /^@import\b/iu.test(source)) {
-    return parseImportRule(source, sheet);
-  }
-  if (/^@media\b/iu.test(source) && hasBalancedBlock(source)) {
-    const openingBrace = source.indexOf("{");
-    return new CSSMediaRule(
-      source.slice("@media".length, openingBrace).trim(),
-      source.slice(openingBrace + 1, -1).trim(),
-      sheet,
-      parentRule,
-    );
-  }
-  for (const [prefix, create] of [
-    [
-      "@supports",
-      (prelude: string, block: string) =>
-        new CSSSupportsRule(prelude, block, sheet, parentRule),
-    ],
-    [
-      "@container",
-      (prelude: string, block: string) =>
-        new CSSContainerRule(prelude, block, sheet, parentRule),
-    ],
-    [
-      "@scope",
-      (prelude: string, block: string) =>
-        new CSSScopeRule(prelude, block, sheet, parentRule),
-    ],
-    [
-      "@layer",
-      (prelude: string, block: string) =>
-        new CSSLayerBlockRule(prelude, block, sheet, parentRule),
-    ],
-  ] as const) {
-    if (source.toLowerCase().startsWith(prefix) && hasBalancedBlock(source)) {
-      const openingBrace = source.indexOf("{");
-      return create(
-        source.slice(prefix.length, openingBrace).trim(),
-        source.slice(openingBrace + 1, -1).trim(),
-      );
-    }
-  }
-  if (/^@layer\b/iu.test(source) && /;\s*$/u.test(source)) {
-    const names = source
-      .replace(/^@layer\s*/iu, "")
-      .replace(/;\s*$/u, "")
-      .split(",")
-      .map((name) => name.trim());
-    return names.length > 0 && names.every(isCSSIdentifier)
-      ? new CSSLayerStatementRule(names, sheet, parentRule)
-      : null;
-  }
-  if (/^@(?:-webkit-)?keyframes\b/iu.test(source) && hasBalancedBlock(source)) {
-    const openingBrace = source.indexOf("{");
-    const name = source
-      .slice(0, openingBrace)
-      .replace(/^@(?:-webkit-)?keyframes\s*/iu, "")
-      .trim();
-    const serializedName = serializeKeyframesName(name);
-    return serializedName === null
-      ? null
-      : new CSSKeyframesRule(
-          serializedName,
-          source.slice(openingBrace + 1, -1).trim(),
-          sheet,
-          parentRule,
-        );
-  }
-  if (/^@font-face\b/iu.test(source) && hasBalancedBlock(source)) {
-    const openingBrace = source.indexOf("{");
-    if (source.slice("@font-face".length, openingBrace).trim() !== "") {
-      return null;
-    }
-    return new CSSFontFaceRule(
-      source.slice(openingBrace + 1, -1).trim(),
-      sheet,
-      parentRule,
-    );
-  }
-  if (/^@page(?:\s|\{|$)/iu.test(source) && hasBalancedBlock(source)) {
-    const openingBrace = source.indexOf("{");
-    const selector = source.slice("@page".length, openingBrace).trim();
-    if (selector !== "" && !isValidPageSelector(selector)) {
-      return null;
-    }
-    return new CSSPageRule(
-      selector,
-      source.slice(openingBrace + 1, -1).trim(),
-      sheet,
-      parentRule,
-    );
-  }
-  if (/^@counter-style\b/iu.test(source) && hasBalancedBlock(source)) {
-    const openingBrace = source.indexOf("{");
-    const name = source.slice("@counter-style".length, openingBrace).trim();
-    return isCSSIdentifier(name)
-      ? new CSSCounterStyleRule(
-          name,
-          source.slice(openingBrace + 1, -1).trim(),
-          sheet,
-          parentRule,
-        )
-      : null;
-  }
-  if (/^@font-feature-values\b/iu.test(source) && hasBalancedBlock(source)) {
-    const openingBrace = source.indexOf("{");
-    const fontFamily = source
-      .slice("@font-feature-values".length, openingBrace)
-      .trim();
-    return fontFamily === ""
-      ? null
-      : new CSSFontFeatureValuesRule(
-          fontFamily,
-          source.slice(openingBrace + 1, -1).trim(),
-          sheet,
-          parentRule,
-        );
-  }
-  if (parentRule === null && /^@namespace\b/iu.test(source)) {
-    return parseNamespaceRule(source, sheet);
-  }
-  if (source.startsWith("@") && hasBalancedBlock(source)) {
-    return new CSSRule(source, sheet, parentRule);
-  }
-  const parsed = parseStyleRule(source);
-  return parsed === null
-    ? null
-    : new CSSStyleRule(parsed.selector, parsed.declarations, sheet, parentRule);
+  const data = parseCSSRule(source, { nested: parentRule !== null });
+  return data === null ? null : createRuleFromData(data, sheet, parentRule);
 }
 
-function parseNamespaceRule(
-  source: string,
+function createRuleFromData(
+  data: CSSRuleData,
   sheet: CSSStyleSheet | null,
-): CSSNamespaceRule | null {
-  if (!/;\s*$/u.test(source)) {
-    return null;
+  parentRule: CSSRule | null,
+): CSSRule | null {
+  switch (data.kind) {
+    case "style":
+      return new CSSStyleRule(
+        data.selector,
+        data.declarations,
+        sheet,
+        parentRule,
+      );
+    case "import":
+      return sheet === null
+        ? null
+        : new CSSImportRule(
+            data.href,
+            data.media,
+            data.layerName,
+            data.supportsText,
+            sheet,
+          );
+    case "group": {
+      const constructors = {
+        media: CSSMediaRule,
+        supports: CSSSupportsRule,
+        container: CSSContainerRule,
+        scope: CSSScopeRule,
+        layer: CSSLayerBlockRule,
+      } as const;
+      const Constructor = constructors[data.name];
+      return new Constructor(data.prelude, data.block, sheet, parentRule);
+    }
+    case "layer-statement":
+      return new CSSLayerStatementRule(data.names, sheet, parentRule);
+    case "keyframes":
+      return new CSSKeyframesRule(data.name, data.block, sheet, parentRule);
+    case "font-face":
+      return new CSSFontFaceRule(data.declarations, sheet, parentRule);
+    case "page":
+      return new CSSPageRule(
+        data.selector,
+        data.declarations,
+        sheet,
+        parentRule,
+      );
+    case "counter-style":
+      return new CSSCounterStyleRule(
+        data.name,
+        data.declarations,
+        sheet,
+        parentRule,
+      );
+    case "font-feature-values":
+      return new CSSFontFeatureValuesRule(
+        data.fontFamily,
+        data.declarations,
+        sheet,
+        parentRule,
+      );
+    case "namespace":
+      return new CSSNamespaceRule(data.namespaceURI, data.prefix, sheet);
+    case "unknown":
+      return new CSSRule(data.cssText, sheet, parentRule);
   }
-  const prelude = source
-    .replace(/^@namespace\s*/iu, "")
-    .replace(/;\s*$/u, "")
-    .trim();
-  const match =
-    /^(?:(-?[_a-z][-_a-z0-9]*)\s+)?(?:url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]+))\s*\)|"([^"]*)"|'([^']*)')$/iu.exec(
-      prelude,
-    );
-  if (match === null) {
-    return null;
-  }
-  const prefix = match[1] ?? "";
-  const namespaceURI =
-    match[2] ?? match[3] ?? match[4] ?? match[5] ?? match[6] ?? "";
-  return new CSSNamespaceRule(namespaceURI, prefix, sheet);
 }
 
 function validateTopLevelRuleInsertion(
@@ -1488,28 +1392,10 @@ function parseKeyframeRuleList(
   sheet: CSSStyleSheet | null,
   parentRule: CSSKeyframesRule,
 ): CSSKeyframeRule[] {
-  const rules: CSSKeyframeRule[] = [];
-  let start = 0;
-  let depth = 0;
-  for (let index = 0; index < source.length; index += 1) {
-    if (source[index] === "{") {
-      depth += 1;
-    } else if (source[index] === "}") {
-      depth -= 1;
-      if (depth === 0) {
-        const rule = parseKeyframeRule(
-          source.slice(start, index + 1).trim(),
-          sheet,
-          parentRule,
-        );
-        if (rule !== null) {
-          rules.push(rule);
-        }
-        start = index + 1;
-      }
-    }
-  }
-  return rules;
+  return parseCSSKeyframeRuleList(source).map(
+    (data) =>
+      new CSSKeyframeRule(data.keyText, data.declarations, sheet, parentRule),
+  );
 }
 
 function parseKeyframeRule(
@@ -1517,266 +1403,10 @@ function parseKeyframeRule(
   sheet: CSSStyleSheet | null,
   parentRule: CSSKeyframesRule,
 ): CSSKeyframeRule | null {
-  if (!hasBalancedBlock(source)) {
-    return null;
-  }
-  const openingBrace = source.indexOf("{");
-  const keyText = serializeKeyframeSelector(source.slice(0, openingBrace));
-  return keyText === null
+  const data = parseCSSKeyframeRule(source);
+  return data === null
     ? null
-    : new CSSKeyframeRule(
-        keyText,
-        source.slice(openingBrace + 1, -1).trim(),
-        sheet,
-        parentRule,
-      );
-}
-
-function serializeKeyframeSelector(source: string): string | null {
-  const selectors = source.split(",").map((selector) => selector.trim());
-  if (selectors.length === 0 || selectors.some((selector) => selector === "")) {
-    return null;
-  }
-  const serialized: string[] = [];
-  for (const selector of selectors) {
-    const lower = selector.toLowerCase();
-    if (lower === "from") {
-      serialized.push("0%");
-      continue;
-    }
-    if (lower === "to") {
-      serialized.push("100%");
-      continue;
-    }
-    const match = /^([+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?))%$/iu.exec(
-      selector,
-    );
-    if (match === null) {
-      return null;
-    }
-    const percentage = Number(match[1]);
-    if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) {
-      return null;
-    }
-    serialized.push(`${String(percentage)}%`);
-  }
-  return serialized.join(", ");
-}
-
-function serializeKeyframesName(source: string): string | null {
-  const name = source.trim();
-  const stringMatch = /^(?:"([^"]*)"|'([^']*)')$/u.exec(name);
-  if (stringMatch !== null) {
-    const value = stringMatch[1] ?? stringMatch[2] ?? "";
-    return isCSSIdentifier(value) ? value : name;
-  }
-  return isCSSIdentifier(name) ? name : null;
-}
-
-function isCSSIdentifier(value: string): boolean {
-  return /^-?(?:[_a-z]|[^\0-\x7f])(?:[_a-z0-9-]|[^\0-\x7f])*$/iu.test(value);
-}
-
-function isValidPageSelector(value: string): boolean {
-  return value
-    .split(",")
-    .map((selector) => selector.trim())
-    .every(
-      (selector) =>
-        selector !== "" &&
-        /^(?:[-_a-z][-_a-z0-9]*)?(?::(?:left|right|first|blank))*$/iu.test(
-          selector,
-        ),
-    );
-}
-
-function parseImportRule(
-  source: string,
-  sheet: CSSStyleSheet,
-): CSSImportRule | null {
-  const prelude = source
-    .replace(/^@import\s*/iu, "")
-    .replace(/;\s*$/u, "")
-    .trim();
-  const url = consumeImportURL(prelude);
-  if (url === null) {
-    return null;
-  }
-  let modifiers = prelude.slice(url.end).trim();
-  let layerName: string | null = null;
-  let invalidLayer = false;
-  if (/^layer(?:\s|$)/iu.test(modifiers)) {
-    layerName = "";
-    modifiers = modifiers.slice("layer".length).trim();
-  } else if (/^layer\(/iu.test(modifiers)) {
-    const layer = consumeFunction(modifiers, "layer");
-    const name = layer?.value.trim() ?? "";
-    if (
-      layer !== null &&
-      /^[-_a-z][-_a-z0-9]*(?:\.[-_a-z][-_a-z0-9]*)*$/iu.test(name)
-    ) {
-      layerName = name;
-      modifiers = modifiers.slice(layer.end).trim();
-    } else if (layer !== null) {
-      invalidLayer = true;
-      modifiers = modifiers.slice(layer.end).trim();
-    }
-  }
-  let supportsText: string | null = null;
-  if (invalidLayer) {
-    const comma = modifiers.indexOf(",");
-    modifiers = `not all${comma < 0 ? "" : modifiers.slice(comma)}`;
-  } else if (/^supports\(/iu.test(modifiers)) {
-    const supports = consumeFunction(modifiers, "supports");
-    if (supports !== null && supports.value.trim() !== "") {
-      supportsText = supports.value.trim();
-      modifiers = modifiers.slice(supports.end).trim();
-    }
-  }
-  return new CSSImportRule(
-    url.value,
-    modifiers,
-    layerName,
-    supportsText,
-    sheet,
-  );
-}
-
-function consumeImportURL(
-  source: string,
-): { value: string; end: number } | null {
-  const quote = source[0];
-  if (quote === '"' || quote === "'") {
-    let value = "";
-    for (let index = 1; index < source.length; index += 1) {
-      if (source[index] === quote) {
-        return { value, end: index + 1 };
-      }
-      if (source[index] === "\\" && index + 1 < source.length) {
-        index += 1;
-      }
-      value += source[index] ?? "";
-    }
-    return null;
-  }
-  if (!/^url\(/iu.test(source)) {
-    return null;
-  }
-  const url = consumeFunction(source, "url");
-  if (url === null) {
-    return null;
-  }
-  const value = url.value.trim();
-  const first = value[0];
-  const unquoted =
-    (first === '"' || first === "'") && value.at(-1) === first
-      ? value.slice(1, -1)
-      : value;
-  return unquoted === "" ? null : { value: unquoted, end: url.end };
-}
-
-function consumeFunction(
-  source: string,
-  name: string,
-): { value: string; end: number } | null {
-  const opening = name.length;
-  if (
-    source.slice(0, name.length).toLowerCase() !== name ||
-    source[opening] !== "("
-  ) {
-    return null;
-  }
-  let depth = 1;
-  let quote: string | null = null;
-  for (let index = opening + 1; index < source.length; index += 1) {
-    const character = source[index];
-    if (quote !== null) {
-      if (character === "\\") {
-        index += 1;
-      } else if (character === quote) {
-        quote = null;
-      }
-    } else if (character === '"' || character === "'") {
-      quote = character;
-    } else if (character === "(") {
-      depth += 1;
-    } else if (character === ")") {
-      depth -= 1;
-      if (depth === 0) {
-        return {
-          value: source.slice(opening + 1, index),
-          end: index + 1,
-        };
-      }
-    }
-  }
-  return null;
-}
-
-function parseStyleRule(
-  source: string,
-): { selector: string; declarations: string } | null {
-  if (!hasBalancedBlock(source)) {
-    return null;
-  }
-  const openingBrace = source.indexOf("{");
-  const selector = source.slice(0, openingBrace).trim();
-  if (selector.startsWith("@") || !isValidStyleRuleSelector(selector)) {
-    return null;
-  }
-  return {
-    selector,
-    declarations: source.slice(openingBrace + 1, -1).trim(),
-  };
-}
-
-function isValidStyleRuleSelector(selector: string): boolean {
-  if (
-    selector === "" ||
-    /[{};]/u.test(selector) ||
-    /(^|,)\s*(?:[!0-9]|$)/u.test(selector)
-  ) {
-    return false;
-  }
-  let parenthesisDepth = 0;
-  let bracketDepth = 0;
-  for (const character of selector) {
-    if (character === "(") {
-      parenthesisDepth += 1;
-    } else if (character === ")") {
-      parenthesisDepth -= 1;
-    } else if (character === "[") {
-      bracketDepth += 1;
-    } else if (character === "]") {
-      bracketDepth -= 1;
-    }
-    if (parenthesisDepth < 0 || bracketDepth < 0) {
-      return false;
-    }
-  }
-  return parenthesisDepth === 0 && bracketDepth === 0;
-}
-
-function hasBalancedBlock(source: string): boolean {
-  const openingBrace = source.indexOf("{");
-  if (openingBrace < 1 || !source.endsWith("}")) {
-    return false;
-  }
-  let depth = 0;
-  for (let index = openingBrace; index < source.length; index += 1) {
-    if (source[index] === "{") {
-      depth += 1;
-    } else if (source[index] === "}") {
-      depth -= 1;
-      if (depth === 0 && index !== source.length - 1) {
-        return false;
-      }
-      if (depth < 0) {
-        return false;
-      }
-    }
-  }
-  return depth === 0;
+    : new CSSKeyframeRule(data.keyText, data.declarations, sheet, parentRule);
 }
 
 function serializeStyleRule(selector: string, declarations: string): string {
