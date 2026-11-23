@@ -22,7 +22,7 @@
 
 - [ ] sequential focus navigation と CSS `reading-flow` / `reading-order` に基づく navigation order
 - [ ] editing API と `contenteditable`
-- [ ] `innerText` / `outerText`
+- [x] `innerText` / `outerText`
 
 ### Loading, rendering, and embedded content
 
@@ -98,7 +98,7 @@
 - [ ] `Navigator`
 - [ ] browsing context
 - [ ] XHTML/XML navigation と `readyState` / `readystatechange` / `stop()`
-- [ ] `Performance` interface、`performance.now()`、`performance.timeOrigin`
+- [x] `Performance` interface、`performance.now()`、`performance.timeOrigin`
 - [ ] dialog / popover の top layer と event
 - [ ] `Window.postMessage()` / `MessageEvent` の structured serialization、target origin 検査、source、および posted-message task delivery
 - [ ] `structuredClone`

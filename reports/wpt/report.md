@@ -4,17 +4,17 @@ WPT runner status (includes tentative tests): failed
 
 Source: wpt/wpt@c477719ab30e47400d47bb6dc042a6161c85a1a3
 
-Campaign: 20261123t100006278z-1148182
+Campaign: 20261123t140420240z-1729395
 
 Campaign state: completed
 
-Palim: da7598f2e3a5e4321bfa402b85b10cba67d9647b (dirty)
+Palim: 039585046c8c62c9cd862f2ba8888a8d247280c4
 
-Container image: sha256:d6652d0a6fd3b8dd4ed96f85e50bd1ec20c542aa68bedffede988517aab7db83
+Container image: sha256:79aeae4f1c9641495a22229fdcb70a095b4f90842f2994960ca90a1552c07cbd
 
-Snapshot: 2026-11-23T11:09:08.107Z
+Snapshot: 2026-11-23T14:49:17.632Z
 
-Attempts: 2231; worker failures: 0; retries: 0
+Attempts: 2229; worker failures: 0; retries: 0
 
 ## URL execution progress
 
@@ -22,14 +22,14 @@ This table includes every selected WPT URL, including tentative tests.
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2229 | 2229 | 1351 | 486 | 248 | 37 | 107 | 0 | 100.00% | 60.61% |
-| /custom-elements/ | 209 | 209 | 112 | 81 | 5 | 6 | 5 | 0 | 100.00% | 53.59% |
+| All | 2229 | 2229 | 1354 | 490 | 248 | 37 | 100 | 0 | 100.00% | 60.74% |
+| /custom-elements/ | 209 | 209 | 113 | 80 | 5 | 6 | 5 | 0 | 100.00% | 54.07% |
 | /css/cssom/ | 273 | 273 | 164 | 96 | 0 | 4 | 9 | 0 | 100.00% | 60.07% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 214 | 214 | 55 | 49 | 101 | 2 | 7 | 0 | 100.00% | 25.70% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/nodes/ | 415 | 415 | 330 | 55 | 5 | 1 | 24 | 0 | 100.00% | 79.52% |
-| /dom/ranges/ | 69 | 69 | 34 | 22 | 3 | 2 | 8 | 0 | 100.00% | 49.28% |
+| /dom/ranges/ | 69 | 69 | 41 | 23 | 3 | 2 | 0 | 0 | 100.00% | 59.42% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 96 | 96 | 60 | 28 | 0 | 2 | 6 | 0 | 100.00% | 62.50% |
 | /html/dom/documents/dom-tree-accessors/ | 57 | 57 | 56 | 1 | 0 | 0 | 0 | 0 | 100.00% | 98.25% |
@@ -38,7 +38,7 @@ This table includes every selected WPT URL, including tentative tests.
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 8 | 1 | 0 | 2 | 2 | 0 | 100.00% | 61.54% |
 | /sanitizer-api/ | 50 | 50 | 23 | 20 | 0 | 0 | 7 | 0 | 100.00% | 46.00% |
 | /shadow-dom/ | 317 | 317 | 88 | 61 | 132 | 5 | 31 | 0 | 100.00% | 27.76% |
-| /streams/writable-streams/ | 64 | 64 | 58 | 6 | 0 | 0 | 0 | 0 | 100.00% | 90.63% |
+| /streams/writable-streams/ | 64 | 64 | 53 | 10 | 0 | 0 | 1 | 0 | 100.00% | 82.81% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -49,14 +49,14 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2106 | 2106 | 1345 | 436 | 209 | 35 | 81 | 0 | 100.00% | 63.87% |
-| /custom-elements/ | 202 | 202 | 112 | 77 | 3 | 5 | 5 | 0 | 100.00% | 55.45% |
+| All | 2106 | 2106 | 1348 | 440 | 209 | 35 | 74 | 0 | 100.00% | 64.01% |
+| /custom-elements/ | 202 | 202 | 113 | 76 | 3 | 5 | 5 | 0 | 100.00% | 55.94% |
 | /css/cssom/ | 264 | 264 | 161 | 90 | 0 | 4 | 9 | 0 | 100.00% | 60.98% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 211 | 211 | 55 | 48 | 99 | 2 | 7 | 0 | 100.00% | 26.07% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/nodes/ | 415 | 415 | 330 | 55 | 5 | 1 | 24 | 0 | 100.00% | 79.52% |
-| /dom/ranges/ | 46 | 46 | 34 | 2 | 0 | 2 | 8 | 0 | 100.00% | 73.91% |
+| /dom/ranges/ | 46 | 46 | 41 | 3 | 0 | 2 | 0 | 0 | 100.00% | 89.13% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 94 | 94 | 60 | 26 | 0 | 2 | 6 | 0 | 100.00% | 63.83% |
 | /html/dom/documents/dom-tree-accessors/ | 56 | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -65,7 +65,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 8 | 1 | 0 | 2 | 2 | 0 | 100.00% | 61.54% |
 | /sanitizer-api/ | 49 | 49 | 22 | 20 | 0 | 0 | 7 | 0 | 100.00% | 44.90% |
 | /shadow-dom/ | 242 | 242 | 86 | 46 | 100 | 5 | 5 | 0 | 100.00% | 35.54% |
-| /streams/writable-streams/ | 64 | 64 | 58 | 6 | 0 | 0 | 0 | 0 | 100.00% | 90.63% |
+| /streams/writable-streams/ | 64 | 64 | 53 | 10 | 0 | 0 | 1 | 0 | 100.00% | 82.81% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -74,7 +74,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 68417 | 63197 | 4884 | 209 | 46 | 81 | 92.37% |
+| 107584 | 102359 | 4896 | 209 | 46 | 74 | 95.14% |
 
 ### Non-passing executed tests
 
@@ -184,7 +184,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/ttwf-cssom-doc-ext-load-tree-order.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 5 but got 1</code> |
 | /css/cssom/variable-names.html | fail | <code>assert_equals: appears on specified style (after serialization/re-parsing) expected 1 but got 0</code> |
 | /custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
-| /custom-elements/CustomElementRegistry.html | fail | <code>assert_array_equals: customElements.define must get 8 callbacks on the prototype lengths differ, expected array ["connectedCallback", "disconnectedCallback", "connectedMoveCallback", "adoptedCallback", "attributeChangedCallback", "formAssociatedCallback", "formResetCallback", "formDisabledCallback", "formStateRestoreCallback"] length 9, got ["connectedCallback", "disconnectedCallback", "connectedMoveCallback", "adoptedCallback", "attributeChangedCallback", "formAssociatedCallback", "formResetCallback", "formDisabledCallback"] length 8</code> |
 | /custom-elements/Document-createElement.html | fail | <code>assert_true: expected true got false</code> |
 | /custom-elements/Document-createElementNS-prefix-timing.html | error | <code>TypeError: Custom element is already constructed</code> |
 | /custom-elements/ElementInternals-accessibility-values.html | fail | <code>assert_equals: null default value expected (object) null but got (undefined) undefined</code> |
@@ -514,18 +513,11 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/query-target-in-load-event.html | timeout | <code>palim execution timed out</code> |
 | /dom/nodes/remove-and-adopt-thcrash.html | fail | <code>window.open is not a function. (In "window.open()", it is undefined)</code> |
 | /dom/nodes/remove-unscopable.html | fail | <code>Cannot convert undefined to object</code> |
-| /dom/ranges/Range-compareBoundaryPoints.html | timeout | <code>palim execution timed out</code> |
-| /dom/ranges/Range-comparePoint.html | timeout | <code>palim execution timed out</code> |
 | /dom/ranges/Range-extractContents-dynamic-end.html | fail | <code>Cannot convert undefined to object</code> |
 | /dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=closed | error | <code>TypeError: Cannot convert null to object</code> |
 | /dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=open | error | <code>TypeError: Cannot convert null to object</code> |
-| /dom/ranges/Range-insertNode.html | timeout | <code>TestRunner hit external timeout (this may indicate a hang)</code> |
-| /dom/ranges/Range-isPointInRange.html | timeout | <code>palim execution timed out</code> |
-| /dom/ranges/Range-mutations-dataChange.html | timeout | <code>palim execution timed out</code> |
-| /dom/ranges/Range-mutations-replaceData.html | timeout | <code>palim execution timed out</code> |
+| /dom/ranges/Range-insertNode.html | fail | <code>assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function "function() {<br>                try {<br>                    actualRange.insertNode(actualNode);<br>                } catch (e) {<br>                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {<br>                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);<br>                    }<br>                    if (actualDoctype != actualIframe.contentDocument.firstChild) {<br>                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);<br>                    }<br>                    throw e;<br>                }<br>            }" did not throw</code> |
 | /dom/ranges/Range-mutations-splitText.html | fail | <code>assert_equals: Wrong end container expected Text node "U" but got Text node "vwxyzab"</code> |
-| /dom/ranges/Range-set.html | timeout | <code>palim execution timed out</code> |
-| /dom/ranges/Range-surroundContents.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/DOMParser-parseFromString-url-base-pushstate.html | error | <code>ReferenceError: "history" is not defined</code> |
 | /domparsing/DOMParser-parseFromString-url-base.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/DOMParser-parseFromString-url-moretests.html | fail | <code>Invalid DOMParser receiver</code> |
@@ -821,6 +813,11 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/untriaged/user-interaction/editing/inheritance-of-content-editable-001.html | fail | <code>assert_equals: expected (string) "inherit" but got (undefined) undefined</code> |
 | /shadow-dom/untriaged/user-interaction/ranges-and-selections/test-002.html | fail | <code>s.getSelection is not a function. (In "s.getSelection()", it is undefined)</code> |
 | /shadow-dom/wheel-event-related-target.html | skip | <code>Executor does not support testdriver.js</code> |
+| /streams/writable-streams/aborting.any.html | fail | <code>The value belongs to another engine adapter</code> |
+| /streams/writable-streams/aborting.any.serviceworker.html | fail | <code>The value belongs to another engine adapter</code> |
+| /streams/writable-streams/aborting.any.sharedworker.html | fail | <code>The value belongs to another engine adapter</code> |
+| /streams/writable-streams/aborting.any.worker.html | fail | <code>The value belongs to another engine adapter</code> |
+| /streams/writable-streams/crashtests/garbage-collection.any.html | timeout | <code>b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.worker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |

@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261123t100006278z-1148182",
+    "id": "20261123t140420240z-1729395",
     "state": "completed",
     "palim": {
-      "revision": "da7598f2e3a5e4321bfa402b85b10cba67d9647b",
-      "dirty": true,
-      "imageId": "sha256:d6652d0a6fd3b8dd4ed96f85e50bd1ec20c542aa68bedffede988517aab7db83"
+      "revision": "039585046c8c62c9cd862f2ba8888a8d247280c4",
+      "dirty": false,
+      "imageId": "sha256:79aeae4f1c9641495a22229fdcb70a095b4f90842f2994960ca90a1552c07cbd"
     },
-    "lastAttemptSequence": 2231,
-    "snapshotAt": "2026-11-23T11:09:08.107Z",
+    "lastAttemptSequence": 2229,
+    "snapshotAt": "2026-11-23T14:49:17.632Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1351,
-    "fail": 486,
+    "pass": 1354,
+    "fail": 490,
     "skip": 248,
     "error": 37,
-    "timeout": 107,
+    "timeout": 100,
     "pending": 0
   },
   "areas": [
@@ -65,8 +65,8 @@
       "totals": {
         "total": 209,
         "executed": 209,
-        "pass": 112,
-        "fail": 81,
+        "pass": 113,
+        "fail": 80,
         "skip": 5,
         "error": 6,
         "timeout": 5,
@@ -143,11 +143,11 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 34,
-        "fail": 22,
+        "pass": 41,
+        "fail": 23,
         "skip": 3,
         "error": 2,
-        "timeout": 8,
+        "timeout": 0,
         "pending": 0
       }
     },
@@ -260,11 +260,11 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 58,
-        "fail": 6,
+        "pass": 53,
+        "fail": 10,
         "skip": 0,
         "error": 0,
-        "timeout": 0,
+        "timeout": 1,
         "pending": 0
       }
     },
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 68865,
-    "pass": 63282,
-    "fail": 5180,
+    "total": 108032,
+    "pass": 102444,
+    "fail": 5192,
     "skip": 248,
     "error": 48,
-    "timeout": 107
+    "timeout": 100
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1345,
-      "fail": 436,
+      "pass": 1348,
+      "fail": 440,
       "skip": 209,
       "error": 35,
-      "timeout": 81,
+      "timeout": 74,
       "pending": 0
     },
     "areas": [
@@ -333,8 +333,8 @@
         "totals": {
           "total": 202,
           "executed": 202,
-          "pass": 112,
-          "fail": 77,
+          "pass": 113,
+          "fail": 76,
           "skip": 3,
           "error": 5,
           "timeout": 5,
@@ -411,11 +411,11 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 34,
-          "fail": 2,
+          "pass": 41,
+          "fail": 3,
           "skip": 0,
           "error": 2,
-          "timeout": 8,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -528,11 +528,11 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 58,
-          "fail": 6,
+          "pass": 53,
+          "fail": 10,
           "skip": 0,
           "error": 0,
-          "timeout": 0,
+          "timeout": 1,
           "pending": 0
         }
       },
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 68417,
-      "pass": 63197,
-      "fail": 4884,
+      "total": 107584,
+      "pass": 102359,
+      "fail": 4896,
       "skip": 209,
       "error": 46,
-      "timeout": 81
+      "timeout": 74
     },
     "nonPassingTests": [
       {
@@ -1104,11 +1104,6 @@
         "url": "/custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html",
         "status": "fail",
         "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert undefined to object\""
-      },
-      {
-        "url": "/custom-elements/CustomElementRegistry.html",
-        "status": "fail",
-        "message": "assert_array_equals: customElements.define must get 8 callbacks on the prototype lengths differ, expected array [\"connectedCallback\", \"disconnectedCallback\", \"connectedMoveCallback\", \"adoptedCallback\", \"attributeChangedCallback\", \"formAssociatedCallback\", \"formResetCallback\", \"formDisabledCallback\", \"formStateRestoreCallback\"] length 9, got [\"connectedCallback\", \"disconnectedCallback\", \"connectedMoveCallback\", \"adoptedCallback\", \"attributeChangedCallback\", \"formAssociatedCallback\", \"formResetCallback\", \"formDisabledCallback\"] length 8"
       },
       {
         "url": "/custom-elements/Document-createElement.html",
@@ -2756,16 +2751,6 @@
         "message": "Cannot convert undefined to object"
       },
       {
-        "url": "/dom/ranges/Range-compareBoundaryPoints.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/dom/ranges/Range-comparePoint.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/dom/ranges/Range-extractContents-dynamic-end.html",
         "status": "fail",
         "message": "Cannot convert undefined to object"
@@ -2782,38 +2767,13 @@
       },
       {
         "url": "/dom/ranges/Range-insertNode.html",
-        "status": "timeout",
-        "message": "TestRunner hit external timeout (this may indicate a hang)"
-      },
-      {
-        "url": "/dom/ranges/Range-isPointInRange.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-dataChange.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/dom/ranges/Range-mutations-replaceData.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function \"function() {\n                try {\n                    actualRange.insertNode(actualNode);\n                } catch (e) {\n                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {\n                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);\n                    }\n                    if (actualDoctype != actualIframe.contentDocument.firstChild) {\n                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);\n                    }\n                    throw e;\n                }\n            }\" did not throw"
       },
       {
         "url": "/dom/ranges/Range-mutations-splitText.html",
         "status": "fail",
         "message": "assert_equals: Wrong end container expected Text node \"U\" but got Text node \"vwxyzab\""
-      },
-      {
-        "url": "/dom/ranges/Range-set.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
-        "url": "/dom/ranges/Range-surroundContents.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-base-pushstate.html",
@@ -4289,6 +4249,31 @@
         "url": "/shadow-dom/wheel-event-related-target.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/streams/writable-streams/aborting.any.html",
+        "status": "fail",
+        "message": "The value belongs to another engine adapter"
+      },
+      {
+        "url": "/streams/writable-streams/aborting.any.serviceworker.html",
+        "status": "fail",
+        "message": "The value belongs to another engine adapter"
+      },
+      {
+        "url": "/streams/writable-streams/aborting.any.sharedworker.html",
+        "status": "fail",
+        "message": "The value belongs to another engine adapter"
+      },
+      {
+        "url": "/streams/writable-streams/aborting.any.worker.html",
+        "status": "fail",
+        "message": "The value belongs to another engine adapter"
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
+        "status": "timeout",
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
