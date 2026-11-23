@@ -50,57 +50,6 @@ export function cssSelectorSpecificity(
   return [ids, classes, types];
 }
 
-export function parseCSSPseudoElement(
-  value: string | null,
-): string | null | undefined {
-  if (value === null || value === "" || !value.startsWith(":")) {
-    return null;
-  }
-  const decoded = decodeCSSIdentifierEscapes(value).toLowerCase();
-  const simple = /^(:{1,2})([a-z][a-z0-9-]*)$/u.exec(decoded);
-  if (simple !== null) {
-    const colons = simple[1];
-    const name = simple[2];
-    if (name === undefined || colons === undefined) {
-      return undefined;
-    }
-    if (name === "before" || name === "after") {
-      return `::${name}`;
-    }
-    return colons === "::" && SUPPORTED_SIMPLE_PSEUDO_ELEMENTS.has(name)
-      ? `::${name}`
-      : undefined;
-  }
-  const functional =
-    /^::(highlight|view-transition-(?:image-pair|group|old|new))\(\s*([a-z_][a-z0-9_-]*)\s*\)?$/u.exec(
-      decoded,
-    );
-  if (functional === null) {
-    return undefined;
-  }
-  const name = functional[1];
-  const argument = functional[2];
-  return name === undefined || argument === undefined
-    ? undefined
-    : `::${name}(${argument})`;
-}
-
-export function splitCSSPseudoSelector(selector: string): {
-  readonly elementSelector: string;
-  readonly pseudo: string | null | undefined;
-} {
-  const pseudoStart = selector.lastIndexOf(":");
-  if (pseudoStart < 0) {
-    return { elementSelector: selector, pseudo: null };
-  }
-  const firstColon =
-    selector[pseudoStart - 1] === ":" ? pseudoStart - 1 : pseudoStart;
-  return {
-    elementSelector: selector.slice(0, firstColon).trim() || "*",
-    pseudo: parseCSSPseudoElement(selector.slice(firstColon)),
-  };
-}
-
 export function computeCSSValues(
   candidates: ReadonlyMap<string, CSSCascadeCandidate>,
   parent: CSSComputedValues | null,
@@ -128,29 +77,6 @@ export function computeCSSValues(
     );
   }
   return Object.freeze(values) as CSSComputedValues;
-}
-
-const SUPPORTED_SIMPLE_PSEUDO_ELEMENTS = new Set([
-  "after",
-  "backdrop",
-  "before",
-  "checkmark",
-  "file-selector-button",
-  "grammar-error",
-  "marker",
-  "placeholder",
-  "spelling-error",
-  "view-transition",
-]);
-
-function decodeCSSIdentifierEscapes(value: string): string {
-  return value.replace(
-    /\\(?:([0-9a-fA-F]{1,6})[ \t\r\n\f]?|([^\r\n\f0-9a-fA-F]))/gu,
-    (_match, hexadecimal: string | undefined, character: string | undefined) =>
-      hexadecimal === undefined
-        ? (character ?? "")
-        : String.fromCodePoint(Number.parseInt(hexadecimal, 16)),
-  );
 }
 
 function compareCandidate(

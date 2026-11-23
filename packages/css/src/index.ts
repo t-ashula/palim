@@ -75,11 +75,13 @@ export type { CSSKeyframeRuleData, CSSRuleData } from "./stylesheet.js";
 export {
   computeCSSValues,
   cssSelectorSpecificity,
-  parseCSSPseudoElement,
   selectCSSCascadeCandidate,
-  splitCSSPseudoSelector,
 } from "./style-computation.js";
-export { parseCSSSelectors } from "./selectors.js";
+export {
+  parseCSSPseudoElement,
+  parseCSSSelectors,
+  splitCSSPseudoSelector,
+} from "./selectors.js";
 export type {
   AttributeSelector,
   Combinator,

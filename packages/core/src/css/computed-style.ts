@@ -16,8 +16,6 @@ import {
 import type { Element } from "../dom/nodes.js";
 import { Document as DOMDocument, ShadowRoot } from "../dom/nodes.js";
 
-export type { CSSComputedProperty } from "@palim/css";
-
 interface Declaration {
   readonly name: string;
   readonly value: string;

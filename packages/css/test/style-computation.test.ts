@@ -5,7 +5,6 @@ import {
   computeCSSValues,
   cssSelectorSpecificity,
   selectCSSCascadeCandidate,
-  splitCSSPseudoSelector,
 } from "../src/style-computation.js";
 
 function candidate(
@@ -25,11 +24,7 @@ function candidate(
 }
 
 describe("CSS style computation", () => {
-  it("parses pseudo selectors without a DOM object", () => {
-    expect(splitCSSPseudoSelector("main::before")).toEqual({
-      elementSelector: "main",
-      pseudo: "::before",
-    });
+  it("computes selector specificity without a DOM object", () => {
     expect(cssSelectorSpecificity("main.notice#selected")).toEqual([1, 1, 1]);
   });
 

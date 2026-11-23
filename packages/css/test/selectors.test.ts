@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseCSSSelectors } from "../src/selectors.js";
+import { parseCSSSelectors, splitCSSPseudoSelector } from "../src/selectors.js";
 
 describe("CSS selectors", () => {
   it("parses selector syntax without DOM objects", () => {
@@ -27,5 +27,12 @@ describe("CSS selectors", () => {
 
   it("rejects invalid selector syntax", () => {
     expect(() => parseCSSSelectors("main,,aside")).toThrow(SyntaxError);
+  });
+
+  it("separates pseudo-elements from element selectors", () => {
+    expect(splitCSSPseudoSelector("main::before")).toEqual({
+      elementSelector: "main",
+      pseudo: "::before",
+    });
   });
 });
