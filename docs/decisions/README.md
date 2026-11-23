@@ -74,3 +74,4 @@
 - [ADR-0071: CSS 宣言の構造化された状態](./0071-css-declaration-state.md)
 - [ADR-0072: CSS 処理と layout package の分担](./0072-css-processing-and-layout-package.md)
 - [ADR-0073: HTMLElement の rendered text](./0073-html-element-rendered-text.md)
+- [ADR-0074: Window Performance の疑似時刻](./0074-window-performance-clock.md)
