@@ -1,11 +1,13 @@
+import type { CSSDeclaration } from "@palim/css";
 import {
-  CSS_SHORTHAND_PROPERTY_NAMES,
+  cssDeclarationValue,
   cssPropertyIDLName,
-  cssShorthandLonghands,
-  expandCSSShorthand,
   isSupportedCSSProperty,
+  parseCSSDeclarations,
   parseCSSDeclarationValue,
-  serializeCSSShorthand,
+  removeCSSDeclaration,
+  serializeCSSDeclarations,
+  setCSSDeclaration,
   STANDARD_CSS_PROPERTIES,
   tokenizeCSS,
 } from "@palim/css";
@@ -93,8 +95,6 @@ import { URL } from "./url/index.js";
 import { requireArguments, toLong } from "./web-idl.js";
 import type { Window } from "./window-types.js";
 
-type CSSToken = ReturnType<typeof tokenizeCSS>[number];
-
 interface URLValue {
   href: string;
   readonly origin: string;
@@ -128,7 +128,7 @@ interface CSSStyleDeclarationTarget {
   readonly read: () => string;
   readonly write: (value: string) => void;
   readonly parentRule: CSSRule | null;
-  readonly declarations?: () => readonly InlineStyleProperty[];
+  readonly declarations?: () => readonly CSSDeclaration[];
   readonly readOnly?: boolean;
 }
 
@@ -416,14 +416,14 @@ export class CSSStyleDeclaration {
     if (cssStyleDeclarationTarget(this).readOnly === true) {
       return "";
     }
-    return serializeInlineStyleDeclarations(styleDeclarations(this));
+    return serializeCSSDeclarations(styleDeclarations(this));
   }
 
   set cssText(value: string) {
     ensureStyleDeclarationMutable(this);
     setStyleDeclarations(
       this,
-      parseInlineStyleDeclarations(legacyNullToEmptyString(value)),
+      parseCSSDeclarations(legacyNullToEmptyString(value)),
     );
   }
 
@@ -439,19 +439,13 @@ export class CSSStyleDeclaration {
   getPropertyValue(property: string): string {
     requireArguments(arguments.length, 1);
     const name = normalizedCSSPropertyName(domString(property));
-    const declaration = findStyleDeclaration(this, name);
-    if (declaration !== undefined) {
-      return declaration.value;
-    }
-    return shorthandValue(styleDeclarations(this), name)?.value ?? "";
+    return cssDeclarationValue(styleDeclarations(this), name)?.value ?? "";
   }
 
   getPropertyPriority(property: string): string {
     requireArguments(arguments.length, 1);
     const name = normalizedCSSPropertyName(domString(property));
-    const declaration =
-      findStyleDeclaration(this, name) ??
-      shorthandValue(styleDeclarations(this), name);
+    const declaration = cssDeclarationValue(styleDeclarations(this), name);
     return declaration?.important === true ? "important" : "";
   }
 
@@ -475,39 +469,24 @@ export class CSSStyleDeclaration {
     if (parsed === null || parsed.important) {
       return;
     }
-    const declarations = styleDeclarations(this);
-    setDeclaration(
-      declarations,
-      name,
-      parsed.value,
-      convertedPriority === "important",
+    setStyleDeclarations(
+      this,
+      setCSSDeclaration(
+        styleDeclarations(this),
+        name,
+        parsed.value,
+        convertedPriority === "important",
+      ),
     );
-    setStyleDeclarations(this, declarations);
   }
 
   removeProperty(property: string): string {
     requireArguments(arguments.length, 1);
     ensureStyleDeclarationMutable(this);
     const name = normalizedCSSPropertyName(domString(property));
-    const declarations = styleDeclarations(this);
-    const longhands = cssShorthandLonghands(name);
-    const declaration =
-      declarations.find((item) => item.name === name) ??
-      shorthandValue(declarations, name);
-    if (
-      declaration === undefined &&
-      (longhands === null ||
-        !declarations.some((item) => longhands.includes(item.name)))
-    ) {
-      return "";
-    }
-    setStyleDeclarations(
-      this,
-      declarations.filter((item) =>
-        longhands?.includes(item.name) === true ? false : item !== declaration,
-      ),
-    );
-    return declaration?.value ?? "";
+    const removed = removeCSSDeclaration(styleDeclarations(this), name);
+    setStyleDeclarations(this, removed.declarations);
+    return removed.value;
   }
 
   get parentRule(): CSSRule | null {
@@ -5768,12 +5747,6 @@ function reflectedString(element: Element, name: string): string {
   return element.getAttribute(name) ?? "";
 }
 
-interface InlineStyleProperty {
-  readonly name: string;
-  readonly value: string;
-  readonly important: boolean;
-}
-
 function createInlineStyleDeclaration(
   element: HTMLElement,
 ): CSSStyleProperties {
@@ -5922,12 +5895,10 @@ function cssStyleDeclarationTarget(
   return target;
 }
 
-function styleDeclarations(
-  declaration: CSSStyleDeclaration,
-): InlineStyleProperty[] {
+function styleDeclarations(declaration: CSSStyleDeclaration): CSSDeclaration[] {
   const target = cssStyleDeclarationTarget(declaration);
   return target.declarations === undefined
-    ? parseInlineStyleDeclarations(target.read())
+    ? parseCSSDeclarations(target.read())
     : [...target.declarations()];
 }
 
@@ -5940,269 +5911,12 @@ function ensureStyleDeclarationMutable(declaration: CSSStyleDeclaration): void {
   }
 }
 
-function findStyleDeclaration(
-  declaration: CSSStyleDeclaration,
-  property: string,
-): InlineStyleProperty | undefined {
-  return styleDeclarations(declaration).find(
-    (declaration) => declaration.name === property,
-  );
-}
-
-function shorthandValue(
-  declarations: readonly InlineStyleProperty[],
-  name: string,
-): InlineStyleProperty | undefined {
-  const longhands = cssShorthandLonghands(name);
-  if (longhands === null) {
-    return undefined;
-  }
-  const components = longhands.map((longhand) =>
-    declarations.find((declaration) => declaration.name === longhand),
-  );
-  const first = components[0];
-  if (
-    first === undefined ||
-    components.some((component) => component?.important !== first.important)
-  ) {
-    return undefined;
-  }
-  const value = serializeCSSShorthand(
-    name,
-    components.map((component) => component?.value ?? ""),
-  );
-  return value === null
-    ? undefined
-    : { name, value, important: first.important };
-}
-
-function setDeclaration(
-  declarations: InlineStyleProperty[],
-  name: string,
-  value: string,
-  important: boolean,
-): void {
-  const longhands = cssShorthandLonghands(name);
-  const values = longhands === null ? null : expandCSSShorthand(name, value);
-  const replacements =
-    longhands === null || values === null
-      ? [{ name, value, important }]
-      : longhands.map((longhand, index) => ({
-          name: longhand,
-          value: values[index] ?? "",
-          important,
-        }));
-  for (const replacement of replacements) {
-    const index = declarations.findIndex(
-      (declaration) => declaration.name === replacement.name,
-    );
-    if (index >= 0) {
-      declarations.splice(index, 1);
-    }
-    declarations.push(replacement);
-  }
-}
-
-function parseInlineStyleDeclarations(source: string): InlineStyleProperty[] {
-  const declarations: InlineStyleProperty[] = [];
-  for (const component of splitCSSComponents(
-    tokenizeCSS(source),
-    "semicolon",
-  )) {
-    const declarationTokens = declarationComponent(component);
-    const separator = topLevelTokenIndex(declarationTokens, "colon");
-    if (separator < 0) {
-      continue;
-    }
-    const nameTokens = trimCSSWhitespace(declarationTokens.slice(0, separator));
-    if (nameTokens.length !== 1 || nameTokens[0]?.type !== "ident") {
-      continue;
-    }
-    const name = normalizedCSSPropertyName(nameTokens[0].value);
-    if (!isSupportedCSSProperty(name)) {
-      continue;
-    }
-    const parsed = parseCSSDeclarationValue(
-      name,
-      declarationTokens.slice(separator + 1),
-    );
-    if (parsed === null) {
-      continue;
-    }
-    const affected = cssShorthandLonghands(name) ?? [name];
-    if (
-      affected.some(
-        (property) =>
-          declarations.find((declaration) => declaration.name === property)
-            ?.important === true && !parsed.important,
-      )
-    ) {
-      continue;
-    }
-    for (const property of affected) {
-      const oldIndex = declarations.findIndex(
-        (declaration) => declaration.name === property,
-      );
-      if (oldIndex >= 0) {
-        declarations.splice(oldIndex, 1);
-      }
-    }
-    setDeclaration(declarations, name, parsed.value, parsed.important);
-  }
-  return declarations;
-}
-
-function declarationComponent(
-  tokens: readonly CSSToken[],
-): readonly CSSToken[] {
-  let remainder = trimCSSWhitespace(tokens);
-  while (remainder[0]?.type === "at-keyword") {
-    const blockEnd = firstTopLevelBlockEnd(remainder);
-    if (blockEnd < 0) {
-      return [];
-    }
-    remainder = trimCSSWhitespace(remainder.slice(blockEnd + 1));
-  }
-  const colon = topLevelTokenIndex(remainder, "colon");
-  const blockEnd = firstTopLevelBlockEnd(remainder);
-  return blockEnd >= 0 && (colon < 0 || blockEnd < colon) ? [] : remainder;
-}
-
-function firstTopLevelBlockEnd(tokens: readonly CSSToken[]): number {
-  let depth = 0;
-  let entered = false;
-  for (const [index, token] of tokens.entries()) {
-    if (token.type === "open-curly") {
-      depth += 1;
-      entered = true;
-    } else if (token.type === "close-curly" && entered) {
-      depth -= 1;
-      if (depth === 0) {
-        return index;
-      }
-    }
-  }
-  return -1;
-}
-
-function splitCSSComponents(
-  tokens: readonly CSSToken[],
-  separator: CSSToken["type"],
-): CSSToken[][] {
-  const result: CSSToken[][] = [];
-  let current: CSSToken[] = [];
-  const stack: string[] = [];
-  for (const token of tokens) {
-    if (token.type === separator && stack.length === 0) {
-      result.push(current);
-      current = [];
-      continue;
-    }
-    updateCSSNesting(stack, token);
-    current.push(token);
-  }
-  result.push(current);
-  return result;
-}
-
-function topLevelTokenIndex(
-  tokens: readonly CSSToken[],
-  type: CSSToken["type"],
-): number {
-  const stack: string[] = [];
-  for (const [index, token] of tokens.entries()) {
-    if (token.type === type && stack.length === 0) {
-      return index;
-    }
-    updateCSSNesting(stack, token);
-  }
-  return -1;
-}
-
-function updateCSSNesting(stack: string[], token: CSSToken): void {
-  if (token.type === "function" || token.type === "open-paren") {
-    stack.push("close-paren");
-  } else if (token.type === "open-square") {
-    stack.push("close-square");
-  } else if (token.type === "open-curly") {
-    stack.push("close-curly");
-  } else if (token.type === stack.at(-1)) {
-    stack.pop();
-  }
-}
-
-function trimCSSWhitespace(tokens: readonly CSSToken[]): CSSToken[] {
-  let start = 0;
-  let end = tokens.length;
-  while (tokens[start]?.type === "whitespace") {
-    start += 1;
-  }
-  while (tokens[end - 1]?.type === "whitespace") {
-    end -= 1;
-  }
-  return tokens.slice(start, end);
-}
-
-function serializeInlineStyleDeclarations(
-  declarations: readonly InlineStyleProperty[],
-): string {
-  const serialized: string[] = [];
-  const emitted = new Set<string>();
-  for (const declaration of declarations) {
-    if (emitted.has(declaration.name)) {
-      continue;
-    }
-    const shorthand = CSS_SHORTHAND_PROPERTY_NAMES.find(
-      (candidate) =>
-        cssShorthandLonghands(candidate)?.includes(declaration.name) === true &&
-        shorthandLonghandsAreConsecutive(declarations, candidate) &&
-        shorthandValue(declarations, candidate) !== undefined,
-    );
-    const shorthandDeclaration =
-      shorthand === undefined
-        ? undefined
-        : shorthandValue(declarations, shorthand);
-    if (shorthand !== undefined && shorthandDeclaration !== undefined) {
-      for (const longhand of cssShorthandLonghands(shorthand) ?? []) {
-        emitted.add(longhand);
-      }
-      serialized.push(
-        `${shorthand}: ${shorthandDeclaration.value}${shorthandDeclaration.important ? " !important" : ""};`,
-      );
-      continue;
-    }
-    serialized.push(
-      `${declaration.name}: ${declaration.value}${declaration.important ? " !important" : ""};`,
-    );
-  }
-  return serialized.join(" ");
-}
-
-function shorthandLonghandsAreConsecutive(
-  declarations: readonly InlineStyleProperty[],
-  shorthand: string,
-): boolean {
-  const longhands = cssShorthandLonghands(shorthand);
-  if (longhands === null) {
-    return false;
-  }
-  const indexes = longhands.map((longhand) =>
-    declarations.findIndex((declaration) => declaration.name === longhand),
-  );
-  if (indexes.some((index) => index < 0)) {
-    return false;
-  }
-  const first = Math.min(...indexes);
-  const last = Math.max(...indexes);
-  return last - first + 1 === indexes.length;
-}
-
 function setStyleDeclarations(
   declaration: CSSStyleDeclaration,
-  declarations: readonly InlineStyleProperty[],
+  declarations: readonly CSSDeclaration[],
 ): void {
   const target = cssStyleDeclarationTarget(declaration);
-  const serialized = serializeInlineStyleDeclarations(declarations);
+  const serialized = serializeCSSDeclarations(declarations);
   if (target.read() !== serialized) {
     target.write(serialized);
   }

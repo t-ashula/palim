@@ -1,5 +1,6 @@
 import {
   CSS_NAMED_COLOR_KEYWORDS,
+  CSS_SHORTHAND_PROPERTY_NAMES,
   CSS_SYSTEM_COLOR_KEYWORDS,
   definitionForProperty,
   functionGrammar,
@@ -9,7 +10,11 @@ import {
   typeGrammar,
 } from "./definitions.js";
 import { isValidCSSMathLength } from "./math.js";
-import { cssShorthandLonghands, expandCSSShorthand } from "./shorthands.js";
+import {
+  cssShorthandLonghands,
+  expandCSSShorthand,
+  serializeCSSShorthand,
+} from "./shorthands.js";
 import type { CSSToken } from "./syntax.js";
 import { matchCSSGrammar, tokenizeCSS } from "./syntax.js";
 
@@ -112,6 +117,275 @@ export function parseCSSDeclarationValue(
   return isValidCSSPropertyValue(name, tokens, value)
     ? { value, important }
     : null;
+}
+
+export interface CSSDeclaration {
+  readonly name: string;
+  readonly value: string;
+  readonly important: boolean;
+}
+
+export function parseCSSDeclarations(source: string): CSSDeclaration[] {
+  const declarations: CSSDeclaration[] = [];
+  for (const component of splitComponents(tokenizeCSS(source), "semicolon")) {
+    const tokens = declarationComponent(component);
+    const separator = topLevelTokenIndex(tokens, "colon");
+    if (separator < 0) {
+      continue;
+    }
+    const nameTokens = trimWhitespace(tokens.slice(0, separator));
+    if (nameTokens.length !== 1 || nameTokens[0]?.type !== "ident") {
+      continue;
+    }
+    const name = normalizedPropertyName(nameTokens[0].value);
+    if (!isSupportedCSSProperty(name)) {
+      continue;
+    }
+    const parsed = parseCSSDeclarationValue(name, tokens.slice(separator + 1));
+    if (parsed === null) {
+      continue;
+    }
+    const affected = cssShorthandLonghands(name) ?? [name];
+    if (
+      affected.some(
+        (property) =>
+          declarations.find((declaration) => declaration.name === property)
+            ?.important === true && !parsed.important,
+      )
+    ) {
+      continue;
+    }
+    for (const property of affected) {
+      const index = declarations.findIndex(
+        (declaration) => declaration.name === property,
+      );
+      if (index >= 0) {
+        declarations.splice(index, 1);
+      }
+    }
+    replaceCSSDeclaration(declarations, name, parsed.value, parsed.important);
+  }
+  return declarations;
+}
+
+export function serializeCSSDeclarations(
+  declarations: readonly CSSDeclaration[],
+): string {
+  const serialized: string[] = [];
+  const emitted = new Set<string>();
+  for (const declaration of declarations) {
+    if (emitted.has(declaration.name)) {
+      continue;
+    }
+    const shorthand = CSS_SHORTHAND_PROPERTY_NAMES.find(
+      (candidate) =>
+        cssShorthandLonghands(candidate)?.includes(declaration.name) === true &&
+        shorthandLonghandsAreConsecutive(declarations, candidate) &&
+        cssDeclarationValue(declarations, candidate) !== null,
+    );
+    const shorthandDeclaration =
+      shorthand === undefined
+        ? null
+        : cssDeclarationValue(declarations, shorthand);
+    if (shorthand !== undefined && shorthandDeclaration !== null) {
+      for (const longhand of cssShorthandLonghands(shorthand) ?? []) {
+        emitted.add(longhand);
+      }
+      serialized.push(
+        `${shorthand}: ${shorthandDeclaration.value}${shorthandDeclaration.important ? " !important" : ""};`,
+      );
+      continue;
+    }
+    serialized.push(
+      `${declaration.name}: ${declaration.value}${declaration.important ? " !important" : ""};`,
+    );
+  }
+  return serialized.join(" ");
+}
+
+export function cssDeclarationValue(
+  declarations: readonly CSSDeclaration[],
+  name: string,
+): CSSDeclaration | null {
+  const declaration = declarations.find((item) => item.name === name);
+  if (declaration !== undefined) {
+    return declaration;
+  }
+  const longhands = cssShorthandLonghands(name);
+  if (longhands === null) {
+    return null;
+  }
+  const components = longhands.map((longhand) =>
+    declarations.find((item) => item.name === longhand),
+  );
+  const first = components[0];
+  if (
+    first === undefined ||
+    components.some((component) => component?.important !== first.important)
+  ) {
+    return null;
+  }
+  const value = serializeCSSShorthand(
+    name,
+    components.map((component) => component?.value ?? ""),
+  );
+  return value === null ? null : { name, value, important: first.important };
+}
+
+export function setCSSDeclaration(
+  declarations: readonly CSSDeclaration[],
+  name: string,
+  value: string,
+  important: boolean,
+): CSSDeclaration[] {
+  const result = [...declarations];
+  replaceCSSDeclaration(result, name, value, important);
+  return result;
+}
+
+export function removeCSSDeclaration(
+  declarations: readonly CSSDeclaration[],
+  name: string,
+): { readonly declarations: CSSDeclaration[]; readonly value: string } {
+  const longhands = cssShorthandLonghands(name);
+  const declaration = cssDeclarationValue(declarations, name);
+  if (
+    declaration === null &&
+    (longhands === null ||
+      !declarations.some((item) => longhands.includes(item.name)))
+  ) {
+    return { declarations: [...declarations], value: "" };
+  }
+  return {
+    declarations: declarations.filter((item) =>
+      longhands?.includes(item.name) === true ? false : item.name !== name,
+    ),
+    value: declaration?.value ?? "",
+  };
+}
+
+function replaceCSSDeclaration(
+  declarations: CSSDeclaration[],
+  name: string,
+  value: string,
+  important: boolean,
+): void {
+  const longhands = cssShorthandLonghands(name);
+  const values = longhands === null ? null : expandCSSShorthand(name, value);
+  const replacements =
+    longhands === null || values === null
+      ? [{ name, value, important }]
+      : longhands.map((longhand, index) => ({
+          name: longhand,
+          value: values[index] ?? "",
+          important,
+        }));
+  for (const replacement of replacements) {
+    const index = declarations.findIndex(
+      (declaration) => declaration.name === replacement.name,
+    );
+    if (index >= 0) {
+      declarations.splice(index, 1);
+    }
+    declarations.push(replacement);
+  }
+}
+
+function shorthandLonghandsAreConsecutive(
+  declarations: readonly CSSDeclaration[],
+  shorthand: string,
+): boolean {
+  const longhands = cssShorthandLonghands(shorthand);
+  if (longhands === null) {
+    return false;
+  }
+  const indexes = longhands.map((longhand) =>
+    declarations.findIndex((declaration) => declaration.name === longhand),
+  );
+  if (indexes.some((index) => index < 0)) {
+    return false;
+  }
+  return Math.max(...indexes) - Math.min(...indexes) + 1 === indexes.length;
+}
+
+function declarationComponent(
+  tokens: readonly CSSToken[],
+): readonly CSSToken[] {
+  let remainder = trimWhitespace(tokens);
+  while (remainder[0]?.type === "at-keyword") {
+    const blockEnd = firstTopLevelBlockEnd(remainder);
+    if (blockEnd < 0) {
+      return [];
+    }
+    remainder = trimWhitespace(remainder.slice(blockEnd + 1));
+  }
+  const colon = topLevelTokenIndex(remainder, "colon");
+  const blockEnd = firstTopLevelBlockEnd(remainder);
+  return blockEnd >= 0 && (colon < 0 || blockEnd < colon) ? [] : remainder;
+}
+
+function firstTopLevelBlockEnd(tokens: readonly CSSToken[]): number {
+  let depth = 0;
+  let entered = false;
+  for (const [index, token] of tokens.entries()) {
+    if (token.type === "open-curly") {
+      depth += 1;
+      entered = true;
+    } else if (token.type === "close-curly" && entered && --depth === 0) {
+      return index;
+    }
+  }
+  return -1;
+}
+
+function splitComponents(
+  tokens: readonly CSSToken[],
+  separator: CSSToken["type"],
+): CSSToken[][] {
+  const result: CSSToken[][] = [];
+  let current: CSSToken[] = [];
+  const stack: string[] = [];
+  for (const token of tokens) {
+    if (token.type === separator && stack.length === 0) {
+      result.push(current);
+      current = [];
+      continue;
+    }
+    updateNesting(stack, token);
+    current.push(token);
+  }
+  result.push(current);
+  return result;
+}
+
+function topLevelTokenIndex(
+  tokens: readonly CSSToken[],
+  type: CSSToken["type"],
+): number {
+  const stack: string[] = [];
+  for (const [index, token] of tokens.entries()) {
+    if (token.type === type && stack.length === 0) {
+      return index;
+    }
+    updateNesting(stack, token);
+  }
+  return -1;
+}
+
+function updateNesting(stack: string[], token: CSSToken): void {
+  if (token.type === "function" || token.type === "open-paren") {
+    stack.push("close-paren");
+  } else if (token.type === "open-square") {
+    stack.push("close-square");
+  } else if (token.type === "open-curly") {
+    stack.push("close-curly");
+  } else if (token.type === stack.at(-1)) {
+    stack.pop();
+  }
+}
+
+function normalizedPropertyName(name: string): string {
+  return name.startsWith("--") ? name : asciiLowercase(name);
 }
 
 function serializeStandardPropertyTokens(

@@ -28,12 +28,18 @@ export type {
   StandardCSSProperty,
 } from "./definitions.js";
 export {
+  cssDeclarationValue,
   cssPropertyIDLName,
   isSupportedCSSProperty,
+  parseCSSDeclarations,
   parseCSSDeclarationValue,
+  removeCSSDeclaration,
+  serializeCSSDeclarations,
+  setCSSDeclaration,
   serializeCSSColor,
   supportsCSSDeclaration,
 } from "./declarations.js";
+export type { CSSDeclaration } from "./declarations.js";
 export { matchCSSGrammar } from "./syntax.js";
 export type {
   CSSGrammar,

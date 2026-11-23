@@ -82,21 +82,27 @@ const properties = source.properties.map((property) => {
 const generated = {
   longhands: Object.fromEntries(
     properties.flatMap((property) => {
-      if (property?.kind !== "longhand") {return [];}
+      if (property?.kind !== "longhand") {
+        return [];
+      }
       const { name, ...definition } = property;
       return [[name, definition]];
     }),
   ),
   shorthands: Object.fromEntries(
     properties.flatMap((property) => {
-      if (property?.kind !== "shorthand") {return [];}
+      if (property?.kind !== "shorthand") {
+        return [];
+      }
       const { name, ...definition } = property;
       return [[name, definition]];
     }),
   ),
   aliases: Object.fromEntries(
     properties.flatMap((property) => {
-      if (property?.kind !== "alias") {return [];}
+      if (property?.kind !== "alias") {
+        return [];
+      }
       const { name, ...definition } = property;
       return [[name, definition]];
     }),
