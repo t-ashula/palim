@@ -72,3 +72,5 @@
 - [ADR-0069: 同期 XMLHttpRequest の host 実行](./0069-synchronous-xmlhttprequest-host-execution.md)
 - [ADR-0070: CSS rule object model の拡張](./0070-css-rule-object-model.md)
 - [ADR-0071: CSS 宣言の構造化された状態](./0071-css-declaration-state.md)
+- [ADR-0072: CSS 処理と layout package の分担](./0072-css-processing-and-layout-package.md)
+- [ADR-0073: HTMLElement の rendered text](./0073-html-element-rendered-text.md)
