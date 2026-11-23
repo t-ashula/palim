@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { setDocumentRenderedTextProvider } from "../src/index.js";
 import {
   parseHTML as parse,
   requireElement as element,
@@ -462,6 +463,49 @@ describe("HTML element interfaces", () => {
     expect(source.getAttribute("media")).toBe("print");
     expect(source.getAttribute("width")).toBe("640");
     expect(source.getAttribute("height")).toBe("480");
+  });
+});
+
+describe("HTMLElement rendered text", () => {
+  it("uses rendered text when available and descendant text otherwise", () => {
+    const document = parse("<main>descendant</main>");
+    const main = element(document, "main") as HTMLElement;
+    expect(main.innerText).toBe("descendant");
+
+    setDocumentRenderedTextProvider(document, {
+      renderedText: (target) => (target === main ? "rendered" : null),
+    });
+    expect(main.innerText).toBe("rendered");
+  });
+
+  it("turns line feeds into br elements in innerText", () => {
+    const document = parse("<main>before</main>");
+    const main = element(document, "main") as HTMLElement;
+    main.innerText = "first\n\nsecond";
+    expect(main.innerHTML).toBe("first<br><br>second");
+    main.innerText = "first\r\nsecond\rthird";
+    expect(main.innerHTML).toBe("first<br>second<br>third");
+  });
+
+  it("replaces outerText and merges adjacent text nodes", () => {
+    const document = parse("<main>before<span>target</span>after</main>");
+    const span = element(document, "span") as HTMLElement;
+    span.outerText = " replacement ";
+    const main = element(document, "main");
+    expect(main.textContent).toBe("before replacement after");
+    expect(main.childNodes).toHaveLength(1);
+  });
+
+  it("rejects outerText on an element without a parent", () => {
+    const document = parse();
+    const element = document.createElement("div") as HTMLElement;
+    let thrown: unknown;
+    try {
+      element.outerText = "replacement";
+    } catch (error) {
+      thrown = error;
+    }
+    expect(thrown).toMatchObject({ name: "NoModificationAllowedError" });
   });
 });
 

@@ -163,6 +163,47 @@ algorithms.set("flex", {
   },
 });
 
+const whiteSpaceLonghands = ["white-space-collapse", "text-wrap-mode"] as const;
+algorithms.set("white-space", {
+  longhands: whiteSpaceLonghands,
+  expand: (value) => {
+    const longhands = (() => {
+      switch (value.toLowerCase()) {
+        case "normal":
+          return ["collapse", "wrap"];
+        case "pre":
+          return ["preserve", "nowrap"];
+        case "pre-wrap":
+          return ["preserve", "wrap"];
+        case "pre-line":
+          return ["preserve-breaks", "wrap"];
+        case "nowrap":
+          return ["collapse", "nowrap"];
+        case "break-spaces":
+          return ["break-spaces", "wrap"];
+        default:
+          return null;
+      }
+    })();
+    return longhands === null
+      ? null
+      : mapLonghandValues(whiteSpaceLonghands, longhands);
+  },
+  serialize: (values) => {
+    const collapse = values.get("white-space-collapse");
+    const wrap = values.get("text-wrap-mode");
+    const keyword = new Map([
+      ["collapse wrap", "normal"],
+      ["preserve nowrap", "pre"],
+      ["preserve wrap", "pre-wrap"],
+      ["preserve-breaks wrap", "pre-line"],
+      ["collapse nowrap", "nowrap"],
+      ["break-spaces wrap", "break-spaces"],
+    ]).get(`${collapse ?? ""} ${wrap ?? ""}`);
+    return keyword ?? null;
+  },
+});
+
 export function cssShorthandLonghands(name: string): readonly string[] | null {
   return algorithms.get(name)?.longhands ?? null;
 }

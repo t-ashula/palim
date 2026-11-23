@@ -273,11 +273,14 @@ export {
   DOMImplementation,
   createHTMLStreamingSink,
   parseHTMLDocument,
+  renderedTextForElement,
   setDocumentURL,
   setDocumentGeometryProvider,
+  setDocumentRenderedTextProvider,
   setSlotChangeMicrotaskScheduler,
 } from "./dom/nodes.js";
 export type {
+  DocumentRenderedTextProvider,
   HTMLStreamingOperation,
   SlotChangeMicrotaskScheduler,
 } from "./dom/nodes.js";

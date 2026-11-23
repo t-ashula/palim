@@ -62,6 +62,7 @@ import {
   createElementImplementation,
   createElementInterface,
   createText,
+  renderedTextForElement,
   setDocumentElementFactory,
   setTemplateContents,
   shadowIncludingInclusiveDescendantNodes,
@@ -712,11 +713,11 @@ export class HTMLElement extends Element {
   }
 
   get innerText(): string {
-    return this.textContent ?? "";
+    return renderedTextForElement(this) ?? this.textContent ?? "";
   }
 
   set innerText(value: string) {
-    replaceText(this, domString(value));
+    this.replaceChildren(...textNodesWithLineBreaks(this, domString(value)));
   }
 
   get outerText(): string {
@@ -735,7 +736,11 @@ export class HTMLElement extends Element {
     if (document === null) {
       throw new TypeError("Element has no owner document");
     }
-    parent.replaceChild(createText(document, domString(value)), this);
+    const previous = this.previousSibling;
+    const next = this.nextSibling;
+    const replacements = textNodesWithLineBreaks(this, domString(value));
+    this.replaceWith(...replacements);
+    mergeReplacementTextNodes(previous, replacements, next);
   }
 
   attachInternals(): ElementInternals {
@@ -6035,6 +6040,52 @@ function replaceText(element: Element, value: string): void {
     throw new TypeError("Element has no owner document");
   }
   element.appendChild(createText(document, value));
+}
+
+function textNodesWithLineBreaks(element: Element, value: string): Node[] {
+  const document = element.ownerDocument;
+  if (document === null) {
+    throw new TypeError("Element has no owner document");
+  }
+  const lines = value
+    .replaceAll("\r\n", "\n")
+    .replaceAll("\r", "\n")
+    .split("\n");
+  const nodes: Node[] = [];
+  for (const [index, line] of lines.entries()) {
+    if (index > 0) {
+      nodes.push(document.createElement("br"));
+    }
+    if (line !== "") {
+      nodes.push(createText(document, line));
+    }
+  }
+  return nodes;
+}
+
+function mergeReplacementTextNodes(
+  previous: Node | null,
+  replacements: Node[],
+  next: Node | null,
+): void {
+  const first = replacements[0] ?? null;
+  let last = replacements.at(-1) ?? null;
+  if (previous instanceof Text && first instanceof Text) {
+    previous.data += first.data;
+    if (last === first) {
+      last = previous;
+    }
+    first.remove();
+  }
+  if (last instanceof Text && next instanceof Text) {
+    last.data += next.data;
+    next.remove();
+    return;
+  }
+  if (first === null && previous instanceof Text && next instanceof Text) {
+    previous.data += next.data;
+    next.remove();
+  }
 }
 
 function focusElement(element: HTMLElement): void {

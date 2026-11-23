@@ -75,6 +75,18 @@ const USER_AGENT_STYLE_RULES: readonly StyleRule[] = [
     declarations: [{ name: "display", value: "none", important: false }],
     order: 2,
   },
+  {
+    selectors: ["pre"],
+    declarations: [
+      {
+        name: "white-space-collapse",
+        value: "preserve",
+        important: false,
+      },
+      { name: "text-wrap-mode", value: "nowrap", important: false },
+    ],
+    order: 3,
+  },
 ];
 
 export function computedStyle(

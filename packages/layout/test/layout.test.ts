@@ -1,8 +1,8 @@
 import type { Document, Element } from "@palim/core";
-import { DOMParser } from "@palim/core";
+import { DOMParser, HTMLElement } from "@palim/core";
 import { expect, test } from "vitest";
 
-import { layoutDocument } from "../src/index.js";
+import { layoutDocument, updateDocumentLayout } from "../src/index.js";
 
 test("places blocks and wraps inline boxes using font advances", () => {
   const document = parse(
@@ -48,6 +48,40 @@ test("does not create a line box for collapsible whitespace", () => {
   expect(
     layout.elementsFromPoint(10, 20).map((element) => element.localName),
   ).toEqual(["html"]);
+});
+
+test("provides rendered text to HTMLElement", () => {
+  const document = parse(
+    '<main>before <span style="text-transform: uppercase">child</span><div>block</div><span style="display: none">hidden</span>after<br>end</main>',
+  );
+  updateDocumentLayout(document, { width: 100, height: 100 });
+  const main = required(document, "main");
+  if (!(main instanceof HTMLElement)) {
+    throw new TypeError("main is not an HTMLElement");
+  }
+  expect(main.innerText).toBe("before CHILD\nblock\nafter\nend");
+});
+
+test("applies visibility and white-space to rendered text", () => {
+  const document = parse(
+    '<main><span style="visibility: hidden">hidden</span><span style="white-space: pre">  one\n two </span></main>',
+  );
+  updateDocumentLayout(document, { width: 100, height: 100 });
+  const main = required(document, "main");
+  if (!(main instanceof HTMLElement)) {
+    throw new TypeError("main is not an HTMLElement");
+  }
+  expect(main.innerText).toBe("  one\n two ");
+});
+
+test("falls back to descendant text when the element has no CSS box", () => {
+  const document = parse('<main style="display: none">descendant</main>');
+  updateDocumentLayout(document, { width: 100, height: 100 });
+  const main = required(document, "main");
+  if (!(main instanceof HTMLElement)) {
+    throw new TypeError("main is not an HTMLElement");
+  }
+  expect(main.innerText).toBe("descendant");
 });
 
 test("hit tests normal-flow boxes from front to back", () => {

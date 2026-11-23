@@ -1,8 +1,11 @@
-import type { CSSComputedValues, Document, Element } from "@palim/core";
+import type { CSSComputedValues, Document, Node } from "@palim/core";
 import {
   computedStyle,
   DOMRect,
+  Element,
   setDocumentGeometryProvider,
+  setDocumentRenderedTextProvider,
+  Text,
 } from "@palim/core";
 
 export interface LayoutViewport {
@@ -34,6 +37,7 @@ export interface DocumentLayout {
   fragments(element: Element): readonly CSSBoxFragment[];
   clientRects(element: Element): readonly DOMRect[];
   elementsFromPoint(x: number, y: number): readonly Element[];
+  renderedText(element: Element): string | null;
   usedValues(element: Element): CSSUsedValues | null;
 }
 
@@ -57,6 +61,10 @@ class LiveDocumentLayout implements DocumentLayout {
     return layoutDocument(this.document, this.viewport).elementsFromPoint(x, y);
   }
 
+  renderedText(element: Element): string | null {
+    return layoutDocument(this.document, this.viewport).renderedText(element);
+  }
+
   usedValues(element: Element): CSSUsedValues | null {
     return layoutDocument(this.document, this.viewport).usedValues(element);
   }
@@ -71,6 +79,9 @@ export function updateDocumentLayout(
   setDocumentGeometryProvider(document, {
     clientRects: (element) => layout.clientRects(element),
     elementsFromPoint: (x, y) => layout.elementsFromPoint(x, y),
+  });
+  setDocumentRenderedTextProvider(document, {
+    renderedText: (element) => layout.renderedText(element),
   });
   return layout;
 }
@@ -99,6 +110,12 @@ class LayoutResult implements DocumentLayout {
   }
   usedValues(element: Element): CSSUsedValues | null {
     return this.#usedValues.get(element) ?? null;
+  }
+  renderedText(element: Element): string | null {
+    if (this.fragments(element).length === 0) {
+      return null;
+    }
+    return collectRenderedText(element);
   }
   clientRects(element: Element): readonly DOMRect[] {
     return this.fragments(element).map(
@@ -529,4 +546,134 @@ function whiteSpaceValue(style: CSSComputedValues): string {
     return "pre-line";
   }
   return wrap === "nowrap" ? "nowrap" : "normal";
+}
+
+function collectRenderedText(element: Element): string {
+  const output = new RenderedTextOutput();
+  appendRenderedNode(element, output, true);
+  return output.value();
+}
+
+class RenderedTextOutput {
+  #value = "";
+  #pendingSpace = false;
+
+  text(value: string, preserve: boolean, preserveBreaks: boolean): void {
+    const normalized = value.replaceAll("\r\n", "\n").replaceAll("\r", "\n");
+    if (preserve) {
+      this.#flushSpace();
+      this.#value += normalized;
+      return;
+    }
+    for (const character of normalized) {
+      if (/\s/u.test(character)) {
+        if (preserveBreaks && character === "\n") {
+          this.break(1);
+        } else if (this.#value !== "" && !this.#value.endsWith("\n")) {
+          this.#pendingSpace = true;
+        }
+      } else {
+        this.#flushSpace();
+        this.#value += character;
+      }
+    }
+  }
+
+  break(count: number): void {
+    this.#pendingSpace = false;
+    this.#value = this.#value.replace(/[ \t]+$/u, "");
+    if (this.#value === "") {
+      return;
+    }
+    const current = /\n+$/u.exec(this.#value)?.[0].length ?? 0;
+    this.#value += "\n".repeat(Math.max(0, count - current));
+  }
+
+  tab(): void {
+    this.#pendingSpace = false;
+    if (this.#value !== "" && !/[\n\t]$/u.test(this.#value)) {
+      this.#value += "\t";
+    }
+  }
+
+  value(): string {
+    return this.#value.replace(/\n+$/u, "");
+  }
+
+  #flushSpace(): void {
+    if (this.#pendingSpace) {
+      this.#value += " ";
+      this.#pendingSpace = false;
+    }
+  }
+}
+
+function appendRenderedNode(
+  node: Node,
+  output: RenderedTextOutput,
+  isRoot = false,
+): void {
+  if (node instanceof Text) {
+    const parent = node.parentElement;
+    if (parent === null) {
+      return;
+    }
+    const style = computedStyle(parent);
+    if (style.visibility !== "visible") {
+      return;
+    }
+    const whiteSpace = whiteSpaceValue(style);
+    output.text(
+      transformText(node.data, styleValue(style, "text-transform")),
+      whiteSpace === "pre" || whiteSpace === "pre-wrap",
+      whiteSpace === "pre-line",
+    );
+    return;
+  }
+  if (!(node instanceof Element)) {
+    return;
+  }
+  const style = computedStyle(node);
+  if (style.display === "none") {
+    return;
+  }
+  if (node.localName === "br") {
+    output.break(1);
+    return;
+  }
+  const block = !isRoot && isBlockDisplay(style.display);
+  if (block) {
+    output.break(node.localName === "p" ? 2 : 1);
+  }
+  for (const child of node.childNodes) {
+    appendRenderedNode(child, output);
+  }
+  if (style.display.includes("table-cell")) {
+    output.tab();
+  } else if (style.display.includes("table-row")) {
+    output.break(1);
+  } else if (block) {
+    output.break(node.localName === "p" ? 2 : 1);
+  }
+}
+
+function isBlockDisplay(display: string): boolean {
+  return /(^| )(block|flow-root|flex|grid|list-item|table)( |$)/u.test(display);
+}
+
+function transformText(value: string, transform: string): string {
+  if (transform.includes("uppercase")) {
+    return value.toUpperCase();
+  }
+  if (transform.includes("lowercase")) {
+    return value.toLowerCase();
+  }
+  if (transform.includes("capitalize")) {
+    return value.replace(
+      /(^|\s)(\S)/gu,
+      (_match, prefix: string, character: string) =>
+        `${prefix}${character.toUpperCase()}`,
+    );
+  }
+  return value;
 }

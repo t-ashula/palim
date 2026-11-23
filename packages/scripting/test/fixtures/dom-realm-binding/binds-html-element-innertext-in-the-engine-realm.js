@@ -5,12 +5,38 @@ if (target.innerText !== "before child") {
 if (!Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "innerText")) {
   throw new Error("HTMLElement.prototype does not expose innerText");
 }
+if (!Object.prototype.hasOwnProperty.call(HTMLElement.prototype, "outerText")) {
+  throw new Error("HTMLElement.prototype does not expose outerText");
+}
+
+target.innerText = null;
+if (target.textContent !== "") {
+  throw new Error("HTMLElement.innerText does not treat null as empty");
+}
 
 target.innerText = {
   toString() {
-    return "after";
+    return "after\nline";
   },
 };
-if (target.textContent !== "after" || target.children.length !== 0) {
+if (
+  target.textContent !== "afterline" ||
+  target.children.length !== 1 ||
+  target.children[0].localName !== "br"
+) {
   throw new Error("HTMLElement.innerText setter is invalid");
+}
+
+const detached = testDocument.createElement("div");
+let outerTextError;
+try {
+  detached.outerText = "replacement";
+} catch (error) {
+  outerTextError = error;
+}
+if (
+  outerTextError === undefined ||
+  outerTextError.name !== "NoModificationAllowedError"
+) {
+  throw new Error("HTMLElement.outerText exception is invalid");
 }

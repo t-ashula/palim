@@ -2760,6 +2760,33 @@ export interface DocumentGeometryProvider {
   clientRects(element: Element): readonly DOMRect[];
   elementsFromPoint(x: number, y: number): readonly Element[];
 }
+
+export interface DocumentRenderedTextProvider {
+  renderedText(element: Element): string | null;
+}
+
+const DOCUMENT_RENDERED_TEXT_PROVIDERS = new WeakMap<
+  Document,
+  DocumentRenderedTextProvider
+>();
+
+export function setDocumentRenderedTextProvider(
+  document: Document,
+  provider: DocumentRenderedTextProvider,
+): void {
+  DOCUMENT_RENDERED_TEXT_PROVIDERS.set(document, provider);
+}
+
+export function renderedTextForElement(element: Element): string | null {
+  const document = element.ownerDocument;
+  if (document === null || !element.isConnected) {
+    return null;
+  }
+  return (
+    DOCUMENT_RENDERED_TEXT_PROVIDERS.get(document)?.renderedText(element) ??
+    null
+  );
+}
 const DOCUMENT_GEOMETRY_PROVIDERS = new WeakMap<
   Document,
   DocumentGeometryProvider

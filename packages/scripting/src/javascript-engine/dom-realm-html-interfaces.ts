@@ -391,12 +391,41 @@ export function installHTMLElementMembers(
       if (element === null) {
         return binding.typeError("Invalid HTMLElement receiver");
       }
+      const argument = argumentsList[0];
+      if (argument !== undefined && binding.engine.isNull(argument)) {
+        element.innerText = "";
+        return binding.undefined();
+      }
       const value = binding.stringArgument(argumentsList, 0, "innerText");
       if (value.type === "throw") {
         return value;
       }
       element.innerText = value.value;
       return binding.undefined();
+    },
+  );
+  binding.attribute(
+    binding.htmlElementPrototype,
+    "outerText",
+    (thisValue) => {
+      const element = binding.htmlElement(thisValue);
+      return element === null
+        ? binding.typeError("Invalid HTMLElement receiver")
+        : binding.primitive(element.outerText);
+    },
+    (thisValue, argumentsList) => {
+      const element = binding.htmlElement(thisValue);
+      if (element === null) {
+        return binding.typeError("Invalid HTMLElement receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "outerText");
+      if (value.type === "throw") {
+        return value;
+      }
+      return binding.domOperationResult(() => {
+        element.outerText = value.value;
+        return binding.undefined();
+      });
     },
   );
 }

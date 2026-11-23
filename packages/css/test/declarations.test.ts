@@ -30,6 +30,13 @@ describe("CSS declarations", () => {
     expect(serializeCSSDeclarations(declarations)).toBe("margin: 1px 2px;");
   });
 
+  it("expands the white-space shorthand", () => {
+    expect(parseCSSDeclarations("white-space: pre")).toEqual([
+      { name: "white-space-collapse", value: "preserve", important: false },
+      { name: "text-wrap-mode", value: "nowrap", important: false },
+    ]);
+  });
+
   it("removes all longhands represented by a shorthand", () => {
     const declarations = setCSSDeclaration([], "padding", "1px 2px", false);
     expect(removeCSSDeclaration(declarations, "padding")).toEqual({

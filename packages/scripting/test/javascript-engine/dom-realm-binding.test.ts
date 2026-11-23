@@ -977,7 +977,7 @@ describe("DOMRealmBinding", () => {
       fixture("binds-html-element-innertext-in-the-engine-realm.js"),
     );
 
-    expect(document.getElementById("target")?.textContent).toBe("after");
+    expect(document.getElementById("target")?.innerHTML).toBe("after<br>line");
   });
 
   it("exposes HTMLElement focus members in the engine realm", () => {
