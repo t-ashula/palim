@@ -1,4 +1,4 @@
-import { supportsCSSDeclaration } from "./properties.js";
+import { supportsCSSDeclaration } from "./declarations.js";
 
 export const CSS = {
   escape(value: string): string {

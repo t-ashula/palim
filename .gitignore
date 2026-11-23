@@ -5,6 +5,7 @@ node_modules/
 /packages/core/src/html/entities.json
 /packages/core/src/url/idna-mapping.json
 /packages/core/src/url/idna-properties.json
+/packages/css/src/generated-definitions.json
 
 conformance/*/*/
 

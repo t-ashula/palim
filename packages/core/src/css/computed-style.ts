@@ -1,8 +1,7 @@
 import type { CSSLonghandProperty, CSSNumericToken } from "@palim/css";
 import {
   CSS_LONGHAND_PROPERTIES,
-  CSS_PROPERTY_DEFINITIONS,
-  CSS_SYSTEM_COLOR_KEYWORDS,
+  definitionForProperty,
   resolveCSSMathLength,
   serializeCSSColor,
 } from "@palim/css";
@@ -43,9 +42,7 @@ interface StyleRule {
   readonly order: number;
 }
 
-const COMPUTED_PROPERTIES = CSS_LONGHAND_PROPERTIES.filter(
-  (property) => property !== "src",
-);
+const COMPUTED_PROPERTIES = CSS_LONGHAND_PROPERTIES;
 
 const BLOCK_ELEMENTS = new Set([
   "address",
@@ -518,14 +515,17 @@ function resolveValue(
   parent: ComputedStyle | null,
   resolved: Readonly<ResolvedStyleValues>,
 ): string {
-  const definition = CSS_PROPERTY_DEFINITIONS[property];
+  const definition = definitionForProperty(property);
+  if (definition?.kind !== "longhand") {
+    throw new Error(`Missing CSS property definition for ${property}`);
+  }
   if (
     specified === "inherit" ||
     (specified === "unset" && definition.inherited)
   ) {
     return (
       parent?.[property] ??
-      computedValue(property, definition.initial, parent, resolved)
+      computedValue(property, definition.initialText, parent, resolved)
     );
   }
   const cascaded =
@@ -535,8 +535,8 @@ function resolveValue(
     specified === "revert-layer" ||
     specified === "unset"
       ? definition.inherited
-        ? (parent?.[property] ?? definition.initial)
-        : definition.initial
+        ? (parent?.[property] ?? definition.initialText)
+        : definition.initialText
       : specified;
   return computedValue(property, cascaded, parent, resolved);
 }
@@ -575,9 +575,6 @@ function computedValue(
       numericPixels(parent?.["font-size"] ?? "16px") ?? 16,
     );
   }
-  if (property === "background-position") {
-    return computedBackgroundPosition(specified);
-  }
   if (property === "line-height" && /^\d+(?:\.\d+)?%$/u.test(specified)) {
     const fontSize = numericPixels(resolved["font-size"] ?? "16px") ?? 16;
     return `${String((Number.parseFloat(specified) / 100) * fontSize)}px`;
@@ -606,13 +603,6 @@ function computedValue(
     if (keyword !== undefined) {
       return keyword;
     }
-  }
-  if (property === "box-shadow") {
-    return specified.replace(/\b[a-z][a-z0-9-]*\b/giu, (component) =>
-      CSS_SYSTEM_COLOR_KEYWORDS.has(component.toLowerCase())
-        ? "rgb(0, 0, 0)"
-        : component,
-    );
   }
   return computedMathLength(
     specified,
@@ -659,25 +649,6 @@ function resolveLengthToken(
     type: "length" as const,
     value: factor === null ? null : token.value * factor,
   };
-}
-
-function computedBackgroundPosition(value: string): string {
-  return value
-    .split(",")
-    .map((layer) => {
-      const components = layer.trim().split(/\s+/u);
-      const specified =
-        components.length !== 1
-          ? components.join(" ")
-          : components[0] === "top" || components[0] === "bottom"
-            ? `center ${components[0]}`
-            : `${components[0] ?? "center"} center`;
-      return specified
-        .replace(/\b(?:left|top)\b/gu, "0%")
-        .replace(/\bcenter\b/gu, "50%")
-        .replace(/\b(?:right|bottom)\b/gu, "100%");
-    })
-    .join(", ");
 }
 
 function computedLength(value: string, inheritedFontSize: string): string {

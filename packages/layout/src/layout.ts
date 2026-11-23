@@ -198,7 +198,7 @@ function layoutBlock(
   const padding = edges(style, "padding", availableWidth);
   const border = borderEdges(style);
   const width =
-    usedLength(style.width, availableWidth) ??
+    usedLength(styleValue(style, "width"), availableWidth) ??
     Math.max(
       0,
       availableWidth -
@@ -222,7 +222,8 @@ function layoutBlock(
     width,
     result,
   );
-  const contentHeight = usedLength(style.height) ?? childrenHeight;
+  const contentHeight =
+    usedLength(styleValue(style, "height")) ?? childrenHeight;
   const boxWidth =
     width + padding.left + padding.right + border.left + border.right;
   const boxHeight =
@@ -275,9 +276,12 @@ function layoutChildren(
       }
       const metrics = fontMetrics(child);
       const childWidth = metrics.advance(
-        normalizeText(child.textContent ?? "", style["white-space"]),
+        normalizeText(child.textContent ?? "", whiteSpaceValue(style)),
       );
-      const childHeight = usedLineHeight(style["line-height"], metrics);
+      const childHeight = usedLineHeight(
+        styleValue(style, "line-height"),
+        metrics,
+      );
       if (cursorX > x && cursorX + childWidth > x + width) {
         cursorY += lineHeight;
         cursorX = x;
@@ -302,7 +306,7 @@ function layoutChildren(
       cursorX += childWidth;
       lineHeight = Math.max(lineHeight, childHeight);
     } else if (node.nodeType === 3) {
-      const whiteSpace = computedStyle(element)["white-space"];
+      const whiteSpace = whiteSpaceValue(computedStyle(element));
       if (
         whiteSpace !== "pre" &&
         whiteSpace !== "pre-wrap" &&
@@ -322,7 +326,10 @@ function layoutChildren(
         cursorX += advance;
         lineHeight = Math.max(
           lineHeight,
-          usedLineHeight(computedStyle(element)["line-height"], metrics),
+          usedLineHeight(
+            styleValue(computedStyle(element), "line-height"),
+            metrics,
+          ),
         );
       }
     }
@@ -332,7 +339,7 @@ function layoutChildren(
 
 function fontMetrics(element: Element): FontMetrics {
   return new BuiltinFontMetrics(
-    length(computedStyle(element)["font-size"]) ?? 16,
+    length(styleValue(computedStyle(element), "font-size")) ?? 16,
   );
 }
 function usedLineHeight(value: string, metrics: FontMetrics): number {
@@ -353,10 +360,12 @@ function edges(
   percentageBasis?: number,
 ) {
   return {
-    top: usedLength(style[`${prefix}-top`], percentageBasis) ?? 0,
-    right: usedLength(style[`${prefix}-right`], percentageBasis) ?? 0,
-    bottom: usedLength(style[`${prefix}-bottom`], percentageBasis) ?? 0,
-    left: usedLength(style[`${prefix}-left`], percentageBasis) ?? 0,
+    top: usedLength(styleValue(style, `${prefix}-top`), percentageBasis) ?? 0,
+    right:
+      usedLength(styleValue(style, `${prefix}-right`), percentageBasis) ?? 0,
+    bottom:
+      usedLength(styleValue(style, `${prefix}-bottom`), percentageBasis) ?? 0,
+    left: usedLength(styleValue(style, `${prefix}-left`), percentageBasis) ?? 0,
   };
 }
 
@@ -409,5 +418,28 @@ function visibleBorderWidth(
   const borderStyle = style[`border-${side}-style`];
   return borderStyle === "none" || borderStyle === "hidden"
     ? 0
-    : (length(style[`border-${side}-width`]) ?? 0);
+    : (length(styleValue(style, `border-${side}-width`)) ?? 0);
+}
+
+function styleValue(
+  style: ReturnType<typeof computedStyle>,
+  property: keyof ReturnType<typeof computedStyle>,
+): string {
+  const value = style[property];
+  if (value === undefined) {
+    throw new Error(`Missing computed value for ${property}`);
+  }
+  return value;
+}
+
+function whiteSpaceValue(style: ReturnType<typeof computedStyle>): string {
+  const collapse = styleValue(style, "white-space-collapse");
+  const wrap = styleValue(style, "text-wrap-mode");
+  if (collapse === "preserve") {
+    return wrap === "nowrap" ? "pre" : "pre-wrap";
+  }
+  if (collapse === "preserve-breaks") {
+    return "pre-line";
+  }
+  return wrap === "nowrap" ? "nowrap" : "normal";
 }

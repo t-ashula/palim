@@ -1,6 +1,22 @@
 import { describe, expect, it } from "vitest";
 
-import { tokenizeCSS } from "../src/index.js";
+import {
+  functionGrammar,
+  grammarKeywords,
+  propertyGrammar,
+  typeGrammar,
+} from "../src/definitions.js";
+import {
+  definitionForProperty,
+  matchCSSGrammar,
+  tokenizeCSS,
+} from "../src/index.js";
+
+const resolver = {
+  type: typeGrammar,
+  property: propertyGrammar,
+  function: functionGrammar,
+};
 
 describe("CSS tokenization", () => {
   it("normalizes input and preserves token source text", () => {
@@ -20,5 +36,25 @@ describe("CSS tokenization", () => {
       { type: "ident", value: "a", raw: "a" },
       { type: "ident", value: "�b", raw: "�b" },
     ]);
+  });
+
+  it("matches property value syntax", () => {
+    const width = definitionForProperty("width");
+    expect(width).not.toBeNull();
+    if (width === null) {
+      return;
+    }
+
+    expect(
+      matchCSSGrammar(width.grammar, tokenizeCSS("12px"), resolver),
+    ).toEqual([{ kind: "dimension", value: 12, unit: "px" }]);
+    expect(
+      matchCSSGrammar(width.grammar, tokenizeCSS("-1px"), resolver),
+    ).toBeNull();
+  });
+
+  it("collects keywords through type references", () => {
+    expect(grammarKeywords("named-color")).toContain("rebeccapurple");
+    expect(grammarKeywords("system-color")).toContain("canvastext");
   });
 });
