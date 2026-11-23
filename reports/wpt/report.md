@@ -4,15 +4,15 @@ WPT runner status (includes tentative tests): failed
 
 Source: wpt/wpt@c477719ab30e47400d47bb6dc042a6161c85a1a3
 
-Campaign: 20261121t122405360z-1480702
+Campaign: 20261123t044049769z-4108074
 
 Campaign state: completed
 
-Palim: 98dfe4958606dfe5ac0ee2d14682140a909eeaf6
+Palim: 1cc9f68c5b54b5c73c82e4fe1f08398d3aa9bb74 (dirty)
 
-Container image: sha256:06bd9584e61ae078987e6abb9b635d3497811869a9aad741075c35d74bb4072d
+Container image: sha256:d56b4e1a366a31c8c2ee053c5e8a5ee6f6601c17a20211fd50baad8c0d5db13c
 
-Snapshot: 2026-11-21T13:08:12.548Z
+Snapshot: 2026-11-23T05:22:02.543Z
 
 Attempts: 2229; worker failures: 0; retries: 0
 
@@ -22,22 +22,22 @@ This table includes every selected WPT URL, including tentative tests.
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2229 | 2229 | 1285 | 557 | 248 | 40 | 99 | 0 | 100.00% | 57.65% |
-| /custom-elements/ | 209 | 209 | 109 | 83 | 5 | 7 | 5 | 0 | 100.00% | 52.15% |
-| /css/cssom/ | 273 | 273 | 119 | 140 | 0 | 6 | 8 | 0 | 100.00% | 43.59% |
+| All | 2229 | 2229 | 1333 | 508 | 248 | 37 | 103 | 0 | 100.00% | 59.80% |
+| /custom-elements/ | 209 | 209 | 109 | 84 | 5 | 6 | 5 | 0 | 100.00% | 52.15% |
+| /css/cssom/ | 273 | 273 | 155 | 103 | 0 | 4 | 11 | 0 | 100.00% | 56.78% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 214 | 214 | 54 | 50 | 101 | 2 | 7 | 0 | 100.00% | 25.23% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/nodes/ | 415 | 415 | 329 | 56 | 5 | 1 | 24 | 0 | 100.00% | 79.28% |
-| /dom/ranges/ | 69 | 69 | 41 | 23 | 3 | 2 | 0 | 0 | 100.00% | 59.42% |
+| /dom/ranges/ | 69 | 69 | 40 | 23 | 3 | 2 | 1 | 0 | 100.00% | 57.97% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /domparsing/ | 96 | 96 | 48 | 40 | 0 | 2 | 6 | 0 | 100.00% | 50.00% |
+| /domparsing/ | 96 | 96 | 57 | 31 | 0 | 2 | 6 | 0 | 100.00% | 59.38% |
 | /html/dom/documents/dom-tree-accessors/ | 57 | 57 | 56 | 1 | 0 | 0 | 0 | 0 | 100.00% | 98.25% |
 | /html/dom/elements/ | 70 | 70 | 24 | 31 | 1 | 12 | 2 | 0 | 100.00% | 34.29% |
 | /html/syntax/parsing/ | 236 | 236 | 203 | 28 | 0 | 1 | 4 | 0 | 100.00% | 86.02% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 7 | 2 | 0 | 2 | 2 | 0 | 100.00% | 53.85% |
-| /sanitizer-api/ | 50 | 50 | 20 | 23 | 0 | 0 | 7 | 0 | 100.00% | 40.00% |
-| /shadow-dom/ | 317 | 317 | 86 | 63 | 132 | 5 | 31 | 0 | 100.00% | 27.13% |
+| /sanitizer-api/ | 50 | 50 | 23 | 20 | 0 | 0 | 7 | 0 | 100.00% | 46.00% |
+| /shadow-dom/ | 317 | 317 | 87 | 62 | 132 | 5 | 31 | 0 | 100.00% | 27.44% |
 | /streams/writable-streams/ | 64 | 64 | 57 | 6 | 0 | 0 | 1 | 0 | 100.00% | 89.06% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
@@ -49,21 +49,21 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2106 | 2106 | 1282 | 504 | 209 | 38 | 73 | 0 | 100.00% | 60.87% |
-| /custom-elements/ | 202 | 202 | 109 | 79 | 3 | 6 | 5 | 0 | 100.00% | 53.96% |
-| /css/cssom/ | 264 | 264 | 118 | 132 | 0 | 6 | 8 | 0 | 100.00% | 44.70% |
+| All | 2106 | 2106 | 1327 | 458 | 209 | 35 | 77 | 0 | 100.00% | 63.01% |
+| /custom-elements/ | 202 | 202 | 109 | 80 | 3 | 5 | 5 | 0 | 100.00% | 53.96% |
+| /css/cssom/ | 264 | 264 | 152 | 97 | 0 | 4 | 11 | 0 | 100.00% | 57.58% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 211 | 211 | 54 | 49 | 99 | 2 | 7 | 0 | 100.00% | 25.59% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/nodes/ | 415 | 415 | 329 | 56 | 5 | 1 | 24 | 0 | 100.00% | 79.28% |
-| /dom/ranges/ | 46 | 46 | 41 | 3 | 0 | 2 | 0 | 0 | 100.00% | 89.13% |
+| /dom/ranges/ | 46 | 46 | 40 | 3 | 0 | 2 | 1 | 0 | 100.00% | 86.96% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /domparsing/ | 94 | 94 | 48 | 38 | 0 | 2 | 6 | 0 | 100.00% | 51.06% |
+| /domparsing/ | 94 | 94 | 57 | 29 | 0 | 2 | 6 | 0 | 100.00% | 60.64% |
 | /html/dom/documents/dom-tree-accessors/ | 56 | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /html/dom/elements/ | 70 | 70 | 24 | 31 | 1 | 12 | 2 | 0 | 100.00% | 34.29% |
 | /html/syntax/parsing/ | 234 | 234 | 203 | 27 | 0 | 0 | 4 | 0 | 100.00% | 86.75% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 7 | 2 | 0 | 2 | 2 | 0 | 100.00% | 53.85% |
-| /sanitizer-api/ | 49 | 49 | 19 | 23 | 0 | 0 | 7 | 0 | 100.00% | 38.78% |
+| /sanitizer-api/ | 49 | 49 | 22 | 20 | 0 | 0 | 7 | 0 | 100.00% | 44.90% |
 | /shadow-dom/ | 242 | 242 | 85 | 47 | 100 | 5 | 5 | 0 | 100.00% | 35.12% |
 | /streams/writable-streams/ | 64 | 64 | 57 | 6 | 0 | 0 | 1 | 0 | 100.00% | 89.06% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
@@ -74,50 +74,34 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 107577 | 100750 | 6496 | 209 | 49 | 73 | 93.65% |
+| 107566 | 102001 | 5233 | 209 | 46 | 77 | 94.83% |
 
 ### Non-passing executed tests
 
 | URL | Status | Message |
 | --- | --- | --- |
-| /css/cssom/CSSCounterStyleRule.html | fail | <code>assert_false: expected false got true</code> |
-| /css/cssom/CSSFontFaceRule.html | fail | <code>assert_false: expected false got true</code> |
-| /css/cssom/CSSFontFeatureValuesRule.html | fail | <code>assert_equals: expected 14 but got 1</code> |
-| /css/cssom/CSSGroupingRule-insertRule-computed.html | fail | <code>assert_equals: The initial color should be blue expected "rgb(0, 0, 255)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSGroupingRule-insertRule.html | fail | <code>assert_not_equals: got disallowed value "* {  }"</code> |
+| /css/cssom/CSSFontFeatureValuesRule.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html | fail | <code>Cannot convert null to object</code> |
-| /css/cssom/CSSImportRule-media-identity.html | fail | <code>Cannot convert null to object</code> |
-| /css/cssom/CSSKeyframeRule-keyText-edge-cases.html | error | <code>TypeError: Cannot convert undefined to object</code> |
-| /css/cssom/CSSKeyframeRule-keyText.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/CSSKeyframeRule.html | error | <code>TypeError: Cannot convert undefined to object</code> |
-| /css/cssom/CSSKeyframesRule-appendRule-invalid.html | fail | <code>rule.appendRule is not a function. (In "rule.appendRule("from { opacity: 0 } garbage")", it is undefined)</code> |
-| /css/cssom/CSSKeyframesRule-appendRule-multiple.html | fail | <code>keyframes.appendRule is not a function. (In "keyframes.appendRule("from { opacity: 0 }")", it is undefined)</code> |
-| /css/cssom/CSSKeyframesRule-deleteRule-detach.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/CSSKeyframesRule-indexed-getter.html | fail | <code>assert_equals: expected (number) 2 but got (undefined) undefined</code> |
-| /css/cssom/CSSKeyframesRule.html | fail | <code>assert_equals: CSSKeyframesRule name attribute expected (string) "foo" but got (undefined) undefined</code> |
-| /css/cssom/CSSNamespaceRule.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/CSSRule-type.html | fail | <code>"CSSNamespaceRule" is not defined</code> |
-| /css/cssom/CSSStyleRule-selectorText-setter.html | fail | <code>assert_equals: expected "p, .foo" but got "123invalid"</code> |
-| /css/cssom/CSSStyleRule-set-selectorText-namespace.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/CSSStyleRule-set-selectorText.html | fail | <code>assert_equals: expected ".style0" but got "!!"</code> |
-| /css/cssom/CSSStyleRule.html | fail | <code>assert_equals: expected (number) 5 but got (undefined) undefined</code> |
-| /css/cssom/CSSStyleSheet-constructable-cssRules.html | fail | <code>assert_equals: Sheet should apply expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet-constructable-duplicate.html | fail | <code>assert_equals: duplicate stylesheet should take right position in the cascade expected "1" but got "auto"</code> |
+| /css/cssom/CSSKeyframesRule.html | fail | <code>assert_equals: &lt;string&gt; name 'default' expected "@keyframes\"default\"{}" but got "@keyframesdefault{}"</code> |
+| /css/cssom/CSSStyleRule-selectorText-setter.html | fail | <code>assert_equals: expected "#id { color: green; }" but got "#id { color: green }"</code> |
+| /css/cssom/CSSStyleRule-set-selectorText-namespace.html | fail | <code>assert_equals: expected "rgb(255, 0, 255)" but got "rgba(0, 0, 0, 0)"</code> |
+| /css/cssom/CSSStyleRule-set-selectorText.html | fail | <code>assert_equals: expected ".style0" but got "-"</code> |
+| /css/cssom/CSSStyleSheet-constructable-baseURL.html | fail | <code>assert_equals: expected "url(\"http://web-platform.test:8000/custom/path/example.png\")" but got "url(\"example.png\")"</code> |
+| /css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html | fail | <code>assert_equals: Should insert the sheet at the right position and not crash expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
 | /css/cssom/CSSStyleSheet-constructable-invalidation.html | fail | <code>assert_equals: Sheet should apply expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet-constructable-replace-cssRules.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
 | /css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html | fail | <code>assert_equals: precondition expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet-constructable.html | fail | <code>Cannot convert undefined to object</code> |
+| /css/cssom/CSSStyleSheet-constructable.html | fail | <code>assert_true: expected true got false</code> |
 | /css/cssom/CSSStyleSheet-modify-after-removal.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/CSSStyleSheet-template-adoption.html | fail | <code>assert_equals: Sheet should apply expected "rgb(0, 0, 255)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet.html | fail | <code>assert_equals: [SameObject] cssRules attribute after insertRule function expected (number) 1 but got (undefined) undefined</code> |
+| /css/cssom/CSSStyleSheet-template-adoption.html | fail | <code>assert_equals: expected 0 but got 1</code> |
+| /css/cssom/CSSStyleSheet.html | fail | <code>styleSheet.addRule is not a function. (In "styleSheet.addRule("@media all", "#foo { color: red }")", it is undefined)</code> |
+| /css/cssom/HTMLLinkElement-disabled-001.html | fail | <code>assert_equals: expected null but got Element node &lt;link title="alt" rel="stylesheet" href="data:text/css,ht...</code> |
+| /css/cssom/HTMLLinkElement-disabled-002.html | fail | <code>assert_equals: expected null but got Element node &lt;link title="alt" rel="alternate stylesheet" href="data:t...</code> |
 | /css/cssom/HTMLLinkElement-load-event.html | fail | <code>assert_equals: Should expose the sheet to the OM before running script expected 1 but got 0</code> |
 | /css/cssom/MediaList.html | fail | <code>assert_equals: MediaList mediaText attribute should be updated expected "speech" but got ""</code> |
 | /css/cssom/MutationObserver-style.html | fail | <code>assert_equals: times callback called expected 2 but got 1</code> |
-| /css/cssom/StyleSheet-properties.html | fail | <code>assert_equals: expected (string) "text/css" but got (undefined) undefined</code> |
-| /css/cssom/adoptedstylesheets-cascade-order.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/adoptedstylesheets-modify-array-and-sheet.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/adoptedstylesheets-observablearray-removal.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/adoptedstylesheets-observablearray.html | fail | <code>Cannot convert undefined to object</code> |
+| /css/cssom/StyleSheet-properties.html | fail | <code>assert_equals: expected (object) null but got (undefined) undefined</code> |
+| /css/cssom/adoptedstylesheets-cascade-order.html | fail | <code>assert_equals: expected "rgb(102, 51, 153)" but got "rebeccapurple"</code> |
+| /css/cssom/adoptedstylesheets-observablearray.html | fail | <code>assert_throws_dom: function "() =&gt; { document.adoptedStyleSheets.push(nonConstructedStyleSheet); }" threw object "TypeError: adoptedStyleSheets entries must be CSSStyleSheet objects" that is not a DOMException NotAllowedError: property "code" is equal to undefined, expected 0</code> |
 | /css/cssom/at-namespace.html | fail | <code>assert_throws_dom: function "function() {<br>    s.sheet.insertRule('@namespace myhtml url("http://www.w3.org/1999/xhtml")', 0);<br>  }" threw object "[object DOMException]" that is not a DOMException InvalidStateError: property "code" is equal to 12, expected 11</code> |
 | /css/cssom/base-uri.html | fail | <code>assert_true: url("something.png") expected true got false</code> |
 | /css/cssom/border-shorthand-serialization.html | fail | <code>assert_equals: border shorthand isn't serialized if border-image longhands are not initial expected "" but got "1px solid black"</code> |
@@ -129,29 +113,24 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/computed-style-002.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/computed-style-003.html | error | <code>TypeError: Cannot convert undefined to object</code> |
 | /css/cssom/computed-style-004.html | error | <code>TypeError: Cannot convert undefined to object</code> |
-| /css/cssom/computed-style-005.html | fail | <code>assert_equals: expected "10px" but got "auto"</code> |
+| /css/cssom/computed-style-005.html | fail | <code>assert_equals: expected "0px" but got "0"</code> |
 | /css/cssom/computed-style-set-property.html | fail | <code>assert_throws_dom: function "function() {<br>        document.defaultView.getComputedStyle(document.body, null).webkitTransition = "";<br>    }" did not throw</code> |
-| /css/cssom/css-rule-selector-text.html | fail | <code>assert_equals: length should be 3 expected 3 but got 2</code> |
 | /css/cssom/css-style-attr-decl-block.html | fail | <code>assert_equals: number of mutation records after changing cssText with the same content expected 1 but got 0</code> |
 | /css/cssom/css-style-reparse.html | fail | <code>assert_equals: expected "42px" but got "0px"</code> |
 | /css/cssom/cssimportrule-parent.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/cssimportrule.html | fail | <code>assert_equals: expected (number) 5 but got (undefined) undefined</code> |
+| /css/cssom/cssimportrule.html | fail | <code>assert_true: expected true got false</code> |
 | /css/cssom/cssom-fontfacerule-constructors.html | fail | <code>assert_equals: expected "[object CSSFontFaceRule]" but got "[object Object]"</code> |
-| /css/cssom/cssom-fontfacerule.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/cssom-getPropertyValue-common-checks.html | fail | <code>assert_array_equals: lengths differ, expected array [] length 0, got [["background", ""], ["border-block", ""], ["border-inline", ""], ["border-radius", ""], ["gap", ""], ["grid", ""], ["grid-area", ""], ["grid-column", ""], ["grid-row", ""], ["grid-template", ""], ["list-style", ""], ["src", ""]] length 12</code> |
-| /css/cssom/cssom-pagerule.html | fail | <code>assert_equals: expected (undefined) undefined but got (number) 1</code> |
-| /css/cssom/cssom-ruleTypeAndOrder.html | fail | <code>Cannot convert undefined to object</code> |
+| /css/cssom/cssom-fontfacerule.html | fail | <code>assert_equals: expected (string) "url(\"http://foo/bar/font.ttf\")" but got (undefined) undefined</code> |
+| /css/cssom/cssom-getPropertyValue-common-checks.html | timeout | <code>palim execution timed out</code> |
+| /css/cssom/cssom-pagerule.html | fail | <code>assert_equals: expected "named:first" but got "named:First"</code> |
+| /css/cssom/cssstyledeclaration-all-shorthand.html | fail | <code>assert_equals: expected "revert" but got ""</code> |
+| /css/cssom/cssstyledeclaration-csstext-all-shorthand.html | fail | <code>assert_equals: expected "--a: a; all: inherit; --b: b;" but got "--a: a; -webkit-text-fill-color: inherit; -webkit-text-stroke-color: inherit; -webkit-text-stroke-width: inherit; accent-color: inherit; align-content: inherit; align-items: inherit; align-self: inherit; alignment-baseline: inherit; anchor-name: inherit; anchor-scope: inherit; animation-composition: inherit; animation-delay-end: inherit; animation-delay-start: inherit; animation-direction: inherit; animation-duration: inherit; animation-fill-mode: inherit; animation-iteration-count: inherit; animation-name: inherit; animation-play-state: inherit; animation-range-center: inherit; animation-range-end: inherit; animation-range-start: inherit; animation-timeline: inherit; animation-timing-function: inherit; animation-trigger: inherit; appearance: inherit; aspect-ratio: inherit; backdrop-filter: inherit; backface-visibility: inherit; background-attachment: inherit; background-blend-mode: inherit; background-clip: inherit; background-color: inherit; background-image: inherit; background-origin: inherit; background-position-block: inherit; background-position-inline: inherit; background-position-x: inherit; background-position-y: inherit; background-repeat: inherit; background-repeat-block: inherit; background-repeat-inline: inherit; background-repeat-x: inherit; background-repeat-y: inherit; background-size: inherit; baseline-shift: inherit; baseline-source: inherit; block-ellipsis: inherit; block-size: inherit; block-step-align: inherit; block-step-insert: inherit; block-step-round: inherit; block-step-size: inherit; bookmark-label: inherit; bookmark-level: inherit; bookmark-state: inherit; border-block-end-clip: inherit; border-block-end: inherit; border-block-start-clip: inherit; border-block-start: inherit; border-bottom-clip: inherit; border-bottom-color: inherit; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; border-bottom-style: inherit; border-bottom-width: inherit; border-boundary: inherit; border-collapse: inherit; border-end-end-radius: inherit; border-end-start-radius: inherit; border-image-outset: inherit; border-image-repeat: inherit; border-image-slice: inherit; border-image-source: inherit; border-image-width: inherit; border-inline-end-clip: inherit; border-inline-end: inherit; border-inline-start-clip: inherit; border-inline-start: inherit; border-left-clip: inherit; border-left: inherit; border-limit: inherit; border-right-clip: inherit; border-right: inherit; border-shape: inherit; border-spacing: inherit; border-start-end-radius: inherit; border-start-start-radius: inherit; border-top-clip: inherit; border-top-color: inherit; border-top-left-radius: inherit; border-top-right-radius: inherit; border-top-style: inherit; border-top-width: inherit; bottom: inherit; box-decoration-break: inherit; box-shadow-blur: inherit; box-shadow-color: inherit; box-shadow-offset: inherit; box-shadow-position: inherit; box-shadow-spread: inherit; box-sizing: inherit; box-snap: inherit; break-after: inherit; break-before: inherit; break-inside: inherit; caption-side: inherit; caret-animation: inherit; caret-color: inherit; caret-shape: inherit; clear: inherit; clip: inherit; clip-path: inherit; clip-rule: inherit; color: inherit; color-interpolation: inherit; color-interpolation-filters: inherit; color-scheme: inherit; column-count: inherit; column-fill: inherit; column-gap: inherit; column-height: inherit; column-rule-break: inherit; column-rule-color: inherit; column-rule-inset-cap-end: inherit; column-rule-inset-cap-start: inherit; column-rule-inset-junction-end: inherit; column-rule-inset-junction-start: inherit; column-rule-style: inherit; column-rule-visibility-items: inherit; column-rule-width: inherit; column-span: inherit; column-wrap: inherit; contain: inherit; contain-intrinsic-block-size: inherit; contain-intrinsic-height: inherit; contain-intrinsic-inline-size: inherit; contain-intrinsic-width: inherit; container-name: inherit; container-type: inherit; content: inherit; content-visibility: inherit; continue: inherit; copy-into: inherit; corner-bottom-shape: inherit; corner-block-end-shape: inherit; corner-block-start-shape: inherit; corner-top-shape: inherit; counter-increment: inherit; counter-reset: inherit; counter-set: inherit; cue-after: inherit; cue-before: inherit; cursor: inherit; cx: inherit; cy: inherit; d: inherit; display: inherit; dominant-baseline: inherit; dynamic-range-limit: inherit; empty-cells: inherit; event-trigger: inherit; event-trigger-name: inherit; event-trigger-source: inherit; field-sizing: inherit; fill: inherit; fill-break: inherit; fill-color: inherit; fill-image: inherit; fill-opacity: inherit; fill-origin: inherit; fill-position: inherit; fill-repeat: inherit; fill-rule: inherit; fill-size: inherit; filter: inherit; fit-tolerance: inherit; flex-basis: inherit; flex-direction: inherit; flex-grow: inherit; flex-line-count: inherit; flex-shrink: inherit; flex-wrap: inherit; float: inherit; float-defer: inherit; float-offset: inherit; float-reference: inherit; flood-color: inherit; flood-opacity: inherit; flow-from: inherit; flow-into: inherit; font-family: inherit; font-feature-settings: inherit; font-kerning: inherit; font-language-override: inherit; font-optical-sizing: inherit; font-palette: inherit; font-size: inherit; font-size-adjust: inherit; font-style: inherit; font-synthesis-position: inherit; font-synthesis-small-caps: inherit; font-synthesis-style: inherit; font-synthesis-weight: inherit; font-variant-alternates: inherit; font-variant-caps: inherit; font-variant-east-asian: inherit; font-variant-emoji: inherit; font-variant-ligatures: inherit; font-variant-numeric: inherit; font-variant-position: inherit; font-variation-settings: inherit; font-weight: inherit; font-width: inherit; footnote-display: inherit; footnote-policy: inherit; forced-color-adjust: inherit; frame-sizing: inherit; glyph-orientation-vertical: inherit; grid-auto-columns: inherit; grid-auto-flow: inherit; grid-auto-rows: inherit; grid-column-end: inherit; grid-column-start: inherit; grid-row-end: inherit; grid-row-start: inherit; grid-template-areas: inherit; grid-template-columns: inherit; grid-template-rows: inherit; hanging-punctuation: inherit; hyphenate-character: inherit; hyphenate-limit-chars: inherit; hyphenate-limit-last: inherit; hyphenate-limit-lines: inherit; hyphenate-limit-zone: inherit; hyphens: inherit; image-animation: inherit; image-orientation: inherit; image-rendering: inherit; image-resolution: inherit; initial-letter: inherit; initial-letter-align: inherit; initial-letter-wrap: inherit; inline-size: inherit; inline-sizing: inherit; input-security: inherit; inset-block: inherit; inset-inline: inherit; interactivity: inherit; interest-delay: inherit; interpolate-size: inherit; isolation: inherit; justify-content: inherit; justify-items: inherit; justify-self: inherit; left: inherit; letter-spacing: inherit; lighting-color: inherit; line-break: inherit; line-fit-edge: inherit; line-grid: inherit; line-height: inherit; line-height-step: inherit; line-padding: inherit; line-snap: inherit; link-parameters: inherit; list-style-image: inherit; list-style-position: inherit; list-style-type: inherit; margin-block: inherit; margin-bottom: inherit; margin-break: inherit; margin-inline: inherit; margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-trim: inherit; marker-end: inherit; marker-mid: inherit; marker-side: inherit; marker-start: inherit; mask-border-mode: inherit; mask-border-outset: inherit; mask-border-repeat: inherit; mask-border-slice: inherit; mask-border-source: inherit; mask-border-width: inherit; mask-clip: inherit; mask-composite: inherit; mask-image: inherit; mask-mode: inherit; mask-origin: inherit; mask-position: inherit; mask-repeat: inherit; mask-size: inherit; mask-type: inherit; math-depth: inherit; math-shift: inherit; math-style: inherit; max-block-size: inherit; max-height: inherit; max-inline-size: inherit; max-lines: inherit; max-width: inherit; min-block-size: inherit; min-height: inherit; min-inline-size: inherit; min-intrinsic-sizing: inherit; min-width: inherit; mix-blend-mode: inherit; nav-down: inherit; nav-left: inherit; nav-right: inherit; nav-up: inherit; object-fit: inherit; object-position: inherit; object-view-box: inherit; offset-anchor: inherit; offset-distance: inherit; offset-path: inherit; offset-position: inherit; offset-rotate: inherit; opacity: inherit; order: inherit; orphans: inherit; outline-color: inherit; outline-offset: inherit; outline-style: inherit; outline-width: inherit; overflow-anchor: inherit; overflow-block: inherit; overflow-clip-margin-block-end: inherit; overflow-clip-margin-block-start: inherit; overflow-clip-margin-bottom: inherit; overflow-clip-margin-inline-end: inherit; overflow-clip-margin-inline-start: inherit; overflow-clip-margin-left: inherit; overflow-clip-margin-right: inherit; overflow-clip-margin-top: inherit; overflow-inline: inherit; overflow-wrap: inherit; overflow: inherit; overlay: inherit; overscroll-behavior-block: inherit; overscroll-behavior-inline: inherit; overscroll-behavior: inherit; padding-block: inherit; padding-bottom: inherit; padding-inline: inherit; padding-left: inherit; padding-right: inherit; padding-top: inherit; page: inherit; page-break-after: inherit; page-break-before: inherit; page-break-inside: inherit; paint-order: inherit; path-length: inherit; pause-after: inherit; pause-before: inherit; perspective: inherit; perspective-origin: inherit; pointer-events: inherit; pointer-timeline-axis: inherit; pointer-timeline-name: inherit; position: inherit; position-anchor: inherit; position-area: inherit; position-try-fallbacks: inherit; position-try-order: inherit; position-visibility: inherit; print-color-adjust: inherit; quotes: inherit; r: inherit; reading-flow: inherit; reading-order: inherit; region-fragment: inherit; resize: inherit; rest-after: inherit; rest-before: inherit; right: inherit; rotate: inherit; row-gap: inherit; row-rule-break: inherit; row-rule-color: inherit; row-rule-inset-cap-end: inherit; row-rule-inset-cap-start: inherit; row-rule-inset-junction-end: inherit; row-rule-inset-junction-start: inherit; row-rule-style: inherit; row-rule-visibility-items: inherit; row-rule-width: inherit; ruby-align: inherit; ruby-merge: inherit; ruby-overhang: inherit; ruby-position: inherit; rule-overlap: inherit; rx: inherit; ry: inherit; scale: inherit; scroll-axis-lock: inherit; scroll-behavior: inherit; scroll-initial-target: inherit; scroll-margin-block: inherit; scroll-margin-bottom: inherit; scroll-margin-inline: inherit; scroll-margin-left: inherit; scroll-margin-right: inherit; scroll-margin-top: inherit; scroll-marker-group: inherit; scroll-padding-block: inherit; scroll-padding-bottom: inherit; scroll-padding-inline: inherit; scroll-padding-left: inherit; scroll-padding-right: inherit; scroll-padding-top: inherit; scroll-snap-align: inherit; scroll-snap-stop: inherit; scroll-snap-type: inherit; scroll-target-group: inherit; scroll-timeline-axis: inherit; scroll-timeline-name: inherit; scrollbar-color: inherit; scrollbar-gutter: inherit; scrollbar-width: inherit; shape-image-threshold: inherit; shape-inside: inherit; shape-margin: inherit; shape-outside: inherit; shape-padding: inherit; shape-rendering: inherit; slider-orientation: inherit; spatial-navigation-action: inherit; spatial-navigation-contain: inherit; spatial-navigation-function: inherit; speak: inherit; speak-as: inherit; string-set: inherit; stroke: inherit; stroke-align: inherit; stroke-alignment: inherit; stroke-break: inherit; stroke-color: inherit; stroke-dash-corner: inherit; stroke-dash-justify: inherit; stroke-dashadjust: inherit; stroke-dasharray: inherit; stroke-dashcorner: inherit; stroke-dashoffset: inherit; stroke-image: inherit; stroke-linecap: inherit; stroke-linejoin: inherit; stroke-miterlimit: inherit; stroke-opacity: inherit; stroke-origin: inherit; stroke-position: inherit; stroke-repeat: inherit; stroke-size: inherit; stroke-width: inherit; tab-size: inherit; table-layout: inherit; text-align-all: inherit; text-align-last: inherit; text-anchor: inherit; text-autospace: inherit; text-autospace-size: inherit; text-box: inherit; text-box-edge: inherit; text-box-trim: inherit; text-combine-upright: inherit; text-decoration-color: inherit; text-decoration-inset: inherit; text-decoration-line: inherit; text-decoration-skip-box: inherit; text-decoration-skip-ink: inherit; text-decoration-skip-self: inherit; text-decoration-skip-spaces: inherit; text-decoration-style: inherit; text-decoration-thickness: inherit; text-emphasis-color: inherit; text-emphasis-position: inherit; text-emphasis-skip: inherit; text-emphasis-style: inherit; text-fit: inherit; text-group-align: inherit; text-indent: inherit; text-justify: inherit; text-orientation: inherit; text-overflow: inherit; text-rendering: inherit; text-shadow: inherit; text-size-adjust: inherit; text-spacing-trim: inherit; text-transform: inherit; text-underline-offset: inherit; text-underline-position: inherit; text-wrap-mode: inherit; text-wrap-style: inherit; timeline-scope: inherit; timeline-trigger-activation-range-end: inherit; timeline-trigger-activation-range-start: inherit; timeline-trigger-active-range-end: inherit; timeline-trigger-active-range-start: inherit; timeline-trigger-name: inherit; timeline-trigger-source: inherit; top: inherit; touch-action: inherit; transform: inherit; transform-box: inherit; transform-origin: inherit; transform-style: inherit; transition-behavior: inherit; transition-delay: inherit; transition-duration: inherit; transition-property: inherit; transition-timing-function: inherit; translate: inherit; trigger-scope: inherit; user-select: inherit; vector-effect: inherit; view-timeline-axis: inherit; view-timeline-inset: inherit; view-timeline-name: inherit; view-transition-class: inherit; view-transition-group: inherit; view-transition-name: inherit; view-transition-scope: inherit; visibility: inherit; voice-balance: inherit; voice-duration: inherit; voice-family: inherit; voice-pitch: inherit; voice-range: inherit; voice-rate: inherit; voice-stress: inherit; voice-volume: inherit; white-space-collapse: inherit; white-space-trim: inherit; widows: inherit; width: inherit; will-change: inherit; window-drag: inherit; word-break: inherit; word-space-transform: inherit; word-spacing: inherit; wrap-after: inherit; wrap-before: inherit; wrap-flow: inherit; wrap-inside: inherit; wrap-through: inherit; writing-mode: inherit; x: inherit; y: inherit; z-index: inherit; zoom: inherit; --b: b; height: inherit;"</code> |
 | /css/cssom/cssstyledeclaration-csstext-setter.window.html | fail | <code>assert_equals: expected "rgb(255, 255, 255)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/cssstyledeclaration-csstext.html | fail | <code>assert_equals: expected "margin-top: 10px; margin-right: 10px; margin-left: 10px; margin-inline-start: 10px; margin-block: 10px; margin-inline-end: 10px; margin-bottom: 10px;" but got "margin: 10px; margin-inline: 10px; margin-block: 10px;"</code> |
-| /css/cssom/cssstyledeclaration-custom-properties.html | fail | <code>assert_equals: Should be after all the non-custom properties expected "--foo" but got "z-index"</code> |
+| /css/cssom/cssstyledeclaration-custom-properties.html | fail | <code>assert_equals: Should be after all the non-custom properties expected "--foo" but got "zoom"</code> |
 | /css/cssom/cssstyledeclaration-nested.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/cssstyledeclaration-registered-custom-properties.html | fail | <code>assert_not_equals: got disallowed value -1</code> |
-| /css/cssom/cssstyledeclaration-setter-logical.html | fail | <code>assert_less_than: padding-top should be after padding-block-start after setting padding-top expected a number less than 0 but got 4</code> |
+| /css/cssom/cssstyledeclaration-registered-custom-properties.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/delete-namespace-rule-when-child-rule-exists.html | fail | <code>Rule index is outside the rule list</code> |
-| /css/cssom/flex-serialization.html | fail | <code>assert_equals: expected "flex: initial;" but got ""</code> |
-| /css/cssom/font-family-serialization-001.html | fail | <code>assert_equals: expected "NonGenericFontFamilyName" but got "nongenericfontfamilyname"</code> |
-| /css/cssom/font-variant-shorthand-serialization.html | fail | <code>assert_equals: font-variant was set expected (string) "normal" but got (undefined) undefined</code> |
-| /css/cssom/functional-values-comma.html | fail | <code>assert_equals: expected "rgb(255, 255, 255)" but got "rgb(255,255,255)"</code> |
+| /css/cssom/font-variant-shorthand-serialization.html | fail | <code>assert_equals: font-variant-ligatures was set expected "normal" but got ""</code> |
 | /css/cssom/getComputedStyle-animations-replaced-into-ib-split.html | fail | <code>assert_equals: Should take color from the animation expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
 | /css/cssom/getComputedStyle-calc.html | fail | <code>assert_equals: Matches computed value expected "160px" but got "0px"</code> |
 | /css/cssom/getComputedStyle-detached-subtree.html | fail | <code>assert_true: expected true got false</code> |
@@ -162,67 +141,54 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/getComputedStyle-insets-nobox.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-relative.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-relpos-block-in-inline.html | fail | <code>assert_equals: expected "50px" but got "50%"</code> |
-| /css/cssom/getComputedStyle-insets-relpos-inline-002.html | fail | <code>assert_equals: expected "50px" but got "50%"</code> |
 | /css/cssom/getComputedStyle-insets-relpos-inline.html | error | <code>TypeError: Cannot convert undefined to object</code> |
 | /css/cssom/getComputedStyle-insets-static.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-sticky-container-for-abspos.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-insets-sticky.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html | fail | <code>assert_true: Should return the used value for width expected true got false</code> |
 | /css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html | fail | <code>assert_true: Should return the used value for width expected true got false</code> |
-| /css/cssom/getComputedStyle-math-function-percentage.html | fail | <code>assert_equals: expected "calc(100% - 16px)" but got "calc(100% - 1rem)"</code> |
+| /css/cssom/getComputedStyle-math-function-percentage.html | fail | <code>assert_equals: expected "calc(100% - 20px)" but got "calc(100% - 16px)"</code> |
 | /css/cssom/getComputedStyle-mutations.html | fail | <code>assert_equals: expected "23px" but got "17px"</code> |
+| /css/cssom/getComputedStyle-property-order.html | fail | <code>assert_array_equals: expected property 0 to be "accent-color" but got "-webkit-text-fill-color" (expected array ["accent-color", "align-content", "align-items", "align-self", "alignment-baseline", "anchor-name", "anchor-scope", "animation-composition", "animation-delay-end", "animation-delay-start", "animation-direction", "animation-duration", "animation-fill-mode", "animation-iteration-count", "animation-name", "animation-play-state", "animation-range-center", "animation-range-end", "animation-range-start", "animation-timeline", …] got ["-webkit-text-fill-color", "-webkit-text-stroke-color", "-webkit-text-stroke-width", "accent-color", "align-content", "align-items", "align-self", "alignment-baseline", "anchor-name", "anchor-scope", "animation-composition", "animation-delay-end", "animation-delay-start", "animation-direction", "animation-duration", "animation-fill-mode", "animation-iteration-count", "animation-name", "animation-play-state", "animation-range-center", …])</code> |
 | /css/cssom/getComputedStyle-pseudo-picker-icon.html | fail | <code>assert_equals: expected "13px" but got ""</code> |
 | /css/cssom/getComputedStyle-pseudo-picker.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got ""</code> |
 | /css/cssom/getComputedStyle-pseudo.html | error | <code>assert_equals: expected "50px" but got "50%"</code> |
-| /css/cssom/getComputedStyle-resolved-colors.html | fail | <code>assert_regexp_match: expected object "/^rgb[a]?\(/" but got "currentcolor"</code> |
-| /css/cssom/getComputedStyle-resolved-min-size-auto.html | fail | <code>assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected (string) "0px" but got (undefined) undefined</code> |
+| /css/cssom/getComputedStyle-resolved-colors.html | fail | <code>assert_regexp_match: expected object "/^rgb[a]?\(/" but got "menu"</code> |
+| /css/cssom/getComputedStyle-resolved-min-max-clamping.html | fail | <code>assert_equals: non-replaced-inline: width with percentages returns percentages expected "10%" but got "0px"</code> |
+| /css/cssom/getComputedStyle-resolved-min-size-auto.html | fail | <code>assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"</code> |
 | /css/cssom/getComputedStyle-root-variables.html | fail | <code>assert_equals: expected "red" but got ""</code> |
 | /css/cssom/getComputedStyle-root.html | fail | <code>assert_equals: expected "red" but got ""</code> |
-| /css/cssom/getComputedStyle-ruby-width-height.html | fail | <code>assert_not_equals: got disallowed value "10%"</code> |
+| /css/cssom/getComputedStyle-ruby-width-height.html | fail | <code>assert_equals: width expected "123px" but got "8px"</code> |
 | /css/cssom/getComputedStyle-shadow-host.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/getComputedStyle-sticky-pos-percent.html | fail | <code>assert_equals: expected "250px" but got "50%"</code> |
+| /css/cssom/getComputedStyle-sticky-pos-percent.html | fail | <code>assert_equals: expected "250px" but got "200px"</code> |
 | /css/cssom/grouping-rule-no-nested-declarations.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/idlharness.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/import-namespace-invalid-prelude.html | fail | <code>assert_equals: Valid @namespace should produce one rule expected 1 but got 0</code> |
 | /css/cssom/insertRule-across-context.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/insertRule-charset-no-index.html | fail | <code>Cannot convert null to object</code> |
-| /css/cssom/insertRule-font-face.html | fail | <code>assert_equals: expected "CSSFontFaceRule" but got "CSSRule"</code> |
-| /css/cssom/insertRule-import-no-index.html | fail | <code>assert_throws_dom: function "function() { sheet.insertRule("p { color: green; }"); }" did not throw</code> |
-| /css/cssom/insertRule-namespace-after-import.html | fail | <code>The rule could not be parsed</code> |
-| /css/cssom/insertRule-namespace-no-index.html | fail | <code>assert_equals: expected 3 but got 0</code> |
-| /css/cssom/insertRule-no-index.html | fail | <code>assert_equals: expected "p { color: green; }" but got "/* An initial style rule to test where the new rule is inserted relative to this one */\n        nosuchelement { color: red; }"</code> |
 | /css/cssom/invalid-pseudo-elements.html | fail | <code>assert_equals: No associated selectorText expected (undefined) undefined but got (string) "::part"</code> |
 | /css/cssom/link-element-stylesheet-title.html | fail | <code>assert_equals: expected 3 but got 0</code> |
 | /css/cssom/mediaquery-sort-dedup.html | fail | <code>"matchMedia" is not defined</code> |
-| /css/cssom/nested-import-namespace-invalid.html | fail | <code>assert_equals: @import inside @media should be dropped expected 0 but got 1</code> |
-| /css/cssom/page-descriptors.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/preferred-stylesheet-order.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/property-accessors.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/resolved-border-width.html | fail | <code>assert_equals: border-width expected "5px" but got "medium"</code> |
-| /css/cssom/rule-restrictions.html | fail | <code>assert_equals: Should be a page rule expected (undefined) undefined but got (number) 1</code> |
+| /css/cssom/page-descriptors.html | fail | <code>assert_own_property: CSSPageDescriptors should have property page-orientation expected property "page-orientation" missing</code> |
+| /css/cssom/preferred-stylesheet-reversed-order.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
+| /css/cssom/rule-restrictions.html | fail | <code>assert_equals: Transform doesn't quite apply to pages expected 1 but got 2</code> |
 | /css/cssom/selectorSerialize.html | fail | <code>assert_equals: expected ":nth-child(3n)" but got ":nth-child(  3n - 0)"</code> |
-| /css/cssom/serialize-all-longhands.html | fail | <code>assert_array_equals: lengths differ, expected array [] length 0, got ["src"] length 1</code> |
+| /css/cssom/serialize-all-longhands.html | timeout | <code>palim execution timed out</code> |
 | /css/cssom/serialize-custom-props.html | fail | <code>assert_equals: expected "1.1111111111111111e+24" but got "1111111111111111111111111"</code> |
 | /css/cssom/serialize-media-rule.html | fail | <code>assert_equals: expected "@media  {\n}" but got "@media  {  }"</code> |
 | /css/cssom/serialize-namespaced-type-selectors.html | fail | <code>assert_equals: expected "e" but got "*&#124;e"</code> |
-| /css/cssom/serialize-values.html | fail | <code>assert_equals: background-position raw inline style declaration expected "5% -5%" but got ""</code> |
-| /css/cssom/serialize-variable-reference-whitespace.html | fail | <code>assert_equals: expected "rgb(32, 47, 242)" but got "#202FF2"</code> |
-| /css/cssom/shorthand-values.html | fail | <code>assert_equals: expected "border-width: 1px; border-style: none; border-color: currentcolor;" but got "border: 1px;"</code> |
-| /css/cssom/style-background-position-longhands.html | fail | <code>assert_equals: x longhand expected (string) "left 10px" but got (undefined) undefined</code> |
+| /css/cssom/serialize-values.html | fail | <code>assert_equals: display raw inline style declaration expected "list-item" but got ""</code> |
+| /css/cssom/serialize-variable-reference-whitespace.html | fail | <code>assert_equals: expected "var(--a,   fallback   )" but got "var(--a, fallback   )"</code> |
+| /css/cssom/shorthand-values.html | fail | <code>assert_equals: expected "border: 1px;" but got "border: 1px; border-image: none;"</code> |
+| /css/cssom/style-background-position-longhands.html | fail | <code>assert_equals: x longhand expected "left 10px" but got ""</code> |
 | /css/cssom/style-background-repeat.html | fail | <code>assert_equals: expected "repeat" but got "repeat repeat"</code> |
-| /css/cssom/style-backgroundcolor-oklch.html | fail | <code>assert_equals: expected "oklch(0.76 0.23 150)" but got "oklch(76% 0.23 150)"</code> |
-| /css/cssom/style-backgroundcolor-table-row.html | fail | <code>assert_equals: expected "pink" but got ""</code> |
+| /css/cssom/style-background-shorthand-overwrite.html | fail | <code>assert_equals: computed expected "50% 0%" but got ""</code> |
 | /css/cssom/style-border-shorthand-var.html | fail | <code>assert_equals: border expected "" but got "0.1rem solid var(--my-color-value)"</code> |
-| /css/cssom/style-color-values.html | fail | <code>assert_equals: Specified value for system color keyword is lower cased. expected "canvastext" but got ""</code> |
-| /css/cssom/style-color.html | fail | <code>assert_equals: expected "rgb(0, 255, 255)" but got "rgb(0%, 100%, 100%)"</code> |
-| /css/cssom/style-set-cssText.html | fail | <code>assert_equals: expected "color: peru; background: bisque;" but got ""</code> |
 | /css/cssom/style-set-custom-property-priority.html | fail | <code>assert_equals: Value is green expected "green" but got ""</code> |
+| /css/cssom/style-set-property.html | fail | <code>assert_equals: expected " " but got ""</code> |
 | /css/cssom/style-sheet-interfaces-001.html | fail | <code>assert_true: expected true got false</code> |
 | /css/cssom/style-width-calc-vh-vw.html | fail | <code>assert_equals: Setting width to 'calc(10px + 20px)' should serialize to 'calc(30px)' expected "calc(30px)" but got "calc(10px + 20px)"</code> |
-| /css/cssom/stylesheet-cross-origin-redirect-quirks.sub.html | fail | <code>assert_equals: cross-origin with wrong MIME type should fire error expected "error" but got "load"</code> |
 | /css/cssom/stylesheet-same-origin.sub.html | fail | <code>assert_throws_dom: stylesheet.cssRules should throw SecurityError. function "function () {<br>                    sheet.cssRules;<br>                }" threw object "TypeError: Cannot convert null to object" that is not a DOMException SecurityError: property "code" is equal to undefined, expected 18</code> |
-| /css/cssom/stylesheet-title.html | fail | <code>assert_equals: Preferred style should apply expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"</code> |
-| /css/cssom/system-color-lowercase.html | fail | <code>assert_not_equals: got disallowed value "rgba(0, 0, 0, 0)"</code> |
+| /css/cssom/system-color-lowercase.html | fail | <code>assert_true: expected true got false</code> |
 | /css/cssom/ttwf-cssom-doc-ext-load-count.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 1 but got 0</code> |
 | /css/cssom/ttwf-cssom-doc-ext-load-tree-order.html | fail | <code>assert_equals: styleSheets.length is incorrect: expected 5 but got 1</code> |
 | /css/cssom/variable-names.html | fail | <code>assert_equals: appears on specified style (before serialization/re-parsing) expected 1 but got 0</code> |
@@ -268,7 +234,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /custom-elements/reactions/Animation.html | fail | <code>instance.animate is not a function. (In "instance.animate([{'borderColor': 'rgb(0, 0, 255)'}], 1)", it is undefined)</code> |
 | /custom-elements/reactions/AriaMixin-element-attributes.html | fail | <code>assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0</code> |
 | /custom-elements/reactions/AriaMixin-string-attributes.html | fail | <code>assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0</code> |
-| /custom-elements/reactions/CSSStyleDeclaration.html | fail | <code>assert_equals: expected (string) "border-width: 1px;" but got (object) null</code> |
+| /custom-elements/reactions/CSSStyleDeclaration.html | fail | <code>assert_equals: expected (string) "filter: grayscale(20%);" but got (object) null</code> |
 | /custom-elements/reactions/DOMStringMap.html | fail | <code>assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0</code> |
 | /custom-elements/reactions/Document.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: contentDocument.execCommand is not a function. (In "contentDocument.execCommand('delete', false, null)", it is undefined)"</code> |
 | /custom-elements/reactions/Element.html | fail | <code>assert_array_equals: lengths differ, expected array ["constructed", "connected"] length 2, got ["constructed", "disconnected", "connected"] length 3</code> |
@@ -307,7 +273,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /custom-elements/state/ElementInternals-states.html | fail | <code>"CustomStateSet" is not defined</code> |
 | /custom-elements/state/custom-state-set-strong-ref.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
 | /custom-elements/state/state-css-selector-nth-of.html | error | <code>Test named 'state selector has influence on nth-of when state is applied' specified 2 'cleanup' functions, and 2 failed.</code> |
-| /custom-elements/state/state-css-selector-shadow-dom.html | error | <code>TypeError: Cannot convert undefined to object</code> |
+| /custom-elements/state/state-css-selector-shadow-dom.html | fail | <code>Cannot convert undefined to object</code> |
 | /custom-elements/state/state-css-selector.html | fail | <code>Cannot convert undefined to object</code> |
 | /custom-elements/state/state-pseudo-class.html | fail | <code>The selector is invalid.</code> |
 | /custom-elements/throw-on-dynamic-markup-insertion-counter-construct-xml-parser.xhtml | fail | <code>assert_equals: expected null but got object "[object DOMException]"</code> |
@@ -567,6 +533,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=open | error | <code>TypeError: Cannot convert null to object</code> |
 | /dom/ranges/Range-insertNode.html | fail | <code>assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function "function() {<br>                try {<br>                    actualRange.insertNode(actualNode);<br>                } catch (e) {<br>                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {<br>                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);<br>                    }<br>                    if (actualDoctype != actualIframe.contentDocument.firstChild) {<br>                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);<br>                    }<br>                    throw e;<br>                }<br>            }" did not throw</code> |
 | /dom/ranges/Range-mutations-splitText.html | fail | <code>assert_equals: Wrong end container expected Text node "U" but got Text node "vwxyzab"</code> |
+| /dom/ranges/StaticRange-constructor.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/DOMParser-parseFromString-url-base-pushstate.html | error | <code>ReferenceError: "history" is not defined</code> |
 | /domparsing/DOMParser-parseFromString-url-base.html | timeout | <code>palim execution timed out</code> |
 | /domparsing/DOMParser-parseFromString-url-moretests.html | fail | <code>Invalid DOMParser receiver</code> |
@@ -575,9 +542,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /domparsing/XMLSerializer-serializeToString.html | fail | <code>assert_equals: expected "&lt;r xmlns:xx=\"uri\" xmlns:ns1=\"uri2\" ns1:name=\"value\"/&gt;" but got "&lt;r xmlns:xx=\"uri\" xmlns:p=\"uri2\" p:name=\"value\"/&gt;"</code> |
 | /domparsing/all-stream-methods-with-trusted-types-no-policy.html | fail | <code>assert_throws_js: function "() =&gt; d[method]()" did not throw</code> |
 | /domparsing/innerhtml-05.xhtml | fail | <code>Cannot convert undefined to object</code> |
-| /domparsing/positional-methods-with-parser-options.html | fail | <code>assert_equals: expected (string) "TrustedHTMLParserOptions" but got (object) null</code> |
-| /domparsing/positional-methods-with-trusted-types-no-createParserOptions.html | fail | <code>assert_equals: expected 1 but got 0</code> |
-| /domparsing/positional-methods-with-trusted-types.html | fail | <code>assert_array_equals: createHTML sinks lengths differ, expected array ["Node beforeHTMLUnsafe"] length 1, got [] length 0</code> |
+| /domparsing/positional-methods-with-trusted-types.html | fail | <code>assert_throws_js: function "() =&gt; {<br>          object[method_name]("&lt;span&gt;html;&lt;/span&gt;");<br>        }" did not throw</code> |
 | /domparsing/stream-append-html-unsafe.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert null to object"</code> |
 | /domparsing/stream-append-html.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert null to object"</code> |
 | /domparsing/stream-fragment-context.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined to object"</code> |
@@ -595,15 +560,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /domparsing/stream-html-stylesheet-does-not-block-scripts.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "performance" is not defined"</code> |
 | /domparsing/stream-html-unsafe.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert null to object"</code> |
 | /domparsing/stream-html-with-declarative-shadow-root.html | fail | <code>assert_equals: streamHTMLUnsafe must not enable declarative shadow roots for subsequent document.write() expected null but got DocumentFragment node with 1 child</code> |
-| /domparsing/stream-html-with-trusted-types-createParserOptions-order.html | fail | <code>assert_throws_exactly: function "() =&gt; element[method_name]()" did not throw</code> |
-| /domparsing/stream-html-with-trusted-types-error-in-policy.html | fail | <code>assert_throws_exactly: error in createParserOptions is rethrown function "() =&gt; d[method]().getWriter()" did not throw</code> |
-| /domparsing/stream-html-with-trusted-types-no-createParserOptions.html | fail | <code>assert_throws_js: function "() =&gt; d[method]()" did not throw</code> |
-| /domparsing/stream-html-with-trusted-types-pass-trusted.html | fail | <code>assert_equals: expected true but got false</code> |
 | /domparsing/stream-html-with-trusted-types-report-only.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
 | /domparsing/stream-html-with-trusted-types-reporting.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
-| /domparsing/stream-html-with-trusted-types-runScripts-can-be-turned-on.html | fail | <code>assert_true: expected true got false</code> |
-| /domparsing/stream-html-with-trusted-types-runScripts-off.html | fail | <code>assert_false: expected false got true</code> |
-| /domparsing/stream-html-with-trusted-types-sanitizer.html | fail | <code>assert_equals: expected null but got Element node &lt;span id="forbidden"&gt;&lt;/span&gt;</code> |
 | /domparsing/stream-html.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: Cannot convert null to object"</code> |
 | /domparsing/stream-insertion-logic.html | fail | <code>assert_unreached: Should have rejected: Write that attempts to insert after ref_node displacement must reject with HierarchyRequestError Reached unreachable code</code> |
 | /domparsing/stream-positional.html | fail | <code>assert_throws_js: sanity check: the sanitizer config is invalid function "() =&gt; {<br>            parented[method_name](invalid);<br>          }" threw object "Error: Invalid SanitizerConfig" ("Error") expected instance of function "function TypeError() { [native code] }" ("TypeError")</code> |
@@ -695,8 +653,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-pushstate.html | error | <code>ReferenceError: "history" is not defined</code> |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url.html | timeout | <code>palim execution timed out</code> |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-CEReactions.html | fail | <code>assert_equals: myElement1.numDisconnectedCallback after first setHTMLUnsafe. expected 0 but got 1</code> |
-| /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-runScripts.html | fail | <code>assert_array_equals: expected property 0 to be "run-scripts" but got "element-1-ctor" (expected array ["run-scripts", "element-1-ctor", "element-1-connected", "element-2-ctor", "element-2-connected"] got ["element-1-ctor", "element-2-ctor", "run-scripts", "element-1-connected", "element-2-connected"])</code> |
-| /sanitizer-api/parsehtmlunsafe-with-trustedtypes.html | fail | <code>assert_equals: expected null but got Element node &lt;span id="forbidden"&gt;&lt;/span&gt;</code> |
+| /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-runScripts.html | fail | <code>runScripts should not be accessed</code> |
 | /sanitizer-api/sanitizer-a-navigation.html?target=html | fail | <code>assert_true: Positive Control Failure: [setHTMLUnsafe] should have executed standard javascript: URL on HTML &lt;a&gt; with href expected true got false</code> |
 | /sanitizer-api/sanitizer-a-navigation.html?target=mathml | fail | <code>assert_true: Positive Control Failure: [setHTMLUnsafe] should have executed standard javascript: URL on MathML &lt;a&gt; with href only expected true got false</code> |
 | /sanitizer-api/sanitizer-a-navigation.html?target=svg | fail | <code>assert_true: Positive Control Failure: [setHTMLUnsafe] should have executed standard javascript: URL on SVG &lt;a&gt; with href only expected true got false</code> |
@@ -715,14 +672,12 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /sanitizer-api/sethtml-with-declarative-shadow-root.html | fail | <code>assert_equals: expected (object) null but got (undefined) undefined</code> |
 | /sanitizer-api/sethtml-with-trustedhtml-createParserOptions.html | fail | <code>assert_equals: Default policy sanitizer must be applied even when TrustedHTML is provided expected null but got Element node &lt;span id="forbidden"&gt;&lt;/span&gt;</code> |
 | /sanitizer-api/sethtml-with-trustedtypes-createParserOptions-report-only.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
-| /sanitizer-api/sethtml-with-trustedtypes-createParserOptions.html | fail | <code>assert_equals: expected null but got Element node &lt;span id="forbidden"&gt;&lt;/span&gt;</code> |
-| /sanitizer-api/sethtml-with-trustedtypes-immutable.html | fail | <code>assert_equals: expected null but got Element node &lt;span id="forbidden"&gt;&lt;/span&gt;</code> |
 | /sanitizer-api/sethtml-with-trustedtypes.html | fail | <code>assert_equals: expected null but got Element node &lt;span id="forbidden"&gt;&lt;/span&gt;</code> |
 | /sanitizer-api/sethtml-xml-document-sanitizer-report-only.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
 | /sanitizer-api/sethtml-xml-document-sanitizer.html | fail | <code>assert_throws_js: function "() =&gt; {<br>          elem.innerHTML = "&lt;span&gt;&lt;/span&gt;";<br>        }" did not throw</code> |
 | /sanitizer-api/sethtml-xml-document.html | fail | <code>A shadow root cannot be attached to this element</code> |
 | /sanitizer-api/sethtmlunsafe-toplevel-template-script.html | fail | <code>assert_false: Additional nodes at the of node2.<br> expected false got true</code> |
-| /sanitizer-api/trustedhtml-unvetted-parser-options-default-createHTML.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
+| /sanitizer-api/trustedhtml-unvetted-parser-options-default-createHTML.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)\n    at new Promise (native)\n    at trusted_type_violations_and_exception_for (http://web-platform.test:8000/trusted-types/support/csp-violations.js:20:22)\n    at async trusted_type_violation_for (http://web-platform.test:8000/trusted-types/support/csp-violations.js:59:55)\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/sanitizer-api/trustedhtml-unvetted-parser-options-default-createHTML.html:24:71)\n    at &lt;anonymous&gt; (http://web-platform.test:8000/resources/testharness.js:2869:79)\n    at &lt;anonymous&gt; (http://web-platform.test:8000/resources/testharness.js:738:53)\n    at new Promise (native)\n    at &lt;anonymous&gt; (http://web-platform.test:8000/resources/testharness.js:737:32)'</code> |
 | /sanitizer-api/trustedhtml-unvetted-parser-options-default-createParserOptions.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
 | /sanitizer-api/trustedhtml-unvetted-parser-options-report-only.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
 | /sanitizer-api/trustedhtml-unvetted-parser-options.html | timeout | <code>b'ReferenceError: "WebSocket" is not defined\n    at async &lt;anonymous&gt; (http://web-platform.test:8000/trusted-types/support/csp-violations.js:47:11)'</code> |
@@ -883,7 +838,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/untriaged/user-interaction/editing/inheritance-of-content-editable-001.html | fail | <code>assert_equals: expected (string) "inherit" but got (undefined) undefined</code> |
 | /shadow-dom/untriaged/user-interaction/ranges-and-selections/test-002.html | fail | <code>s.getSelection is not a function. (In "s.getSelection()", it is undefined)</code> |
 | /shadow-dom/wheel-event-related-target.html | skip | <code>Executor does not support testdriver.js</code> |
-| /streams/writable-streams/crashtests/garbage-collection.any.html | timeout | <code>b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'</code> |
+| /streams/writable-streams/crashtests/garbage-collection.any.html | timeout | <code>b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
 | /streams/writable-streams/crashtests/garbage-collection.any.worker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
@@ -911,35 +866,33 @@ These tests track proposed behavior and do not determine current Living Standard
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 123 | 123 | 3 | 53 | 39 | 2 | 26 | 0 | 100.00% | 2.44% |
+| All | 123 | 123 | 6 | 50 | 39 | 2 | 26 | 0 | 100.00% | 4.88% |
 | /custom-elements/ | 7 | 7 | 0 | 4 | 2 | 1 | 0 | 0 | 100.00% | 0.00% |
-| /css/cssom/ | 9 | 9 | 1 | 8 | 0 | 0 | 0 | 0 | 100.00% | 11.11% |
+| /css/cssom/ | 9 | 9 | 3 | 6 | 0 | 0 | 0 | 0 | 100.00% | 33.33% |
 | /dom/events/ | 3 | 3 | 0 | 1 | 2 | 0 | 0 | 0 | 100.00% | 0.00% |
 | /dom/ranges/ | 23 | 23 | 0 | 20 | 3 | 0 | 0 | 0 | 100.00% | 0.00% |
 | /domparsing/ | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 100.00% | 0.00% |
 | /html/dom/documents/dom-tree-accessors/ | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 100.00% | 0.00% |
 | /html/syntax/parsing/ | 2 | 2 | 0 | 1 | 0 | 1 | 0 | 0 | 100.00% | 0.00% |
 | /sanitizer-api/ | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /shadow-dom/ | 75 | 75 | 1 | 16 | 32 | 0 | 26 | 0 | 100.00% | 1.33% |
+| /shadow-dom/ | 75 | 75 | 2 | 15 | 32 | 0 | 26 | 0 | 100.00% | 2.67% |
 
 ### Executed subtests
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 448 | 69 | 312 | 39 | 2 | 26 | 15.40% |
+| 448 | 85 | 296 | 39 | 2 | 26 | 18.97% |
 
 ### Non-passing executed tests
 
 | URL | Status | Message |
 | --- | --- | --- |
-| /css/cssom/CSSContainerRule.tentative.html | fail | <code>"CSSContainerRule" is not defined</code> |
+| /css/cssom/CSSContainerRule.tentative.html | fail | <code>assert_equals: containerName expected (string) "name" but got (undefined) undefined</code> |
 | /css/cssom/CSSStyleSheet-constructable-disallow-import.tentative.html | fail | <code>assert_throws_dom: function "() =&gt; { (new CSSStyleSheet).insertRule(import_text) }" did not throw</code> |
 | /css/cssom/caretRangeFromPoint-replace-document.tentative.html | fail | <code>document.caretRangeFromPoint is not a function. (In "document.caretRangeFromPoint(0, 0)", it is undefined)</code> |
 | /css/cssom/caretRangeFromPoint-textarea-transform.tentative.html | fail | <code>document.caretRangeFromPoint is not a function. (In "document.caretRangeFromPoint(0, 0)", it is undefined)</code> |
 | /css/cssom/caretRangeFromPoint.tentative.html | fail | <code>document.caretRangeFromPoint is not a function. (In "document.caretRangeFromPoint()", it is undefined)</code> |
-| /css/cssom/cssstyledeclaration-cssfontrule.tentative.html | fail | <code>Right-hand side of "in" (undefined) is not an object</code> |
-| /css/cssom/getComputedStyle-getter-v-properties.tentative.html | fail | <code>assert_true: getComputedStyle attribute expected true got false</code> |
-| /css/cssom/style-attr-stray-braces.tentative.html | fail | <code>assert_equals: expected "z-index: 1;" but got ""</code> |
+| /css/cssom/cssstyledeclaration-cssfontrule.tentative.html | fail | <code>assert_true: expected true got false</code> |
 | /custom-elements/ElementInternals-accessibility.tentative.html | fail | <code>assert_inherits: property "ariaColIndexText" not found in prototype chain</code> |
 | /custom-elements/element-internals-aria-element-reflection-shadow-including-root.tentative.html | fail | <code>assert_equals: disconnected element is not returned expected null but got Element node &lt;div&gt;&lt;/div&gt;</code> |
 | /custom-elements/element-internals-behaviors.tentative.html | fail | <code>assert_not_equals: got disallowed value undefined</code> |
@@ -983,7 +936,7 @@ These tests track proposed behavior and do not determine current Living Standard
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-disconnect-iframe.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-disconnect.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate-bare-specifier.html | timeout | <code>palim execution timed out</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate-importmap.html | fail | <code>Cannot convert undefined to object</code> |
+| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate-importmap.html | fail | <code>assert_equals: Duplicate bare specifiers via import map should be deduplicated. expected 1 but got 0</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-failure.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-clear.html | timeout | <code>palim execution timed out</code> |
@@ -995,14 +948,14 @@ These tests track proposed behavior and do not determine current Living Standard
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-ordering.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-shared.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch.html | timeout | <code>palim execution timed out</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-basic.html | fail | <code>Cannot convert undefined to object</code> |
+| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-basic.html | fail | <code>assert_equals: The shadowrootadoptedstylesheets will declaratively import named specifiers into the adoptedStyleSheets array. expected 1 but got 0</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode-async-fetch.html | timeout | <code>palim execution timed out</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode.html | fail | <code>Cannot convert undefined to object</code> |
+| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode.html | fail | <code>assert_equals: Sanity: original shadow root has 1 adopted stylesheet. expected 1 but got 0</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-fetched-module.html | timeout | <code>palim execution timed out</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-absent-and-empty.html | fail | <code>Cannot convert undefined to object</code> |
+| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-absent-and-empty.html | fail | <code>assert_equals: Reflected DOMString must return the empty string when the content attribute is absent. expected (string) "" but got (undefined) undefined</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-feature-detection.html | fail | <code>assert_true: HTMLTemplateElement.prototype must expose shadowRootAdoptedStyleSheets. expected true got false</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-reflection.html | fail | <code>assert_equals: Setting the IDL attribute must set the content attribute. expected (string) "foo bar" but got (object) null</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-invalid-specifier.html | fail | <code>Cannot convert undefined to object</code> |
+| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-invalid-specifier.html | fail | <code>assert_equals: Only the resolvable specifier should create an entry. expected 1 but got 0</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-async.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-basic.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-failure.html | timeout | <code>palim execution timed out</code> |
@@ -1010,11 +963,10 @@ These tests track proposed behavior and do not determine current Living Standard
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-nested.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-ordering.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-shared.html | timeout | <code>palim execution timed out</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-multiple.html | fail | <code>Cannot convert undefined to object</code> |
+| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-multiple.html | fail | <code>assert_equals: The shadowrootadoptedstylesheets will declaratively import all space-separated specifiers into the adoptedStyleSheets array. expected 2 but got 0</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-nested-async.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-nested-sync.html | fail | <code>Cannot convert undefined to object</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-placeholder-identity.html | timeout | <code>palim execution timed out</code> |
-| /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-same-document.html | fail | <code>Cannot convert undefined to object</code> |
 | /shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-serialization.html | fail | <code>assert_true: Serialized markup must contain shadowrootadoptedstylesheets="foo". Got: &lt;template shadowrootmode="open" shadowrootserializable=""&gt;<br>    &lt;span&gt;basic&lt;/span&gt;<br>  &lt;/template&gt;<br>  <br> expected true got false</code> |
 | /shadow-dom/focus-navigation/menu/tentative/focus-menu-elements.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-014.tentative.html | skip | <code>Executor does not support testdriver.js</code> |

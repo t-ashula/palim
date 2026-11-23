@@ -31,11 +31,12 @@
 - [ ] iframe の post-connection / removing steps、`load` event ordering、atomic move 時の child document 維持
 - [ ] iframe navigation で response MIME type を保持し、`data:` URL の body と fragment を分離して HTML / XML / text / image document を生成する
 - [ ] frame/object/embed の browsing context
-- [ ] external stylesheet の読み込みと `LinkStyle`
+- [ ] external stylesheet の読み込み、`LinkStyle`、preferred / alternate stylesheet の選択、`disabled` state、および stylesheet 挿入順
 - [ ] image loading と intrinsic size
-- [ ] `getComputedStyle()` の layout-dependent resolved value と残る layout-dependent API
+- [ ] `getComputedStyle()` の layout-dependent resolved value、min/max clamp、percentage を維持する非置換 inline、および残る layout-dependent API
 - [ ] CSSOM の `@namespace` parsing と `CSSNamespaceRule` の `prefix`、`namespaceURI`、`cssText`、`type`
-- [ ] CSS declaration の border-image を考慮した border serialization、border-block / border-inline / border-radius / gap / grid / list-style shorthand、canonical value serialization
+- [ ] CSS declaration の `all` と background、border-image を考慮した border serialization、border-block / border-inline / border-radius / gap / grid / list-style shorthand、canonical value serialization、property enumeration order
+- [ ] constructable stylesheet の base URL を使った `url()` の絶対 URL 解決
 - [ ] computed style へ custom property と specified value を反映し、同じ serialized style value の再設定では attribute mutation を発生させない
 - [ ] Web Animations の `Element.animate`
 
