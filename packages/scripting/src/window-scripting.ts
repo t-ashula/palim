@@ -175,7 +175,7 @@ export class WindowScriptingEnvironment
     }
   }
 
-  processJavaScriptURL(url: string): void {
+  processJavaScriptURL(url: string): string | null {
     let source: string;
     try {
       source = decodeURIComponent(url.slice("javascript:".length));
@@ -186,7 +186,9 @@ export class WindowScriptingEnvironment
     const result = this.runClassicScript(script);
     if (result.type === "throw") {
       this.binding.reportException(result.value, url, script.mutedErrors);
+      return null;
     }
+    return this.engine.asString(result.value);
   }
 
   async waitForPendingScripts(): Promise<void> {

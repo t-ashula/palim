@@ -60,7 +60,7 @@ export interface WindowScripting {
   ): WindowScripting;
   processScript(element: unknown): Promise<void> | void;
   processElement(element: unknown): void;
-  processJavaScriptURL(url: string): void;
+  processJavaScriptURL(url: string): string | null;
   waitForPendingScripts(): Promise<void>;
   dispatchEvent(target: EventTarget, event: Event): boolean;
 }
@@ -440,7 +440,29 @@ export class WindowDocumentLoader {
       return;
     }
     if (url.protocol === "javascript:") {
-      state.scripting?.processJavaScriptURL(url.href);
+      const source = state.scripting?.processJavaScriptURL(url.href) ?? null;
+      if (source !== null) {
+        const previous = documentImplementation(state.loader.window.document);
+        const documentURL = new URL(previous.url.href);
+        const aboutBaseURL =
+          previous.aboutBaseURL === null
+            ? null
+            : new URL(previous.aboutBaseURL.href);
+        const origin = previous.origin;
+        this.#replaceChildDocument(
+          state,
+          createHTMLDocumentWithContentType("text/html"),
+        );
+        const replacement = documentImplementation(
+          state.loader.window.document,
+        );
+        replacement.url = documentURL;
+        replacement.aboutBaseURL = aboutBaseURL;
+        replacement.origin = origin;
+        replacement.scriptingMode =
+          state.scripting === null ? "disabled" : "enabled";
+        await state.loader.loadHTML(source, state.scripting);
+      }
       this.#finishIFrameNavigation(element, state, navigation);
       return;
     }
