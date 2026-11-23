@@ -34,6 +34,7 @@ import {
   insertNodeBefore,
   markDeclarativeNullRegistryShadowRoot,
   markDeclarativeShadowRoot,
+  removeAttributeNode,
   removeNode,
   setAttributes,
   setDocumentParseErrors,
@@ -3385,6 +3386,10 @@ class TreeBuilder {
     }
     const sourceAttributes = this.#sourceAttributes.get(element);
     if (sourceAttributes !== undefined) {
+      for (const attribute of attributeNodes(clone)) {
+        removeAttributeNode(clone, attribute);
+      }
+      setAttributes(clone, sourceAttributes);
       this.#sourceAttributes.set(clone, sourceAttributes);
     }
     const action = this.#sanitizerActions.get(element);
