@@ -8,6 +8,7 @@ import type {
   OpenHTMLOptions,
   OpenOptions as WindowOpenOptions,
   OpenResult,
+  WindowConsoleCall,
 } from "@palim/window";
 import { createOpen } from "@palim/window";
 
@@ -51,6 +52,7 @@ const openWithScripting = createOpen<OpenOptions>(
       createEngine,
       workerExtensions,
       hostServices,
+      forwardWorkerConsoleCall,
     );
     return createWindowScripting(
       createEngine(),
@@ -76,3 +78,20 @@ export const open: Open = (input, options = {}) => {
   }
   return openWithScripting(input, options);
 };
+
+function forwardWorkerConsoleCall(call: WindowConsoleCall): void {
+  const platform: unknown = globalThis;
+  const hostConsole = (
+    platform as {
+      readonly console: Record<
+        string,
+        ((...data: unknown[]) => void) | undefined
+      >;
+    }
+  ).console;
+  const operation = hostConsole[call.method] ?? hostConsole.log;
+  operation?.call(
+    hostConsole,
+    ...(call.method === "assert" ? [false, ...call.arguments] : call.arguments),
+  );
+}

@@ -205,11 +205,15 @@ export {
   windowTrustedTypes,
   windowViewport,
 } from "./window.js";
+export { WindowConsole } from "./console.js";
 export type {
+  WindowConsoleCall,
+  WindowConsoleHandler,
+  WindowConsoleInvocation,
   WindowConsoleMethod,
-  WindowErrorReport,
-  WindowViewport,
-} from "./window.js";
+  WindowConsoleOptions,
+} from "./console.js";
+export type { WindowErrorReport, WindowViewport } from "./window.js";
 export {
   windowNamedPropertyNames,
   windowNamedPropertyValue,

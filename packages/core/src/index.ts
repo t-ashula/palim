@@ -351,9 +351,6 @@ export type {
   FrameRequestCallback,
   Location,
   Window,
-  WindowConsoleCall,
-  WindowConsoleHandler,
-  WindowConsoleMethod,
   WindowErrorHandler,
   WindowErrorReport,
 } from "./window-types.js";

@@ -1,4 +1,3 @@
-import type { WindowConsoleMethod } from "@palim/window";
 import {
   clearWindowTimeout,
   Element,
@@ -8,29 +7,8 @@ import {
 } from "@palim/window";
 
 import { normal } from "./adapter.js";
+import { installConsoleRealm } from "./console-realm.js";
 import type { WindowRealmBindingContext } from "./window-realm-binding-context.js";
-
-const CONSOLE_METHODS: readonly WindowConsoleMethod[] = [
-  "assert",
-  "clear",
-  "count",
-  "countReset",
-  "debug",
-  "dir",
-  "dirxml",
-  "error",
-  "group",
-  "groupCollapsed",
-  "groupEnd",
-  "info",
-  "log",
-  "table",
-  "time",
-  "timeEnd",
-  "timeLog",
-  "trace",
-  "warn",
-];
 
 export function installWindowInterface(
   binding: WindowRealmBindingContext,
@@ -318,36 +296,9 @@ export function installAnimationFrameProvider(
 }
 
 export function installConsole(binding: WindowRealmBindingContext): void {
-  const consoleObject = binding.engine.createObject(
-    binding.realm,
-    binding.engine.objectPrototype(binding.realm),
-  );
-  for (const method of CONSOLE_METHODS) {
-    binding.context.interfaceMethod(
-      consoleObject,
-      method,
-      0,
-      (_thisValue, argumentsList) => {
-        if (
-          method === "assert" &&
-          argumentsList[0] !== undefined &&
-          binding.engine.toBoolean(argumentsList[0])
-        ) {
-          return binding.context.undefined();
-        }
-        const values =
-          method === "assert" ? argumentsList.slice(1) : argumentsList;
-        reportWindowConsole(binding.window, {
-          method,
-          arguments: values.map((value) => binding.consoleText(value)),
-        });
-        return binding.context.undefined();
-      },
-    );
-  }
-  binding.context.interfaceProperty(
-    "console",
-    consoleObject,
-    binding.globalObject,
-  );
+  installConsoleRealm(binding.context, {
+    handler: (call) => {
+      reportWindowConsole(binding.window, call);
+    },
+  });
 }

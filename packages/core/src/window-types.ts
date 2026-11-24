@@ -9,34 +9,7 @@ export interface WindowErrorReport {
   readonly stack?: string;
 }
 
-export type WindowConsoleMethod =
-  | "assert"
-  | "clear"
-  | "count"
-  | "countReset"
-  | "debug"
-  | "dir"
-  | "dirxml"
-  | "error"
-  | "group"
-  | "groupCollapsed"
-  | "groupEnd"
-  | "info"
-  | "log"
-  | "table"
-  | "time"
-  | "timeEnd"
-  | "timeLog"
-  | "trace"
-  | "warn";
-
-export interface WindowConsoleCall {
-  readonly method: WindowConsoleMethod;
-  readonly arguments: readonly string[];
-}
-
 export type WindowErrorHandler = (report: WindowErrorReport) => void;
-export type WindowConsoleHandler = (call: WindowConsoleCall) => void;
 export type FrameRequestCallback = (timestamp: number) => void;
 
 export interface Location {

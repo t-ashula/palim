@@ -24,6 +24,7 @@ import {
   DOMRealmBinding,
   FormDataRealmBindingContext,
   installBlobInterfaces,
+  installConsoleRealm,
   installFormDataInterface,
   installWritableStreamRealm,
   normal,
@@ -38,6 +39,7 @@ import type {
   ResourceLoader,
   ServiceWorkerRecord,
   ServiceWorkerRegistrationRecord,
+  WindowConsoleHandler,
 } from "@palim/window";
 import {
   blobBytes,
@@ -127,6 +129,7 @@ export class WorkerScriptingManager implements WindowScriptingCapability {
     readonly engineFactory: WorkerEngineFactory,
     readonly extensions: WorkerExtensions = {},
     readonly hostServices: HostServices = createHostServices(),
+    readonly consoleHandler: WindowConsoleHandler = () => undefined,
   ) {}
 
   installWindow(
@@ -171,6 +174,7 @@ export class WorkerScriptingManager implements WindowScriptingCapability {
           workerEndpoint,
           this.extensions.dedicated ?? [],
           this.hostServices,
+          this.consoleHandler,
         ),
     );
     controller.addErrorTarget(owner);
@@ -199,6 +203,7 @@ export class WorkerScriptingManager implements WindowScriptingCapability {
             new MessageEndpoint(true),
             this.extensions.shared ?? [],
             this.hostServices,
+            this.consoleHandler,
           ),
       );
       this.#sharedWorkers.set(key, controller);
@@ -231,6 +236,7 @@ export class WorkerScriptingManager implements WindowScriptingCapability {
           workerEndpoint,
           this.extensions.service ?? [],
           this.hostServices,
+          this.consoleHandler,
           (state) => {
             worker.state = state;
             if (state === "activated") {
@@ -547,6 +553,7 @@ class WorkerExecutionEnvironment {
     readonly globalTarget: MessageEndpoint,
     readonly extensions: readonly Extension[],
     readonly hostServices: HostServices,
+    readonly consoleHandler: WindowConsoleHandler,
     readonly serviceWorkerStateChanged: (
       state: ServiceWorkerRecord["state"],
     ) => void = () => undefined,
@@ -597,6 +604,7 @@ class WorkerExecutionEnvironment {
     const formData = new FormDataRealmBindingContext(this.context, blobs);
     installFormDataInterface(this.context, formData);
     installWritableStreamRealm(this.context);
+    installConsoleRealm(this.context, { handler: this.consoleHandler });
     this.#installGlobal();
     this.#installExtensions(formData);
     this.messaging.bindTarget(

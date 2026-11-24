@@ -9,7 +9,12 @@ import {
   xmlHttpRequestPolyfill,
 } from "@palim/polyfills";
 import { WindowScriptingEnvironment } from "@palim/scripting";
-import type { Resource, ResourceLoader } from "@palim/window";
+import type {
+  Resource,
+  ResourceLoader,
+  WindowConsoleCall,
+  WindowConsoleHandler,
+} from "@palim/window";
 import { WindowDocumentLoader } from "@palim/window";
 import { afterEach, expect, it, vi } from "vitest";
 
@@ -42,6 +47,7 @@ class MemoryResourceLoader implements ResourceLoader {
 function createEnvironment(
   resources: Readonly<Record<string, string>>,
   extensions: WorkerExtensions = {},
+  consoleHandler?: WindowConsoleHandler,
 ): {
   readonly environment: WindowScriptingEnvironment;
   readonly loader: WindowDocumentLoader;
@@ -68,6 +74,7 @@ function createEnvironment(
     },
     extensions,
     hostServices,
+    consoleHandler,
   );
   const environment = new WindowScriptingEnvironment(
     new Engine262Adapter(),
@@ -198,6 +205,86 @@ it("reuses a classic Shared Worker and creates a port per connection", async () 
   expect(
     environment.window.document.body?.getAttribute("data-connections"),
   ).toBe("1:shared,2:shared");
+});
+
+it("creates independent console state for Dedicated and Shared Workers", async () => {
+  const calls: WindowConsoleCall[] = [];
+  const { environment, loader } = createEnvironment(
+    {
+      "https://example.test/dedicated-console.js": `
+        console.count("worker");
+        console.log("dedicated", 1);
+        postMessage("ready");
+      `,
+      "https://example.test/shared-console.js": `
+        console.count("worker");
+        console.log("shared", 2);
+        onconnect = event => event.source.postMessage("ready");
+      `,
+    },
+    {},
+    (call) => calls.push(call),
+  );
+
+  await loader.loadHTML(
+    `
+      <!doctype html><body>
+      <script>
+        const results = [];
+        const ready = value => {
+          results.push(value);
+          results.sort();
+          document.body.dataset.console = results.join(",");
+        };
+        const dedicated = new Worker("/dedicated-console.js");
+        dedicated.onmessage = () => ready("dedicated");
+        const shared = new SharedWorker("/shared-console.js");
+        shared.port.onmessage = () => ready("shared");
+      </script>
+    `,
+    environment,
+  );
+  await waitFor(
+    () =>
+      environment.window.document.body?.getAttribute("data-console") ===
+      "dedicated,shared",
+  );
+
+  expect(calls).toEqual(
+    expect.arrayContaining([
+      { method: "count", arguments: ["worker: 1"] },
+      { method: "log", arguments: ["dedicated", "1"] },
+      { method: "count", arguments: ["worker: 1"] },
+      { method: "log", arguments: ["shared", "2"] },
+    ]),
+  );
+  expect(calls).toHaveLength(4);
+});
+
+it("reports Service Worker console calls to the host handler", async () => {
+  const calls: WindowConsoleCall[] = [];
+  const { environment, loader } = createEnvironment(
+    {
+      "https://example.test/service-console.js": `
+        console.log("service", 3);
+      `,
+    },
+    {},
+    (call) => calls.push(call),
+  );
+
+  await loader.loadHTML(
+    `
+      <!doctype html><body>
+      <script>
+        navigator.serviceWorker.register("/service-console.js");
+      </script>
+    `,
+    environment,
+  );
+  await waitFor(() => calls.length === 1);
+
+  expect(calls).toEqual([{ method: "log", arguments: ["service", "3"] }]);
 });
 
 it("exposes Blob, File, and binary FormData entries in workers", async () => {

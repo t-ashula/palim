@@ -360,11 +360,6 @@ export class WindowRealmBindingContext {
     this.context.interfaceMethod(this.globalObject, name, length, callback);
   }
 
-  consoleText(value: EngineValue): string {
-    const result = this.context.string(value);
-    return result.type === "normal" ? result.value : "<unprintable>";
-  }
-
   attribute(
     name: string,
     value: () => EngineValue,

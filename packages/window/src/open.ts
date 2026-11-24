@@ -2,6 +2,7 @@ import type { URL } from "@palim/core";
 import { documentImplementation, parseXML } from "@palim/core";
 import type { WindowExtension } from "@palim/polyfills";
 
+import type { WindowConsoleCall } from "./console.js";
 import type {
   Resource,
   ResourceLoader,
@@ -9,7 +10,7 @@ import type {
 } from "./document-loader.js";
 import { WindowDocumentLoader } from "./document-loader.js";
 import { decodeHTMLBytes } from "./html-byte-input.js";
-import type { Window, WindowConsoleCall, WindowOptions } from "./window.js";
+import type { Window, WindowOptions } from "./window.js";
 
 export interface OpenHTMLOptions {
   readonly html: string;

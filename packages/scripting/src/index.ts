@@ -43,6 +43,8 @@ export type { WindowEnvironmentSettings } from "./javascript-engine/window-class
 export type { WindowRealmBinding } from "./javascript-engine/window-realm-binding.js";
 export { createWindowScripting } from "./window-scripting.js";
 export { installWritableStreamRealm } from "./javascript-engine/writable-stream-realm-interfaces.js";
+export { installConsoleRealm } from "./javascript-engine/console-realm.js";
+export type { ConsoleRealmOptions } from "./javascript-engine/console-realm.js";
 export {
   realmResultToEngine,
   ScriptingWindowRealmInstaller,

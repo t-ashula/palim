@@ -4,8 +4,6 @@ import type {
   FrameRequestCallback,
   Location,
   Window as WindowInstance,
-  WindowConsoleCall,
-  WindowConsoleHandler,
   WindowErrorHandler,
   WindowErrorReport,
 } from "@palim/core";
@@ -21,15 +19,13 @@ import {
   URL,
 } from "@palim/core";
 
+import type { WindowConsoleCall, WindowConsoleHandler } from "./console.js";
 import { resolvedStyle } from "./resolved-style.js";
 import { TrustedTypePolicyFactory } from "./trusted-types.js";
 
 export type {
   FrameRequestCallback,
   Location,
-  WindowConsoleCall,
-  WindowConsoleHandler,
-  WindowConsoleMethod,
   WindowErrorHandler,
   WindowErrorReport,
 } from "@palim/core";
