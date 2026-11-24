@@ -58,4 +58,26 @@ describe("CSS declarations", () => {
       "--a: a; all: inherit; --b: b; direction: rtl; unicode-bidi: plaintext;",
     );
   });
+
+  it.each([
+    ["repeat", "repeat"],
+    ["repeat-x", "repeat-x"],
+    ["repeat-y", "repeat-y"],
+    ["repeat repeat", "repeat"],
+    ["space space", "space"],
+    ["round round", "round"],
+    ["no-repeat no-repeat", "no-repeat"],
+    ["repeat no-repeat", "repeat-x"],
+    ["no-repeat repeat", "repeat-y"],
+    ["space round", "space round"],
+    ["repeat repeat, no-repeat repeat", "repeat, repeat-y"],
+  ])("serializes background-repeat %s as %s", (input, expected) => {
+    const declarations = parseCSSDeclarations(`background-repeat: ${input}`);
+    expect(cssDeclarationValue(declarations, "background-repeat")?.value).toBe(
+      expected,
+    );
+    expect(serializeCSSDeclarations(declarations)).toBe(
+      `background-repeat: ${expected};`,
+    );
+  });
 });

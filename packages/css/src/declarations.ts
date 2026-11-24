@@ -488,12 +488,51 @@ function serializeStandardPropertyTokens(
   if (name === "background-position") {
     return canonicalBackgroundPosition(serialized) ?? serialized;
   }
+  if (name === "background-repeat") {
+    return canonicalBackgroundRepeat(tokens) ?? serialized;
+  }
   return name === "content"
     ? serialized.replace(
         /counter\(([^,()]+),\s*decimal\)/gu,
         (_match, counterName: string) => `counter(${counterName.trim()})`,
       )
     : serialized;
+}
+
+function canonicalBackgroundRepeat(tokens: readonly CSSToken[]): string | null {
+  const layers = splitComponents(tokens, "comma");
+  const serializedLayers: string[] = [];
+  for (const layer of layers) {
+    const keywords: string[] = [];
+    for (const token of layer) {
+      if (token.type === "whitespace") {
+        continue;
+      }
+      if (token.type !== "ident") {
+        return null;
+      }
+      keywords.push(asciiLowercase(token.value));
+    }
+    if (keywords.length === 0 || keywords.length > 2) {
+      return null;
+    }
+    const first = keywords[0] ?? "";
+    const second = keywords[1];
+    if (second === undefined) {
+      serializedLayers.push(first);
+      continue;
+    }
+    if (first === second) {
+      serializedLayers.push(first);
+    } else if (first === "repeat" && second === "no-repeat") {
+      serializedLayers.push("repeat-x");
+    } else if (first === "no-repeat" && second === "repeat") {
+      serializedLayers.push("repeat-y");
+    } else {
+      serializedLayers.push(`${first} ${second}`);
+    }
+  }
+  return serializedLayers.join(", ");
 }
 
 function serializeFontFamilyName(value: string): string {
