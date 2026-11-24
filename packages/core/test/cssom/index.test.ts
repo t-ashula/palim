@@ -62,6 +62,14 @@ describe("CSSImportRule", () => {
     });
     expect((rule as CSSImportRule).media.mediaText).toBe("screen");
     expect(rule?.parentStyleSheet).toBe(sheet);
+    const importedSheet = (rule as CSSImportRule).styleSheet;
+    expect(importedSheet.parentStyleSheet).toBe(sheet);
+    expect(importedSheet.ownerRule).toBe(rule);
+    expect(importedSheet.href).toBe("https://example.test/css/nested.css");
+
+    sheet.deleteRule(0);
+    expect(importedSheet.parentStyleSheet).toBeNull();
+    expect(importedSheet.ownerRule).toBeNull();
   });
 
   test("drops import statements without a URL", () => {

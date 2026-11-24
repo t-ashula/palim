@@ -119,7 +119,7 @@ export class CSSImportRule extends CSSRule {
   override readonly type = CSSRule.IMPORT_RULE;
   readonly media: MediaList;
   #mediaText: string;
-  #styleSheet: CSSStyleSheet | null = null;
+  readonly #styleSheet: CSSStyleSheet;
 
   constructor(
     readonly href: string,
@@ -137,14 +137,24 @@ export class CSSImportRule extends CSSRule {
         this.parentStyleSheet?.ruleChanged(this);
       },
     );
+    this.#styleSheet = createImportedCSSStyleSheet(
+      "",
+      resolveImportURL(href, parentStyleSheet.baseURL),
+      this,
+    );
   }
 
-  get styleSheet(): CSSStyleSheet | null {
+  get styleSheet(): CSSStyleSheet {
     return this.#styleSheet;
   }
 
-  setLoadedStyleSheet(sheet: CSSStyleSheet | null): void {
-    this.#styleSheet = sheet;
+  setLoadedStyleSheet(text: string, baseURL: string, originClean = true): void {
+    this.#styleSheet.setImportedContents(text, baseURL, originClean);
+  }
+
+  override detachFromStyleSheet(): void {
+    super.detachFromStyleSheet();
+    this.#styleSheet.detachFromImportRule();
   }
 
   override get cssText(): string {
@@ -987,11 +997,12 @@ export class CSSStyleSheet {
 
   readonly constructed: boolean;
   readonly constructorDocument: Document | null;
-  readonly baseURL: string | null;
-  readonly href: string | null;
+  baseURL: string | null;
+  href: string | null;
   readonly type = "text/css";
-  readonly ownerRule: CSSImportRule | null;
-  readonly originClean: boolean;
+  #parentStyleSheet: CSSStyleSheet | null;
+  #ownerRule: CSSImportRule | null;
+  originClean: boolean;
   readonly styleSetOrder = nextStyleSetOrder++;
 
   constructor(
@@ -1005,7 +1016,8 @@ export class CSSStyleSheet {
   ) {
     bindDOMInterface(this, this);
     this.#ownerNode = ownerNode;
-    this.ownerRule = ownerRule;
+    this.#ownerRule = ownerRule;
+    this.#parentStyleSheet = ownerRule?.parentStyleSheet ?? null;
     this.originClean = originClean;
     this.constructed = ownerNode === null && importedText === undefined;
     this.constructorDocument = this.constructed ? constructorDocument : null;
@@ -1039,6 +1051,14 @@ export class CSSStyleSheet {
     return this.#ownerNode;
   }
 
+  get parentStyleSheet(): CSSStyleSheet | null {
+    return this.#parentStyleSheet;
+  }
+
+  get ownerRule(): CSSImportRule | null {
+    return this.#ownerRule;
+  }
+
   get title(): string | null {
     const title = this.ownerNode?.getAttribute("title") ?? null;
     return title === null || title === "" ? null : title;
@@ -1064,6 +1084,29 @@ export class CSSStyleSheet {
   detachFromOwnerNode(): void {
     this.#ownerNode = null;
     this.#ownerText = null;
+  }
+
+  detachFromImportRule(): void {
+    this.#parentStyleSheet = null;
+    this.#ownerRule = null;
+  }
+
+  setImportedContents(
+    text: string,
+    baseURL: string,
+    originClean: boolean,
+  ): void {
+    if (this.#ownerRule === null) {
+      return;
+    }
+    for (const rule of this.#rules) {
+      rule.detachFromStyleSheet();
+    }
+    this.baseURL = baseURL;
+    this.href = baseURL;
+    this.originClean = originClean;
+    this.#rules.splice(0, this.#rules.length, ...parseRuleList(text, this));
+    invalidateStyle();
   }
 
   get media(): MediaList {
@@ -1359,6 +1402,14 @@ export function createImportedCSSStyleSheet(
     originClean,
     ownerRule?.media ?? null,
   );
+}
+
+function resolveImportURL(href: string, baseURL: string | null): string {
+  try {
+    return new URL(href, baseURL ?? undefined).href;
+  } catch {
+    return href;
+  }
 }
 
 export function styleSheetsForRoot(

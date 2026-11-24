@@ -2,7 +2,6 @@ import type { Document, Element, EventTarget } from "@palim/core";
 import {
   associateLinkedStyleSheet,
   createHTMLDocumentWithContentType,
-  createImportedCSSStyleSheet,
   descendantElements,
   documentImplementation,
   Event,
@@ -729,13 +728,12 @@ export class WindowDocumentLoader {
         ? {}
         : { transportEncoding: resource.encoding }),
     });
-    const importedSheet = createImportedCSSStyleSheet(
+    rule.setLoadedStyleSheet(
       decoded.text,
       finalURL.href,
-      rule,
       isDocumentOrigin(this.window.document, finalURL),
     );
-    rule.setLoadedStyleSheet(importedSheet);
+    const importedSheet = rule.styleSheet;
     await Promise.all(
       importRulesForStyleSheet(importedSheet).map((childRule) =>
         this.#loadStyleImport(

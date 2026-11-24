@@ -10,6 +10,26 @@ if (
   throw new Error("stylesheet identity or list binding is invalid");
 }
 
+sheet.insertRule('@import "data:text/css,"', 0);
+const importRule = sheet.cssRules[0];
+const importedSheet = importRule.styleSheet;
+if (
+  !(importRule instanceof CSSImportRule) ||
+  !(importedSheet instanceof CSSStyleSheet) ||
+  importRule.styleSheet !== importedSheet ||
+  importedSheet.parentStyleSheet !== sheet ||
+  importedSheet.ownerRule !== importRule
+) {
+  throw new Error("imported stylesheet parent binding is invalid");
+}
+sheet.deleteRule(0);
+if (
+  importedSheet.parentStyleSheet !== null ||
+  importedSheet.ownerRule !== null
+) {
+  throw new Error("removed imported stylesheet binding is invalid");
+}
+
 const media = sheet.media;
 if (
   !(media instanceof MediaList) ||

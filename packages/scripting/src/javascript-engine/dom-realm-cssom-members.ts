@@ -682,6 +682,16 @@ function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
   );
   binding.attribute(
     binding.cssStyleSheetPrototype,
+    "parentStyleSheet",
+    (thisValue) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      return sheet === null
+        ? binding.typeError("Invalid CSSStyleSheet receiver")
+        : binding.platformValue(sheet.parentStyleSheet);
+    },
+  );
+  binding.attribute(
+    binding.cssStyleSheetPrototype,
     "disabled",
     (thisValue) => {
       const sheet = cssStyleSheet(binding, thisValue);

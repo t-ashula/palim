@@ -266,13 +266,13 @@ describe("open", () => {
     expect(importRule?.cssText).toBe('@import url("nested.css");');
     expect("styleSheet" in (importRule ?? {})).toBe(true);
     if (importRule instanceof CSSImportRule) {
-      expect(importRule.styleSheet).not.toBe(null);
-      expect(importRule.styleSheet?.ownerRule).toBe(importRule);
-      expect(importRule.styleSheet?.media).toBe(importRule.media);
-      expect(importRule.styleSheet?.constructed).toBe(false);
-      expect(importRule.styleSheet?.href).toBe(
-        "https://example.test/nested.css",
-      );
+      const importedSheet = importRule.styleSheet;
+      expect(importRule.styleSheet).toBe(importedSheet);
+      expect(importedSheet.ownerRule).toBe(importRule);
+      expect(importedSheet.parentStyleSheet).toBe(link.sheet);
+      expect(importedSheet.media).toBe(importRule.media);
+      expect(importedSheet.constructed).toBe(false);
+      expect(importedSheet.href).toBe("https://example.test/nested.css");
     }
   });
 
