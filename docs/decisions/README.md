@@ -75,3 +75,4 @@
 - [ADR-0072: CSS 処理と layout package の分担](./0072-css-processing-and-layout-package.md)
 - [ADR-0073: HTMLElement の rendered text](./0073-html-element-rendered-text.md)
 - [ADR-0074: Window Performance の疑似時刻](./0074-window-performance-clock.md)
+- [ADR-0075: Worker console への host 介入](./0075-worker-console-host-intervention.md)
