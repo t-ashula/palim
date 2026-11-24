@@ -827,6 +827,44 @@ function installStyleSheetMembers(binding: DOMRealmBindingContext): void {
   );
   binding.method(
     binding.cssStyleSheetPrototype,
+    "addRule",
+    0,
+    (thisValue, argumentsList) => {
+      const sheet = cssStyleSheet(binding, thisValue);
+      if (sheet === null) {
+        return binding.typeError("Invalid CSSStyleSheet receiver");
+      }
+      const selector =
+        argumentsList[0] === undefined
+          ? normal("undefined")
+          : binding.stringArgument(argumentsList, 0, "addRule");
+      if (selector.type === "throw") {
+        return selector;
+      }
+      const block =
+        argumentsList[1] === undefined
+          ? normal("undefined")
+          : binding.stringArgument(argumentsList, 1, "addRule");
+      if (block.type === "throw") {
+        return block;
+      }
+      if (argumentsList[2] === undefined) {
+        return binding.domOperationResult(() =>
+          binding.primitive(sheet.addRule(selector.value, block.value)),
+        );
+      }
+      const index = binding.unsignedLongArgument(argumentsList, 2, "addRule");
+      return index.type === "throw"
+        ? index
+        : binding.domOperationResult(() =>
+            binding.primitive(
+              sheet.addRule(selector.value, block.value, index.value),
+            ),
+          );
+    },
+  );
+  binding.method(
+    binding.cssStyleSheetPrototype,
     "replaceSync",
     1,
     (thisValue, argumentsList) => {

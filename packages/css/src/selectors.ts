@@ -219,7 +219,9 @@ export function serializeCSSSelectorList(
 
   for (let index = 0; index < tokens.length; index += 1) {
     const token = tokens[index];
-    if (token === undefined) {continue;}
+    if (token === undefined) {
+      continue;
+    }
     if (token.type === "whitespace") {
       pendingWhitespace = serialized !== "";
       continue;

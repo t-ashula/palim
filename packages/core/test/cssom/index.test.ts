@@ -592,6 +592,18 @@ describe("CSSStyleSheet", () => {
     expect(sheet.cssRules.item(0)?.cssText).toBe("aside { display: none }");
   });
 
+  test("adds a legacy rule at the end unless an index is provided", () => {
+    const sheet = new CSSStyleSheet();
+
+    expect(sheet.addRule("main", "display: block")).toBe(-1);
+    expect(sheet.addRule("aside", "display: none", 0)).toBe(-1);
+    expect(sheet.addRule()).toBe(-1);
+
+    expect(sheet.cssRules.item(0)?.cssText).toBe("aside { display: none; }");
+    expect(sheet.cssRules.item(1)?.cssText).toBe("main { display: block; }");
+    expect(sheet.cssRules.item(2)?.cssText).toBe("undefined { }");
+  });
+
   test("rejects invalid rule text", () => {
     const sheet = new CSSStyleSheet();
 

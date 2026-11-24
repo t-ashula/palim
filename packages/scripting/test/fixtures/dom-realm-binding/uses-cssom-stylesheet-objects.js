@@ -96,6 +96,18 @@ if (sheet.cssRules.length !== 1) {
   throw new Error("deleteRule binding is invalid");
 }
 
+const legacySheet = new CSSStyleSheet();
+if (
+  legacySheet.addRule("main", "display: block") !== -1 ||
+  legacySheet.addRule("aside", "display: none", 0) !== -1 ||
+  legacySheet.addRule() !== -1 ||
+  legacySheet.cssRules[0].cssText !== "aside { display: none; }" ||
+  legacySheet.cssRules[1].cssText !== "main { display: block; }" ||
+  legacySheet.cssRules[2].cssText !== "undefined { }"
+) {
+  throw new Error("addRule binding is invalid");
+}
+
 sheet.insertRule("@media SCREEN { main { display: block } }", 1);
 const mediaRule = sheet.cssRules[1];
 if (

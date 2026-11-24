@@ -1089,6 +1089,25 @@ export class CSSStyleSheet {
     this.deleteRule(index);
   }
 
+  addRule(
+    selector = "undefined",
+    block = "undefined",
+    optionalIndex?: number,
+  ): number {
+    let rule = `${selector} { `;
+    if (block !== "") {
+      rule += `${block} `;
+    }
+    rule += "}";
+    const index = optionalIndex ?? this.#rules.length;
+    this.insertRule(rule, index);
+    const insertedRule = this.#rules[index];
+    if (insertedRule instanceof CSSStyleRule) {
+      insertedRule.style.cssText = insertedRule.style.cssText;
+    }
+    return -1;
+  }
+
   detachFromOwnerNode(): void {
     this.#ownerNode = null;
     this.#ownerText = null;
@@ -1711,7 +1730,9 @@ function parseKeyframeRule(
 }
 
 function serializeStyleRule(selector: string, declarations: string): string {
-  return `${selector} { ${declarations} }`;
+  return declarations === ""
+    ? `${selector} { }`
+    : `${selector} { ${declarations} }`;
 }
 
 function serializeRules(rules: readonly CSSRule[]): string {
