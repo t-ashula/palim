@@ -29,6 +29,33 @@ describe("CSS selectors", () => {
     expect(() => parseCSSSelectors("main,,aside")).toThrow(SyntaxError);
   });
 
+  it("resolves declared namespace prefixes and default namespaces", () => {
+    const namespaces = new Map([
+      ["", "http://www.w3.org/1999/xhtml"],
+      ["svg", "http://www.w3.org/2000/svg"],
+    ]);
+
+    expect(
+      parseCSSSelectors("svg|*.icon", namespaces)[0]?.compounds[0]?.selectors,
+    ).toEqual([
+      {
+        kind: "universal",
+        namespace: { uri: "http://www.w3.org/2000/svg" },
+      },
+      { kind: "class", value: "icon" },
+    ]);
+    expect(
+      parseCSSSelectors(".icon", namespaces)[0]?.compounds[0]?.selectors,
+    ).toEqual([
+      {
+        kind: "universal",
+        namespace: { uri: "http://www.w3.org/1999/xhtml" },
+      },
+      { kind: "class", value: "icon" },
+    ]);
+    expect(() => parseCSSSelectors("math|*", namespaces)).toThrow(SyntaxError);
+  });
+
   it("separates pseudo-elements from element selectors", () => {
     expect(splitCSSPseudoSelector("main::before")).toEqual({
       elementSelector: "main",

@@ -89,6 +89,7 @@ export type {
   Combinator,
   ComplexSelector,
   CompoundSelector,
+  CSSSelectorNamespaces,
   DirectionPseudoClass,
   LanguagePseudoClass,
   NamespaceConstraint,

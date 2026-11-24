@@ -3,6 +3,7 @@ import type {
   Combinator,
   ComplexSelector,
   CompoundSelector,
+  CSSSelectorNamespaces,
   NamespaceConstraint,
   NthPseudoClass,
   SimpleSelector,
@@ -77,6 +78,18 @@ export function matches(element: Element, selectors: string): boolean {
   return matchesSelectorList(element, parseSelectors(selectors), element);
 }
 
+export function matchesWithNamespaces(
+  element: Element,
+  selectors: string,
+  namespaces: CSSSelectorNamespaces,
+): boolean {
+  return matchesSelectorList(
+    element,
+    parseSelectors(selectors, namespaces),
+    element,
+  );
+}
+
 export function closest(element: Element, selectors: string): Element | null {
   const parsed = parseSelectors(selectors);
   let candidate: Element | null = element;
@@ -89,9 +102,12 @@ export function closest(element: Element, selectors: string): Element | null {
   return null;
 }
 
-function parseSelectors(input: string): readonly ComplexSelector[] {
+function parseSelectors(
+  input: string,
+  namespaces?: CSSSelectorNamespaces,
+): readonly ComplexSelector[] {
   try {
-    return parseCSSSelectors(input);
+    return parseCSSSelectors(input, namespaces);
   } catch (error) {
     if (!(error instanceof SyntaxError)) {
       throw error;
@@ -709,7 +725,13 @@ function matchesNamespace(
   element: Element,
   namespace: NamespaceConstraint,
 ): boolean {
-  return namespace !== "none" || element.namespaceURI === null;
+  if (namespace === "none") {
+    return element.namespaceURI === null;
+  }
+  if (namespace === "any" || namespace === "unspecified") {
+    return true;
+  }
+  return element.namespaceURI === namespace.uri;
 }
 
 function isLink(element: Element): boolean {

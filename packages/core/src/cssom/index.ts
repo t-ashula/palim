@@ -6,6 +6,7 @@ import {
   parseCSSKeyframeRuleList,
   parseCSSRule,
   parseCSSRuleList,
+  parseCSSSelectors,
   serializeCSSKeyframeSelector as serializeKeyframeSelector,
   serializeCSSKeyframesName,
   serializeCSSPageSelector as serializePageSelector,
@@ -211,7 +212,12 @@ export class CSSStyleRule extends CSSRule {
     if (!isValidCSSStyleRuleSelector(selector)) {
       return;
     }
-    this.selector = selector;
+    try {
+      parseCSSSelectors(selector, namespaceDeclarations(this.parentStyleSheet));
+    } catch {
+      return;
+    }
+    this.selector = selector.replace(/^\*(?=[.#[:])/u, "");
     this.updateRuleText();
   }
 
@@ -1610,6 +1616,21 @@ function createRuleFromData(
     case "unknown":
       return new CSSRule(data.cssText, sheet, parentRule);
   }
+}
+
+function namespaceDeclarations(
+  sheet: CSSStyleSheet | null,
+): Map<string, string> {
+  const namespaces = new Map<string, string>();
+  if (sheet === null) {
+    return namespaces;
+  }
+  for (const rule of sheet.rulesForStyleComputation()) {
+    if (rule instanceof CSSNamespaceRule) {
+      namespaces.set(rule.prefix, rule.namespaceURI);
+    }
+  }
+  return namespaces;
 }
 
 function validateTopLevelRuleInsertion(

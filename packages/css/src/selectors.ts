@@ -1,7 +1,9 @@
 import type { CSSToken } from "./syntax.js";
 import { tokenizeCSS } from "./syntax.js";
 
-export type NamespaceConstraint = "unspecified" | "any" | "none";
+export type NamespaceConstraint =
+  "unspecified" | "any" | "none" | { readonly uri: string };
+export type CSSSelectorNamespaces = ReadonlyMap<string, string>;
 export type Combinator = "descendant" | "child" | "adjacent" | "sibling";
 
 export interface ComplexSelector {
@@ -189,7 +191,10 @@ const FUNCTIONAL_PSEUDO_ELEMENTS = new Set([
   "view-transition-old",
 ]);
 
-export function parseCSSSelectors(input: string): readonly ComplexSelector[] {
+export function parseCSSSelectors(
+  input: string,
+  namespaces: CSSSelectorNamespaces = new Map(),
+): readonly ComplexSelector[] {
   const tokens = tokenizeCSS(input);
   if (tokens.some((token) => token.type === "bad-string")) {
     throw selectorSyntaxError();
@@ -198,6 +203,7 @@ export function parseCSSSelectors(input: string): readonly ComplexSelector[] {
     grammar: "complex",
     errorHandling: "strict",
     hasContext: "outside",
+    namespaces,
   });
 }
 
@@ -280,6 +286,7 @@ export interface SelectorListParseOptions {
   readonly grammar: SelectorListGrammar;
   readonly errorHandling: SelectorListErrorHandling;
   readonly hasContext: HasContext;
+  readonly namespaces: CSSSelectorNamespaces;
 }
 
 function parseSelectorList(
@@ -374,6 +381,11 @@ class SelectorParser {
     const type = this.#parseTypeSelector();
     if (type !== null) {
       selectors.push(type);
+    } else {
+      const namespace = this.#options.namespaces.get("");
+      if (namespace !== undefined) {
+        selectors.push({ kind: "universal", namespace: { uri: namespace } });
+      }
     }
 
     let pseudoElementName: string | null = null;
@@ -441,10 +453,18 @@ class SelectorParser {
     if (first.type === "ident") {
       if (isDelim(second, "|")) {
         this.#position += 2;
-        throw selectorSyntaxError();
+        const namespace = this.#options.namespaces.get(first.value);
+        if (namespace === undefined) {
+          throw selectorSyntaxError();
+        }
+        return this.#consumeTypeName({ uri: namespace });
       }
       this.#position += 1;
-      return { kind: "type", name: first.value, namespace: "unspecified" };
+      return {
+        kind: "type",
+        name: first.value,
+        namespace: this.#defaultNamespace(),
+      };
     }
 
     if (!isDelim(first, "*")) {
@@ -455,7 +475,12 @@ class SelectorParser {
       return this.#consumeTypeName("any");
     }
     this.#position += 1;
-    return { kind: "universal", namespace: "unspecified" };
+    return { kind: "universal", namespace: this.#defaultNamespace() };
+  }
+
+  #defaultNamespace(): NamespaceConstraint {
+    const namespace = this.#options.namespaces.get("");
+    return namespace === undefined ? "unspecified" : { uri: namespace };
   }
 
   #consumeTypeName(
@@ -522,6 +547,7 @@ class SelectorParser {
           grammar: "complex-real",
           errorHandling: "forgiving",
           hasContext: this.#options.hasContext,
+          namespaces: this.#options.namespaces,
         }),
       };
     }
@@ -533,6 +559,7 @@ class SelectorParser {
           grammar: "complex-real",
           errorHandling: "strict",
           hasContext: this.#options.hasContext,
+          namespaces: this.#options.namespaces,
         }),
       };
     }
@@ -547,6 +574,7 @@ class SelectorParser {
           grammar: "relative-real",
           errorHandling: "strict",
           hasContext: "inside",
+          namespaces: this.#options.namespaces,
         }),
       };
     }
@@ -556,7 +584,12 @@ class SelectorParser {
       name === "nth-of-type" ||
       name === "nth-last-of-type"
     ) {
-      const nth = parseNth(contents, name, this.#options.hasContext);
+      const nth = parseNth(
+        contents,
+        name,
+        this.#options.hasContext,
+        this.#options.namespaces,
+      );
       return { kind: "nth-pseudo-class", name, ...nth };
     }
     if (name === "lang") {
@@ -587,6 +620,7 @@ class SelectorParser {
           grammar: "complex-real",
           errorHandling: "strict",
           hasContext: this.#options.hasContext,
+          namespaces: this.#options.namespaces,
         }),
       };
     }
@@ -769,6 +803,7 @@ function parseNth(
   source: readonly CSSToken[],
   name: NthPseudoClass["name"],
   hasContext: HasContext,
+  namespaces: CSSSelectorNamespaces,
 ): Pick<NthPseudoClass, "a" | "b" | "of"> {
   const tokens = trimTokens(source);
   let ofIndex = -1;
@@ -830,6 +865,7 @@ function parseNth(
       grammar: "complex-real",
       errorHandling: "strict",
       hasContext,
+      namespaces,
     });
   }
   return { a, b, of };

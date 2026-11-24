@@ -231,6 +231,23 @@ describe("CSSStyleRule", () => {
     expect(rule.cssText).toBe("article { display: block; }");
   });
 
+  test("resolves namespace prefixes when updating a selector", () => {
+    const sheet = createImportedCSSStyleSheet(
+      '@namespace url("http://www.w3.org/1999/xhtml"); @namespace svg url("http://www.w3.org/2000/svg"); svg|*.initial { display: block }',
+      "https://example.test/style.css",
+    );
+    const rule = sheet.cssRules.item(2) as CSSStyleRule;
+
+    rule.selectorText = "svg|*.changed  ";
+    expect(rule.selectorText).toBe("svg|*.changed");
+
+    rule.selectorText = " *.changed  ";
+    expect(rule.selectorText).toBe(".changed");
+
+    rule.selectorText = "unknown|*.ignored";
+    expect(rule.selectorText).toBe(".changed");
+  });
+
   test("ignores an empty selector", () => {
     const rule = new CSSStyleRule("main", "display: block");
 

@@ -11,11 +11,13 @@ import type { CSSRule } from "../cssom/index.js";
 import {
   CSSLayerBlockRule,
   CSSMediaRule,
+  CSSNamespaceRule,
   CSSStyleRule,
   styleSheetSetOrder,
 } from "../cssom/index.js";
 import type { Element } from "../dom/nodes.js";
 import { Document as DOMDocument, ShadowRoot } from "../dom/nodes.js";
+import { matchesWithNamespaces } from "../selectors.js";
 import { URL } from "../url/index.js";
 
 interface Declaration {
@@ -26,6 +28,7 @@ interface Declaration {
 
 interface StyleRule {
   readonly selectors: readonly string[];
+  readonly namespaces?: ReadonlyMap<string, string>;
   readonly declarations: readonly Declaration[];
   readonly order: number;
 }
@@ -105,7 +108,7 @@ export function computedStyle(
   let order = 0;
   for (const rule of userAgentStyleRules(pseudo)) {
     for (const selector of rule.selectors) {
-      if (!selectorMatches(element, selector, pseudo)) {
+      if (!selectorMatches(element, selector, rule.namespaces, pseudo)) {
         continue;
       }
       for (const declaration of rule.declarations) {
@@ -123,7 +126,7 @@ export function computedStyle(
   if (root instanceof DOMDocument || root instanceof ShadowRoot) {
     for (const rule of rootRules(root)) {
       for (const selector of rule.selectors) {
-        if (!selectorMatches(element, selector, pseudo)) {
+        if (!selectorMatches(element, selector, rule.namespaces, pseudo)) {
           continue;
         }
         const specificity = cssSelectorSpecificity(selector);
@@ -225,6 +228,7 @@ function parentComputedStyle(
 function selectorMatches(
   element: Element,
   selector: string,
+  namespaces: ReadonlyMap<string, string> | undefined,
   pseudo: string | null,
 ): boolean {
   const parsed = splitCSSPseudoSelector(selector);
@@ -232,7 +236,11 @@ function selectorMatches(
     return false;
   }
   try {
-    return element.matches(parsed.elementSelector);
+    return matchesWithNamespaces(
+      element,
+      parsed.elementSelector,
+      namespaces ?? new Map(),
+    );
   } catch {
     return false;
   }
@@ -256,6 +264,7 @@ function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
     if (sheet.disabled) {
       continue;
     }
+    const namespaces = styleSheetNamespaces(sheet.rulesForStyleComputation());
     for (const cssRule of descendantStyleRules(
       sheet.rulesForStyleComputation(),
     )) {
@@ -265,12 +274,22 @@ function rootRules(root: DOMDocument | ShadowRoot): readonly StyleRule[] {
         .filter(Boolean);
       const declarations = declarationsForStyleRule(cssRule);
       if (selectors.length > 0) {
-        rules.push({ selectors, declarations, order });
+        rules.push({ selectors, namespaces, declarations, order });
       }
       order += 1;
     }
   }
   return rules;
+}
+
+function styleSheetNamespaces(rules: Iterable<CSSRule>): Map<string, string> {
+  const namespaces = new Map<string, string>();
+  for (const rule of rules) {
+    if (rule instanceof CSSNamespaceRule) {
+      namespaces.set(rule.prefix, rule.namespaceURI);
+    }
+  }
+  return namespaces;
 }
 
 function descendantStyleRules(
