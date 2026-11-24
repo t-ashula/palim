@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261123t140420240z-1729395",
+    "id": "20261123t162829135z-2349098",
     "state": "completed",
     "palim": {
-      "revision": "039585046c8c62c9cd862f2ba8888a8d247280c4",
+      "revision": "10b25761e3386e6d4c27e055fbcc5292f329e413",
       "dirty": false,
-      "imageId": "sha256:79aeae4f1c9641495a22229fdcb70a095b4f90842f2994960ca90a1552c07cbd"
+      "imageId": "sha256:d7be393a130cc78a3bf6734c99a693cb8c846a6b4b82513e8d1f7f1bab0922e0"
     },
     "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-11-23T14:49:17.632Z",
+    "snapshotAt": "2026-11-23T17:13:09.478Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,8 +52,8 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1354,
-    "fail": 490,
+    "pass": 1364,
+    "fail": 480,
     "skip": 248,
     "error": 37,
     "timeout": 100,
@@ -78,8 +78,8 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 164,
-        "fail": 96,
+        "pass": 167,
+        "fail": 93,
         "skip": 0,
         "error": 4,
         "timeout": 9,
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 330,
-        "fail": 55,
+        "pass": 331,
+        "fail": 54,
         "skip": 5,
         "error": 1,
         "timeout": 24,
@@ -208,8 +208,8 @@
       "totals": {
         "total": 236,
         "executed": 236,
-        "pass": 203,
-        "fail": 28,
+        "pass": 209,
+        "fail": 22,
         "skip": 0,
         "error": 1,
         "timeout": 4,
@@ -310,8 +310,8 @@
   ],
   "subtests": {
     "total": 108032,
-    "pass": 102444,
-    "fail": 5192,
+    "pass": 102455,
+    "fail": 5181,
     "skip": 248,
     "error": 48,
     "timeout": 100
@@ -320,8 +320,8 @@
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1348,
-      "fail": 440,
+      "pass": 1358,
+      "fail": 430,
       "skip": 209,
       "error": 35,
       "timeout": 74,
@@ -346,8 +346,8 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 161,
-          "fail": 90,
+          "pass": 164,
+          "fail": 87,
           "skip": 0,
           "error": 4,
           "timeout": 9,
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 330,
-          "fail": 55,
+          "pass": 331,
+          "fail": 54,
           "skip": 5,
           "error": 1,
           "timeout": 24,
@@ -476,8 +476,8 @@
         "totals": {
           "total": 234,
           "executed": 234,
-          "pass": 203,
-          "fail": 27,
+          "pass": 209,
+          "fail": 21,
           "skip": 0,
           "error": 0,
           "timeout": 4,
@@ -578,8 +578,8 @@
     ],
     "subtests": {
       "total": 107584,
-      "pass": 102359,
-      "fail": 4896,
+      "pass": 102370,
+      "fail": 4885,
       "skip": 209,
       "error": 46,
       "timeout": 74
@@ -594,16 +594,6 @@
         "url": "/css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html",
         "status": "fail",
         "message": "Cannot convert null to object"
-      },
-      {
-        "url": "/css/cssom/CSSKeyframesRule.html",
-        "status": "fail",
-        "message": "assert_equals: <string> name 'default' expected \"@keyframes\\\"default\\\"{}\" but got \"@keyframesdefault{}\""
-      },
-      {
-        "url": "/css/cssom/CSSStyleRule-selectorText-setter.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"#id { color: green; }\" but got \"#id { color: green }\""
       },
       {
         "url": "/css/cssom/CSSStyleRule-set-selectorText-namespace.html",
@@ -774,11 +764,6 @@
         "url": "/css/cssom/cssom-getPropertyValue-common-checks.html",
         "status": "timeout",
         "message": "palim execution timed out"
-      },
-      {
-        "url": "/css/cssom/cssom-pagerule.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"named:first\" but got \"named:First\""
       },
       {
         "url": "/css/cssom/cssom-setProperty-shorthand.html",
@@ -2331,11 +2316,6 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/dom/nodes/Document-contentType/contentType/contenttype_javascripturi.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"text/html\" but got \"\""
-      },
-      {
         "url": "/dom/nodes/Document-createEvent.https.html",
         "status": "error",
         "message": "The event interface \"BeforeUnloadEvent\" is not supported"
@@ -3231,44 +3211,14 @@
         "message": "assert_equals: the script ran while the parser was foster parenting into it expected (string) \"foster-parent\" but got (undefined) undefined"
       },
       {
-        "url": "/html/syntax/parsing/html5lib_url.html?file=scripted_adoption01",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"A\\\"\\n|       \\\"TEXT\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"B\\\"\\n|       \\\"TEXT\\\"\""
-      },
-      {
-        "url": "/html/syntax/parsing/html5lib_url.html?file=scripted_ark",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"5\\\"\\n|             <script>\\n|               \\\"document.getElementsByTagName(\\\"font\\\")[2].setAttribute(\\\"size\\\", \\\"5\\\");\\\"\\n|             <font>\\n|               size=\\\"4\\\"\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"4\\\"\\n|             \\\"X\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"5\\\"\\n|             <script>\\n|               \\\"document.getElementsByTagName(\\\"font\\\")[2].setAttribute(\\\"size\\\", \\\"5\\\");\\\"\\n|             <font>\\n|               size=\\\"4\\\"\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"5\\\"\\n|           <font>\\n|             size=\\\"4\\\"\\n|             \\\"X\\\"\""
-      },
-      {
         "url": "/html/syntax/parsing/html5lib_url.html?file=scripted_foster01",
         "status": "fail",
         "message": "assert_equals: expected \"#document\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\" but got \"#document\\n| <b>\\n|   <head>\\n|   <body>\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\""
       },
       {
-        "url": "/html/syntax/parsing/html5lib_write.html?file=scripted_adoption01",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"A\\\"\\n|       \\\"TEXT\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"B\\\"\\n|       \\\"TEXT\\\"\""
-      },
-      {
-        "url": "/html/syntax/parsing/html5lib_write.html?file=scripted_ark",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"5\\\"\\n|             <script>\\n|               \\\"document.getElementsByTagName(\\\"font\\\")[2].setAttribute(\\\"size\\\", \\\"5\\\");\\\"\\n|             <font>\\n|               size=\\\"4\\\"\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"4\\\"\\n|             \\\"X\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"5\\\"\\n|             <script>\\n|               \\\"document.getElementsByTagName(\\\"font\\\")[2].setAttribute(\\\"size\\\", \\\"5\\\");\\\"\\n|             <font>\\n|               size=\\\"4\\\"\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"5\\\"\\n|           <font>\\n|             size=\\\"4\\\"\\n|             \\\"X\\\"\""
-      },
-      {
         "url": "/html/syntax/parsing/html5lib_write.html?file=scripted_foster01",
         "status": "fail",
         "message": "assert_equals: expected \"#document\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\" but got \"#document\\n| <b>\\n|   <head>\\n|   <body>\\n| <table>\\n|   <tbody>\\n|     <tr>\\n|       <script>\\n|         \\\"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\\\"\""
-      },
-      {
-        "url": "/html/syntax/parsing/html5lib_write_single.html?file=scripted_adoption01",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"A\\\"\\n|       \\\"TEXT\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <b>\\n|         id=\\\"B\\\"\\n|         <script>\\n|           \\\"document.getElementById(\\\"A\\\").id = \\\"B\\\"\\\"\\n|     <b>\\n|       id=\\\"B\\\"\\n|       \\\"TEXT\\\"\""
-      },
-      {
-        "url": "/html/syntax/parsing/html5lib_write_single.html?file=scripted_ark",
-        "status": "fail",
-        "message": "assert_equals: expected \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"5\\\"\\n|             <script>\\n|               \\\"document.getElementsByTagName(\\\"font\\\")[2].setAttribute(\\\"size\\\", \\\"5\\\");\\\"\\n|             <font>\\n|               size=\\\"4\\\"\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"4\\\"\\n|             \\\"X\\\"\" but got \"#document\\n| <html>\\n|   <head>\\n|   <body>\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"4\\\"\\n|           <font>\\n|             size=\\\"5\\\"\\n|             <script>\\n|               \\\"document.getElementsByTagName(\\\"font\\\")[2].setAttribute(\\\"size\\\", \\\"5\\\");\\\"\\n|             <font>\\n|               size=\\\"4\\\"\\n|     <p>\\n|       <font>\\n|         size=\\\"4\\\"\\n|         <font>\\n|           size=\\\"5\\\"\\n|           <font>\\n|             size=\\\"4\\\"\\n|             \\\"X\\\"\""
       },
       {
         "url": "/html/syntax/parsing/html5lib_write_single.html?file=scripted_foster01",

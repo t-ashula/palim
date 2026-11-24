@@ -4,15 +4,15 @@ WPT runner status (includes tentative tests): failed
 
 Source: wpt/wpt@c477719ab30e47400d47bb6dc042a6161c85a1a3
 
-Campaign: 20261123t140420240z-1729395
+Campaign: 20261123t162829135z-2349098
 
 Campaign state: completed
 
-Palim: 039585046c8c62c9cd862f2ba8888a8d247280c4
+Palim: 10b25761e3386e6d4c27e055fbcc5292f329e413
 
-Container image: sha256:79aeae4f1c9641495a22229fdcb70a095b4f90842f2994960ca90a1552c07cbd
+Container image: sha256:d7be393a130cc78a3bf6734c99a693cb8c846a6b4b82513e8d1f7f1bab0922e0
 
-Snapshot: 2026-11-23T14:49:17.632Z
+Snapshot: 2026-11-23T17:13:09.478Z
 
 Attempts: 2229; worker failures: 0; retries: 0
 
@@ -22,19 +22,19 @@ This table includes every selected WPT URL, including tentative tests.
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2229 | 2229 | 1354 | 490 | 248 | 37 | 100 | 0 | 100.00% | 60.74% |
+| All | 2229 | 2229 | 1364 | 480 | 248 | 37 | 100 | 0 | 100.00% | 61.19% |
 | /custom-elements/ | 209 | 209 | 113 | 80 | 5 | 6 | 5 | 0 | 100.00% | 54.07% |
-| /css/cssom/ | 273 | 273 | 164 | 96 | 0 | 4 | 9 | 0 | 100.00% | 60.07% |
+| /css/cssom/ | 273 | 273 | 167 | 93 | 0 | 4 | 9 | 0 | 100.00% | 61.17% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 214 | 214 | 55 | 49 | 101 | 2 | 7 | 0 | 100.00% | 25.70% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 330 | 55 | 5 | 1 | 24 | 0 | 100.00% | 79.52% |
+| /dom/nodes/ | 415 | 415 | 331 | 54 | 5 | 1 | 24 | 0 | 100.00% | 79.76% |
 | /dom/ranges/ | 69 | 69 | 41 | 23 | 3 | 2 | 0 | 0 | 100.00% | 59.42% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 96 | 96 | 60 | 28 | 0 | 2 | 6 | 0 | 100.00% | 62.50% |
 | /html/dom/documents/dom-tree-accessors/ | 57 | 57 | 56 | 1 | 0 | 0 | 0 | 0 | 100.00% | 98.25% |
 | /html/dom/elements/ | 70 | 70 | 28 | 27 | 1 | 12 | 2 | 0 | 100.00% | 40.00% |
-| /html/syntax/parsing/ | 236 | 236 | 203 | 28 | 0 | 1 | 4 | 0 | 100.00% | 86.02% |
+| /html/syntax/parsing/ | 236 | 236 | 209 | 22 | 0 | 1 | 4 | 0 | 100.00% | 88.56% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 8 | 1 | 0 | 2 | 2 | 0 | 100.00% | 61.54% |
 | /sanitizer-api/ | 50 | 50 | 23 | 20 | 0 | 0 | 7 | 0 | 100.00% | 46.00% |
 | /shadow-dom/ | 317 | 317 | 88 | 61 | 132 | 5 | 31 | 0 | 100.00% | 27.76% |
@@ -49,19 +49,19 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2106 | 2106 | 1348 | 440 | 209 | 35 | 74 | 0 | 100.00% | 64.01% |
+| All | 2106 | 2106 | 1358 | 430 | 209 | 35 | 74 | 0 | 100.00% | 64.48% |
 | /custom-elements/ | 202 | 202 | 113 | 76 | 3 | 5 | 5 | 0 | 100.00% | 55.94% |
-| /css/cssom/ | 264 | 264 | 161 | 90 | 0 | 4 | 9 | 0 | 100.00% | 60.98% |
+| /css/cssom/ | 264 | 264 | 164 | 87 | 0 | 4 | 9 | 0 | 100.00% | 62.12% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 211 | 211 | 55 | 48 | 99 | 2 | 7 | 0 | 100.00% | 26.07% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 330 | 55 | 5 | 1 | 24 | 0 | 100.00% | 79.52% |
+| /dom/nodes/ | 415 | 415 | 331 | 54 | 5 | 1 | 24 | 0 | 100.00% | 79.76% |
 | /dom/ranges/ | 46 | 46 | 41 | 3 | 0 | 2 | 0 | 0 | 100.00% | 89.13% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 94 | 94 | 60 | 26 | 0 | 2 | 6 | 0 | 100.00% | 63.83% |
 | /html/dom/documents/dom-tree-accessors/ | 56 | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /html/dom/elements/ | 70 | 70 | 28 | 27 | 1 | 12 | 2 | 0 | 100.00% | 40.00% |
-| /html/syntax/parsing/ | 234 | 234 | 203 | 27 | 0 | 0 | 4 | 0 | 100.00% | 86.75% |
+| /html/syntax/parsing/ | 234 | 234 | 209 | 21 | 0 | 0 | 4 | 0 | 100.00% | 89.32% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 8 | 1 | 0 | 2 | 2 | 0 | 100.00% | 61.54% |
 | /sanitizer-api/ | 49 | 49 | 22 | 20 | 0 | 0 | 7 | 0 | 100.00% | 44.90% |
 | /shadow-dom/ | 242 | 242 | 86 | 46 | 100 | 5 | 5 | 0 | 100.00% | 35.54% |
@@ -74,7 +74,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 107584 | 102359 | 4896 | 209 | 46 | 74 | 95.14% |
+| 107584 | 102370 | 4885 | 209 | 46 | 74 | 95.15% |
 
 ### Non-passing executed tests
 
@@ -82,8 +82,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | --- | --- | --- |
 | /css/cssom/CSSFontFeatureValuesRule.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html | fail | <code>Cannot convert null to object</code> |
-| /css/cssom/CSSKeyframesRule.html | fail | <code>assert_equals: &lt;string&gt; name 'default' expected "@keyframes\"default\"{}" but got "@keyframesdefault{}"</code> |
-| /css/cssom/CSSStyleRule-selectorText-setter.html | fail | <code>assert_equals: expected "#id { color: green; }" but got "#id { color: green }"</code> |
 | /css/cssom/CSSStyleRule-set-selectorText-namespace.html | fail | <code>assert_equals: expected "rgb(255, 0, 255)" but got "rgba(0, 0, 0, 0)"</code> |
 | /css/cssom/CSSStyleRule-set-selectorText.html | fail | <code>assert_equals: expected ".style0" but got "-"</code> |
 | /css/cssom/CSSStyleSheet-constructable-invalidation.html | fail | <code>assert_equals: Sheet should apply expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
@@ -118,7 +116,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/cssom-fontfacerule-constructors.html | fail | <code>assert_equals: expected "[object CSSFontFaceRule]" but got "[object Object]"</code> |
 | /css/cssom/cssom-fontfacerule.html | fail | <code>assert_equals: expected (string) "url(\"http://foo/bar/font.ttf\")" but got (undefined) undefined</code> |
 | /css/cssom/cssom-getPropertyValue-common-checks.html | timeout | <code>palim execution timed out</code> |
-| /css/cssom/cssom-pagerule.html | fail | <code>assert_equals: expected "named:first" but got "named:First"</code> |
 | /css/cssom/cssom-setProperty-shorthand.html | fail | <code>assert_true: can setPropertyValue with shorthand expected true got false</code> |
 | /css/cssom/cssstyledeclaration-csstext-setter.window.html | fail | <code>assert_equals: expected "rgb(255, 255, 255)" but got "rgb(255, 0, 0)"</code> |
 | /css/cssom/cssstyledeclaration-custom-properties.html | fail | <code>assert_equals: Should be after all the non-custom properties expected "--foo" but got "-webkit-text-stroke-width"</code> |
@@ -429,7 +426,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/events/webkit-transition-end-event.html | fail | <code>assert_equals: ontransitionend should initially be null expected (object) null but got (undefined) undefined</code> |
 | /dom/events/window-event-restored-after-throwing-onerror.html | fail | <code>assert_equals: window.event is the outer event before the nested dispatch expected (object) object "[object Object]" but got (undefined) undefined</code> |
 | /dom/nodes/Document-contentType/contentType/contenttype_datauri_02.html | timeout | <code>palim execution timed out</code> |
-| /dom/nodes/Document-contentType/contentType/contenttype_javascripturi.html | fail | <code>assert_equals: expected "text/html" but got ""</code> |
 | /dom/nodes/Document-createEvent.https.html | error | <code>The event interface "BeforeUnloadEvent" is not supported</code> |
 | /dom/nodes/DocumentFragment-constructor.html | fail | <code>assert_equals: expected Document node with 2 children but got Document node with 0 children</code> |
 | /dom/nodes/Element-closest.html | fail | <code>assert_equals: :invalid expected "test2" but got ""</code> |
@@ -609,14 +605,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /html/syntax/parsing/foster-parenting-into-document-with-element-child.html | fail | <code>assert_equals: the foster-parented &lt;b&gt; should be dropped on the floor expected "dropped" but got "inserted-into-second-document"</code> |
 | /html/syntax/parsing/foster-parenting-into-template-element.html | fail | <code>assert_equals: the foster-parented element goes into the template's contents (tmpl.content=, tmpl=&lt;b#fostered&gt;["x"]"FOSTERTEXT"&lt;table&gt;[&lt;tbody&gt;[&lt;tr&gt;[&lt;script&gt;]]]) expected "template-contents" but got "template-element"</code> |
 | /html/syntax/parsing/foster-parenting-moved-table.window.html | fail | <code>assert_equals: the script ran while the parser was foster parenting into it expected (string) "foster-parent" but got (undefined) undefined</code> |
-| /html/syntax/parsing/html5lib_url.html?file=scripted_adoption01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;b&gt;\n&#124;         id=\"B\"\n&#124;         &lt;script&gt;\n&#124;           \"document.getElementById(\"A\").id = \"B\"\"\n&#124;     &lt;b&gt;\n&#124;       id=\"A\"\n&#124;       \"TEXT\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;b&gt;\n&#124;         id=\"B\"\n&#124;         &lt;script&gt;\n&#124;           \"document.getElementById(\"A\").id = \"B\"\"\n&#124;     &lt;b&gt;\n&#124;       id=\"B\"\n&#124;       \"TEXT\""</code> |
-| /html/syntax/parsing/html5lib_url.html?file=scripted_ark | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"5\"\n&#124;             &lt;script&gt;\n&#124;               \"document.getElementsByTagName(\"font\")[2].setAttribute(\"size\", \"5\");\"\n&#124;             &lt;font&gt;\n&#124;               size=\"4\"\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"4\"\n&#124;             \"X\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"5\"\n&#124;             &lt;script&gt;\n&#124;               \"document.getElementsByTagName(\"font\")[2].setAttribute(\"size\", \"5\");\"\n&#124;             &lt;font&gt;\n&#124;               size=\"4\"\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"5\"\n&#124;           &lt;font&gt;\n&#124;             size=\"4\"\n&#124;             \"X\""</code> |
 | /html/syntax/parsing/html5lib_url.html?file=scripted_foster01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;table&gt;\n&#124;   &lt;tbody&gt;\n&#124;     &lt;tr&gt;\n&#124;       &lt;script&gt;\n&#124;         \"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\"" but got "#document\n&#124; &lt;b&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124; &lt;table&gt;\n&#124;   &lt;tbody&gt;\n&#124;     &lt;tr&gt;\n&#124;       &lt;script&gt;\n&#124;         \"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\""</code> |
-| /html/syntax/parsing/html5lib_write.html?file=scripted_adoption01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;b&gt;\n&#124;         id=\"B\"\n&#124;         &lt;script&gt;\n&#124;           \"document.getElementById(\"A\").id = \"B\"\"\n&#124;     &lt;b&gt;\n&#124;       id=\"A\"\n&#124;       \"TEXT\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;b&gt;\n&#124;         id=\"B\"\n&#124;         &lt;script&gt;\n&#124;           \"document.getElementById(\"A\").id = \"B\"\"\n&#124;     &lt;b&gt;\n&#124;       id=\"B\"\n&#124;       \"TEXT\""</code> |
-| /html/syntax/parsing/html5lib_write.html?file=scripted_ark | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"5\"\n&#124;             &lt;script&gt;\n&#124;               \"document.getElementsByTagName(\"font\")[2].setAttribute(\"size\", \"5\");\"\n&#124;             &lt;font&gt;\n&#124;               size=\"4\"\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"4\"\n&#124;             \"X\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"5\"\n&#124;             &lt;script&gt;\n&#124;               \"document.getElementsByTagName(\"font\")[2].setAttribute(\"size\", \"5\");\"\n&#124;             &lt;font&gt;\n&#124;               size=\"4\"\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"5\"\n&#124;           &lt;font&gt;\n&#124;             size=\"4\"\n&#124;             \"X\""</code> |
 | /html/syntax/parsing/html5lib_write.html?file=scripted_foster01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;table&gt;\n&#124;   &lt;tbody&gt;\n&#124;     &lt;tr&gt;\n&#124;       &lt;script&gt;\n&#124;         \"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\"" but got "#document\n&#124; &lt;b&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124; &lt;table&gt;\n&#124;   &lt;tbody&gt;\n&#124;     &lt;tr&gt;\n&#124;       &lt;script&gt;\n&#124;         \"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\""</code> |
-| /html/syntax/parsing/html5lib_write_single.html?file=scripted_adoption01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;b&gt;\n&#124;         id=\"B\"\n&#124;         &lt;script&gt;\n&#124;           \"document.getElementById(\"A\").id = \"B\"\"\n&#124;     &lt;b&gt;\n&#124;       id=\"A\"\n&#124;       \"TEXT\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;b&gt;\n&#124;         id=\"B\"\n&#124;         &lt;script&gt;\n&#124;           \"document.getElementById(\"A\").id = \"B\"\"\n&#124;     &lt;b&gt;\n&#124;       id=\"B\"\n&#124;       \"TEXT\""</code> |
-| /html/syntax/parsing/html5lib_write_single.html?file=scripted_ark | fail | <code>assert_equals: expected "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"5\"\n&#124;             &lt;script&gt;\n&#124;               \"document.getElementsByTagName(\"font\")[2].setAttribute(\"size\", \"5\");\"\n&#124;             &lt;font&gt;\n&#124;               size=\"4\"\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"4\"\n&#124;             \"X\"" but got "#document\n&#124; &lt;html&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"4\"\n&#124;           &lt;font&gt;\n&#124;             size=\"5\"\n&#124;             &lt;script&gt;\n&#124;               \"document.getElementsByTagName(\"font\")[2].setAttribute(\"size\", \"5\");\"\n&#124;             &lt;font&gt;\n&#124;               size=\"4\"\n&#124;     &lt;p&gt;\n&#124;       &lt;font&gt;\n&#124;         size=\"4\"\n&#124;         &lt;font&gt;\n&#124;           size=\"5\"\n&#124;           &lt;font&gt;\n&#124;             size=\"4\"\n&#124;             \"X\""</code> |
 | /html/syntax/parsing/html5lib_write_single.html?file=scripted_foster01 | fail | <code>assert_equals: expected "#document\n&#124; &lt;table&gt;\n&#124;   &lt;tbody&gt;\n&#124;     &lt;tr&gt;\n&#124;       &lt;script&gt;\n&#124;         \"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\"" but got "#document\n&#124; &lt;b&gt;\n&#124;   &lt;head&gt;\n&#124;   &lt;body&gt;\n&#124; &lt;table&gt;\n&#124;   &lt;tbody&gt;\n&#124;     &lt;tr&gt;\n&#124;       &lt;script&gt;\n&#124;         \"var t=document.querySelector('table');document.documentElement.remove();document.appendChild(t)\""</code> |
 | /html/syntax/parsing/inhead-noscript-head.html | fail | <code>assert_equals: expected "[object HTMLStyleElement]" but got "[object Object]"</code> |
 | /html/syntax/parsing/insert-into-nonempty-document.html | fail | <code>assert_array_equals: a Document cannot have two doctype children lengths differ, expected array [DocumentType node] length 1, got [DocumentType node, DocumentType node] length 2</code> |
