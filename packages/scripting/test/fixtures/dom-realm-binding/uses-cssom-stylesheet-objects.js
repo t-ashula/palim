@@ -104,3 +104,39 @@ if (
 ) {
   throw new Error("media rule mutation binding is invalid");
 }
+
+sheet.insertRule(
+  "@font-feature-values Test { @annotation { note: 6; } @styleset { nice: 1 2; } }",
+  2,
+);
+const featureRule = sheet.cssRules[2];
+if (
+  !(featureRule instanceof CSSFontFeatureValuesRule) ||
+  !(featureRule.annotation instanceof CSSFontFeatureValuesMap) ||
+  featureRule.type !== CSSRule.FONT_FEATURE_VALUES_RULE ||
+  featureRule.fontFamily !== "Test" ||
+  featureRule.annotation.size !== 1 ||
+  featureRule.annotation.get("note").join(",") !== "6" ||
+  featureRule.styleset.get("nice").join(",") !== "1,2"
+) {
+  throw new Error("font feature values rule binding is invalid");
+}
+
+featureRule.fontFamily = "Changed";
+featureRule.styleset.set("nice", 7);
+featureRule.annotation.delete("note");
+featureRule.ornaments.set("mark", [3, 4]);
+if (
+  featureRule.fontFamily !== "Changed" ||
+  featureRule.styleset.get("nice").join(",") !== "7" ||
+  featureRule.annotation.size !== 0 ||
+  !featureRule.ornaments.has("mark") ||
+  !styleElement.textContent.includes("@font-feature-values Changed")
+) {
+  throw new Error("font feature values map mutation is invalid");
+}
+
+featureRule.ornaments.clear();
+if (featureRule.ornaments.size !== 0) {
+  throw new Error("font feature values map clear is invalid");
+}

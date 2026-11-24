@@ -2,6 +2,7 @@ import {
   CSSConditionRule,
   CSSCounterStyleRule,
   CSSFontFaceRule,
+  CSSFontFeatureValuesMap,
   CSSFontFeatureValuesRule,
   CSSGroupingRule,
   CSSImportRule,
@@ -25,6 +26,7 @@ import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 export function installCSSOMMembers(binding: DOMRealmBindingContext): void {
   installRuleMembers(binding);
   installSpecificRuleMembers(binding);
+  installFontFeatureValuesMapMembers(binding);
   installGroupingRuleMembers(binding);
   installConditionRuleMembers(binding);
   installMediaRuleMembers(binding);
@@ -244,7 +246,125 @@ function installSpecificRuleMembers(binding: DOMRealmBindingContext): void {
         ? binding.typeError("Invalid CSSFontFeatureValuesRule receiver")
         : binding.primitive(rule.fontFamily);
     },
+    (thisValue, argumentsList) => {
+      const rule = cssFontFeatureValuesRule(binding, thisValue);
+      if (rule === null) {
+        return binding.typeError("Invalid CSSFontFeatureValuesRule receiver");
+      }
+      const value = binding.stringArgument(argumentsList, 0, "fontFamily");
+      if (value.type === "throw") {
+        return value;
+      }
+      rule.fontFamily = value.value;
+      return binding.undefined();
+    },
   );
+  for (const name of [
+    "annotation",
+    "ornaments",
+    "stylistic",
+    "swash",
+    "characterVariant",
+    "styleset",
+    "historicalForms",
+  ] as const) {
+    binding.attribute(
+      binding.cssFontFeatureValuesRulePrototype,
+      name,
+      (thisValue) => {
+        const rule = cssFontFeatureValuesRule(binding, thisValue);
+        return rule === null
+          ? binding.typeError("Invalid CSSFontFeatureValuesRule receiver")
+          : normal(binding.wrap(rule[name]));
+      },
+    );
+  }
+}
+
+function installFontFeatureValuesMapMembers(
+  binding: DOMRealmBindingContext,
+): void {
+  const prototype = binding.cssFontFeatureValuesMapPrototype;
+  binding.attribute(prototype, "size", (thisValue) => {
+    const map = cssFontFeatureValuesMap(binding, thisValue);
+    return map === null
+      ? binding.typeError("Invalid CSSFontFeatureValuesMap receiver")
+      : binding.primitive(map.size);
+  });
+  for (const name of ["get", "has", "delete"] as const) {
+    binding.method(prototype, name, 1, (thisValue, argumentsList) => {
+      const map = cssFontFeatureValuesMap(binding, thisValue);
+      if (map === null) {
+        return binding.typeError("Invalid CSSFontFeatureValuesMap receiver");
+      }
+      const key = binding.stringArgument(argumentsList, 0, name);
+      if (key.type === "throw") {
+        return key;
+      }
+      if (name === "get") {
+        const values = map.get(key.value);
+        return values === undefined
+          ? binding.undefined()
+          : normal(
+              binding.engine.createArray(
+                binding.realm,
+                values.map((value) => binding.engine.fromPrimitive(value)),
+              ),
+            );
+      }
+      return binding.primitive(map[name](key.value));
+    });
+  }
+  binding.method(prototype, "set", 2, (thisValue, argumentsList) => {
+    const map = cssFontFeatureValuesMap(binding, thisValue);
+    if (map === null) {
+      return binding.typeError("Invalid CSSFontFeatureValuesMap receiver");
+    }
+    const key = binding.stringArgument(argumentsList, 0, "set");
+    if (key.type === "throw") {
+      return key;
+    }
+    const input = argumentsList[1];
+    if (input === undefined) {
+      return binding.typeError("set requires 2 argument(s)");
+    }
+    const inputObject = binding.engine.asObject(input);
+    if (inputObject === null) {
+      const value = binding.unsignedLongArgument([input], 0, "set");
+      if (value.type === "throw") {
+        return value;
+      }
+      map.set(key.value, value.value);
+    } else {
+      const sequence = binding.context.iterableValues(inputObject);
+      if (sequence.type === "throw") {
+        return sequence;
+      }
+      if (sequence.value === null) {
+        return binding.typeError(
+          "set values must be an unsigned long or sequence",
+        );
+      }
+      const values: number[] = [];
+      for (const item of sequence.value) {
+        const value = binding.unsignedLongArgument([item], 0, "set");
+        if (value.type === "throw") {
+          return value;
+        }
+        values.push(value.value);
+      }
+      map.set(key.value, values);
+    }
+    return normal(binding.wrap(map));
+  });
+  binding.method(prototype, "clear", 0, (thisValue) => {
+    const map = cssFontFeatureValuesMap(binding, thisValue);
+    if (map === null) {
+      return binding.typeError("Invalid CSSFontFeatureValuesMap receiver");
+    }
+    map.clear();
+    return binding.undefined();
+  });
 }
 
 function installGroupingRuleMembers(binding: DOMRealmBindingContext): void {
@@ -904,6 +1024,14 @@ function cssFontFeatureValuesRule(
 ): CSSFontFeatureValuesRule | null {
   const object = binding.interfaceObject(value);
   return object instanceof CSSFontFeatureValuesRule ? object : null;
+}
+
+function cssFontFeatureValuesMap(
+  binding: DOMRealmBindingContext,
+  value: EngineValue,
+): CSSFontFeatureValuesMap | null {
+  const object = binding.interfaceObject(value);
+  return object instanceof CSSFontFeatureValuesMap ? object : null;
 }
 
 function cssRuleList(

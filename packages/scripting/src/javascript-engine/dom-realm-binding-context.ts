@@ -32,6 +32,7 @@ import {
   CSSContainerRule,
   CSSCounterStyleRule,
   CSSFontFaceRule,
+  CSSFontFeatureValuesMap,
   CSSFontFeatureValuesRule,
   CSSGroupingRule,
   CSSImportRule,
@@ -383,6 +384,7 @@ export class DOMRealmBindingContext {
   readonly cssKeyframeRulePrototype: EngineObject;
   readonly cssNamespaceRulePrototype: EngineObject;
   readonly cssCounterStyleRulePrototype: EngineObject;
+  readonly cssFontFeatureValuesMapPrototype: EngineObject;
   readonly cssFontFeatureValuesRulePrototype: EngineObject;
   readonly cssSupportsRulePrototype: EngineObject;
   readonly cssContainerRulePrototype: EngineObject;
@@ -747,6 +749,10 @@ export class DOMRealmBindingContext {
     this.cssCounterStyleRulePrototype = this.engine.createObject(
       this.realm,
       this.cssRulePrototype,
+    );
+    this.cssFontFeatureValuesMapPrototype = this.engine.createObject(
+      this.realm,
+      this.engine.objectPrototype(this.realm),
     );
     this.cssFontFeatureValuesRulePrototype = this.engine.createObject(
       this.realm,
@@ -2685,6 +2691,9 @@ export class DOMRealmBindingContext {
     }
     if (interfaceObject instanceof CSSCounterStyleRule) {
       return this.cssCounterStyleRulePrototype;
+    }
+    if (interfaceObject instanceof CSSFontFeatureValuesMap) {
+      return this.cssFontFeatureValuesMapPrototype;
     }
     if (interfaceObject instanceof CSSFontFeatureValuesRule) {
       return this.cssFontFeatureValuesRulePrototype;

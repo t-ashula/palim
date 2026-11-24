@@ -558,6 +558,10 @@ export function installInterfaces(binding: DOMRealmBindingContext): void {
     binding.cssCounterStyleRulePrototype,
   );
   binding.installInterface(
+    "CSSFontFeatureValuesMap",
+    binding.cssFontFeatureValuesMapPrototype,
+  );
+  binding.installInterface(
     "CSSFontFeatureValuesRule",
     binding.cssFontFeatureValuesRulePrototype,
   );

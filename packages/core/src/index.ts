@@ -12,6 +12,7 @@ export {
   CSSContainerRule,
   CSSCounterStyleRule,
   CSSFontFaceRule,
+  CSSFontFeatureValuesMap,
   CSSFontFeatureValuesRule,
   CSSGroupingRule,
   CSSImportRule,

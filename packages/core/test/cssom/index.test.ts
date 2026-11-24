@@ -172,6 +172,20 @@ describe("typed CSS rules", () => {
 
     expect(sheet.cssRules.item(0)).toBeInstanceOf(CSSCounterStyleRule);
     expect(sheet.cssRules.item(1)).toBeInstanceOf(CSSFontFeatureValuesRule);
+    const rule = sheet.cssRules.item(1) as CSSFontFeatureValuesRule;
+    expect(rule.type).toBe(CSSRule.FONT_FEATURE_VALUES_RULE);
+    expect(rule.fontFamily).toBe("Test");
+    expect(rule.styleset.get("nice")).toEqual([1]);
+    expect(rule.annotation.size).toBe(0);
+
+    rule.fontFamily = "Changed";
+    rule.styleset.set("nice", [4, 2]);
+    rule.annotation.set("note", 3);
+    expect(rule.cssText).toBe(
+      "@font-feature-values Changed { @annotation { note: 3; } @styleset { nice: 4 2; } }",
+    );
+    expect(rule.styleset.delete("nice")).toBe(true);
+    expect(rule.styleset.size).toBe(0);
   });
 
   test("parses conditional and layer grouping rules", () => {

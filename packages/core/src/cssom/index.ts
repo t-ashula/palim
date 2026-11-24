@@ -481,24 +481,196 @@ export class CSSCounterStyleRule extends CSSRule {
   }
 }
 
-export class CSSFontFeatureValuesRule extends CSSRule {
-  override readonly type = CSSRule.FONT_FEATURE_VALUES_RULE;
+export class CSSFontFeatureValuesMap implements Iterable<
+  [string, readonly number[]]
+> {
+  readonly #values = new Map<string, readonly number[]>();
 
   constructor(
-    readonly fontFamily: string,
-    private readonly block: string,
+    values: Iterable<readonly [string, readonly number[]]> = [],
+    private readonly changed: () => void = () => undefined,
+  ) {
+    bindDOMInterface(this, this);
+    for (const [name, entryValues] of values) {
+      this.#values.set(name, [...entryValues]);
+    }
+  }
+
+  get size(): number {
+    return this.#values.size;
+  }
+
+  get(name: string): readonly number[] | undefined {
+    const values = this.#values.get(name);
+    return values === undefined ? undefined : [...values];
+  }
+
+  has(name: string): boolean {
+    return this.#values.has(name);
+  }
+
+  set(name: string, values: number | readonly number[]): this {
+    this.#values.set(name, [
+      ...(typeof values === "number" ? [values] : values),
+    ]);
+    this.changed();
+    return this;
+  }
+
+  delete(name: string): boolean {
+    const deleted = this.#values.delete(name);
+    if (deleted) {
+      this.changed();
+    }
+    return deleted;
+  }
+
+  clear(): void {
+    if (this.#values.size === 0) {
+      return;
+    }
+    this.#values.clear();
+    this.changed();
+  }
+
+  entries(): MapIterator<[string, readonly number[]]> {
+    return new Map(
+      [...this.#values].map(([name, values]) => [name, [...values]]),
+    ).entries();
+  }
+
+  keys(): MapIterator<string> {
+    return this.#values.keys();
+  }
+
+  values(): MapIterator<readonly number[]> {
+    return new Map(
+      [...this.#values].map(([name, values]) => [name, [...values]]),
+    ).values();
+  }
+
+  [Symbol.iterator](): MapIterator<[string, readonly number[]]> {
+    return this.entries();
+  }
+}
+
+export class CSSFontFeatureValuesRule extends CSSRule {
+  override readonly type = CSSRule.FONT_FEATURE_VALUES_RULE;
+  readonly annotation: CSSFontFeatureValuesMap;
+  readonly ornaments: CSSFontFeatureValuesMap;
+  readonly stylistic: CSSFontFeatureValuesMap;
+  readonly swash: CSSFontFeatureValuesMap;
+  readonly characterVariant: CSSFontFeatureValuesMap;
+  readonly styleset: CSSFontFeatureValuesMap;
+  readonly historicalForms: CSSFontFeatureValuesMap;
+  #fontFamily: string;
+
+  constructor(
+    fontFamily: string,
+    block: string,
     parentStyleSheet: CSSStyleSheet | null = null,
     parentRule: CSSRule | null = null,
   ) {
     super("", parentStyleSheet, parentRule);
+    this.#fontFamily = fontFamily;
+    const parsed = parseFontFeatureValuesBlock(block);
+    const map = (name: FontFeatureValuesBlockName) =>
+      new CSSFontFeatureValuesMap(parsed.get(name), () => {
+        this.ruleChanged();
+      });
+    this.annotation = map("annotation");
+    this.ornaments = map("ornaments");
+    this.stylistic = map("stylistic");
+    this.swash = map("swash");
+    this.characterVariant = map("character-variant");
+    this.styleset = map("styleset");
+    this.historicalForms = map("historical-forms");
+  }
+
+  get fontFamily(): string {
+    return this.#fontFamily;
+  }
+
+  set fontFamily(value: string) {
+    this.#fontFamily = value;
+    this.ruleChanged();
   }
 
   override get cssText(): string {
-    const block = this.block.replace(/\s+/gu, " ").trim();
+    const block = serializeFontFeatureValuesBlock(this);
     return block === ""
       ? `@font-feature-values ${this.fontFamily} { }`
       : `@font-feature-values ${this.fontFamily} { ${block} }`;
   }
+
+  private ruleChanged(): void {
+    this.parentStyleSheet?.ruleChanged(this);
+  }
+}
+
+const FONT_FEATURE_VALUES_BLOCK_NAMES = [
+  "annotation",
+  "ornaments",
+  "stylistic",
+  "swash",
+  "character-variant",
+  "styleset",
+  "historical-forms",
+] as const;
+type FontFeatureValuesBlockName =
+  (typeof FONT_FEATURE_VALUES_BLOCK_NAMES)[number];
+
+function parseFontFeatureValuesBlock(
+  block: string,
+): Map<FontFeatureValuesBlockName, [string, readonly number[]][]> {
+  const result = new Map<
+    FontFeatureValuesBlockName,
+    [string, readonly number[]][]
+  >();
+  const pattern =
+    /@(annotation|ornaments|stylistic|swash|character-variant|styleset|historical-forms)\s*\{([^}]*)\}/giu;
+  for (const match of block.matchAll(pattern)) {
+    const name = (match[1] ?? "").toLowerCase() as FontFeatureValuesBlockName;
+    const entries = result.get(name) ?? [];
+    for (const declaration of (match[2] ?? "").split(";")) {
+      const separator = declaration.indexOf(":");
+      if (separator < 0) {
+        continue;
+      }
+      const featureName = declaration.slice(0, separator).trim();
+      const values = declaration
+        .slice(separator + 1)
+        .trim()
+        .split(/\s+/u)
+        .filter((value) => /^\d+$/u.test(value))
+        .map(Number);
+      if (featureName !== "" && values.length > 0) {
+        entries.push([featureName, values]);
+      }
+    }
+    result.set(name, entries);
+  }
+  return result;
+}
+
+function serializeFontFeatureValuesBlock(
+  rule: CSSFontFeatureValuesRule,
+): string {
+  const maps = {
+    annotation: rule.annotation,
+    ornaments: rule.ornaments,
+    stylistic: rule.stylistic,
+    swash: rule.swash,
+    "character-variant": rule.characterVariant,
+    styleset: rule.styleset,
+    "historical-forms": rule.historicalForms,
+  } as const;
+  return FONT_FEATURE_VALUES_BLOCK_NAMES.flatMap((name) => {
+    const declarations = [...maps[name]]
+      .map(([featureName, values]) => `${featureName}: ${values.join(" ")};`)
+      .join(" ");
+    return declarations === "" ? [] : [`@${name} { ${declarations} }`];
+  }).join(" ");
 }
 
 export class CSSGroupingRule extends CSSRule {
