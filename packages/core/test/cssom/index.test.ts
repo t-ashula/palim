@@ -244,8 +244,14 @@ describe("CSSStyleRule", () => {
     rule.selectorText = " *.changed  ";
     expect(rule.selectorText).toBe(".changed");
 
+    rule.selectorText = "span  article";
+    expect(rule.selectorText).toBe("span article");
+
+    rule.selectorText = ":before";
+    expect(rule.selectorText).toBe("::before");
+
     rule.selectorText = "unknown|*.ignored";
-    expect(rule.selectorText).toBe(".changed");
+    expect(rule.selectorText).toBe("::before");
   });
 
   test("ignores an empty selector", () => {

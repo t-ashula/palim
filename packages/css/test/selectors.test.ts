@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { parseCSSSelectors, splitCSSPseudoSelector } from "../src/selectors.js";
+import {
+  parseCSSSelectors,
+  serializeCSSSelectorList,
+  splitCSSPseudoSelector,
+} from "../src/selectors.js";
 
 describe("CSS selectors", () => {
   it("parses selector syntax without DOM objects", () => {
@@ -54,6 +58,15 @@ describe("CSS selectors", () => {
       { kind: "class", value: "icon" },
     ]);
     expect(() => parseCSSSelectors("math|*", namespaces)).toThrow(SyntaxError);
+  });
+
+  it("serializes selector lists for CSSOM", () => {
+    expect(serializeCSSSelectorList(" span  div  ")).toBe("span div");
+    expect(serializeCSSSelectorList("*|div, *:not(:active)")).toBe(
+      "div, :not(:active)",
+    );
+    expect(serializeCSSSelectorList("[|lang]")).toBe("[lang]");
+    expect(serializeCSSSelectorList(":before")).toBe("::before");
   });
 
   it("separates pseudo-elements from element selectors", () => {

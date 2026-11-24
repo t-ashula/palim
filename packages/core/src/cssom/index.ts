@@ -6,10 +6,10 @@ import {
   parseCSSKeyframeRuleList,
   parseCSSRule,
   parseCSSRuleList,
-  parseCSSSelectors,
   serializeCSSKeyframeSelector as serializeKeyframeSelector,
   serializeCSSKeyframesName,
   serializeCSSPageSelector as serializePageSelector,
+  serializeCSSSelectorList,
   tokenizeCSS,
 } from "@palim/css";
 
@@ -213,11 +213,13 @@ export class CSSStyleRule extends CSSRule {
       return;
     }
     try {
-      parseCSSSelectors(selector, namespaceDeclarations(this.parentStyleSheet));
+      this.selector = serializeCSSSelectorList(
+        selector,
+        namespaceDeclarations(this.parentStyleSheet),
+      );
     } catch {
       return;
     }
-    this.selector = selector.replace(/^\*(?=[.#[:])/u, "");
     this.updateRuleText();
   }
 

@@ -231,6 +231,13 @@ function selectorMatches(
   namespaces: ReadonlyMap<string, string> | undefined,
   pseudo: string | null,
 ): boolean {
+  if (pseudo === null) {
+    try {
+      return matchesWithNamespaces(element, selector, namespaces ?? new Map());
+    } catch {
+      return false;
+    }
+  }
   const parsed = splitCSSPseudoSelector(selector);
   if (parsed.pseudo !== pseudo) {
     return false;

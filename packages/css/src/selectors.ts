@@ -207,6 +207,109 @@ export function parseCSSSelectors(
   });
 }
 
+export function serializeCSSSelectorList(
+  input: string,
+  namespaces: CSSSelectorNamespaces = new Map(),
+): string {
+  parseCSSSelectors(input, namespaces);
+  const tokens = tokenizeCSS(input);
+  let serialized = "";
+  let pendingWhitespace = false;
+  let squareDepth = 0;
+
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    if (token === undefined) {continue;}
+    if (token.type === "whitespace") {
+      pendingWhitespace = serialized !== "";
+      continue;
+    }
+
+    const next = tokens[index + 1];
+    const previous = tokens[index - 1];
+    const isCombinator =
+      squareDepth === 0 &&
+      token.type === "delim" &&
+      [">", "+", "~"].includes(token.value);
+    const previousIsCombinator =
+      previous?.type === "delim" && [">", "+", "~"].includes(previous.value);
+    if (
+      pendingWhitespace &&
+      !isCombinator &&
+      token.type !== "comma" &&
+      !previousIsCombinator &&
+      !serialized.endsWith(" ") &&
+      !serialized.endsWith(", ")
+    ) {
+      serialized += " ";
+    }
+    pendingWhitespace = false;
+
+    if (token.type === "comma") {
+      serialized = `${serialized.trimEnd()}, `;
+      continue;
+    }
+    if (isCombinator) {
+      serialized = `${serialized.trimEnd()} ${token.value} `;
+      continue;
+    }
+    if (token.type === "open-square") {
+      squareDepth += 1;
+      serialized += token.raw;
+      continue;
+    }
+    if (token.type === "close-square") {
+      squareDepth -= 1;
+      serialized = serialized.trimEnd() + token.raw;
+      continue;
+    }
+    if (
+      squareDepth === 0 &&
+      token.type === "delim" &&
+      token.value === "*" &&
+      next?.type === "delim" &&
+      next.value === "|" &&
+      !namespaces.has("")
+    ) {
+      index += 1;
+      continue;
+    }
+    if (
+      squareDepth > 0 &&
+      token.type === "delim" &&
+      token.value === "|" &&
+      previous?.type === "open-square" &&
+      next?.type === "ident"
+    ) {
+      continue;
+    }
+    if (
+      squareDepth === 0 &&
+      token.type === "delim" &&
+      token.value === "*" &&
+      next !== undefined &&
+      !(previous?.type === "delim" && previous.value === "|") &&
+      (next.type === "hash" ||
+        next.type === "open-square" ||
+        next.type === "colon" ||
+        (next.type === "delim" && next.value === "."))
+    ) {
+      continue;
+    }
+    if (
+      token.type === "colon" &&
+      previous?.type !== "colon" &&
+      next?.type === "ident" &&
+      LEGACY_PSEUDO_ELEMENTS.has(asciiLower(next.value))
+    ) {
+      serialized += "::";
+      continue;
+    }
+    serialized += token.raw;
+  }
+  return serialized.trim();
+}
+
 export function parseCSSPseudoElement(
   value: string | null,
 ): string | null | undefined {

@@ -82,6 +82,7 @@ export {
 export {
   parseCSSPseudoElement,
   parseCSSSelectors,
+  serializeCSSSelectorList,
   splitCSSPseudoSelector,
 } from "./selectors.js";
 export type {
