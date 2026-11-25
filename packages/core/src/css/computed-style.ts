@@ -190,7 +190,10 @@ function declarationsForElement(element: Element): readonly Declaration[] {
     }
     declarations.push({
       name,
-      value: declaration.getPropertyValue(name),
+      value: resolveCSSURLs(
+        declaration.getPropertyValue(name),
+        element.baseURI,
+      ),
       important: declaration.getPropertyPriority(name) === "important",
     });
   }
