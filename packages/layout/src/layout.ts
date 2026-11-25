@@ -229,8 +229,10 @@ function layoutBlock(
   const horizontalEdges =
     padding.left + padding.right + border.left + border.right;
   const specifiedWidth = usedLength(styleValue(style, "width"), availableWidth);
+  const frameWidth = iframeFallbackSize(element, "width", availableWidth);
   const width = clampSize(
     contentBoxSize(specifiedWidth, horizontalEdges, style["box-sizing"]) ??
+      frameWidth ??
       Math.max(0, availableWidth - horizontalEdges),
     contentBoxSize(
       usedLength(styleValue(style, "min-width"), availableWidth),
@@ -267,7 +269,9 @@ function layoutBlock(
     result,
   );
   const contentHeight = clampSize(
-    specifiedHeight ?? childrenHeight,
+    specifiedHeight ??
+      iframeFallbackSize(element, "height", availableHeight) ??
+      childrenHeight,
     contentBoxSize(
       usedLength(styleValue(style, "min-height"), availableHeight),
       verticalEdges,
@@ -332,13 +336,18 @@ function layoutChildren(
         continue;
       }
       const metrics = fontMetrics(child);
-      const childWidth = metrics.advance(
-        normalizeText(child.textContent ?? "", whiteSpaceValue(style)),
-      );
-      const childHeight = usedLineHeight(
-        styleValue(style, "line-height"),
-        metrics,
-      );
+      const frameWidth = iframeFallbackSize(child, "width", width);
+      const frameHeight = iframeFallbackSize(child, "height", height);
+      const childWidth =
+        frameWidth === null
+          ? metrics.advance(
+              normalizeText(child.textContent ?? "", whiteSpaceValue(style)),
+            )
+          : (usedLength(styleValue(style, "width"), width) ?? frameWidth);
+      const childHeight =
+        frameHeight === null
+          ? usedLineHeight(styleValue(style, "line-height"), metrics)
+          : (usedLength(styleValue(style, "height"), height) ?? frameHeight);
       if (cursorX > x && cursorX + childWidth > x + width) {
         cursorY += lineHeight;
         cursorX = x;
@@ -459,6 +468,29 @@ function usedLength(value: string, percentageBasis?: number): number | null {
   return percentage === undefined || percentageBasis === undefined
     ? null
     : (Number(percentage) / 100) * percentageBasis;
+}
+
+function iframeFallbackSize(
+  element: Element,
+  dimension: "width" | "height",
+  percentageBasis?: number,
+): number | null {
+  if (
+    element.localName !== "iframe" ||
+    element.namespaceURI !== "http://www.w3.org/1999/xhtml"
+  ) {
+    return null;
+  }
+  const value = element.getAttribute(dimension)?.trimStart() ?? "";
+  const match = /^(\d+(?:\.\d*)?|\.\d+)(%?)/u.exec(value);
+  if (match !== null) {
+    const size = Number(match[1]);
+    if (Number.isFinite(size)) {
+      if (match[2] !== "%") return size;
+      if (percentageBasis !== undefined) return (size / 100) * percentageBasis;
+    }
+  }
+  return dimension === "width" ? 300 : 150;
 }
 
 function contentBoxSize(

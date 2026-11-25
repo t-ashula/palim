@@ -7,6 +7,7 @@ import type {
   WindowErrorHandler,
   WindowErrorReport,
 } from "@palim/core";
+import { documentLayout } from "@palim/layout";
 import {
   bindEventTarget,
   createReadonlyCSSStyleProperties,
@@ -138,9 +139,9 @@ class WindowPlatform extends EventTarget implements Window {
       trustedTypes: new TrustedTypePolicyFactory(),
       viewport:
         construction.options.viewport ??
-        (parentContext === null
+        (construction.frameElement === null
           ? { width: 1024, height: 768 }
-          : windowEnvironment(parentContext.window).viewport),
+          : frameViewport(construction.frameElement)),
       animationFrameScheduler: () => undefined,
       microtaskScheduler: (callback: () => void) => {
         hostMicrotasks().queueMicrotask(callback);
@@ -335,6 +336,23 @@ export function replaceWindowDocument(
 
 export function windowViewport(window: Window): WindowViewport {
   return windowEnvironment(window).viewport;
+}
+
+function frameViewport(frame: Element): WindowViewport {
+  const size = () => {
+    const document = frame.ownerDocument;
+    return document === null
+      ? null
+      : (documentLayout(document)?.usedValues(frame) ?? null);
+  };
+  return {
+    get width() {
+      return size()?.width ?? 0;
+    },
+    get height() {
+      return size()?.height ?? 0;
+    },
+  };
 }
 
 export function windowTrustedTypes(window: Window): TrustedTypePolicyFactory {
