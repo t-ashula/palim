@@ -215,6 +215,7 @@ export type {
 } from "./console.js";
 export type { WindowErrorReport, WindowViewport } from "./window.js";
 export {
+  windowChildFrames,
   windowNamedPropertyNames,
   windowNamedPropertyValue,
 } from "./window-named-properties.js";

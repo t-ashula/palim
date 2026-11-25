@@ -13,6 +13,26 @@ function fixture(name: string): string {
 }
 
 describe("parser-inserted classic scripts", () => {
+  it("exposes live child Window indices on the WindowProxy", async () => {
+    const environment = new WindowExecutionEnvironment();
+    const document = await environment.loadHTML(`
+      <body><iframe id="first"></iframe><iframe id="second"></iframe>
+      <script>
+        const first = document.getElementById("first");
+        const second = document.getElementById("second");
+        const before = frames[0] === first.contentWindow &&
+          window[1] === second.contentWindow &&
+          Object.hasOwn(window, "0");
+        first.remove();
+        document.body.setAttribute("data-indexed", String(
+          before && frames[0] === second.contentWindow &&
+          window[1] === undefined && !Object.hasOwn(window, "1")
+        ));
+      </script>
+    `);
+    expect(document.body?.getAttribute("data-indexed")).toBe("true");
+  });
+
   it("loads an iframe document from a page-created Blob URL", async () => {
     const environment = new WindowExecutionEnvironment({
       url: "https://example.test/page.html",

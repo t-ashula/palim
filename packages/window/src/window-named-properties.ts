@@ -31,6 +31,16 @@ const WINDOW_NAMED_PROPERTY_NAMES = new WeakMap<
   { readonly version: number; readonly names: readonly string[] }
 >();
 
+export function windowChildFrames(window: Window): readonly object[] {
+  return descendantElements(window.document).flatMap((element) => {
+    if (!(element instanceof HTMLIFrameElement)) {
+      return [];
+    }
+    const child = element.contentWindow;
+    return child === null ? [] : [child];
+  });
+}
+
 export function windowNamedPropertyNames(window: Window): readonly string[] {
   const document = window.document;
   const implementation = documentImplementation(document);

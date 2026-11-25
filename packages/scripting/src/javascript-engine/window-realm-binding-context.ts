@@ -8,6 +8,7 @@ import {
   reportWindowError,
   serializeBlobURLOrigin,
   Window,
+  windowChildFrames,
   windowNamedPropertyNames,
   windowNamedPropertyValue,
 } from "@palim/window";
@@ -123,6 +124,18 @@ export class WindowRealmBindingContext {
     );
 
     this.engine.initializePrototypeOf(this.globalObject, this.windowPrototype);
+    this.engine.setForwardingTarget(
+      this.globalThis,
+      createDOMLegacyPlatformObject(
+        this.context,
+        this.globalObject,
+        {
+          indexedLength: () => windowChildFrames(this.window).length,
+          indexedValue: (index) => windowChildFrames(this.window)[index],
+        },
+        (value) => this.dom.platformObject(value),
+      ),
+    );
     this.dom.associatePlatformObject(this.window, this.globalObject);
     this.dom.bindPlatformObject(this.window, this.globalThis);
     this.dom.setEventHandler(this.window, (event) => {
