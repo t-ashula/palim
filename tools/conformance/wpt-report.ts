@@ -1,4 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  createReadStream,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { createInterface } from "node:readline";
 import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -45,6 +51,7 @@ function rawResult(
   testName: string,
   status: string,
   message?: string | null,
+  stack?: string | null,
 ): RawCaseResult {
   const resultClassification = classification(status);
   return {
@@ -59,11 +66,13 @@ function rawResult(
     ...(test.duration === undefined
       ? {}
       : { durationMilliseconds: test.duration }),
-    ...(resultClassification === "pass" ||
-    message === null ||
-    message === undefined
+    ...(resultClassification === "pass" || (message == null && stack == null)
       ? {}
-      : { errors: [{ message }] }),
+      : {
+          errors: [
+            { message: message ?? "", ...(stack == null ? {} : { stack }) },
+          ],
+        }),
   };
 }
 
@@ -78,6 +87,7 @@ export function convertWPTReport(report: WPTReport): RawCaseResult[] {
           test.test,
           test.status,
           test.message,
+          test.stack,
         ),
       );
     }
@@ -89,6 +99,7 @@ export function convertWPTReport(report: WPTReport): RawCaseResult[] {
           `${test.test} — ${subtest.name}`,
           subtest.status,
           subtest.message,
+          subtest.stack,
         ),
       );
     }
@@ -111,7 +122,55 @@ function readPrefixes(path: string): string[] {
     .filter((line) => line !== "" && !line.startsWith("#"));
 }
 
-function main(): void {
+export async function withWPTStacks(
+  report: WPTReport,
+  lines: AsyncIterable<string>,
+): Promise<WPTReport> {
+  interface TestStacks {
+    stack?: string;
+    subtests: (string | undefined)[];
+  }
+  const stacks = new Map<string, TestStacks>();
+  const key = (test: string, subsuite = "") => JSON.stringify([subsuite, test]);
+  for await (const line of lines) {
+    if (line.trim() === "") continue;
+    const event = JSON.parse(line) as {
+      action: string;
+      test?: string;
+      subsuite?: string;
+      stack?: string;
+    };
+    if (typeof event.test !== "string") continue;
+    const id = key(event.test, event.subsuite);
+    if (event.action === "test_start") {
+      stacks.set(id, { subtests: [] });
+    }
+    const entry = stacks.get(id);
+    if (entry === undefined) continue;
+    if (event.action === "test_status") {
+      entry.subtests.push(event.stack);
+    } else if (event.action === "test_end" && typeof event.stack === "string") {
+      entry.stack = event.stack;
+    }
+  }
+  return {
+    ...report,
+    results: report.results.map((test) => {
+      const entry = stacks.get(key(test.test, test.subsuite));
+      if (entry === undefined) return test;
+      return {
+        ...test,
+        ...(entry.stack === undefined ? {} : { stack: entry.stack }),
+        subtests: test.subtests.map((subtest, index) => {
+          const stack = entry.subtests[index];
+          return stack === undefined ? subtest : { ...subtest, stack };
+        }),
+      };
+    }),
+  };
+}
+
+async function main(): Promise<void> {
   const wptReportPath = process.argv[2];
   const exitCode = Number(process.argv[3]);
   if (wptReportPath === undefined || !Number.isInteger(exitCode)) {
@@ -126,9 +185,18 @@ function main(): void {
   const manifestPath = resolve(
     requiredEnvironment("PALIM_CONFORMANCE_MANIFEST"),
   );
-  const wptReport = JSON.parse(
-    readFileSync(wptReportPath, "utf8"),
-  ) as WPTReport;
+  let wptReport = JSON.parse(readFileSync(wptReportPath, "utf8")) as WPTReport;
+  const eventLog = process.argv[4];
+  if (eventLog !== undefined) {
+    wptReport = await withWPTStacks(
+      wptReport,
+      createInterface({
+        input: createReadStream(eventLog),
+        crlfDelay: Infinity,
+      }),
+    );
+    writeFileSync(wptReportPath, JSON.stringify(wptReport) + "\n");
+  }
   const manifest = JSON.parse(
     readFileSync(manifestPath, "utf8"),
   ) as ConformanceManifest;
@@ -199,5 +267,5 @@ if (
   entryPath !== undefined &&
   import.meta.url === pathToFileURL(entryPath).href
 ) {
-  main();
+  await main();
 }

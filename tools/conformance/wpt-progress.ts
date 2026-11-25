@@ -4,12 +4,15 @@ export interface WPTSubtestResult {
   readonly name: string;
   readonly status: string;
   readonly message?: string | null;
+  readonly stack?: string | null;
 }
 
 export interface WPTTestResult {
   readonly test: string;
+  readonly subsuite?: string;
   readonly status: string;
   readonly message?: string | null;
+  readonly stack?: string | null;
   readonly duration?: number;
   readonly subtests: readonly WPTSubtestResult[];
 }
@@ -52,6 +55,8 @@ export interface WPTProgressBreakdown {
     readonly url: string;
     readonly status: Exclude<WPTURLStatus, "pass" | "pending">;
     readonly message?: string;
+    readonly subtest?: string;
+    readonly stack?: string;
   }[];
 }
 
@@ -184,16 +189,6 @@ function addSubtestStatus(
   return next;
 }
 
-function resultMessage(test: WPTTestResult): string | undefined {
-  if (test.message !== undefined && test.message !== null) {
-    return test.message;
-  }
-  return (
-    test.subtests.find(({ status }) => classification(status) !== "pass")
-      ?.message ?? undefined
-  );
-}
-
 export function isTentativeWPTURL(url: string): boolean {
   const path = url.split(/[?#]/u, 1)[0] ?? url;
   return (
@@ -250,12 +245,18 @@ function buildProgressBreakdown(
     if (status === "pass") {
       return [];
     }
-    const message = resultMessage(test);
+    const subtest =
+      classification(test.status) === "pass" && test.message == null
+        ? test.subtests.find(({ status }) => classification(status) !== "pass")
+        : undefined;
+    const { message, stack } = subtest ?? test;
     return [
       {
         url: test.test,
         status,
-        ...(message === undefined ? {} : { message }),
+        ...(message == null ? {} : { message }),
+        ...(subtest === undefined ? {} : { subtest: subtest.name }),
+        ...(stack == null ? {} : { stack }),
       },
     ];
   });
@@ -415,7 +416,11 @@ function appendNonPassingTests(
   lines.push("| URL | Status | Message |", "| --- | --- | --- |");
   for (const test of tests) {
     lines.push(
-      `| ${test.url} | ${test.status} | ${markdownCodeCell(test.message ?? "")} |`,
+      `| ${test.url} | ${test.status} | ${markdownCodeCell(
+        [test.subtest, test.message, test.stack]
+          .filter((value) => value !== undefined)
+          .join("\n"),
+      )} |`,
     );
   }
 }

@@ -73,10 +73,12 @@ set +e
   --timeout-multiplier 5 \
   --test-type testharness \
   --log-wptreport "$wpt_report" \
+  --log-raw "$PALIM_CONFORMANCE_RAW_DIRECTORY/wpt-events.jsonl" \
   "$@"
 status=$?
 set -e
 node /workspace/tools/conformance/dist/wpt-report.js \
   "$wpt_report" \
-  "$status"
+  "$status" \
+  "$PALIM_CONFORMANCE_RAW_DIRECTORY/wpt-events.jsonl"
 exit "$status"

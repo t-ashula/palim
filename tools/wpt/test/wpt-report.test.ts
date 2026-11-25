@@ -6,9 +6,45 @@ import {
   renderWPTProgressMarkdown,
   selectWPTURLs,
 } from "../../conformance/wpt-progress.js";
-import { convertWPTReport } from "../../conformance/wpt-report.js";
+import {
+  convertWPTReport,
+  withWPTStacks,
+} from "../../conformance/wpt-report.js";
 
 describe("WPT conformance report conversion", () => {
+  it("restores stacks omitted by the wptreport formatter", async () => {
+    const test = "/dom/example.html";
+    const stack = "TypeError\n    at /dom/example.html:12:3";
+    async function* events() {
+      for (const event of [
+        { action: "test_start", test },
+        { action: "test_status", test },
+        { action: "test_status", test, stack },
+        { action: "test_end", test, stack },
+      ]) {
+        yield JSON.stringify(event);
+      }
+    }
+    const report = await withWPTStacks(
+      {
+        results: [
+          {
+            test,
+            status: "ERROR",
+            subtests: [
+              { name: "passes", status: "PASS" },
+              { name: "fails", status: "FAIL", message: "failure" },
+            ],
+          },
+        ],
+      },
+      events(),
+    );
+    expect(
+      convertWPTReport(report).map((result) => result.errors?.[0]?.stack),
+    ).toEqual([stack, undefined, stack]);
+  });
+
   it("records subtests and a failing harness in the conformance format", () => {
     const results = convertWPTReport({
       results: [
@@ -130,7 +166,12 @@ describe("WPT conformance report conversion", () => {
     });
     expect(progress.schemaVersion).toBe(2);
     expect(progress.nonTentative.nonPassingTests).toEqual([
-      { url: "/dom/fail.html", status: "fail", message: failureMessage },
+      {
+        url: "/dom/fail.html",
+        status: "fail",
+        subtest: "failure",
+        message: failureMessage,
+      },
     ]);
     expect(progress.tentative.totals.total).toBe(0);
     const markdown = renderWPTProgressMarkdown(progress);
@@ -138,7 +179,7 @@ describe("WPT conformance report conversion", () => {
       "| All | 3 | 2 | 1 | 1 | 0 | 0 | 0 | 1 | 66.67% | 50.00% |",
     );
     expect(markdown).toContain(
-      "| /dom/fail.html | fail | <code>expected &lt;main&gt; &#124; got `null`<br>second line &amp; detail</code> |",
+      "| /dom/fail.html | fail | <code>failure<br>expected &lt;main&gt; &#124; got `null`<br>second line &amp; detail</code> |",
     );
   });
 
@@ -198,6 +239,7 @@ describe("WPT conformance report conversion", () => {
         url: "/dom/proposal.tentative.html",
         status: "fail",
         message: "draft",
+        subtest: "proposed behavior",
       },
     ]);
     expect(progress.tentative.subtests).toMatchObject({

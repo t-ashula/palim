@@ -52,6 +52,7 @@ export interface FinalCaseResult {
 export interface ReportedError {
   readonly name?: string;
   readonly message: string;
+  readonly stack?: string;
 }
 
 export interface ErrorSummary extends ReportedError {
@@ -202,10 +203,7 @@ function finalCase(result: RawCaseResult): FinalCaseResult {
     ...(result.errors === undefined
       ? {}
       : {
-          errors: result.errors.map(({ name, message }) => ({
-            ...(name === undefined ? {} : { name }),
-            message,
-          })),
+          errors: result.errors,
         }),
     ...(result.reason === undefined ? {} : { reason: result.reason }),
   };
