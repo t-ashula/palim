@@ -7,7 +7,6 @@ import type {
   WindowErrorHandler,
   WindowErrorReport,
 } from "@palim/core";
-import { documentLayout } from "@palim/layout";
 import {
   bindEventTarget,
   createReadonlyCSSStyleProperties,
@@ -19,6 +18,7 @@ import {
   selectionForDocument,
   URL,
 } from "@palim/core";
+import { documentLayout } from "@palim/layout";
 
 import type { WindowConsoleCall, WindowConsoleHandler } from "./console.js";
 import { resolvedStyle } from "./resolved-style.js";

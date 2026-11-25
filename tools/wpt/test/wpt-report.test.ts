@@ -1,3 +1,5 @@
+import { Readable } from "node:stream";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -15,16 +17,14 @@ describe("WPT conformance report conversion", () => {
   it("restores stacks omitted by the wptreport formatter", async () => {
     const test = "/dom/example.html";
     const stack = "TypeError\n    at /dom/example.html:12:3";
-    async function* events() {
-      for (const event of [
+    const events = Readable.from(
+      [
         { action: "test_start", test },
         { action: "test_status", test },
         { action: "test_status", test, stack },
         { action: "test_end", test, stack },
-      ]) {
-        yield JSON.stringify(event);
-      }
-    }
+      ].map((event) => JSON.stringify(event)),
+    );
     const report = await withWPTStacks(
       {
         results: [
@@ -38,7 +38,7 @@ describe("WPT conformance report conversion", () => {
           },
         ],
       },
-      events(),
+      events,
     );
     expect(
       convertWPTReport(report).map((result) => result.errors?.[0]?.stack),

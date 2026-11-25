@@ -8,8 +8,8 @@ import {
   createHTMLCollection,
   descendantElements,
   documentImplementation,
-  HTMLIFrameElement,
   HTML_NAMESPACE,
+  HTMLIFrameElement,
 } from "@palim/core";
 
 import type { Window } from "./window.js";

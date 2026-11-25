@@ -4,8 +4,8 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
-import { createInterface } from "node:readline";
 import { relative, resolve } from "node:path";
+import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
 
 import type {
@@ -133,20 +133,26 @@ export async function withWPTStacks(
   const stacks = new Map<string, TestStacks>();
   const key = (test: string, subsuite = "") => JSON.stringify([subsuite, test]);
   for await (const line of lines) {
-    if (line.trim() === "") continue;
+    if (line.trim() === "") {
+      continue;
+    }
     const event = JSON.parse(line) as {
       action: string;
       test?: string;
       subsuite?: string;
       stack?: string;
     };
-    if (typeof event.test !== "string") continue;
+    if (typeof event.test !== "string") {
+      continue;
+    }
     const id = key(event.test, event.subsuite);
     if (event.action === "test_start") {
       stacks.set(id, { subtests: [] });
     }
     const entry = stacks.get(id);
-    if (entry === undefined) continue;
+    if (entry === undefined) {
+      continue;
+    }
     if (event.action === "test_status") {
       entry.subtests.push(event.stack);
     } else if (event.action === "test_end" && typeof event.stack === "string") {
@@ -157,7 +163,9 @@ export async function withWPTStacks(
     ...report,
     results: report.results.map((test) => {
       const entry = stacks.get(key(test.test, test.subsuite));
-      if (entry === undefined) return test;
+      if (entry === undefined) {
+        return test;
+      }
       return {
         ...test,
         ...(entry.stack === undefined ? {} : { stack: entry.stack }),

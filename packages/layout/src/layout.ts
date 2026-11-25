@@ -486,8 +486,12 @@ function iframeFallbackSize(
   if (match !== null) {
     const size = Number(match[1]);
     if (Number.isFinite(size)) {
-      if (match[2] !== "%") return size;
-      if (percentageBasis !== undefined) return (size / 100) * percentageBasis;
+      if (match[2] !== "%") {
+        return size;
+      }
+      if (percentageBasis !== undefined) {
+        return (size / 100) * percentageBasis;
+      }
     }
   }
   return dimension === "width" ? 300 : 150;

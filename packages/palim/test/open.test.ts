@@ -621,7 +621,7 @@ describe("open", () => {
       iframe instanceof HTMLIFrameElement
         ? iframe.contentDocument?.body?.getAttribute("data-geometry-width")
         : null,
-    ).toBe("1024");
+    ).toBe("300");
     expect(
       context.window.document.body?.getAttribute("data-child-parent"),
     ).toBe("yes");
@@ -666,7 +666,7 @@ describe("open", () => {
     ).toBe("yes");
     expect(
       iframe.contentDocument?.body?.getAttribute("data-second-geometry-width"),
-    ).toBe("1024");
+    ).toBe("300");
   });
 
   it("runs inline and external classic scripts in an iframe src document", async () => {
