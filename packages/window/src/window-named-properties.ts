@@ -8,6 +8,7 @@ import {
   createHTMLCollection,
   descendantElements,
   documentImplementation,
+  HTMLIFrameElement,
   HTML_NAMESPACE,
 } from "@palim/core";
 
@@ -65,14 +66,20 @@ export function windowNamedPropertyValue(
 ): object | null | undefined {
   const document = window.document;
   const elements = windowNamedElements(document, name);
+  for (const element of elements) {
+    if (
+      element instanceof HTMLIFrameElement &&
+      element.getAttributeNS(null, "name") === name &&
+      element.contentWindow !== null
+    ) {
+      return element.contentWindow;
+    }
+  }
   if (elements.length === 0) {
     return undefined;
   }
   if (elements.length === 1) {
-    const element = elements[0];
-    return element?.localName === "iframe"
-      ? iframeContentWindow(element)
-      : element;
+    return elements[0];
   }
   const implementation = documentImplementation(document);
   let collections = WINDOW_NAMED_ITEM_COLLECTIONS.get(implementation);
@@ -97,11 +104,6 @@ function windowNamedElements(document: Document, name: string): Element[] {
       (isWindowNamedElement(element) &&
         element.getAttributeNS(null, "name") === name),
   );
-}
-
-function iframeContentWindow(element: Element): object | null {
-  return (element as Element & { readonly contentWindow: object | null })
-    .contentWindow;
 }
 
 function isWindowNamedElement(element: Element): boolean {
