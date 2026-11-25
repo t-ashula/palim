@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261123t162829135z-2349098",
+    "id": "20261124t095727545z-3523029",
     "state": "completed",
     "palim": {
-      "revision": "10b25761e3386e6d4c27e055fbcc5292f329e413",
+      "revision": "19ee653171ca35e512de0e293e0c654d4fecb03a",
       "dirty": false,
-      "imageId": "sha256:d7be393a130cc78a3bf6734c99a693cb8c846a6b4b82513e8d1f7f1bab0922e0"
+      "imageId": "sha256:0675fc2da1d461c830cf068c09373c275ff1ffae5ae63770391cb7810ad9018f"
     },
     "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-11-23T17:13:09.478Z",
+    "snapshotAt": "2026-11-24T10:43:07.882Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1364,
-    "fail": 480,
+    "pass": 1382,
+    "fail": 461,
     "skip": 248,
     "error": 37,
-    "timeout": 100,
+    "timeout": 101,
     "pending": 0
   },
   "areas": [
@@ -78,8 +78,8 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 167,
-        "fail": 93,
+        "pass": 178,
+        "fail": 82,
         "skip": 0,
         "error": 4,
         "timeout": 9,
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 331,
-        "fail": 54,
+        "pass": 332,
+        "fail": 53,
         "skip": 5,
         "error": 1,
         "timeout": 24,
@@ -248,10 +248,10 @@
         "total": 317,
         "executed": 317,
         "pass": 88,
-        "fail": 61,
+        "fail": 60,
         "skip": 132,
         "error": 5,
-        "timeout": 31,
+        "timeout": 32,
         "pending": 0
       }
     },
@@ -260,8 +260,8 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 53,
-        "fail": 10,
+        "pass": 59,
+        "fail": 4,
         "skip": 0,
         "error": 0,
         "timeout": 1,
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 108032,
-    "pass": 102455,
-    "fail": 5181,
+    "total": 108031,
+    "pass": 102557,
+    "fail": 5077,
     "skip": 248,
     "error": 48,
-    "timeout": 100
+    "timeout": 101
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1358,
-      "fail": 430,
+      "pass": 1376,
+      "fail": 411,
       "skip": 209,
       "error": 35,
-      "timeout": 74,
+      "timeout": 75,
       "pending": 0
     },
     "areas": [
@@ -346,8 +346,8 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 164,
-          "fail": 87,
+          "pass": 175,
+          "fail": 76,
           "skip": 0,
           "error": 4,
           "timeout": 9,
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 331,
-          "fail": 54,
+          "pass": 332,
+          "fail": 53,
           "skip": 5,
           "error": 1,
           "timeout": 24,
@@ -516,10 +516,10 @@
           "total": 242,
           "executed": 242,
           "pass": 86,
-          "fail": 46,
+          "fail": 45,
           "skip": 100,
           "error": 5,
-          "timeout": 5,
+          "timeout": 6,
           "pending": 0
         }
       },
@@ -528,8 +528,8 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 53,
-          "fail": 10,
+          "pass": 59,
+          "fail": 4,
           "skip": 0,
           "error": 0,
           "timeout": 1,
@@ -577,43 +577,18 @@
       }
     ],
     "subtests": {
-      "total": 107584,
-      "pass": 102370,
-      "fail": 4885,
+      "total": 107583,
+      "pass": 102472,
+      "fail": 4781,
       "skip": 209,
       "error": 46,
-      "timeout": 74
+      "timeout": 75
     },
     "nonPassingTests": [
-      {
-        "url": "/css/cssom/CSSFontFeatureValuesRule.html",
-        "status": "fail",
-        "message": "Cannot convert undefined to object"
-      },
-      {
-        "url": "/css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html",
-        "status": "fail",
-        "message": "Cannot convert null to object"
-      },
-      {
-        "url": "/css/cssom/CSSStyleRule-set-selectorText-namespace.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(255, 0, 255)\" but got \"rgba(0, 0, 0, 0)\""
-      },
-      {
-        "url": "/css/cssom/CSSStyleRule-set-selectorText.html",
-        "status": "fail",
-        "message": "assert_equals: expected \".style0\" but got \"-\""
-      },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-invalidation.html",
         "status": "fail",
         "message": "assert_equals: Sheet should apply expected \"rgb(255, 0, 0)\" but got \"rgb(0, 0, 0)\""
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html",
-        "status": "fail",
-        "message": "assert_equals: precondition expected \"rgb(0, 255, 0)\" but got \"rgba(0, 0, 0, 0)\""
       },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable.html",
@@ -629,11 +604,6 @@
         "url": "/css/cssom/CSSStyleSheet-template-adoption.html",
         "status": "fail",
         "message": "assert_equals: expected 0 but got 1"
-      },
-      {
-        "url": "/css/cssom/CSSStyleSheet.html",
-        "status": "fail",
-        "message": "styleSheet.addRule is not a function. (In \"styleSheet.addRule(\"@media all\", \"#foo { color: red }\")\", it is undefined)"
       },
       {
         "url": "/css/cssom/HTMLLinkElement-load-event.html",
@@ -653,7 +623,7 @@
       {
         "url": "/css/cssom/StyleSheet-properties.html",
         "status": "fail",
-        "message": "assert_equals: expected (object) null but got (undefined) undefined"
+        "message": "assert_equals: ownerNode becomes null after removal expected null but got Element node <style>div { color: green }</style>"
       },
       {
         "url": "/css/cssom/adoptedstylesheets-cascade-order.html",
@@ -748,7 +718,7 @@
       {
         "url": "/css/cssom/cssimportrule.html",
         "status": "fail",
-        "message": "assert_true: expected true got false"
+        "message": "assert_equals: expected \"print\" but got \"screen\""
       },
       {
         "url": "/css/cssom/cssom-fontfacerule-constructors.html",
@@ -891,11 +861,6 @@
         "message": "assert_equals: expected \"calc(100% - 20px)\" but got \"calc(100% - 16px)\""
       },
       {
-        "url": "/css/cssom/getComputedStyle-mutations.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"23px\" but got \"17px\""
-      },
-      {
         "url": "/css/cssom/getComputedStyle-pseudo-picker-icon.html",
         "status": "fail",
         "message": "assert_equals: expected \"13px\" but got \"\""
@@ -919,16 +884,6 @@
         "url": "/css/cssom/getComputedStyle-resolved-min-size-auto.html",
         "status": "fail",
         "message": "assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected \"0px\" but got \"auto\""
-      },
-      {
-        "url": "/css/cssom/getComputedStyle-root-variables.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"red\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/getComputedStyle-root.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"red\" but got \"\""
       },
       {
         "url": "/css/cssom/getComputedStyle-shadow-host.html",
@@ -1031,11 +986,6 @@
         "message": "assert_equals: expected \"\" but got \"10 center\""
       },
       {
-        "url": "/css/cssom/style-background-repeat.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"repeat\" but got \"repeat repeat\""
-      },
-      {
         "url": "/css/cssom/style-border-shorthand-var.html",
         "status": "fail",
         "message": "assert_equals: border expected \"\" but got \"0.1rem solid var(--my-color-value)\""
@@ -1044,11 +994,6 @@
         "url": "/css/cssom/style-font-shorthand.html",
         "status": "fail",
         "message": "assert_equals: expected \"bold 4px sans-serif\" but got \"\""
-      },
-      {
-        "url": "/css/cssom/style-set-custom-property-priority.html",
-        "status": "fail",
-        "message": "assert_equals: Value is green expected \"green\" but got \"\""
       },
       {
         "url": "/css/cssom/style-sheet-interfaces-001.html",
@@ -2611,11 +2556,6 @@
         "message": "promise_test: Unhandled rejection with value: object \"TypeError: dialog.showModal is not a function. (In \"dialog.showModal()\", it is undefined)\""
       },
       {
-        "url": "/dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\""
-      },
-      {
         "url": "/dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html",
         "status": "fail",
         "message": "assert_true: expected true got false"
@@ -3922,8 +3862,8 @@
       },
       {
         "url": "/shadow-dom/focus/focus-shadowhost-display-none.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"none\" but got \"block\""
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/shadow-dom/focus/focus-slot-box-generated-tabindex-0.html",
@@ -4221,39 +4161,9 @@
         "message": "The value belongs to another engine adapter"
       },
       {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html",
         "status": "timeout",
         "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"console\" is not defined\""
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"console\" is not defined\""
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.worker.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"console\" is not defined\""
-      },
-      {
-        "url": "/streams/writable-streams/garbage-collection.any.serviceworker.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"console\" is not defined\""
-      },
-      {
-        "url": "/streams/writable-streams/garbage-collection.any.sharedworker.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"console\" is not defined\""
-      },
-      {
-        "url": "/streams/writable-streams/garbage-collection.any.worker.html",
-        "status": "fail",
-        "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"console\" is not defined\""
       },
       {
         "url": "/url/data-uri-fragment.html",

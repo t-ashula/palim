@@ -4,15 +4,15 @@ WPT runner status (includes tentative tests): failed
 
 Source: wpt/wpt@c477719ab30e47400d47bb6dc042a6161c85a1a3
 
-Campaign: 20261123t162829135z-2349098
+Campaign: 20261124t095727545z-3523029
 
 Campaign state: completed
 
-Palim: 10b25761e3386e6d4c27e055fbcc5292f329e413
+Palim: 19ee653171ca35e512de0e293e0c654d4fecb03a
 
-Container image: sha256:d7be393a130cc78a3bf6734c99a693cb8c846a6b4b82513e8d1f7f1bab0922e0
+Container image: sha256:0675fc2da1d461c830cf068c09373c275ff1ffae5ae63770391cb7810ad9018f
 
-Snapshot: 2026-11-23T17:13:09.478Z
+Snapshot: 2026-11-24T10:43:07.882Z
 
 Attempts: 2229; worker failures: 0; retries: 0
 
@@ -22,13 +22,13 @@ This table includes every selected WPT URL, including tentative tests.
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2229 | 2229 | 1364 | 480 | 248 | 37 | 100 | 0 | 100.00% | 61.19% |
+| All | 2229 | 2229 | 1382 | 461 | 248 | 37 | 101 | 0 | 100.00% | 62.00% |
 | /custom-elements/ | 209 | 209 | 113 | 80 | 5 | 6 | 5 | 0 | 100.00% | 54.07% |
-| /css/cssom/ | 273 | 273 | 167 | 93 | 0 | 4 | 9 | 0 | 100.00% | 61.17% |
+| /css/cssom/ | 273 | 273 | 178 | 82 | 0 | 4 | 9 | 0 | 100.00% | 65.20% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 214 | 214 | 55 | 49 | 101 | 2 | 7 | 0 | 100.00% | 25.70% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 331 | 54 | 5 | 1 | 24 | 0 | 100.00% | 79.76% |
+| /dom/nodes/ | 415 | 415 | 332 | 53 | 5 | 1 | 24 | 0 | 100.00% | 80.00% |
 | /dom/ranges/ | 69 | 69 | 41 | 23 | 3 | 2 | 0 | 0 | 100.00% | 59.42% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 96 | 96 | 60 | 28 | 0 | 2 | 6 | 0 | 100.00% | 62.50% |
@@ -37,8 +37,8 @@ This table includes every selected WPT URL, including tentative tests.
 | /html/syntax/parsing/ | 236 | 236 | 209 | 22 | 0 | 1 | 4 | 0 | 100.00% | 88.56% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 8 | 1 | 0 | 2 | 2 | 0 | 100.00% | 61.54% |
 | /sanitizer-api/ | 50 | 50 | 23 | 20 | 0 | 0 | 7 | 0 | 100.00% | 46.00% |
-| /shadow-dom/ | 317 | 317 | 88 | 61 | 132 | 5 | 31 | 0 | 100.00% | 27.76% |
-| /streams/writable-streams/ | 64 | 64 | 53 | 10 | 0 | 0 | 1 | 0 | 100.00% | 82.81% |
+| /shadow-dom/ | 317 | 317 | 88 | 60 | 132 | 5 | 32 | 0 | 100.00% | 27.76% |
+| /streams/writable-streams/ | 64 | 64 | 59 | 4 | 0 | 0 | 1 | 0 | 100.00% | 92.19% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -49,13 +49,13 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Area | Total | Executed | Pass | Fail | Skip | Error | Timeout | Pending | Progress | Pass rate |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All | 2106 | 2106 | 1358 | 430 | 209 | 35 | 74 | 0 | 100.00% | 64.48% |
+| All | 2106 | 2106 | 1376 | 411 | 209 | 35 | 75 | 0 | 100.00% | 65.34% |
 | /custom-elements/ | 202 | 202 | 113 | 76 | 3 | 5 | 5 | 0 | 100.00% | 55.94% |
-| /css/cssom/ | 264 | 264 | 164 | 87 | 0 | 4 | 9 | 0 | 100.00% | 62.12% |
+| /css/cssom/ | 264 | 264 | 175 | 76 | 0 | 4 | 9 | 0 | 100.00% | 66.29% |
 | /dom/collections/ | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /dom/events/ | 211 | 211 | 55 | 48 | 99 | 2 | 7 | 0 | 100.00% | 26.07% |
 | /dom/lists/ | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
-| /dom/nodes/ | 415 | 415 | 331 | 54 | 5 | 1 | 24 | 0 | 100.00% | 79.76% |
+| /dom/nodes/ | 415 | 415 | 332 | 53 | 5 | 1 | 24 | 0 | 100.00% | 80.00% |
 | /dom/ranges/ | 46 | 46 | 41 | 3 | 0 | 2 | 0 | 0 | 100.00% | 89.13% |
 | /dom/traversal/ | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
 | /domparsing/ | 94 | 94 | 60 | 26 | 0 | 2 | 6 | 0 | 100.00% | 63.83% |
@@ -64,8 +64,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /html/syntax/parsing/ | 234 | 234 | 209 | 21 | 0 | 0 | 4 | 0 | 100.00% | 89.32% |
 | /html/webappapis/dynamic-markup-insertion/html-unsafe-methods/ | 13 | 13 | 8 | 1 | 0 | 2 | 2 | 0 | 100.00% | 61.54% |
 | /sanitizer-api/ | 49 | 49 | 22 | 20 | 0 | 0 | 7 | 0 | 100.00% | 44.90% |
-| /shadow-dom/ | 242 | 242 | 86 | 46 | 100 | 5 | 5 | 0 | 100.00% | 35.54% |
-| /streams/writable-streams/ | 64 | 64 | 53 | 10 | 0 | 0 | 1 | 0 | 100.00% | 82.81% |
+| /shadow-dom/ | 242 | 242 | 86 | 45 | 100 | 5 | 6 | 0 | 100.00% | 35.54% |
+| /streams/writable-streams/ | 64 | 64 | 59 | 4 | 0 | 0 | 1 | 0 | 100.00% | 92.19% |
 | /url/ | 79 | 79 | 72 | 5 | 0 | 0 | 2 | 0 | 100.00% | 91.14% |
 | /xhr/formdata | 28 | 28 | 21 | 6 | 1 | 0 | 0 | 0 | 100.00% | 75.00% |
 | /xml/ | 7 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 100.00% | 100.00% |
@@ -74,26 +74,20 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 
 | Total | Pass | Fail | Skip | Error | Timeout | Pass rate |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 107584 | 102370 | 4885 | 209 | 46 | 74 | 95.15% |
+| 107583 | 102472 | 4781 | 209 | 46 | 75 | 95.25% |
 
 ### Non-passing executed tests
 
 | URL | Status | Message |
 | --- | --- | --- |
-| /css/cssom/CSSFontFeatureValuesRule.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html | fail | <code>Cannot convert null to object</code> |
-| /css/cssom/CSSStyleRule-set-selectorText-namespace.html | fail | <code>assert_equals: expected "rgb(255, 0, 255)" but got "rgba(0, 0, 0, 0)"</code> |
-| /css/cssom/CSSStyleRule-set-selectorText.html | fail | <code>assert_equals: expected ".style0" but got "-"</code> |
 | /css/cssom/CSSStyleSheet-constructable-invalidation.html | fail | <code>assert_equals: Sheet should apply expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
-| /css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html | fail | <code>assert_equals: precondition expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"</code> |
 | /css/cssom/CSSStyleSheet-constructable.html | fail | <code>assert_equals: Style applies when connected expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/CSSStyleSheet-modify-after-removal.html | fail | <code>Cannot convert undefined to object</code> |
 | /css/cssom/CSSStyleSheet-template-adoption.html | fail | <code>assert_equals: expected 0 but got 1</code> |
-| /css/cssom/CSSStyleSheet.html | fail | <code>styleSheet.addRule is not a function. (In "styleSheet.addRule("@media all", "#foo { color: red }")", it is undefined)</code> |
 | /css/cssom/HTMLLinkElement-load-event.html | fail | <code>assert_equals: Should expose the sheet to the OM before running script expected 1 but got 0</code> |
 | /css/cssom/MediaList.html | fail | <code>assert_equals: MediaList mediaText attribute should be updated expected "speech" but got ""</code> |
 | /css/cssom/MutationObserver-style.html | fail | <code>assert_equals: times callback called expected 2 but got 1</code> |
-| /css/cssom/StyleSheet-properties.html | fail | <code>assert_equals: expected (object) null but got (undefined) undefined</code> |
+| /css/cssom/StyleSheet-properties.html | fail | <code>assert_equals: ownerNode becomes null after removal expected null but got Element node &lt;style&gt;div { color: green }&lt;/style&gt;</code> |
 | /css/cssom/adoptedstylesheets-cascade-order.html | fail | <code>assert_equals: expected "rgb(102, 51, 153)" but got "rebeccapurple"</code> |
 | /css/cssom/adoptedstylesheets-observablearray.html | fail | <code>assert_throws_dom: function "() =&gt; { document.adoptedStyleSheets.push(nonConstructedStyleSheet); }" threw object "TypeError: adoptedStyleSheets entries must be CSSStyleSheet objects" that is not a DOMException NotAllowedError: property "code" is equal to undefined, expected 0</code> |
 | /css/cssom/at-namespace.html | fail | <code>assert_throws_dom: function "function() {<br>    s.sheet.insertRule('@namespace myhtml url("http://www.w3.org/1999/xhtml")', 0);<br>  }" threw object "[object DOMException]" that is not a DOMException InvalidStateError: property "code" is equal to 12, expected 11</code> |
@@ -112,7 +106,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/css-style-attr-decl-block.html | fail | <code>assert_equals: number of mutation records after changing cssText with the same content expected 1 but got 0</code> |
 | /css/cssom/css-style-reparse.html | fail | <code>assert_equals: expected "42px" but got "0px"</code> |
 | /css/cssom/cssimportrule-parent.html | fail | <code>Cannot convert undefined to object</code> |
-| /css/cssom/cssimportrule.html | fail | <code>assert_true: expected true got false</code> |
+| /css/cssom/cssimportrule.html | fail | <code>assert_equals: expected "print" but got "screen"</code> |
 | /css/cssom/cssom-fontfacerule-constructors.html | fail | <code>assert_equals: expected "[object CSSFontFaceRule]" but got "[object Object]"</code> |
 | /css/cssom/cssom-fontfacerule.html | fail | <code>assert_equals: expected (string) "url(\"http://foo/bar/font.ttf\")" but got (undefined) undefined</code> |
 | /css/cssom/cssom-getPropertyValue-common-checks.html | timeout | <code>palim execution timed out</code> |
@@ -141,14 +135,11 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html | fail | <code>assert_true: Should return the used value for width expected true got false</code> |
 | /css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html | fail | <code>assert_true: Should return the used value for width expected true got false</code> |
 | /css/cssom/getComputedStyle-math-function-percentage.html | fail | <code>assert_equals: expected "calc(100% - 20px)" but got "calc(100% - 16px)"</code> |
-| /css/cssom/getComputedStyle-mutations.html | fail | <code>assert_equals: expected "23px" but got "17px"</code> |
 | /css/cssom/getComputedStyle-pseudo-picker-icon.html | fail | <code>assert_equals: expected "13px" but got ""</code> |
 | /css/cssom/getComputedStyle-pseudo-picker.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got ""</code> |
 | /css/cssom/getComputedStyle-pseudo.html | error | <code>assert_equals: expected "50px" but got "50%"</code> |
 | /css/cssom/getComputedStyle-resolved-colors.html | fail | <code>assert_regexp_match: expected object "/^rgb[a]?\(/" but got "menu"</code> |
 | /css/cssom/getComputedStyle-resolved-min-size-auto.html | fail | <code>assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"</code> |
-| /css/cssom/getComputedStyle-root-variables.html | fail | <code>assert_equals: expected "red" but got ""</code> |
-| /css/cssom/getComputedStyle-root.html | fail | <code>assert_equals: expected "red" but got ""</code> |
 | /css/cssom/getComputedStyle-shadow-host.html | fail | <code>assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"</code> |
 | /css/cssom/getComputedStyle-sticky-pos-percent.html | fail | <code>assert_equals: expected "250px" but got "200px"</code> |
 | /css/cssom/grouping-rule-no-nested-declarations.html | fail | <code>Cannot convert undefined to object</code> |
@@ -169,10 +160,8 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /css/cssom/shorthand-values.html | fail | <code>assert_equals: expected "border: 1px;" but got "border: 1px; border-image: none;"</code> |
 | /css/cssom/style-background-position-longhands.html | fail | <code>assert_equals: position shorthand expected "10px 20px" but got ""</code> |
 | /css/cssom/style-background-position.html | fail | <code>assert_equals: expected "" but got "10 center"</code> |
-| /css/cssom/style-background-repeat.html | fail | <code>assert_equals: expected "repeat" but got "repeat repeat"</code> |
 | /css/cssom/style-border-shorthand-var.html | fail | <code>assert_equals: border expected "" but got "0.1rem solid var(--my-color-value)"</code> |
 | /css/cssom/style-font-shorthand.html | fail | <code>assert_equals: expected "bold 4px sans-serif" but got ""</code> |
-| /css/cssom/style-set-custom-property-priority.html | fail | <code>assert_equals: Value is green expected "green" but got ""</code> |
 | /css/cssom/style-sheet-interfaces-001.html | fail | <code>assert_true: expected true got false</code> |
 | /css/cssom/style-width-calc-vh-vw.html | fail | <code>assert_equals: Setting width to 'calc(10px + 20px)' should serialize to 'calc(30px)' expected "calc(30px)" but got "calc(10px + 20px)"</code> |
 | /css/cssom/stylesheet-same-origin.sub.html | fail | <code>assert_throws_dom: stylesheet.cssRules should throw SecurityError. function "function () {<br>                    sheet.cssRules;<br>                }" threw object "TypeError: Cannot convert null to object" that is not a DOMException SecurityError: property "code" is equal to undefined, expected 18</code> |
@@ -485,7 +474,6 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /dom/nodes/moveBefore/iframe-document-preserve.window.html | timeout | <code>palim execution timed out</code> |
 | /dom/nodes/moveBefore/listed-form-element-reset.html | fail | <code>assert_equals: expected (object) null but got (undefined) undefined</code> |
 | /dom/nodes/moveBefore/modal-dialog.html | fail | <code>promise_test: Unhandled rejection with value: object "TypeError: dialog.showModal is not a function. (In "dialog.showModal()", it is undefined)"</code> |
-| /dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html | fail | <code>assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"</code> |
 | /dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html | fail | <code>assert_true: expected true got false</code> |
 | /dom/nodes/moveBefore/moveBefore-image-map.html | fail | <code>assert_equals: the image uses the map before the move expected Element node &lt;area shape="rect" coords="0,0,100,100" href="#map1"&gt;&lt;/area&gt; but got Element node &lt;div&gt;&lt;img usemap="#map1" width="100" height="100" style="...</code> |
 | /dom/nodes/moveBefore/moveBefore-optgroup.html | fail | <code>Cannot convert undefined to object</code> |
@@ -747,7 +735,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /shadow-dom/focus/focus-method-with-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus/focus-pseudo-matches-on-shadow-host.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/focus/focus-scroll-under-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
-| /shadow-dom/focus/focus-shadowhost-display-none.html | fail | <code>assert_equals: expected "none" but got "block"</code> |
+| /shadow-dom/focus/focus-shadowhost-display-none.html | timeout | <code>palim execution timed out</code> |
 | /shadow-dom/focus/focus-slot-box-generated-tabindex-0.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus/focus-tab-on-shadow-host.html | skip | <code>Executor does not support testdriver.js</code> |
 | /shadow-dom/focus/focus-tabindex-order-shadow-negative-delegatesFocus.html | skip | <code>Executor does not support testdriver.js</code> |
@@ -807,13 +795,7 @@ Tentative tests are excluded. A WPT result does not override a conflicting curre
 | /streams/writable-streams/aborting.any.serviceworker.html | fail | <code>The value belongs to another engine adapter</code> |
 | /streams/writable-streams/aborting.any.sharedworker.html | fail | <code>The value belongs to another engine adapter</code> |
 | /streams/writable-streams/aborting.any.worker.html | fail | <code>The value belongs to another engine adapter</code> |
-| /streams/writable-streams/crashtests/garbage-collection.any.html | timeout | <code>b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'</code> |
-| /streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
-| /streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
-| /streams/writable-streams/crashtests/garbage-collection.any.worker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
-| /streams/writable-streams/garbage-collection.any.serviceworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
-| /streams/writable-streams/garbage-collection.any.sharedworker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
-| /streams/writable-streams/garbage-collection.any.worker.html | fail | <code>promise_test: Unhandled rejection with value: object "ReferenceError: "console" is not defined"</code> |
+| /streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html | timeout | <code>b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'</code> |
 | /url/data-uri-fragment.html | timeout | <code>palim execution timed out</code> |
 | /url/failure.html | fail | <code>assert_throws_dom: function "() =&gt; frame.contentWindow.location = test.input" did not throw</code> |
 | /url/historical.any.html | fail | <code>assert_throws_dom: function "() =&gt; self.structuredClone(new URL("about:blank"))" threw object "TypeError: self.structuredClone is not a function. (In "self.structuredClone(new URL("about:blank"))", it is undefined)" that is not a DOMException DataCloneError: property "code" is equal to undefined, expected 25</code> |

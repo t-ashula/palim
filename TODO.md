@@ -180,6 +180,22 @@
 - [ ] Living Standard 更新時の差分検出
 - [ ] WPT report 更新前後の URL / subtest status 差分と regression の自動検出
 
+### WPT の `Cannot convert undefined/null to object` の調査
+
+保存済み campaign の URL 集計に該当メッセージが 62 件あり、同じ campaign の raw WPT 結果では 220 subtest（`undefined` 175 件、`null` 45 件）に該当した。該当 subtest の `stack` はすべて `null`。以下の機能別項目はテストソースと subtest 名から挙げた候補で、実際に例外を起こした式とその入力値は要確認。
+
+- [ ] ページ内の同期例外、Promise rejection、uncaught exception について、engine262 の `Error.stack`、testharness の `test.stack`、runner の `wptreport.json` を順に確認し、URL・行・列が欠落する箇所を特定する
+- [ ] `convertWPTReport()` で harness / subtest の stack を `RawCaseResult.errors` に渡し、`finalCase()` で保持する。URL 集計で代表メッセージを採用した subtest 名も表示する
+- [ ] iframe の `contentWindow` / `contentDocument` と子 Window の constructor 公開を確認する。`computed-style-002/003/004` と `insertRule-across-context` で最初に欠ける値を特定し、`Node-appendChild` / `Node-removeChild` の frame document を使う subtest と照合する
+- [ ] CSSOM で `style.sheet` / `link.sheet`、`cssRules[index]`、`CSSImportRule.styleSheet` の値を追う。`insertRule-charset-no-index`、`cssimportrule-parent`、CSS nesting の subtest に加え、`stylesheet-same-origin.sub.html` で `sheet.cssRules` に期待する `SecurityError` が得られない理由を確認する
+- [ ] `getComputedStyle-insets-relpos-inline` の `document.fonts.ready` と computed style の取得、Custom State テストの `ElementInternals.states`、OpaqueRange テストの `CSS.highlights` をそれぞれ確認する
+- [ ] Custom Elements の registry / construction / reaction を使う subtest で、要素の生成、template の owner document、`HTMLOptionsCollection` / `HTMLSelectElement` の操作と callback のどこで値が欠けるか確認する
+- [ ] `EventListener-incumbent-global-*` と `window.event` 関連 subtest で、callback が参照する Window と dispatch 中の Event を確認する。`Document-createEvent.https.html` では interface ごとに factory の結果とグローバル constructor を照合する
+- [ ] cross-realm callback の timeout 2 件で、意図的に投げた例外、例外処理中に起きた例外、testharness の完了条件を照合する
+- [ ] DOM Nodes / Shadow DOM で `ParentNode` の collection、`Symbol.unscopables`、`document.all` / `anchors` / `applets` の公開値と、XHTML の processing instruction・`innerHTML` fixture の取得値を確認する
+- [ ] streaming HTML の response body と書き込み先、`<select>` fragment の生成結果、Sanitizer の SVG fixture が参照するノード、declarative Shadow DOM の template と shadow root を確認する
+- [ ] `innertext-with-white-spaces.html` の 12 variant と `Range-in-shadow-after-the-shadow-removed.html` の open / closed variant で、harness error を起こす式を特定する
+
 ## Performance and memory
 
 - [ ] jsdom / parse5 との同一 workload 比較
