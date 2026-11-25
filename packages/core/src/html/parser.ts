@@ -43,6 +43,7 @@ import {
   setTemplateContents,
   startHTMLDocumentParserSession,
   templateContents,
+  validatePreInsertion,
 } from "../dom/nodes.js";
 import type { CanonicalSanitizerConfig } from "../dom/sanitizer.js";
 import {
@@ -2833,7 +2834,13 @@ class TreeBuilder {
     if (tableIndex >= 0) {
       const table = this.#stack[tableIndex];
       if (table?.parentNode !== null && table?.parentNode !== undefined) {
-        return { parent: table.parentNode, reference: table };
+        const parent = table.parentNode;
+        const contents =
+          parent instanceof Element ? templateContents(parent) : null;
+        if (contents !== null) {
+          return { parent: contents, reference: null };
+        }
+        return { parent, reference: table };
       }
       const beforeTable = this.#stack[tableIndex - 1];
       if (beforeTable !== undefined) {
@@ -2869,6 +2876,17 @@ class TreeBuilder {
     if (!this.#isValidInsertionLocation(location)) {
       return;
     }
+    try {
+      validatePreInsertion(node, location.parent, location.reference);
+    } catch (error) {
+      if (
+        error instanceof DOMException &&
+        error.name === "HierarchyRequestError"
+      ) {
+        return;
+      }
+      throw error;
+    }
     this.#insertAtLocation(location, node);
   }
 
@@ -2878,7 +2896,10 @@ class TreeBuilder {
     }
     if (foster && this.#shouldFosterParent()) {
       const location = this.#fosterParentLocation();
-      if (!this.#isValidInsertionLocation(location)) {
+      if (
+        location.parent instanceof Document ||
+        !this.#isValidInsertionLocation(location)
+      ) {
         return;
       }
       const previous =
