@@ -13,7 +13,9 @@
 - [ ] parser-inserted script 内の `Document.write()` を active insertion point に再入し、後続 input より先に処理する
 - [ ] active formatting elements に開始タグ token を保持し、reconstruction / adoption agency で live DOM mutation 前の属性から要素を生成する
 - [ ] parser script が document tree を除去・再接続した場合の tree builder state と insertion location の更新
-- [ ] HTML tree builder の adoption agency、foster parenting、form element pointer、foreign content integration
+- [x] foster parenting で `table` が移動した先の `template.content` へ挿入し、`Document` に挿入できない要素とテキストを破棄する
+- [ ] foster parenting 中のスクリプト実行と、スクリプトが文書要素を取り除いた後の DOM 構築
+- [ ] HTML tree builder の adoption agency、form element pointer、foreign content integration
 - [ ] HTML tree builder の template insertion mode と stack clear algorithm
 
 ## HTML element behavior
