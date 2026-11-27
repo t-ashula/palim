@@ -13,6 +13,28 @@ function fixture(name: string): string {
 }
 
 describe("parser-inserted classic scripts", () => {
+  it("returns the active document's Window Location object", async () => {
+    const environment = new WindowExecutionEnvironment({
+      url: "https://example.test/page.html?view=main",
+    });
+    const document = await environment.loadHTML(`
+      <body><iframe></iframe><script>
+        const frame = document.querySelector("iframe");
+        const child = frame.contentDocument;
+        const matches = document.location === window.location &&
+          document.location.search === "?view=main" &&
+          child.location === frame.contentWindow.location &&
+          child.location !== document.location &&
+          document.implementation.createHTMLDocument("").location === null;
+        frame.remove();
+        document.body.setAttribute("data-location", String(
+          matches && child.location === null
+        ));
+      </script>
+    `);
+    expect(document.body?.getAttribute("data-location")).toBe("true");
+  });
+
   it("exposes live child Window indices on the WindowProxy", async () => {
     const environment = new WindowExecutionEnvironment();
     const document = await environment.loadHTML(`

@@ -26,6 +26,7 @@ import { normal } from "./adapter.js";
 import { BlobRealmBindingContext } from "./blob-realm-binding-context.js";
 import { DOMRealmBinding } from "./dom-realm-binding.js";
 import { createDOMLegacyPlatformObject } from "./dom-realm-legacy-platform-object.js";
+import { registerLocationObject } from "./dom-realm-node-members.js";
 import { FormDataRealmBindingContext } from "./form-data-realm-binding-context.js";
 import { RealmBindingContext } from "./realm-binding-context.js";
 import { RealmExecutionRuntime } from "./realm-execution-runtime.js";
@@ -121,6 +122,11 @@ export class WindowRealmBindingContext {
     this.locationObject = this.engine.createObject(
       this.realm,
       this.locationPrototype,
+    );
+    registerLocationObject(
+      this.engine,
+      this.window.location,
+      this.locationObject,
     );
 
     this.engine.initializePrototypeOf(this.globalObject, this.windowPrototype);

@@ -22,7 +22,7 @@ import {
 } from "../selectors.js";
 import { URL } from "../url/index.js";
 import { requireArguments } from "../web-idl.js";
-import type { Window } from "../window-types.js";
+import type { Location, Window } from "../window-types.js";
 import { WritableStreamState } from "../writable-stream-state.js";
 import {
   serializeXMLElement,
@@ -1149,7 +1149,9 @@ export class Document extends Node {
     }
   }
 
-  readonly location = null;
+  get location(): Location | null {
+    return this.defaultView?.location ?? null;
+  }
 
   get defaultView(): Window | null {
     return documentImplementation(this).defaultView;

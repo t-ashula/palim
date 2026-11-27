@@ -2,11 +2,17 @@ import type {
   CustomElementRegistry,
   Document,
   GetHTMLOptions,
+  Location,
   ShadowRoot,
 } from "@palim/core";
 import { CSSStyleSheet, DocumentType, Text } from "@palim/core";
 
-import type { EngineObject, EngineResult, EngineValue } from "./adapter.js";
+import type {
+  EngineObject,
+  EngineResult,
+  EngineValue,
+  JavaScriptEngineAdapter,
+} from "./adapter.js";
 import { FORWARD_PROXY_TRAP, normal, thrown } from "./adapter.js";
 import type { DOMRealmBindingContext } from "./dom-realm-binding-context.js";
 import { createRealmHTMLWritableStream } from "./dom-realm-html-streaming.js";
@@ -14,6 +20,24 @@ import { createRealmHTMLWritableStream } from "./dom-realm-html-streaming.js";
 interface AdoptedStyleSheetsArray {
   readonly target: EngineObject;
   readonly proxy: EngineObject;
+}
+
+const LOCATION_OBJECTS = new WeakMap<
+  JavaScriptEngineAdapter,
+  WeakMap<Location, EngineObject>
+>();
+
+export function registerLocationObject(
+  engine: JavaScriptEngineAdapter,
+  location: Location,
+  object: EngineObject,
+): void {
+  let objects = LOCATION_OBJECTS.get(engine);
+  if (objects === undefined) {
+    objects = new WeakMap();
+    LOCATION_OBJECTS.set(engine, objects);
+  }
+  objects.set(location, object);
 }
 
 const ADOPTED_STYLE_SHEET_ARRAYS = new WeakMap<
@@ -2129,9 +2153,15 @@ export function installDocumentMembers(binding: DOMRealmBindingContext): void {
   }
   binding.attribute(binding.documentPrototype, "location", (thisValue) => {
     const document = binding.document(thisValue);
-    return document === null
-      ? binding.typeError("Invalid Document receiver")
-      : binding.primitive(document.location);
+    if (document === null) {
+      return binding.typeError("Invalid Document receiver");
+    }
+    const location = document.location;
+    const object =
+      location === null
+        ? undefined
+        : LOCATION_OBJECTS.get(binding.engine)?.get(location);
+    return object === undefined ? binding.primitive(null) : normal(object);
   });
   binding.attribute(
     binding.documentPrototype,
