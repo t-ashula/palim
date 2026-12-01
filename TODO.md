@@ -100,6 +100,7 @@
 - [ ] `Navigator`
 - [ ] browsing context
 - [ ] XHTML/XML navigation と `readyState` / `readystatechange` / `stop()`
+- [ ] HTML の解析完了時に、遅延スクリプトの実行と `DOMContentLoaded` の配送順を仕様に揃える
 - [x] `Performance` interface、`performance.now()`、`performance.timeOrigin`
 - [ ] dialog / popover の top layer と event
 - [ ] `Window.postMessage()` / `MessageEvent` の structured serialization、target origin 検査、source、および posted-message task delivery

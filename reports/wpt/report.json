@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261125t153205562z-232503",
+    "id": "20261201t052427089z-2501851",
     "state": "completed",
     "palim": {
-      "revision": "31167a7ccc6a5b9d7ee228fa3c2b5146ff773fb9",
+      "revision": "bd6a7dd66f8c552ddbff348eea7ab05c33c87a62",
       "dirty": false,
-      "imageId": "sha256:a2d7b23adf880bde0eee006b62d49cce78e9f9d818db1fbfefde3364db8c20d1"
+      "imageId": "sha256:1cca9a24308771aa6a86bdb40fcf0a06e4bb1a0a54fdcecc5d92dbdfa3204ed5"
     },
     "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-11-25T16:17:25.100Z",
+    "snapshotAt": "2026-12-01T06:11:26.901Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1394,
+    "pass": 1392,
     "fail": 453,
     "skip": 248,
-    "error": 35,
-    "timeout": 99,
+    "error": 21,
+    "timeout": 115,
     "pending": 0
   },
   "areas": [
@@ -143,10 +143,10 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 42,
+        "pass": 44,
         "fail": 22,
         "skip": 3,
-        "error": 2,
+        "error": 0,
         "timeout": 0,
         "pending": 0
       }
@@ -198,8 +198,8 @@
         "pass": 28,
         "fail": 27,
         "skip": 1,
-        "error": 12,
-        "timeout": 2,
+        "error": 0,
+        "timeout": 14,
         "pending": 0
       }
     },
@@ -260,11 +260,11 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 60,
+        "pass": 56,
         "fail": 4,
         "skip": 0,
         "error": 0,
-        "timeout": 0,
+        "timeout": 4,
         "pending": 0
       }
     },
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 108041,
-    "pass": 102590,
+    "total": 108023,
+    "pass": 102570,
     "fail": 5058,
     "skip": 248,
-    "error": 46,
-    "timeout": 99
+    "error": 32,
+    "timeout": 115
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1388,
+      "pass": 1386,
       "fail": 403,
       "skip": 209,
-      "error": 33,
-      "timeout": 73,
+      "error": 19,
+      "timeout": 89,
       "pending": 0
     },
     "areas": [
@@ -411,10 +411,10 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 42,
+          "pass": 44,
           "fail": 2,
           "skip": 0,
-          "error": 2,
+          "error": 0,
           "timeout": 0,
           "pending": 0
         }
@@ -466,8 +466,8 @@
           "pass": 28,
           "fail": 27,
           "skip": 1,
-          "error": 12,
-          "timeout": 2,
+          "error": 0,
+          "timeout": 14,
           "pending": 0
         }
       },
@@ -528,11 +528,11 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 60,
+          "pass": 56,
           "fail": 4,
           "skip": 0,
           "error": 0,
-          "timeout": 0,
+          "timeout": 4,
           "pending": 0
         }
       },
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 107593,
-      "pass": 102505,
+      "total": 107575,
+      "pass": 102485,
       "fail": 4762,
       "skip": 209,
-      "error": 44,
-      "timeout": 73
+      "error": 30,
+      "timeout": 89
     },
     "nonPassingTests": [
       {
@@ -2876,16 +2876,6 @@
         "subtest": "before() should be unscopable"
       },
       {
-        "url": "/dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=closed",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
-      },
-      {
-        "url": "/dom/ranges/Range-in-shadow-after-the-shadow-removed.html?mode=open",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
-      },
-      {
         "url": "/dom/ranges/Range-insertNode.html",
         "status": "fail",
         "message": "assert_throws_dom: A HIERARCHY_REQUEST_ERR DOMException must be thrown in this case function \"function() {\n                try {\n                    actualRange.insertNode(actualNode);\n                } catch (e) {\n                    if (expectedDoctype != expectedIframe.contentDocument.firstChild) {\n                        expectedIframe.contentDocument.insertBefore(expectedDoctype, expectedIframe.contentDocument.firstChild);\n                    }\n                    if (actualDoctype != actualIframe.contentDocument.firstChild) {\n                        actualIframe.contentDocument.insertBefore(actualDoctype, actualIframe.contentDocument.firstChild);\n                    }\n                    throw e;\n                }\n            }\" did not throw",
@@ -3266,63 +3256,63 @@
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal&contenteditable=plaintext-only",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal&contenteditable=true",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre&contenteditable=plaintext-only",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre&contenteditable=true",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-line",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-line&contenteditable=plaintext-only",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-line&contenteditable=true",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-wrap",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-wrap&contenteditable=plaintext-only",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-wrap&contenteditable=true",
-        "status": "error",
-        "message": "TypeError: Cannot convert null to object"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/dom/elements/the-innertext-and-outertext-properties/outertext-setter.html",
@@ -4499,6 +4489,26 @@
         "status": "fail",
         "message": "The value belongs to another engine adapter",
         "subtest": "WritableStreamDefaultController.signal"
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
+        "status": "timeout",
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
+        "status": "timeout",
+        "message": "b\"(node:94) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html",
+        "status": "timeout",
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.worker.html",
+        "status": "timeout",
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/url/data-uri-fragment.html",
