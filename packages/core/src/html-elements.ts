@@ -62,6 +62,7 @@ import {
   createElementImplementation,
   createElementInterface,
   createText,
+  offsetSizeForElement,
   renderedTextForElement,
   setDocumentElementFactory,
   setTemplateContents,
@@ -535,6 +536,14 @@ Object.defineProperty(CSSStyleProperties.prototype, "float", {
 });
 
 export class HTMLElement extends Element {
+  get offsetWidth(): number {
+    return toLong(Math.round(offsetSizeForElement(this)?.width ?? 0));
+  }
+
+  get offsetHeight(): number {
+    return toLong(Math.round(offsetSizeForElement(this)?.height ?? 0));
+  }
+
   #dataset: DOMStringMap | null = null;
   #popoverVisible = false;
 

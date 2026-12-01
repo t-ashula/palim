@@ -377,6 +377,14 @@ export function installHTMLElementMembers(
       return binding.undefined();
     },
   );
+  for (const name of ["offsetWidth", "offsetHeight"] as const) {
+    binding.attribute(binding.htmlElementPrototype, name, (thisValue) => {
+      const element = binding.htmlElement(thisValue);
+      return element === null
+        ? binding.typeError("Invalid HTMLElement receiver")
+        : binding.primitive(element[name]);
+    });
+  }
   binding.attribute(
     binding.htmlElementPrototype,
     "innerText",

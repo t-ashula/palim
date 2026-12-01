@@ -2772,6 +2772,9 @@ export class Element extends Node {
 export interface DocumentGeometryProvider {
   clientRects(element: Element): readonly DOMRect[];
   elementsFromPoint(x: number, y: number): readonly Element[];
+  offsetSize(
+    element: Element,
+  ): { readonly width: number; readonly height: number } | null;
 }
 
 export interface DocumentRenderedTextProvider {
@@ -2810,6 +2813,16 @@ export function setDocumentGeometryProvider(
   provider: DocumentGeometryProvider,
 ): void {
   DOCUMENT_GEOMETRY_PROVIDERS.set(document, provider);
+}
+
+export function offsetSizeForElement(
+  element: Element,
+): { readonly width: number; readonly height: number } | null {
+  const document = element.ownerDocument;
+  if (document === null || !element.isConnected) {
+    return null;
+  }
+  return DOCUMENT_GEOMETRY_PROVIDERS.get(document)?.offsetSize(element) ?? null;
 }
 
 function finiteDouble(value: unknown): number {

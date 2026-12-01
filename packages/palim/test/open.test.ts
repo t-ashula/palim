@@ -193,6 +193,33 @@ describe("open", () => {
     );
   });
 
+  it("exposes untransformed HTMLElement border box dimensions as integers", async () => {
+    const context = await open(
+      {
+        html: `
+          <main style="width: 120.75px; height: 20.75px; padding: 3px 5px; border: 2px solid;
+                       transform: scale(2)"></main>
+          <div hidden></div>
+          <script>
+            const readSize = (element) => [element.offsetWidth, element.offsetHeight].join("x");
+            const main = document.querySelector("main");
+            const detached = document.createElement("div");
+            const inert = document.implementation.createHTMLDocument("").body;
+            const hidden = document.querySelector("[hidden]");
+            hidden.style.display = "none";
+            document.body.dataset.sizes = [
+              main, detached, inert, hidden
+            ].map(readSize).join(",");
+          </script>
+        `,
+      },
+      { scripting: "enabled" },
+    );
+    expect(context.window.document.body?.getAttribute("data-sizes")).toBe(
+      "135x31,0x0,0x0,0x0",
+    );
+  });
+
   it("opens supplied HTML with its base URL", async () => {
     const context = await open(
       {

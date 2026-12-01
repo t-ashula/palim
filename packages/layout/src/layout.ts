@@ -79,6 +79,23 @@ export function updateDocumentLayout(
   setDocumentGeometryProvider(document, {
     clientRects: (element) => layout.clientRects(element),
     elementsFromPoint: (x, y) => layout.elementsFromPoint(x, y),
+    offsetSize: (element) => {
+      const fragments = layout.fragments(element);
+      if (fragments.length === 0) {
+        return null;
+      }
+      let left = Infinity;
+      let right = -Infinity;
+      let top = Infinity;
+      let bottom = -Infinity;
+      for (const { x, y, width, height } of fragments) {
+        left = Math.min(left, x);
+        right = Math.max(right, x + width);
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y + height);
+      }
+      return { width: right - left, height: bottom - top };
+    },
   });
   setDocumentRenderedTextProvider(document, {
     renderedText: (element) => layout.renderedText(element),

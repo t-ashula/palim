@@ -85,6 +85,7 @@ describe("Geometry Interfaces", () => {
         new DOMRect(50, 15, 10, 5),
       ],
       elementsFromPoint: () => [main],
+      offsetSize: () => ({ width: 50, height: 45 }),
     });
 
     expect([...main.getClientRects()]).toHaveLength(2);
