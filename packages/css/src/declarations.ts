@@ -29,6 +29,18 @@ for (const shorthand of CSS_SHORTHAND_PROPERTY_NAMES) {
     ]);
   }
 }
+for (const [longhand, shorthands] of SHORTHANDS_BY_LONGHAND) {
+  if (longhand.startsWith("border-")) {
+    SHORTHANDS_BY_LONGHAND.set(
+      longhand,
+      [...shorthands].sort(
+        (left, right) =>
+          (cssShorthandLonghands(right)?.length ?? 0) -
+          (cssShorthandLonghands(left)?.length ?? 0),
+      ),
+    );
+  }
+}
 const CSS_WIDE_KEYWORDS = new Set([
   "initial",
   "inherit",
@@ -133,6 +145,7 @@ export interface CSSDeclaration {
   readonly name: string;
   readonly value: string;
   readonly important: boolean;
+  readonly pendingShorthand?: { readonly name: string; readonly value: string };
 }
 
 export function parseCSSDeclarations(source: string): CSSDeclaration[] {
@@ -189,7 +202,7 @@ export function serializeCSSDeclarations(
     }
     const shorthand = (SHORTHANDS_BY_LONGHAND.get(declaration.name) ?? []).find(
       (candidate) =>
-        shorthandLonghandsAreConsecutive(declarations, candidate) &&
+        canSerializeShorthandAt(declarations, candidate, emitted) &&
         cssDeclarationValue(declarations, candidate) !== null,
     );
     const shorthandDeclaration =
@@ -203,6 +216,9 @@ export function serializeCSSDeclarations(
       serialized.push(
         `${shorthand}: ${shorthandDeclaration.value}${shorthandDeclaration.important ? " !important" : ""};`,
       );
+      continue;
+    }
+    if (declaration.pendingShorthand !== undefined) {
       continue;
     }
     serialized.push(
@@ -232,6 +248,15 @@ export function cssDeclarationValue(
     components.some((component) => component?.important !== first.important)
   ) {
     return null;
+  }
+  const pending = first.pendingShorthand;
+  if (
+    components.some((component) => component?.pendingShorthand !== undefined)
+  ) {
+    return pending?.name === name &&
+      components.every((component) => component?.pendingShorthand === pending)
+      ? { name, value: pending.value, important: first.important }
+      : null;
   }
   const value = serializeCSSShorthand(
     name,
@@ -284,15 +309,29 @@ function replaceCSSDeclaration(
   important: boolean,
 ): void {
   const longhands = cssShorthandLonghands(name);
-  const values = longhands === null ? null : expandCSSShorthand(name, value);
+  const pendingShorthand =
+    longhands !== null && hasDeferredValue(tokenizeCSS(value))
+      ? { name, value }
+      : undefined;
+  const values =
+    longhands === null || pendingShorthand !== undefined
+      ? null
+      : expandCSSShorthand(name, value);
   const replacements =
-    longhands === null || values === null
-      ? [{ name, value, important }]
-      : longhands.map((longhand) => ({
-          name: longhand,
-          value: values.get(longhand) ?? "",
+    longhands !== null && pendingShorthand !== undefined
+      ? longhands.map((name) => ({
+          name,
+          value: "",
           important,
-        }));
+          pendingShorthand,
+        }))
+      : longhands === null || values === null
+        ? [{ name, value, important }]
+        : longhands.map((longhand) => ({
+            name: longhand,
+            value: values.get(longhand) ?? "",
+            important,
+          }));
   for (const replacement of replacements) {
     const index = declarations.findIndex(
       (declaration) => declaration.name === replacement.name,
@@ -304,15 +343,16 @@ function replaceCSSDeclaration(
   }
 }
 
-function shorthandLonghandsAreConsecutive(
+function canSerializeShorthandAt(
   declarations: readonly CSSDeclaration[],
   shorthand: string,
+  emitted: ReadonlySet<string>,
 ): boolean {
   if (shorthand === "all") {
     return true;
   }
   const longhands = cssShorthandLonghands(shorthand);
-  if (longhands === null) {
+  if (longhands === null || longhands.some((name) => emitted.has(name))) {
     return false;
   }
   const indexes = longhands.map((longhand) =>
@@ -321,7 +361,18 @@ function shorthandLonghandsAreConsecutive(
   if (indexes.some((index) => index < 0)) {
     return false;
   }
-  return Math.max(...indexes) - Math.min(...indexes) + 1 === indexes.length;
+  const start = Math.min(...indexes);
+  const end = Math.max(...indexes);
+  if (
+    /^border(?:-(?:width|style|color|top|right|bottom|left))?$/u.test(shorthand)
+  ) {
+    // Physical border declarations can be grouped across unrelated
+    // declarations, but moving past a logical border can change the cascade.
+    return !declarations
+      .slice(start + 1, end)
+      .some(({ name }) => /^border-(?:block|inline)-/u.test(name));
+  }
+  return end - start + 1 === indexes.length;
 }
 
 function declarationComponent(
@@ -823,13 +874,7 @@ export function isValidCSSPropertyValue(
     return false;
   }
   const significant = tokens.filter((token) => token.type !== "whitespace");
-  if (
-    significant.some(
-      (token) =>
-        token.type === "function" &&
-        ["var", "env"].includes(asciiLowercase(token.value)),
-    )
-  ) {
+  if (hasDeferredValue(significant)) {
     return true;
   }
   if (
@@ -864,6 +909,14 @@ export function isValidCSSPropertyValue(
     return true;
   }
   return significant.some((token) => token.type === "function");
+}
+
+function hasDeferredValue(tokens: readonly CSSToken[]): boolean {
+  return tokens.some(
+    (token) =>
+      token.type === "function" &&
+      ["var", "env"].includes(asciiLowercase(token.value)),
+  );
 }
 
 function validColor(tokens: readonly CSSToken[]): boolean {

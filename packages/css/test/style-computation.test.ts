@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { parseCSSDeclarations } from "../src/declarations.js";
 import type { CSSCascadeCandidate } from "../src/style-computation.js";
 import {
   computeCSSValues,
@@ -24,6 +25,22 @@ function candidate(
 }
 
 describe("CSS style computation", () => {
+  it("expands a deferred shorthand after substituting its custom property", () => {
+    const declarations = parseCSSDeclarations(
+      "--spacing: 2px 3px; margin: var(--spacing); margin-left: 4px",
+    );
+    const candidates = new Map(
+      declarations.map((declaration) => [
+        declaration.name,
+        candidate(declaration.name, declaration.value, declaration),
+      ]),
+    );
+    const computed = computeCSSValues(candidates, null);
+    expect(computed["margin-top"]).toBe("2px");
+    expect(computed["margin-right"]).toBe("3px");
+    expect(computed["margin-left"]).toBe("4px");
+  });
+
   it("computes selector specificity without a DOM object", () => {
     expect(cssSelectorSpecificity("main.notice#selected")).toEqual([1, 1, 1]);
   });

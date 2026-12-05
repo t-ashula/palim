@@ -1,3 +1,4 @@
+import type { CSSDeclaration } from "./declarations.js";
 import { serializeCSSColor } from "./declarations.js";
 import type { CSSLonghandProperty } from "./definitions.js";
 import {
@@ -6,6 +7,7 @@ import {
 } from "./definitions.js";
 import type { CSSNumericToken } from "./math.js";
 import { resolveCSSMathLength } from "./math.js";
+import { expandCSSShorthand } from "./shorthands.js";
 
 export type CSSComputedProperty = CSSLonghandProperty;
 export type CSSCustomProperty = `--${string}`;
@@ -14,10 +16,7 @@ export type CSSComputedValues = Readonly<
     Partial<Record<CSSCustomProperty, string>>
 >;
 
-export interface CSSCascadeCandidate {
-  readonly name: string;
-  readonly value: string;
-  readonly important: boolean;
+export interface CSSCascadeCandidate extends CSSDeclaration {
   readonly origin: 0 | 1 | 2;
   readonly specificity: readonly [number, number, number];
   readonly order: number;
@@ -55,23 +54,37 @@ export function computeCSSValues(
   parent: CSSComputedValues | null,
 ): CSSComputedValues {
   const customProperties = resolveCustomProperties(candidates, parent);
+  const expandedShorthands = new Map<
+    NonNullable<CSSDeclaration["pendingShorthand"]>,
+    ReadonlyMap<string, string> | null
+  >();
+  function specifiedValue(property: CSSComputedProperty): string | undefined {
+    const declaration = candidates.get(property);
+    const pending = declaration?.pendingShorthand;
+    if (pending === undefined) {
+      return substituteVariables(declaration?.value, customProperties);
+    }
+    if (!expandedShorthands.has(pending)) {
+      const value = substituteVariables(pending.value, customProperties);
+      expandedShorthands.set(
+        pending,
+        value === undefined ? null : expandCSSShorthand(pending.name, value),
+      );
+    }
+    return expandedShorthands.get(pending)?.get(property);
+  }
   const values = { ...customProperties } as Partial<
     Record<CSSComputedProperty, string>
   > &
     Partial<Record<CSSCustomProperty, string>>;
-  values.color = resolveValue(
-    "color",
-    substituteVariables(candidates.get("color")?.value, customProperties),
-    parent,
-    values,
-  );
+  values.color = resolveValue("color", specifiedValue("color"), parent, values);
   for (const property of CSS_LONGHAND_PROPERTIES) {
     if (property === "color") {
       continue;
     }
     values[property] = resolveValue(
       property,
-      substituteVariables(candidates.get(property)?.value, customProperties),
+      specifiedValue(property),
       parent,
       values,
     );

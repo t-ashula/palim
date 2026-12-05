@@ -2,10 +2,13 @@ import {
   allPropertyDefinitions,
   CSS_LONGHAND_PROPERTIES,
   definitionForProperty,
+  functionGrammar,
   grammarKeywords,
+  propertyGrammar,
+  typeGrammar,
 } from "./definitions.js";
 import type { CSSToken } from "./syntax.js";
-import { tokenizeCSS } from "./syntax.js";
+import { matchCSSGrammar, tokenizeCSS } from "./syntax.js";
 
 interface Algorithm {
   readonly longhands: readonly string[];
@@ -60,13 +63,61 @@ for (const definition of allPropertyDefinitions()) {
     )
   ) {
     const groups = definition.longhands.map((name) => flattenLonghands(name));
-    algorithms.set(definition.name, borderAlgorithm(groups));
+    const algorithm = borderAlgorithm(groups);
+    algorithms.set(
+      definition.name,
+      definition.name === "border"
+        ? withResetLonghands(
+            algorithm,
+            definition.resetLonghands.flatMap((name) => flattenLonghands(name)),
+          )
+        : algorithm,
+    );
   }
 }
 
 const allLonghands = CSS_LONGHAND_PROPERTIES.filter(
   (name) => name !== "direction" && name !== "unicode-bidi",
 );
+const borderImageLonghands = flattenLonghands("border-image");
+algorithms.set("border-image", {
+  longhands: borderImageLonghands,
+  expand: (value) => {
+    const tokens = tokenizeCSS(value);
+    if (!matchesProperty("border-image-source", tokens)) {
+      return null;
+    }
+    if (splitWhitespace(tokens).length !== 1) {
+      return null;
+    }
+    return new Map(
+      borderImageLonghands.map((name) => {
+        const definition = definitionForProperty(name);
+        return [
+          name,
+          name === "border-image-source"
+            ? value
+            : definition?.kind === "longhand"
+              ? definition.initialText
+              : "",
+        ];
+      }),
+    );
+  },
+  serialize: (values) => {
+    for (const name of borderImageLonghands) {
+      const definition = definitionForProperty(name);
+      if (
+        name !== "border-image-source" &&
+        definition?.kind === "longhand" &&
+        values.get(name) !== definition.initialText
+      ) {
+        return null;
+      }
+    }
+    return values.get("border-image-source") ?? null;
+  },
+});
 algorithms.set("all", {
   longhands: allLonghands,
   expand: (value) =>
@@ -120,6 +171,61 @@ algorithms.set("background-position", {
   },
 });
 
+const fontVariantLonghands = flattenLonghands("font-variant");
+const grammarResolver = {
+  type: typeGrammar,
+  property: propertyGrammar,
+  function: functionGrammar,
+};
+function matchesProperty(name: string, tokens: readonly CSSToken[]): boolean {
+  const grammar = propertyGrammar(name);
+  return (
+    grammar !== null &&
+    matchCSSGrammar(grammar, tokens, grammarResolver) !== null
+  );
+}
+algorithms.set("font-variant", {
+  longhands: fontVariantLonghands,
+  expand: (value) => {
+    const values = new Map(
+      fontVariantLonghands.map((name) => [name, "normal"]),
+    );
+    if (value === "normal" || value === "none") {
+      values.set("font-variant-ligatures", value);
+      return values;
+    }
+    for (const tokens of splitWhitespace(tokenizeCSS(value))) {
+      const component = serializeTokens(tokens);
+      const name = fontVariantLonghands.find((longhand) =>
+        matchesProperty(longhand, tokens),
+      );
+      if (name === undefined) {
+        return null;
+      }
+      const previous = values.get(name);
+      values.set(
+        name,
+        previous === "normal" ? component : `${previous ?? ""} ${component}`,
+      );
+    }
+    return [...values].every(([name, value]) =>
+      matchesProperty(name, tokenizeCSS(value)),
+    )
+      ? values
+      : null;
+  },
+  serialize: (values) => {
+    const nonDefault = fontVariantLonghands.flatMap((name) => {
+      const value = values.get(name);
+      return value === undefined || value === "normal" ? [] : [value];
+    });
+    if (nonDefault.includes("none") && nonDefault.length > 1) {
+      return null;
+    }
+    return nonDefault.length === 0 ? "normal" : nonDefault.join(" ");
+  },
+});
+
 const fontLonghands = [
   "font-style",
   "font-variant",
@@ -128,15 +234,57 @@ const fontLonghands = [
   "line-height",
   "font-family",
 ] as const;
-algorithms.set("font", {
-  longhands: fontLonghands,
-  expand: (value) => {
-    const values = expandFont(value);
-    return values === null ? null : mapLonghandValues(fontLonghands, values);
-  },
-  serialize: (values) =>
-    serializeFont(fontLonghands.map((name) => values.get(name) ?? "")),
-});
+const fontDefinition = definitionForProperty("font");
+const fontOtherLonghands =
+  fontDefinition?.kind === "shorthand"
+    ? [
+        ...fontDefinition.longhands.filter(
+          (name) => !fontLonghands.some((known) => known === name),
+        ),
+        ...fontDefinition.resetLonghands,
+      ]
+    : [];
+algorithms.set(
+  "font",
+  withResetLonghands(
+    {
+      longhands: flattenLonghands("font"),
+      expand: (value) => {
+        const values = expandFont(value);
+        if (values === null) {
+          return null;
+        }
+        const expanded = new Map(mapLonghandValues(fontLonghands, values));
+        expanded.delete("font-variant");
+        for (const name of fontVariantLonghands) {
+          expanded.set(
+            name,
+            name === "font-variant-caps" ? (values[1] ?? "normal") : "normal",
+          );
+        }
+        return expanded;
+      },
+      serialize: (values) => {
+        const variant = values.get("font-variant-caps");
+        if (
+          (variant !== "normal" && variant !== "small-caps") ||
+          fontVariantLonghands.some(
+            (name) =>
+              name !== "font-variant-caps" && values.get(name) !== "normal",
+          )
+        ) {
+          return null;
+        }
+        return serializeFont(
+          fontLonghands.map((name) =>
+            name === "font-variant" ? variant : (values.get(name) ?? ""),
+          ),
+        );
+      },
+    },
+    fontOtherLonghands,
+  ),
+);
 
 algorithms.set("flex", {
   longhands: ["flex-grow", "flex-shrink", "flex-basis"],
@@ -218,7 +366,7 @@ export function cssShorthandComponentLonghands(
   if (cached !== undefined) {
     return cached;
   }
-  const longhands = flattenLonghands(name);
+  const longhands = cssShorthandLonghands(name) ?? [];
   componentLonghands.set(name, longhands);
   return longhands;
 }
@@ -266,6 +414,31 @@ function flattenLonghands(name: string, seen = new Set<string>()): string[] {
   );
 }
 
+function withResetLonghands(
+  algorithm: Algorithm,
+  names: readonly string[],
+): Algorithm {
+  const defaults = new Map<string, string>();
+  for (const name of names) {
+    const definition = definitionForProperty(name);
+    if (definition?.kind === "longhand") {
+      defaults.set(definition.name, definition.initialText);
+    }
+  }
+  const longhands = [...new Set([...algorithm.longhands, ...defaults.keys()])];
+  return {
+    longhands,
+    expand: (value) => {
+      const expanded = algorithm.expand(value);
+      return expanded === null ? null : new Map([...expanded, ...defaults]);
+    },
+    serialize: (values) =>
+      [...defaults].every(([name, initial]) => values.get(name) === initial)
+        ? algorithm.serialize(values)
+        : null,
+  };
+}
+
 function expandBackground(value: string): ReadonlyMap<string, string> | null {
   const tokens = trimWhitespace(tokenizeCSS(value));
   if (validColor(tokens)) {
@@ -285,15 +458,27 @@ function expandBackground(value: string): ReadonlyMap<string, string> | null {
   const image = components[0];
   if (
     image?.[0]?.type !== "function" ||
-    !["linear-gradient", "radial-gradient"].includes(
+    !["linear-gradient", "radial-gradient", "url"].includes(
       image[0].value.toLowerCase(),
     )
   ) {
     return null;
   }
-  const position = expandBackgroundPosition(
-    components.slice(1).map(serializeTokens).join(" "),
-  );
+  const rest = components.slice(1).map(serializeTokens);
+  const repeat = rest.at(-1);
+  const hasRepeat =
+    repeat !== undefined &&
+    ["repeat", "no-repeat", "repeat-x", "repeat-y", "space", "round"].includes(
+      repeat,
+    );
+  if (hasRepeat) {
+    rest.pop();
+  }
+  const [positionText = "", size] = rest.join(" ").split(/\s*\/\s*/u, 2);
+  const position =
+    positionText === ""
+      ? { x: "0%", y: "0%" }
+      : expandBackgroundPosition(positionText);
   if (position === null) {
     return null;
   }
@@ -301,8 +486,8 @@ function expandBackground(value: string): ReadonlyMap<string, string> | null {
     ["background-image", serializeTokens(image)],
     ["background-position-x", position.x],
     ["background-position-y", position.y],
-    ["background-size", "auto auto"],
-    ["background-repeat", "repeat"],
+    ["background-size", size ?? "auto auto"],
+    ["background-repeat", hasRepeat ? repeat : "repeat"],
     ["background-attachment", "scroll"],
     ["background-origin", "padding-box"],
     ["background-clip", "border-box"],

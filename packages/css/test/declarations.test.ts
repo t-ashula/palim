@@ -9,6 +9,47 @@ import {
 } from "../src/declarations.js";
 
 describe("CSS declarations", () => {
+  it("reconstructs font from expanded longhands", () => {
+    const declarations = parseCSSDeclarations("font: 10px/1 Ahem");
+    expect(cssDeclarationValue(declarations, "font")?.value).toBe(
+      "10px / 1 Ahem",
+    );
+    expect(serializeCSSDeclarations(declarations)).toBe("font: 10px / 1 Ahem;");
+  });
+
+  it("requires border-image reset values when serializing border", () => {
+    const declarations = parseCSSDeclarations("border: 1px solid black");
+    expect(serializeCSSDeclarations(declarations)).toBe(
+      "border: 1px solid black;",
+    );
+    const changed = setCSSDeclaration(
+      declarations,
+      "border-image-slice",
+      "20%",
+      false,
+    );
+    expect(cssDeclarationValue(changed, "border")).toBeNull();
+  });
+
+  it("exposes a pending shorthand only while all of its longhands share it", () => {
+    const declarations = parseCSSDeclarations("border: 1px solid var(--color)");
+    expect(cssDeclarationValue(declarations, "border")?.value).toBe(
+      "1px solid var(--color)",
+    );
+    expect(cssDeclarationValue(declarations, "border-width")).toBeNull();
+    expect(serializeCSSDeclarations(declarations)).toBe(
+      "border: 1px solid var(--color);",
+    );
+    const changed = setCSSDeclaration(
+      declarations,
+      "border-width",
+      "2px",
+      false,
+    );
+    expect(cssDeclarationValue(changed, "border")).toBeNull();
+    expect(cssDeclarationValue(changed, "border-width")?.value).toBe("2px");
+  });
+
   it("parses declaration order and priority", () => {
     expect(parseCSSDeclarations("color: red; width: 10px !important")).toEqual([
       { name: "color", value: "red", important: false },
