@@ -16,11 +16,13 @@ import {
   HTMLFormElement,
   HTMLIFrameElement,
   HTMLImageElement,
+  HTMLInputElement,
   HTMLLabelElement,
   HTMLObjectElement,
   HTMLScriptElement,
   HTMLSlotElement,
   HTMLStyleElement,
+  HTMLTextAreaElement,
   setHTMLReflectedIDLAttributeValue,
   Text,
   ValidityState,
@@ -1039,6 +1041,79 @@ export function installHTMLReflectedIDLAttributeMembers(
       );
     }
   }
+}
+
+export function installHTMLTextControlMembers(
+  binding: DOMRealmBindingContext,
+): void {
+  function install<T extends HTMLInputElement | HTMLTextAreaElement>(
+    constructor: {
+      readonly name: string;
+      readonly prototype: object;
+    },
+    name: string,
+    resolve: (value: EngineValue) => T | null,
+    read: (element: T) => string,
+    write: (element: T, value: string) => void,
+  ): void {
+    const prototype = binding.htmlElementInterfacePrototype(constructor);
+    binding.attribute(
+      prototype,
+      name,
+      (thisValue) => {
+        const element = resolve(thisValue);
+        return element === null
+          ? binding.typeError(`Invalid ${constructor.name} receiver`)
+          : binding.primitive(read(element));
+      },
+      (thisValue, args) => {
+        const element = resolve(thisValue);
+        if (element === null) {
+          return binding.typeError(`Invalid ${constructor.name} receiver`);
+        }
+        const value = binding.stringArgument(args, 0, name);
+        if (value.type === "throw") {
+          return value;
+        }
+        write(element, value.value);
+        return binding.undefined();
+      },
+    );
+  }
+  const input = (value: EngineValue): HTMLInputElement | null => {
+    const element = binding.htmlElement(value);
+    return element instanceof HTMLInputElement ? element : null;
+  };
+  install(
+    HTMLInputElement,
+    "type",
+    input,
+    (element) => element.type,
+    (element, value) => {
+      element.type = value;
+    },
+  );
+  install(
+    HTMLInputElement,
+    "value",
+    input,
+    (element) => element.value,
+    (element, value) => {
+      element.value = value;
+    },
+  );
+  install(
+    HTMLTextAreaElement,
+    "value",
+    (value): HTMLTextAreaElement | null => {
+      const element = binding.htmlElement(value);
+      return element instanceof HTMLTextAreaElement ? element : null;
+    },
+    (element) => element.value,
+    (element, value) => {
+      element.value = value;
+    },
+  );
 }
 
 function installHTMLReflectedIDLAttribute(

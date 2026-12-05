@@ -39,6 +39,7 @@ import {
   installHTMLTableRowElementMembers,
   installHTMLTableSectionElementMembers,
   installHTMLTemplateElementMembers,
+  installHTMLTextControlMembers,
   installInterfaces,
   installMutationObserverMembers,
   installNamedNodeMapMembers,
@@ -76,6 +77,7 @@ export function installDOMRealmInterfaces(
   installHTMLBaseElementMembers(binding);
   installHTMLButtonElementMembers(binding);
   installHTMLReflectedIDLAttributeMembers(binding);
+  installHTMLTextControlMembers(binding);
   installHTMLIFrameElementMembers(binding);
   installHTMLLinkElementMembers(binding);
   installHTMLOutputElementMembers(binding);

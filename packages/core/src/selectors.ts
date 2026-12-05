@@ -20,6 +20,7 @@ import {
 import { attributeNodes, childNodes, documentIsQuirks } from "./dom/nodes.js";
 import { descendantElements } from "./dom/traversal.js";
 import { DOMException } from "./dom-exception.js";
+import { directionality } from "./html/directionality.js";
 import { HTML_NAMESPACE, SVG_NAMESPACE } from "./namespaces.js";
 
 const ASCII_WHITESPACE = /[\t\n\f\r ]+/;
@@ -250,7 +251,7 @@ function matchesSimpleSelector(
     case "language-pseudo-class":
       return matchesLanguage(element, selector.languages);
     case "direction-pseudo-class":
-      return directionOf(element) === selector.direction;
+      return directionality(element) === selector.direction;
     case "pseudo-element":
       return false;
   }
@@ -650,18 +651,6 @@ function languageOf(element: Element): string | null {
     current = parentElement(current);
   }
   return null;
-}
-
-function directionOf(element: Element): "ltr" | "rtl" {
-  let current: Element | null = element;
-  while (current !== null) {
-    const direction = asciiLower(attributeValue(current, "dir") ?? "");
-    if (direction === "ltr" || direction === "rtl") {
-      return direction;
-    }
-    current = parentElement(current);
-  }
-  return "ltr";
 }
 
 function findAttribute(

@@ -8,6 +8,24 @@ import {
 import { describe, expect, test } from "vitest";
 
 describe("computedStyle", () => {
+  test("updates auto direction while respecting author CSS", () => {
+    const document = new DOMParser().parseFromString(
+      "<div dir=auto><bdi>English</bdi><span>123 שלום</span></div>",
+      "text/html",
+    );
+    const div = requiredElement(document, "div");
+    const span = requiredElement(document, "span");
+    expect(div.matches(":dir(rtl)")).toBe(true);
+    expect(computedStyle(div).direction).toBe("rtl");
+
+    span.textContent = "123 English";
+    expect(div.matches(":dir(ltr)")).toBe(true);
+    expect(computedStyle(div).direction).toBe("ltr");
+    div.setAttribute("style", "direction: rtl");
+    expect(computedStyle(div).direction).toBe("rtl");
+    expect(div.matches(":dir(ltr)")).toBe(true);
+  });
+
   test("enumerates every supported longhand and excludes shorthands", () => {
     const document = new DOMParser().parseFromString(
       "<div></div>",

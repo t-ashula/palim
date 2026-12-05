@@ -31,6 +31,7 @@ export {
   installHTMLBaseElementMembers,
   installHTMLButtonElementMembers,
   installHTMLReflectedIDLAttributeMembers,
+  installHTMLTextControlMembers,
   installHTMLIFrameElementMembers,
   installHTMLLinkElementMembers,
   installHTMLOutputElementMembers,

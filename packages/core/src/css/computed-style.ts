@@ -17,6 +17,7 @@ import {
 } from "../cssom/index.js";
 import type { Element } from "../dom/nodes.js";
 import { Document as DOMDocument, ShadowRoot } from "../dom/nodes.js";
+import { directionPresentationHint } from "../html/directionality.js";
 import { matchesWithNamespaces } from "../selectors.js";
 import { URL } from "../url/index.js";
 
@@ -105,6 +106,17 @@ export function computedStyle(
   }
   const parentStyle = parentComputedStyle(element, pseudo);
   const candidates = new Map<string, CSSCascadeCandidate>();
+  const direction = pseudo === null ? directionPresentationHint(element) : null;
+  if (direction !== null) {
+    candidates.set("direction", {
+      name: "direction",
+      value: direction,
+      important: false,
+      origin: 1,
+      specificity: [0, 0, 0],
+      order: -1,
+    });
+  }
   let order = 0;
   for (const rule of userAgentStyleRules(pseudo)) {
     for (const selector of rule.selectors) {
@@ -220,6 +232,9 @@ function parentComputedStyle(
 ): CSSComputedValues | null {
   if (pseudo !== null) {
     return computedStyle(element);
+  }
+  if (element.assignedSlot !== null) {
+    return computedStyle(element.assignedSlot);
   }
   if (element.parentElement !== null) {
     return computedStyle(element.parentElement);
