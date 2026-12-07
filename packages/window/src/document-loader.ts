@@ -37,6 +37,7 @@ export interface Resource {
   readonly url?: string | URL;
   readonly encoding?: string;
   readonly mimeType?: string;
+  readonly contentLanguage?: string;
 }
 
 function isXMLMIMEType(mimeType: string): boolean {
@@ -490,12 +491,24 @@ export class WindowDocumentLoader {
       });
       if (isXMLMIMEType(mimeType)) {
         this.#replaceChildDocument(state, parseXML(decoded.text, mimeType));
-        this.#prepareChildDocument(element, state, finalURL, false);
+        this.#prepareChildDocument(
+          element,
+          state,
+          finalURL,
+          false,
+          resource.contentLanguage,
+        );
         documentImplementation(state.loader.window.document).encoding =
           decoded.encoding;
         await state.loader.loadParsedDocument(state.scripting);
       } else if (mimeType === "text/html") {
-        this.#prepareChildDocument(element, state, finalURL, false);
+        this.#prepareChildDocument(
+          element,
+          state,
+          finalURL,
+          false,
+          resource.contentLanguage,
+        );
         documentImplementation(state.loader.window.document).encoding =
           decoded.encoding;
         await state.loader.loadHTML(decoded.text, state.scripting);
@@ -504,7 +517,13 @@ export class WindowDocumentLoader {
           state,
           createHTMLDocumentWithContentType(mimeType),
         );
-        this.#prepareChildDocument(element, state, finalURL, false);
+        this.#prepareChildDocument(
+          element,
+          state,
+          finalURL,
+          false,
+          resource.contentLanguage,
+        );
         documentImplementation(state.loader.window.document).encoding =
           decoded.encoding;
         await state.loader.loadHTML("", state.scripting);
@@ -520,9 +539,11 @@ export class WindowDocumentLoader {
     state: IFrameState,
     url: URL,
     inheritsOrigin: boolean,
+    contentLanguage: string | null = null,
   ): void {
     const implementation = documentImplementation(state.loader.window.document);
     implementation.url = new URL(url.href);
+    implementation.transportDefaultLanguage = contentLanguage;
     implementation.aboutBaseURL = inheritsOrigin
       ? new URL(element.ownerDocument?.baseURI ?? this.window.document.baseURI)
       : null;

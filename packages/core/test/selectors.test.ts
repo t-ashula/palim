@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { documentImplementation } from "../src/dom/node-implementation.js";
 import { expectDOMException } from "./helper/assertions.js";
 import { parseHTML } from "./helper/dom.js";
 import type { Document } from "./public-test-api.js";
@@ -9,6 +10,30 @@ import {
   Element,
   HTMLInputElement,
 } from "./public-test-api.js";
+
+it("uses a document's pragma before its response language", () => {
+  const document = parseHTML("<main></main>");
+  const main = document.querySelector("main");
+  documentImplementation(document).transportDefaultLanguage = "ja";
+  expect(main?.matches(":lang(ja)")).toBe(true);
+
+  const meta = document.createElement("meta");
+  meta.setAttribute("http-equiv", "Content-Language");
+  meta.setAttribute("content", "ko, en");
+  document.head?.appendChild(meta);
+  expect(main?.matches(":lang(ja)")).toBe(true);
+
+  meta.remove();
+  meta.setAttribute("content", " ko en ");
+  document.head?.appendChild(meta);
+  expect(main?.matches(":lang(ko)")).toBe(true);
+  expect(
+    parseHTML("<main></main>").querySelector("main")?.matches(":lang(ko)"),
+  ).toBe(false);
+
+  main?.setAttribute("lang", "");
+  expect(main?.matches(":lang(ko)")).toBe(false);
+});
 
 const FIXTURE = `<!doctype html>
 <html lang="en">

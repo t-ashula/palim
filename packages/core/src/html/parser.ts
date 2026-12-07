@@ -3734,6 +3734,7 @@ export function createHTMLDocumentWithContentType(
 export const htmlDocumentParser = {
   createDocument: createHTMLDocument,
   parseInto(input: string, document: Document): void {
+    documentImplementation(document).pragmaDefaultLanguage = null;
     while (document.firstChild !== null) {
       removeNode(document.firstChild);
     }
@@ -3769,6 +3770,7 @@ export function createHTMLDocumentParserSession(
     removeNode(document.firstChild);
   }
   const implementation = documentImplementation(document);
+  implementation.pragmaDefaultLanguage = null;
   const builder = new TreeBuilder("", {
     allowDeclarativeShadowRoots: true,
     document,

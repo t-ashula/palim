@@ -840,10 +840,37 @@ function insertChildImplementation(
   if (subtreeContainsHTMLBaseElement(child)) {
     updateFirstBaseElementWithHref(nodeDocumentImplementation(parent));
   }
+  const inserted = nodeInterface(child);
+  if (inserted instanceof Element && inserted.isConnected) {
+    applyContentLanguagePragmas(inserted);
+  }
   updateSlotAssignmentsAfterTreeMutation(
     nodeInterface(parent),
     nodeInterface(child),
   );
+}
+
+function applyContentLanguagePragmas(node: Element): void {
+  if (
+    node.namespaceURI === HTML_NAMESPACE &&
+    node.localName === "meta" &&
+    node.getAttribute("http-equiv")?.toLowerCase() === "content-language"
+  ) {
+    const content = node.getAttribute("content");
+    const candidate =
+      content === null || content.includes(",")
+        ? undefined
+        : /^[\t\n\f\r ]*([^\t\n\f\r ]+)/u.exec(content)?.[1];
+    const root = node.getRootNode();
+    if (candidate !== undefined && root instanceof Document) {
+      documentImplementation(root).pragmaDefaultLanguage = candidate;
+    }
+  }
+  for (const child of childNodes(node)) {
+    if (child instanceof Element) {
+      applyContentLanguagePragmas(child);
+    }
+  }
 }
 
 function removeChildImplementation(

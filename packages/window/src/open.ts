@@ -72,6 +72,7 @@ export function createOpen<Options extends OpenOptions = OpenOptions>(
             encoding: "UTF-8",
             url: input.baseURL ?? "about:blank",
             mimeType: "text/html",
+            contentLanguage: null,
           };
     const xmlDocument = isXMLMIMEType(initial.mimeType)
       ? parseXML(initial.source, initial.mimeType)
@@ -94,6 +95,7 @@ export function createOpen<Options extends OpenOptions = OpenOptions>(
     );
     const implementation = documentImplementation(environment.window.document);
     implementation.encoding = initial.encoding;
+    implementation.transportDefaultLanguage = initial.contentLanguage;
     implementation.scriptingMode = scriptingEnabled ? "enabled" : "disabled";
     const scripting =
       scriptingEnabled && scriptingFactory !== undefined
@@ -152,6 +154,7 @@ async function loadInitialDocument(url: string): Promise<{
   readonly encoding: string;
   readonly url: string;
   readonly mimeType: string;
+  readonly contentLanguage: string | null;
 }> {
   const response = await hostFetch(url);
   const resource = await responseResource(response);
@@ -167,17 +170,23 @@ async function loadInitialDocument(url: string): Promise<{
     encoding: decoded.encoding,
     url: resource.url?.toString() ?? url,
     mimeType,
+    contentLanguage: resource.contentLanguage ?? null,
   };
 }
 
 async function responseResource(response: HostResponse): Promise<Resource> {
   const encoding = contentTypeEncoding(response.headers.get("content-type"));
   const mimeType = contentTypeEssence(response.headers.get("content-type"));
+  const contentLanguage = response.headers
+    .get("content-language")
+    ?.split(",", 1)[0]
+    ?.trim();
   return {
     body: new Uint8Array(await response.arrayBuffer()),
     ...(response.url === "" ? {} : { url: response.url }),
     ...(encoding === undefined ? {} : { encoding }),
     ...(mimeType === undefined ? {} : { mimeType }),
+    ...(contentLanguage ? { contentLanguage } : {}),
   };
 }
 

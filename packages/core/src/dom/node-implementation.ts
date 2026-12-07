@@ -62,6 +62,8 @@ export class DocumentImplementation extends NodeImplementation {
   focusabilityChangedSteps: ((element: Element) => void) | null = null;
   namedPropertyVersion = 0;
   encoding = "UTF-8";
+  pragmaDefaultLanguage: string | null = null;
+  transportDefaultLanguage: string | null = null;
   isTemplateContentsOwnerDocument = false;
   templateContentsOwnerDocument: Document | null = null;
   currentScript: Element | null = null;

@@ -17,7 +17,12 @@ import {
   elementImplementation,
   ShadowRootImplementation,
 } from "./dom/node-implementation.js";
-import { attributeNodes, childNodes, documentIsQuirks } from "./dom/nodes.js";
+import {
+  attributeNodes,
+  childNodes,
+  documentIsQuirks,
+  ShadowRoot,
+} from "./dom/nodes.js";
 import { descendantElements } from "./dom/traversal.js";
 import { DOMException } from "./dom-exception.js";
 import { directionality } from "./html/directionality.js";
@@ -648,9 +653,19 @@ function languageOf(element: Element): string | null {
     if (xmlLanguage !== undefined) {
       return xmlLanguage.value === "" ? null : xmlLanguage.value;
     }
-    current = parentElement(current);
+    const parent: Node | null = current.parentNode;
+    current =
+      parent instanceof ShadowRoot ? parent.host : parentElement(current);
   }
-  return null;
+  const document = element.ownerDocument;
+  if (document === null) {
+    return null;
+  }
+  const implementation = documentImplementation(document);
+  return (
+    implementation.pragmaDefaultLanguage ??
+    implementation.transportDefaultLanguage
+  );
 }
 
 function findAttribute(
