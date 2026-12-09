@@ -76,3 +76,4 @@
 - [ADR-0073: HTMLElement の rendered text](./0073-html-element-rendered-text.md)
 - [ADR-0074: Window Performance の疑似時刻](./0074-window-performance-clock.md)
 - [ADR-0075: Worker console への host 介入](./0075-worker-console-host-intervention.md)
+- [ADR-0076: Window のセッション履歴](./0076-window-history.md)
