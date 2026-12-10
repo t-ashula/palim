@@ -11,6 +11,7 @@ import {
   bindEventTarget,
   createReadonlyCSSStyleProperties,
   documentImplementation,
+  DOMException,
   EventTarget,
   eventTargetImplementation,
   originFromURL,
@@ -52,6 +53,8 @@ interface WindowInterface {
 }
 
 class BrowsingContext {
+  readonly historyEntries: { readonly url: URL; readonly state: unknown }[];
+
   constructor(
     readonly window: Window,
     readonly windowProxy: Window,
@@ -61,6 +64,7 @@ class BrowsingContext {
     readonly frameElement: Element | null,
   ) {
     this.activeDocument = activeDocument;
+    this.historyEntries = [{ url: creationURL, state: null }];
   }
 
   activeDocument: Document;
@@ -68,6 +72,87 @@ class BrowsingContext {
   get top(): BrowsingContext {
     return this.parent?.top ?? this;
   }
+}
+
+export function windowHistory(window: Window): {
+  readonly length: number;
+  readonly state: unknown;
+  assertActive(): void;
+  pushState(state: unknown, url: string | null): void;
+} {
+  const context = windowEnvironment(window).browsingContext;
+  function activeDocument(): Document {
+    for (
+      let current: BrowsingContext | null = context;
+      current !== null;
+      current = current.parent
+    ) {
+      if (current.activeDocument.defaultView !== current.windowProxy) {
+        throw new DOMException(
+          "The document is not fully active",
+          "SecurityError",
+        );
+      }
+    }
+    return context.activeDocument;
+  }
+  return {
+    assertActive() {
+      activeDocument();
+    },
+    get length() {
+      activeDocument();
+      return context.historyEntries.length;
+    },
+    get state() {
+      activeDocument();
+      return context.historyEntries.at(-1)?.state ?? null;
+    },
+    pushState(state, url) {
+      const document = activeDocument();
+      const implementation = documentImplementation(document);
+      const previous = implementation.url;
+      const target =
+        url === null || url === ""
+          ? previous
+          : URL.parse(url, document.baseURI);
+      if (target === null || !canRewriteHistoryURL(previous, target)) {
+        throw new DOMException(
+          "Cannot rewrite the document URL",
+          "SecurityError",
+        );
+      }
+      const entry = { url: target, state };
+      if (
+        previous.href === "about:blank" &&
+        context.historyEntries.length === 1
+      ) {
+        context.historyEntries[0] = entry;
+      } else {
+        context.historyEntries.push(entry);
+      }
+      implementation.url = target;
+    },
+  };
+}
+
+function canRewriteHistoryURL(current: URL, target: URL): boolean {
+  if (
+    current.protocol !== target.protocol ||
+    current.username !== target.username ||
+    current.password !== target.password ||
+    current.host !== target.host
+  ) {
+    return false;
+  }
+  if (current.protocol === "http:" || current.protocol === "https:") {
+    return true;
+  }
+  return (
+    current.pathname === target.pathname &&
+    (current.protocol === "file:" ||
+      current.href.split("#", 1)[0] === target.href.split("#", 1)[0])
+  );
 }
 
 interface WindowEnvironment {

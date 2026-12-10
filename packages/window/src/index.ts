@@ -202,6 +202,7 @@ export {
   setWindowAnimationFrameScheduler,
   setWindowMicrotaskScheduler,
   Window,
+  windowHistory,
   windowTrustedTypes,
   windowViewport,
 } from "./window.js";

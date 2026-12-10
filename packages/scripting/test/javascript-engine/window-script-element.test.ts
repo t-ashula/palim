@@ -13,6 +13,84 @@ function fixture(name: string): string {
 }
 
 describe("parser-inserted classic scripts", () => {
+  it("pushes same-document history and snapshots the page state", async () => {
+    const environment = new WindowExecutionEnvironment({
+      url: "https://example.test/initial",
+    });
+    const document = await environment.loadHTML(`
+      <base href="/base/"><body><script>
+        const data = { count: 1, items: [, "text"] };
+        data.self = data;
+        history.pushState(data, "", "next?updated=1");
+        data.count = 2;
+        const state = history.state;
+        let crossOrigin, cloneError;
+        try { history.pushState({}, "", "https://other.test/"); }
+        catch (error) { crossOrigin = error.name; }
+        try { history.pushState(() => {}, "", "bad"); }
+        catch (error) { cloneError = error.name; }
+        document.body.dataset.history = String(
+          history === window.history && history instanceof History &&
+          history.length === 2 && history.state === state &&
+          state.count === 1 && state.self === state &&
+          state.items.length === 2 && !(0 in state.items) &&
+          crossOrigin === "SecurityError" && cloneError === "DataCloneError" &&
+          document.URL === "https://example.test/base/next?updated=1" &&
+          location.href === document.URL
+        );
+      </script>
+    `);
+    expect(document.body?.getAttribute("data-history")).toBe("true");
+  });
+
+  it("keeps parsed document URLs tied to the iframe realm after pushState", async () => {
+    const environment = new WindowExecutionEnvironment({
+      url: "https://example.test/parent",
+      resourceLoader: {
+        load() {
+          return Promise.resolve({
+            body: Buffer.from(`
+              <base href="/child-base/"><body><script>
+                const parse = () => [
+                  new DOMParser().parseFromString("<p>child</p>", "text/html"),
+                  Document.parseHTMLUnsafe("<p>child</p>")
+                ];
+                const before = parse();
+                history.pushState(null, "", "after");
+                const after = parse();
+                document.body.dataset.history = JSON.stringify([
+                  ...before.map(doc => [doc.URL, doc.baseURI]),
+                  ...after.map(doc => [doc.URL, doc.baseURI]),
+                  parent.document.URL
+                ]);
+              </script>
+            `),
+          });
+        },
+      },
+    });
+    const document = await environment.loadHTML(`
+      <script>history.pushState(null, "", "/parent-after");</script>
+      <iframe src="/child"></iframe>
+    `);
+    const frame = document.querySelector("iframe");
+    expect(
+      frame instanceof HTMLIFrameElement &&
+        frame.contentDocument?.body?.getAttribute("data-history"),
+    ).toBe(
+      JSON.stringify([
+        ["https://example.test/child", "https://example.test/child"],
+        ["about:blank", "about:blank"],
+        [
+          "https://example.test/child-base/after",
+          "https://example.test/child-base/after",
+        ],
+        ["about:blank", "about:blank"],
+        "https://example.test/parent-after",
+      ]),
+    );
+  });
+
   it("returns the active document's Window Location object", async () => {
     const environment = new WindowExecutionEnvironment({
       url: "https://example.test/page.html?view=main",

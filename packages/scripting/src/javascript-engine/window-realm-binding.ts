@@ -18,6 +18,7 @@ import { installTrustedTypesInterfaces } from "./trusted-types-realm-interfaces.
 import type { URLRealmBinding } from "./url-realm-binding.js";
 import { WindowRealmBindingContext } from "./window-realm-binding-context.js";
 import { installCSS } from "./window-realm-css.js";
+import { installHistory } from "./window-realm-history.js";
 import {
   installAnimationFrameProvider,
   installConsole,
@@ -59,6 +60,7 @@ export class WindowRealmBinding {
     installLocationInterface(this.#binding);
     installWindowMembers(this.#binding);
     installLocationMembers(this.#binding);
+    installHistory(this.#binding);
     installTimers(this.#binding);
     installAnimationFrameProvider(this.#binding);
     installConsole(this.#binding);
