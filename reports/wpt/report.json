@@ -6,15 +6,15 @@
     "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
   },
   "campaign": {
-    "id": "20261201t052427089z-2501851",
+    "id": "20261210t145511310z-1800601",
     "state": "completed",
     "palim": {
-      "revision": "bd6a7dd66f8c552ddbff348eea7ab05c33c87a62",
+      "revision": "98a399ac6c48e343a725a6f3a90de04417c77853",
       "dirty": false,
-      "imageId": "sha256:1cca9a24308771aa6a86bdb40fcf0a06e4bb1a0a54fdcecc5d92dbdfa3204ed5"
+      "imageId": "sha256:6e4c61f096b391fcf0cd404e567121c2fa40cdda1fe9a2e47b2c846505119aa6"
     },
     "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-12-01T06:11:26.901Z",
+    "snapshotAt": "2026-12-10T15:43:02.951Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2229,
     "executed": 2229,
-    "pass": 1392,
-    "fail": 453,
+    "pass": 1420,
+    "fail": 427,
     "skip": 248,
-    "error": 21,
-    "timeout": 115,
+    "error": 16,
+    "timeout": 118,
     "pending": 0
   },
   "areas": [
@@ -78,8 +78,8 @@
       "totals": {
         "total": 273,
         "executed": 273,
-        "pass": 183,
-        "fail": 79,
+        "pass": 189,
+        "fail": 73,
         "skip": 0,
         "error": 2,
         "timeout": 9,
@@ -105,9 +105,9 @@
         "total": 214,
         "executed": 214,
         "pass": 55,
-        "fail": 48,
+        "fail": 49,
         "skip": 101,
-        "error": 2,
+        "error": 1,
         "timeout": 8,
         "pending": 0
       }
@@ -130,8 +130,8 @@
       "totals": {
         "total": 415,
         "executed": 415,
-        "pass": 335,
-        "fail": 51,
+        "pass": 336,
+        "fail": 50,
         "skip": 5,
         "error": 1,
         "timeout": 23,
@@ -172,8 +172,8 @@
         "pass": 60,
         "fail": 28,
         "skip": 0,
-        "error": 2,
-        "timeout": 6,
+        "error": 0,
+        "timeout": 8,
         "pending": 0
       }
     },
@@ -195,8 +195,8 @@
       "totals": {
         "total": 70,
         "executed": 70,
-        "pass": 28,
-        "fail": 27,
+        "pass": 47,
+        "fail": 8,
         "skip": 1,
         "error": 0,
         "timeout": 14,
@@ -209,10 +209,10 @@
         "total": 236,
         "executed": 236,
         "pass": 210,
-        "fail": 21,
+        "fail": 20,
         "skip": 0,
         "error": 1,
-        "timeout": 4,
+        "timeout": 5,
         "pending": 0
       }
     },
@@ -224,8 +224,8 @@
         "pass": 8,
         "fail": 1,
         "skip": 0,
-        "error": 2,
-        "timeout": 2,
+        "error": 0,
+        "timeout": 4,
         "pending": 0
       }
     },
@@ -260,11 +260,11 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 56,
+        "pass": 58,
         "fail": 4,
         "skip": 0,
         "error": 0,
-        "timeout": 4,
+        "timeout": 2,
         "pending": 0
       }
     },
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 108023,
-    "pass": 102570,
-    "fail": 5058,
+    "total": 108033,
+    "pass": 102682,
+    "fail": 4957,
     "skip": 248,
-    "error": 32,
-    "timeout": 115
+    "error": 28,
+    "timeout": 118
   },
   "nonTentative": {
     "totals": {
       "total": 2106,
       "executed": 2106,
-      "pass": 1386,
-      "fail": 403,
+      "pass": 1414,
+      "fail": 377,
       "skip": 209,
-      "error": 19,
-      "timeout": 89,
+      "error": 14,
+      "timeout": 92,
       "pending": 0
     },
     "areas": [
@@ -346,8 +346,8 @@
         "totals": {
           "total": 264,
           "executed": 264,
-          "pass": 180,
-          "fail": 73,
+          "pass": 186,
+          "fail": 67,
           "skip": 0,
           "error": 2,
           "timeout": 9,
@@ -373,9 +373,9 @@
           "total": 211,
           "executed": 211,
           "pass": 55,
-          "fail": 47,
+          "fail": 48,
           "skip": 99,
-          "error": 2,
+          "error": 1,
           "timeout": 8,
           "pending": 0
         }
@@ -398,8 +398,8 @@
         "totals": {
           "total": 415,
           "executed": 415,
-          "pass": 335,
-          "fail": 51,
+          "pass": 336,
+          "fail": 50,
           "skip": 5,
           "error": 1,
           "timeout": 23,
@@ -440,8 +440,8 @@
           "pass": 60,
           "fail": 26,
           "skip": 0,
-          "error": 2,
-          "timeout": 6,
+          "error": 0,
+          "timeout": 8,
           "pending": 0
         }
       },
@@ -463,8 +463,8 @@
         "totals": {
           "total": 70,
           "executed": 70,
-          "pass": 28,
-          "fail": 27,
+          "pass": 47,
+          "fail": 8,
           "skip": 1,
           "error": 0,
           "timeout": 14,
@@ -477,10 +477,10 @@
           "total": 234,
           "executed": 234,
           "pass": 210,
-          "fail": 20,
+          "fail": 19,
           "skip": 0,
           "error": 0,
-          "timeout": 4,
+          "timeout": 5,
           "pending": 0
         }
       },
@@ -492,8 +492,8 @@
           "pass": 8,
           "fail": 1,
           "skip": 0,
-          "error": 2,
-          "timeout": 2,
+          "error": 0,
+          "timeout": 4,
           "pending": 0
         }
       },
@@ -528,11 +528,11 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 56,
+          "pass": 58,
           "fail": 4,
           "skip": 0,
           "error": 0,
-          "timeout": 4,
+          "timeout": 2,
           "pending": 0
         }
       },
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 107575,
-      "pass": 102485,
-      "fail": 4762,
+      "total": 107585,
+      "pass": 102597,
+      "fail": 4661,
       "skip": 209,
-      "error": 30,
-      "timeout": 89
+      "error": 26,
+      "timeout": 92
     },
     "nonPassingTests": [
       {
@@ -650,12 +650,6 @@
         "status": "fail",
         "message": "promise_test: Unhandled rejection with value: object \"ReferenceError: \"KeyframeEffect\" is not defined\"",
         "subtest": "KeyframeEffect constructor"
-      },
-      {
-        "url": "/css/cssom/border-shorthand-serialization.html",
-        "status": "fail",
-        "message": "assert_equals: border shorthand isn't serialized if border-image longhands are not initial expected \"\" but got \"1px solid black\"",
-        "subtest": "Declaration with border longhands is not serialized to a border shorthand declaration."
       },
       {
         "url": "/css/cssom/caretPositionFromPoint-audioVideo.html",
@@ -741,12 +735,6 @@
         "message": "palim execution timed out"
       },
       {
-        "url": "/css/cssom/cssom-setProperty-shorthand.html",
-        "status": "fail",
-        "message": "assert_true: can setPropertyValue with shorthand expected true got false",
-        "subtest": "shorthand font can be set with setProperty"
-      },
-      {
         "url": "/css/cssom/cssstyledeclaration-csstext-setter.window.html",
         "status": "fail",
         "message": "assert_equals: expected \"rgb(255, 255, 255)\" but got \"rgb(255, 0, 0)\"",
@@ -777,16 +765,10 @@
         "subtest": "Deleting a @namespace rule when list contains anything other than @import or @namespace rules should throw InvalidStateError."
       },
       {
-        "url": "/css/cssom/font-shorthand-serialization.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"font: 10px / 1 Ahem;\" but got \"font-style: normal; font-variant: normal; font-weight: normal; font-size: 10px; line-height: 1; font-family: Ahem;\"",
-        "subtest": "The font shorthand should be serialized just like any other shorthand."
-      },
-      {
         "url": "/css/cssom/font-variant-shorthand-serialization.html",
         "status": "fail",
-        "message": "assert_equals: font-variant-ligatures was set expected \"normal\" but got \"\"",
-        "subtest": "font-variant: normal serialization"
+        "message": "assert_equals: font-variant-ligatures was set expected \"\" but got \"normal\"",
+        "subtest": "font: menu serialization"
       },
       {
         "url": "/css/cssom/getComputedStyle-animations-replaced-into-ib-split.html",
@@ -1010,32 +992,14 @@
       {
         "url": "/css/cssom/shorthand-values.html",
         "status": "fail",
-        "message": "assert_equals: expected \"border: 1px;\" but got \"border: 1px; border-image: none;\"",
-        "subtest": "The serialization of border-top: 1px; border-right: 1px; border-bottom: 1px; border-left: 1px; border-image: none; should be canonical."
-      },
-      {
-        "url": "/css/cssom/style-background-position-longhands.html",
-        "status": "fail",
-        "message": "assert_equals: position shorthand expected \"10px 20px\" but got \"\"",
-        "subtest": "background sets background-position-x and background-position-y"
+        "message": "assert_equals: expected \"list-style: inside circle;\" but got \"list-style-type: circle; list-style-position: inside; list-style-image: none;\"",
+        "subtest": "The serialization of list-style-type: circle; list-style-position: inside; list-style-image: none; should be canonical."
       },
       {
         "url": "/css/cssom/style-background-position.html",
         "status": "fail",
         "message": "assert_equals: expected \"\" but got \"10 center\"",
         "subtest": "Invalid values"
-      },
-      {
-        "url": "/css/cssom/style-border-shorthand-var.html",
-        "status": "fail",
-        "message": "assert_equals: border expected \"\" but got \"0.1rem solid var(--my-color-value)\"",
-        "subtest": "border shorthand containing var()"
-      },
-      {
-        "url": "/css/cssom/style-font-shorthand.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"bold 4px sans-serif\" but got \"\"",
-        "subtest": "should get normalized value for font shorthand"
       },
       {
         "url": "/css/cssom/style-sheet-interfaces-001.html",
@@ -1648,8 +1612,9 @@
       },
       {
         "url": "/dom/events/Event-dispatch-single-activation-behavior.html",
-        "status": "error",
-        "message": "32 duplicate test names: \"When clicking child <INPUT></INPUT> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <FORM><BUTTON type=submit></BUTTON></FORM>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <FORM><BUTTON type=reset></BUTTON></FORM>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <A></A>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <AREA></AREA>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <DETAILS><SUMMARY></SUMMARY></DETAILS>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL>, only child should be activated.\", \"When clicking child <INPUT></INPUT> of parent <LABEL><BUTTON type=button></BUTTON></LABEL>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <FORM><BUTTON type=submit></BUTTON></FORM>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <FORM><BUTTON type=reset></BUTTON></FORM>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <A></A>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <AREA></AREA>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <DETAILS><SUMMARY></SUMMARY></DETAILS>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL>, only child should be activated.\", \"When clicking child <FORM><INPUT></INPUT></FORM> of parent <LABEL><BUTTON type=button></BUTTON></LABEL>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=submit></BUTTON></FORM> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=submit></BUTTON></FORM> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=reset></BUTTON></FORM> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <FORM><BUTTON type=reset></BUTTON></FORM> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <A></A> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <A></A> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <AREA></AREA> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <AREA></AREA> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <DETAILS><SUMMARY></SUMMARY></DETAILS> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <DETAILS><SUMMARY></SUMMARY></DETAILS> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <LABEL><INPUT></INPUT><SPAN></SPAN></LABEL> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\", \"When clicking child <LABEL><BUTTON type=button></BUTTON></LABEL> of parent <INPUT></INPUT>, only child should be activated.\", \"When clicking child <LABEL><BUTTON type=button></BUTTON></LABEL> of parent <FORM><INPUT></INPUT></FORM>, only child should be activated.\""
+        "status": "fail",
+        "message": "assert_array_equals: lengths differ, expected array [Element node <input class=\"click activates container test0\" type=\"chec...] length 1, got [] length 0",
+        "subtest": "When clicking child <INPUT type=checkbox></INPUT> of parent <INPUT type=radio></INPUT>, only child should be activated."
       },
       {
         "url": "/dom/events/Event-dispatch-throwing-multiple-globals.html",
@@ -2465,12 +2430,6 @@
         "subtest": "Detached Element supports webkitMatchesSelector"
       },
       {
-        "url": "/dom/nodes/MutationObserver-attributes.html",
-        "status": "fail",
-        "message": "assert_equals: mutation records must match expected 2 but got 1",
-        "subtest": "attributes HTMLInputElement.type: type update mutation"
-      },
-      {
         "url": "/dom/nodes/MutationObserver-childList.html",
         "status": "fail",
         "message": "assert_equals: mutation records must match expected 1 but got 2",
@@ -2889,8 +2848,8 @@
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-base-pushstate.html",
-        "status": "error",
-        "message": "ReferenceError: \"history\" is not defined"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-base.html",
@@ -2905,8 +2864,8 @@
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-pushstate.html",
-        "status": "error",
-        "message": "ReferenceError: \"history\" is not defined"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url.html",
@@ -3068,8 +3027,8 @@
       {
         "url": "/domparsing/stream-tokenizer-context.html",
         "status": "fail",
-        "message": "assert_equals: expected (string) \"<b>Hello <world> & test</b>\" but got (undefined) undefined",
-        "subtest": "streamHTML on <textarea> initializes tokenizer in RCDATA state (expands char refs, suppresses tags across writes)"
+        "message": "assert_equals: <b> element should be created when scripting is disabled in sandboxed iframe expected 1 but got 0",
+        "subtest": "streamHTML on <noscript> in sandboxed iframe initializes tokenizer in Data state"
       },
       {
         "url": "/domparsing/unclosed-script-already-started.html",
@@ -3101,57 +3060,9 @@
         "subtest": "SVG elements should have a .dataset"
       },
       {
-        "url": "/html/dom/elements/global-attributes/dir-assorted.window.html",
-        "status": "fail",
-        "message": "assert_true: is RTL before change expected true got false",
-        "subtest": "Non-HTML element text contents influence dir=auto"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/dir-auto-div-append-child.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rtl\" but got \"ltr\"",
-        "subtest": "dir auto: updates on appendChild"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/dir-auto-dynamic-changes.window.html",
-        "status": "fail",
-        "message": "assert_false: :dir(ltr) does not match after insertion expected false got true",
-        "subtest": "dynamic insertion of RTL text in a child element"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/dir-auto-form-associated.window.html",
-        "status": "fail",
-        "message": "assert_true: expected true got false",
-        "subtest": "<input dir=auto type=hidden> directionality"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/dir-bdi-script.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rtl\" but got \"ltr\"",
-        "subtest": "BDI test: Directionality"
-      },
-      {
         "url": "/html/dom/elements/global-attributes/dir-not-changed-text-input-typing.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/dir-slots-directionality.html",
-        "status": "fail",
-        "message": "assert_equals: expected \"rtl\" but got \"ltr\"",
-        "subtest": "Slots: Directionality: dir=rtl on slot"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/id-name-specialcase.html",
-        "status": "fail",
-        "message": "assert_equals: expected (string) \"123\" but got (undefined) undefined",
-        "subtest": "id with digits only"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/lang-attribute-shadow.window.html",
-        "status": "fail",
-        "message": "assert_true: element matches expected language en-AU expected true got false",
-        "subtest": "lang only on host"
       },
       {
         "url": "/html/dom/elements/global-attributes/lang-attribute.window.html",
@@ -3164,72 +3075,6 @@
         "status": "fail",
         "message": "assert_equals: hidden attribute should have an effect expected \"none\" but got \"block\"",
         "subtest": "Adoption of an unrelated node shouldn't prevent mapped attributes from applying"
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-001.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "The browser will recognize a language declared in a lang attribute on the html tag."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-002.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "The browser will NOT recognize a language declared in an xml:lang attribute on the html tag."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-003.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "The browser will recognize a language declared in the HTTP header, when there is no internal language declaration."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-004.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "The browser will recognize a language declared in a meta element in the head using http-equiv='Content-Language' content='..' (with a single language tag value), when there is no other language declaration inside the document."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-005.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If there is a conflict between the language declarations in the HTTP header and the html element using lang, the browser will recognize the language declared in the html element."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-006.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If there is a conflict between the language declarations in the HTTP header and the Content-Language meta element, the UA will recognize the language declared in the meta element."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-007.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If there is a conflict between the language declared using lang in the html element and that in the meta element, the UA will recognize the language declared in the html element."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-008.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If an element contains a lang attribute with an empty value, the value of a lang attribute higher up the document tree will no longer be applied to the content of that element."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-009.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If the HTTP header contains a language declaration but the html element uses an empty lang value, the UA will not recognize the language declared in the HTTP header."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-010.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If the meta Content-Language element contains a language declaration but the html element uses an empty lang value, the UA will not recognize the language declared in the meta Content-Language element."
-      },
-      {
-        "url": "/html/dom/elements/global-attributes/the-lang-attribute-011.html",
-        "status": "fail",
-        "message": "assert_equals: expected (number) 0 but got (undefined) undefined",
-        "subtest": "If there are multiple Content-Language HTTP headers, the UA will recognize the language declared in the first header."
       },
       {
         "url": "/html/dom/elements/images/bypass-cache-revalidation.html",
@@ -3367,9 +3212,8 @@
       },
       {
         "url": "/html/syntax/parsing/custom-element-reparenting-shadow-cycle.html",
-        "status": "fail",
-        "message": "assert_equals: the html element no longer has a body child expected null but got Element node <body></body>",
-        "subtest": "Custom element constructor moves the intended parent into its own shadow root"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/syntax/parsing/custom-element-reparenting-template-cycle.html",
@@ -3462,8 +3306,8 @@
       },
       {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-base-pushstate.html",
-        "status": "error",
-        "message": "ReferenceError: \"history\" is not defined"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-base.html",
@@ -3472,8 +3316,8 @@
       },
       {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-pushstate.html",
-        "status": "error",
-        "message": "ReferenceError: \"history\" is not defined"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url.html",
@@ -4273,13 +4117,13 @@
       {
         "url": "/shadow-dom/imperative-slot-fallback-clear.html",
         "status": "fail",
-        "message": "assert_equals: Fallback content should not be rendered expected (number) 0 but got (undefined) undefined",
+        "message": "assert_equals: Fallback content should not be rendered expected 0 but got 19",
         "subtest": "Text node fallback should be cleared in a subsequently layout"
       },
       {
         "url": "/shadow-dom/imperative-slot-initial-fallback.html",
         "status": "fail",
-        "message": "assert_greater_than: Fallback content should be rendered expected a number but got a \"undefined\"",
+        "message": "assert_greater_than: Fallback content should be rendered expected a number greater than 0 but got 0",
         "subtest": "Unassigned imperative slot can render text node as the initial fallback"
       },
       {
@@ -4493,22 +4337,12 @@
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
         "status": "timeout",
-        "message": "b\"(node:94) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html",
-        "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
-      },
-      {
-        "url": "/streams/writable-streams/crashtests/garbage-collection.any.worker.html",
-        "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b\"(node:94) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
       },
       {
         "url": "/url/data-uri-fragment.html",
@@ -5074,7 +4908,7 @@
       {
         "url": "/dom/ranges/tentative/OpaqueRange-unsupported-elements.html",
         "status": "fail",
-        "message": "assert_throws_dom: createValueRange should throw NotSupportedError for <input> function \"() => {\n      input.createValueRange(0, 0);\n    }\" threw object \"TypeError: input.createValueRange is not a function. (In \"input.createValueRange(0, 0)\", it is undefined)\" that is not a DOMException NotSupportedError: property \"code\" is equal to undefined, expected 9",
+        "message": "assert_throws_dom: createValueRange should throw NotSupportedError for <input type=\"hidden\"> function \"() => {\n      input.createValueRange(0, 0);\n    }\" threw object \"TypeError: input.createValueRange is not a function. (In \"input.createValueRange(0, 0)\", it is undefined)\" that is not a DOMException NotSupportedError: property \"code\" is equal to undefined, expected 9",
         "subtest": "createValueRange throws NotSupportedError for unsupported input types."
       },
       {

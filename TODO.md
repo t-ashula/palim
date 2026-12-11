@@ -96,7 +96,8 @@
 - [ ] page execution error を蓄積し、全件取得できる API を `onerror` と分けて提供する
 - [ ] `Document.defaultView`
 - [ ] `Location`
-- [ ] `History`
+- [x] `window.history.pushState()` による同一文書の履歴追加と URL 更新
+- [ ] `History` の履歴の置換・移動と、state に保存できる型の拡充
 - [ ] `Navigator`
 - [ ] browsing context
 - [ ] XHTML/XML navigation と `readyState` / `readystatechange` / `stop()`
