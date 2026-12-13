@@ -38,6 +38,24 @@ const PENDING_OBSERVERS = new WeakMap<
   Set<MutationObserver>
 >();
 const QUEUED_SCHEDULERS = new WeakSet<MicrotaskScheduler>();
+const SIGNALLED_SLOTS = new WeakMap<
+  MicrotaskScheduler,
+  Map<Node, () => void>
+>();
+
+export function queueSlotChange(
+  slot: Node,
+  dispatch: () => void,
+  scheduler: MicrotaskScheduler = HOST_SCHEDULER,
+): void {
+  let slots = SIGNALLED_SLOTS.get(scheduler);
+  if (slots === undefined) {
+    slots = new Map();
+    SIGNALLED_SLOTS.set(scheduler, slots);
+  }
+  slots.set(slot, dispatch);
+  queueMutationObserverMicrotask(scheduler);
+}
 let nextObserverId = 0;
 
 export class MutationRecord {
@@ -373,6 +391,8 @@ function queueMutationObserverMicrotask(scheduler: MicrotaskScheduler): void {
 
 function notifyMutationObservers(scheduler: MicrotaskScheduler): void {
   QUEUED_SCHEDULERS.delete(scheduler);
+  const slots = SIGNALLED_SLOTS.get(scheduler);
+  SIGNALLED_SLOTS.delete(scheduler);
   const pending = pendingObservers(scheduler);
   const observers = Array.from(pending).sort(
     (left, right) => left.id - right.id,
@@ -384,5 +404,8 @@ function notifyMutationObservers(scheduler: MicrotaskScheduler): void {
     if (records.length > 0) {
       observer.callback(records, observer);
     }
+  }
+  for (const dispatch of slots?.values() ?? []) {
+    dispatch();
   }
 }

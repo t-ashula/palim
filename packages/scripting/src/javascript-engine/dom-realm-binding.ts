@@ -6,7 +6,6 @@ import type {
   MessageEvent,
   MutationObserverMicrotaskScheduler,
   PromiseRejectionEvent,
-  SlotChangeMicrotaskScheduler,
 } from "@palim/core";
 import { setSlotChangeMicrotaskScheduler } from "@palim/core";
 
@@ -86,13 +85,11 @@ export class DOMRealmBinding {
     scheduler: MutationObserverMicrotaskScheduler,
   ): void {
     this.#context.mutationObserverMicrotaskScheduler = scheduler;
-  }
-
-  setSlotChangeMicrotaskScheduler(
-    scheduler: SlotChangeMicrotaskScheduler,
-  ): void {
     if (this.#associatedDocument !== null) {
-      setSlotChangeMicrotaskScheduler(this.#associatedDocument, scheduler);
+      setSlotChangeMicrotaskScheduler(
+        this.#associatedDocument,
+        this.#context.mutationObserverScheduler,
+      );
     }
   }
 

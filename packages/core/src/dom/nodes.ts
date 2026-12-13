@@ -65,6 +65,7 @@ import { createLegacyEvent, Event, EventTarget } from "./events.js";
 import {
   queueAttributeMutationRecord,
   queueCharacterDataMutationRecord,
+  queueSlotChange,
   queueTreeMutationRecord,
 } from "./mutation-observer.js";
 import {
@@ -4813,8 +4814,6 @@ const SLOT_CHANGE_MICROTASK_SCHEDULERS = new WeakMap<
   Document,
   SlotChangeMicrotaskScheduler
 >();
-const SIGNALLED_SLOTS = new WeakMap<Document, Set<Element>>();
-const SLOT_CHANGE_MICROTASK_QUEUED = new WeakSet<Document>();
 
 export function setSlotChangeMicrotaskScheduler(
   document: Document,
@@ -4881,20 +4880,11 @@ export function assignSlottables(
         (candidate) => candidate !== node,
       );
       MANUAL_SLOT_ASSIGNMENTS.set(previousSlot, remaining);
-      if (remaining.length !== previousAssignment.length) {
-        signalSlotChange(previousSlot);
-      }
       affectedSlots.add(previousSlot);
     }
     MANUALLY_ASSIGNED_SLOTS.set(node, slot);
   }
   MANUAL_SLOT_ASSIGNMENTS.set(slot, assigned);
-  if (
-    previous.length !== assigned.length ||
-    previous.some((node, index) => node !== assigned[index])
-  ) {
-    signalSlotChange(slot);
-  }
 
   const roots = new Set<ShadowRoot>();
   for (const affectedSlot of affectedSlots) {
@@ -4905,11 +4895,6 @@ export function assignSlottables(
   }
   for (const root of roots) {
     refreshSlotAssignments(root);
-  }
-  for (const affectedSlot of affectedSlots) {
-    if (!(nodeRoot(affectedSlot) instanceof ShadowRoot)) {
-      refreshSlotAssignment(affectedSlot);
-    }
   }
 }
 
@@ -4951,10 +4936,18 @@ function updateSlotAssignmentsAfterTreeMutation(
   parent: Node,
   changedNode: Node,
 ): void {
+  const parentRoot = nodeRoot(parent);
+  if (parentRoot instanceof ShadowRoot) {
+    invalidateDescendantElements(parentRoot);
+  }
   if (changedNode instanceof Element || changedNode instanceof Text) {
     nodeImplementation(changedNode).assignedSlot = null;
   }
-  if (isSlotElement(parent) && assignedSlotNodes(parent).length === 0) {
+  if (
+    isSlotElement(parent) &&
+    nodeRoot(parent) instanceof ShadowRoot &&
+    assignedSlotNodes(parent).length === 0
+  ) {
     signalSlotChange(parent);
   }
   const roots = new Set<ShadowRoot>();
@@ -4974,7 +4967,9 @@ function updateSlotAssignmentsAfterTreeMutation(
       isSlotElement,
     );
     for (const slot of slots) {
-      refreshSlotAssignment(slot);
+      if (!(nodeRoot(slot) instanceof ShadowRoot)) {
+        refreshSlotAssignment(slot);
+      }
     }
   }
 }
@@ -5029,32 +5024,15 @@ function refreshSlotAssignment(slot: Element): void {
 
 function signalSlotChange(slot: Element): void {
   const document = slot.ownerDocument;
-  if (document === null) {
-    void Promise.resolve().then(() => {
+  queueSlotChange(
+    slot,
+    () => {
       slot.dispatchEvent(new Event("slotchange", { bubbles: true }));
-    });
-    return;
-  }
-  const signalledSlots = SIGNALLED_SLOTS.get(document) ?? new Set<Element>();
-  signalledSlots.add(slot);
-  SIGNALLED_SLOTS.set(document, signalledSlots);
-  if (SLOT_CHANGE_MICROTASK_QUEUED.has(document)) {
-    return;
-  }
-  SLOT_CHANGE_MICROTASK_QUEUED.add(document);
-  const scheduler =
-    SLOT_CHANGE_MICROTASK_SCHEDULERS.get(document) ??
-    ((callback: () => void): void => {
-      void Promise.resolve().then(callback);
-    });
-  scheduler(() => {
-    SLOT_CHANGE_MICROTASK_QUEUED.delete(document);
-    const slots = Array.from(SIGNALLED_SLOTS.get(document) ?? []);
-    SIGNALLED_SLOTS.delete(document);
-    for (const signalledSlot of slots) {
-      signalledSlot.dispatchEvent(new Event("slotchange", { bubbles: true }));
-    }
-  });
+    },
+    document === null
+      ? undefined
+      : SLOT_CHANGE_MICROTASK_SCHEDULERS.get(document),
+  );
 }
 
 const disconnectedNodeIds = new WeakMap<Node, number>();

@@ -2,8 +2,39 @@ import { describe, expect, it } from "vitest";
 
 import type { HTMLElement, HTMLSlotElement } from "../../src/html-elements.js";
 import { parseHTML } from "../helper/dom.js";
+import { MutationObserver } from "../public-test-api.js";
 
 describe("slot assignment", () => {
+  it("notifies only effective assignments and delivers them after observers", async () => {
+    const document = parseHTML();
+    const host = document.createElement("div");
+    const root = host.attachShadow({ mode: "open", slotAssignment: "manual" });
+    const slot = document.createElement("slot") as HTMLSlotElement;
+    const node = document.createElement("span");
+    const notifications: string[] = [];
+    root.append(slot);
+    slot.addEventListener("slotchange", () => notifications.push("slot"));
+    const observer = new MutationObserver(() => {
+      notifications.push("observer");
+    });
+    observer.observe(host, { childList: true });
+
+    slot.assign(node);
+    await Promise.resolve();
+    expect(notifications).toEqual([]);
+
+    host.append(node);
+    await Promise.resolve();
+    expect(notifications).toEqual(["observer", "slot"]);
+
+    slot.remove();
+    await Promise.resolve();
+    expect(notifications).toEqual(["observer", "slot", "slot"]);
+    expect(node.assignedSlot).toBeNull();
+    host.append(document.createElement("span"));
+    await Promise.resolve();
+    expect(notifications).toEqual(["observer", "slot", "slot", "observer"]);
+  });
   it("assigns slottables manually and moves an assignment between slots", () => {
     const document = parseHTML();
     const host = document.createElement("div");
