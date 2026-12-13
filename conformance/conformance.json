@@ -15,7 +15,7 @@
     },
     "wpt/wpt": {
       "repository": "https://github.com/web-platform-tests/wpt.git",
-      "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
+      "revision": "58cc52bbd79d7894a8783f5d7a11aab962d5c208"
     },
     "webref/css": {
       "repository": "https://github.com/w3c/webref.git",

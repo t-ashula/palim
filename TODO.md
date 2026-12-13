@@ -80,6 +80,8 @@
 
 - [ ] shadow root の attach 条件、mode、host、clonable / serializable state
 - [ ] slot assignment の closed root からの非公開化、declarative attribute reflection / serialization、tree mutation、および observable な割り当て変更だけを tree order で通知する `slotchange`
+- [x] 手動割り当てで実際の割り当ての変更を通知し、MutationObserver のコールバックの後に `slotchange` を配送する
+- [ ] パーサーが挿入またはアップグレードした custom element の初期化に伴う `slotchange` の配送
 - [ ] custom element reaction stack / backup queue、nested reaction の順序、adopted callback
 - [ ] customized built-in element の `is` value を使った `HTMLElement.attachInternals()` の拒否条件
 - [ ] `ElementInternals.states` と custom state set
@@ -138,6 +140,7 @@
 - [ ] task queue / microtask queue
 - [ ] event dispatch と microtask の連携
 - [ ] `MutationObserver` の childList / attributes / characterData record、oldValue / filter option、option validation、callback exception reporting
+- [x] `textContent` と `innerHTML` による子ノードの一括置換を一件の `childList` 記録として通知する
 - [ ] JavaScript execution と event loop の統合
 
 ## Optional JavaScript execution

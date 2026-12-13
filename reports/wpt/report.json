@@ -3,18 +3,18 @@
   "runStatus": "failed",
   "source": {
     "name": "wpt/wpt",
-    "revision": "c477719ab30e47400d47bb6dc042a6161c85a1a3"
+    "revision": "58cc52bbd79d7894a8783f5d7a11aab962d5c208"
   },
   "campaign": {
-    "id": "20261210t145511310z-1800601",
+    "id": "20261213t161156074z-3275735",
     "state": "completed",
     "palim": {
-      "revision": "98a399ac6c48e343a725a6f3a90de04417c77853",
-      "dirty": false,
-      "imageId": "sha256:6e4c61f096b391fcf0cd404e567121c2fa40cdda1fe9a2e47b2c846505119aa6"
+      "revision": "3655dc31734276500241d4e65e03bb938f0992bf",
+      "dirty": true,
+      "imageId": "sha256:f52abcb753813794c60a960d9a0651926571a4f266a44377cd08303a8e0cc1df"
     },
-    "lastAttemptSequence": 2229,
-    "snapshotAt": "2026-12-10T15:43:02.951Z",
+    "lastAttemptSequence": 2334,
+    "snapshotAt": "2026-12-13T16:55:12.864Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -50,23 +50,23 @@
     ]
   },
   "totals": {
-    "total": 2229,
-    "executed": 2229,
-    "pass": 1420,
-    "fail": 427,
-    "skip": 248,
-    "error": 16,
-    "timeout": 118,
+    "total": 2334,
+    "executed": 2334,
+    "pass": 1436,
+    "fail": 464,
+    "skip": 295,
+    "error": 15,
+    "timeout": 124,
     "pending": 0
   },
   "areas": [
     {
       "prefix": "/custom-elements/",
       "totals": {
-        "total": 209,
-        "executed": 209,
-        "pass": 114,
-        "fail": 80,
+        "total": 228,
+        "executed": 228,
+        "pass": 118,
+        "fail": 95,
         "skip": 5,
         "error": 6,
         "timeout": 4,
@@ -76,13 +76,13 @@
     {
       "prefix": "/css/cssom/",
       "totals": {
-        "total": 273,
-        "executed": 273,
+        "total": 278,
+        "executed": 278,
         "pass": 189,
-        "fail": 73,
+        "fail": 77,
         "skip": 0,
         "error": 2,
-        "timeout": 9,
+        "timeout": 10,
         "pending": 0
       }
     },
@@ -102,12 +102,12 @@
     {
       "prefix": "/dom/events/",
       "totals": {
-        "total": 214,
-        "executed": 214,
-        "pass": 55,
-        "fail": 49,
+        "total": 215,
+        "executed": 215,
+        "pass": 56,
+        "fail": 50,
         "skip": 101,
-        "error": 1,
+        "error": 0,
         "timeout": 8,
         "pending": 0
       }
@@ -128,12 +128,12 @@
     {
       "prefix": "/dom/nodes/",
       "totals": {
-        "total": 415,
-        "executed": 415,
-        "pass": 336,
-        "fail": 50,
-        "skip": 5,
-        "error": 1,
+        "total": 435,
+        "executed": 435,
+        "pass": 347,
+        "fail": 57,
+        "skip": 6,
+        "error": 2,
         "timeout": 23,
         "pending": 0
       }
@@ -143,11 +143,11 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 44,
-        "fail": 22,
+        "pass": 42,
+        "fail": 23,
         "skip": 3,
         "error": 0,
-        "timeout": 0,
+        "timeout": 1,
         "pending": 0
       }
     },
@@ -167,10 +167,10 @@
     {
       "prefix": "/domparsing/",
       "totals": {
-        "total": 96,
-        "executed": 96,
-        "pass": 60,
-        "fail": 28,
+        "total": 99,
+        "executed": 99,
+        "pass": 61,
+        "fail": 30,
         "skip": 0,
         "error": 0,
         "timeout": 8,
@@ -180,9 +180,9 @@
     {
       "prefix": "/html/dom/documents/dom-tree-accessors/",
       "totals": {
-        "total": 57,
-        "executed": 57,
-        "pass": 56,
+        "total": 58,
+        "executed": 58,
+        "pass": 57,
         "fail": 1,
         "skip": 0,
         "error": 0,
@@ -206,23 +206,23 @@
     {
       "prefix": "/html/syntax/parsing/",
       "totals": {
-        "total": 236,
-        "executed": 236,
+        "total": 239,
+        "executed": 239,
         "pass": 210,
-        "fail": 20,
+        "fail": 21,
         "skip": 0,
         "error": 1,
-        "timeout": 5,
+        "timeout": 7,
         "pending": 0
       }
     },
     {
       "prefix": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/",
       "totals": {
-        "total": 13,
-        "executed": 13,
+        "total": 14,
+        "executed": 14,
         "pass": 8,
-        "fail": 1,
+        "fail": 2,
         "skip": 0,
         "error": 0,
         "timeout": 4,
@@ -232,9 +232,9 @@
     {
       "prefix": "/sanitizer-api/",
       "totals": {
-        "total": 50,
-        "executed": 50,
-        "pass": 23,
+        "total": 51,
+        "executed": 51,
+        "pass": 24,
         "fail": 20,
         "skip": 0,
         "error": 0,
@@ -245,12 +245,12 @@
     {
       "prefix": "/shadow-dom/",
       "totals": {
-        "total": 317,
-        "executed": 317,
-        "pass": 88,
-        "fail": 60,
-        "skip": 132,
-        "error": 5,
+        "total": 368,
+        "executed": 368,
+        "pass": 91,
+        "fail": 63,
+        "skip": 178,
+        "error": 4,
         "timeout": 32,
         "pending": 0
       }
@@ -260,11 +260,11 @@
       "totals": {
         "total": 64,
         "executed": 64,
-        "pass": 58,
+        "pass": 56,
         "fail": 4,
         "skip": 0,
         "error": 0,
-        "timeout": 2,
+        "timeout": 4,
         "pending": 0
       }
     },
@@ -273,8 +273,8 @@
       "totals": {
         "total": 79,
         "executed": 79,
-        "pass": 72,
-        "fail": 5,
+        "pass": 70,
+        "fail": 7,
         "skip": 0,
         "error": 0,
         "timeout": 2,
@@ -309,32 +309,32 @@
     }
   ],
   "subtests": {
-    "total": 108033,
-    "pass": 102682,
-    "fail": 4957,
-    "skip": 248,
-    "error": 28,
-    "timeout": 118
+    "total": 109877,
+    "pass": 103590,
+    "fail": 5834,
+    "skip": 295,
+    "error": 34,
+    "timeout": 124
   },
   "nonTentative": {
     "totals": {
-      "total": 2106,
-      "executed": 2106,
-      "pass": 1414,
-      "fail": 377,
-      "skip": 209,
-      "error": 14,
-      "timeout": 92,
+      "total": 2159,
+      "executed": 2159,
+      "pass": 1430,
+      "fail": 411,
+      "skip": 207,
+      "error": 13,
+      "timeout": 98,
       "pending": 0
     },
     "areas": [
       {
         "prefix": "/custom-elements/",
         "totals": {
-          "total": 202,
-          "executed": 202,
-          "pass": 114,
-          "fail": 76,
+          "total": 220,
+          "executed": 220,
+          "pass": 118,
+          "fail": 90,
           "skip": 3,
           "error": 5,
           "timeout": 4,
@@ -344,13 +344,13 @@
       {
         "prefix": "/css/cssom/",
         "totals": {
-          "total": 264,
-          "executed": 264,
+          "total": 269,
+          "executed": 269,
           "pass": 186,
-          "fail": 67,
+          "fail": 71,
           "skip": 0,
           "error": 2,
-          "timeout": 9,
+          "timeout": 10,
           "pending": 0
         }
       },
@@ -370,12 +370,12 @@
       {
         "prefix": "/dom/events/",
         "totals": {
-          "total": 211,
-          "executed": 211,
-          "pass": 55,
-          "fail": 48,
+          "total": 212,
+          "executed": 212,
+          "pass": 56,
+          "fail": 49,
           "skip": 99,
-          "error": 1,
+          "error": 0,
           "timeout": 8,
           "pending": 0
         }
@@ -396,12 +396,12 @@
       {
         "prefix": "/dom/nodes/",
         "totals": {
-          "total": 415,
-          "executed": 415,
-          "pass": 336,
-          "fail": 50,
-          "skip": 5,
-          "error": 1,
+          "total": 435,
+          "executed": 435,
+          "pass": 347,
+          "fail": 57,
+          "skip": 6,
+          "error": 2,
           "timeout": 23,
           "pending": 0
         }
@@ -411,11 +411,11 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 44,
-          "fail": 2,
+          "pass": 42,
+          "fail": 3,
           "skip": 0,
           "error": 0,
-          "timeout": 0,
+          "timeout": 1,
           "pending": 0
         }
       },
@@ -435,10 +435,10 @@
       {
         "prefix": "/domparsing/",
         "totals": {
-          "total": 94,
-          "executed": 94,
-          "pass": 60,
-          "fail": 26,
+          "total": 97,
+          "executed": 97,
+          "pass": 61,
+          "fail": 28,
           "skip": 0,
           "error": 0,
           "timeout": 8,
@@ -448,9 +448,9 @@
       {
         "prefix": "/html/dom/documents/dom-tree-accessors/",
         "totals": {
-          "total": 56,
-          "executed": 56,
-          "pass": 56,
+          "total": 57,
+          "executed": 57,
+          "pass": 57,
           "fail": 0,
           "skip": 0,
           "error": 0,
@@ -474,23 +474,23 @@
       {
         "prefix": "/html/syntax/parsing/",
         "totals": {
-          "total": 234,
-          "executed": 234,
+          "total": 237,
+          "executed": 237,
           "pass": 210,
-          "fail": 19,
+          "fail": 20,
           "skip": 0,
           "error": 0,
-          "timeout": 5,
+          "timeout": 7,
           "pending": 0
         }
       },
       {
         "prefix": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/",
         "totals": {
-          "total": 13,
-          "executed": 13,
+          "total": 14,
+          "executed": 14,
           "pass": 8,
-          "fail": 1,
+          "fail": 2,
           "skip": 0,
           "error": 0,
           "timeout": 4,
@@ -500,9 +500,9 @@
       {
         "prefix": "/sanitizer-api/",
         "totals": {
-          "total": 49,
-          "executed": 49,
-          "pass": 22,
+          "total": 50,
+          "executed": 50,
+          "pass": 23,
           "fail": 20,
           "skip": 0,
           "error": 0,
@@ -515,10 +515,10 @@
         "totals": {
           "total": 242,
           "executed": 242,
-          "pass": 86,
-          "fail": 45,
-          "skip": 100,
-          "error": 5,
+          "pass": 89,
+          "fail": 46,
+          "skip": 97,
+          "error": 4,
           "timeout": 6,
           "pending": 0
         }
@@ -528,11 +528,11 @@
         "totals": {
           "total": 64,
           "executed": 64,
-          "pass": 58,
+          "pass": 56,
           "fail": 4,
           "skip": 0,
           "error": 0,
-          "timeout": 2,
+          "timeout": 4,
           "pending": 0
         }
       },
@@ -541,8 +541,8 @@
         "totals": {
           "total": 79,
           "executed": 79,
-          "pass": 72,
-          "fail": 5,
+          "pass": 70,
+          "fail": 7,
           "skip": 0,
           "error": 0,
           "timeout": 2,
@@ -577,14 +577,19 @@
       }
     ],
     "subtests": {
-      "total": 107585,
-      "pass": 102597,
-      "fail": 4661,
-      "skip": 209,
-      "error": 26,
-      "timeout": 92
+      "total": 109368,
+      "pass": 103505,
+      "fail": 5526,
+      "skip": 207,
+      "error": 32,
+      "timeout": 98
     },
     "nonPassingTests": [
+      {
+        "url": "/css/cssom/CSSImportRule-styleSheet-insertRule-computed.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
       {
         "url": "/css/cssom/CSSStyleSheet-constructable-invalidation.html",
         "status": "fail",
@@ -662,6 +667,12 @@
         "status": "fail",
         "message": "document.caretPositionFromPoint is not a function. (In \"document.caretPositionFromPoint(rect.left + 10, rect.top + 5)\", it is undefined)",
         "subtest": "caretPositionFromPoint just inside a tall flex child resolves to that child"
+      },
+      {
+        "url": "/css/cssom/caretPositionFromPoint-svg-text-scaled.html",
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert undefined to object\"",
+        "subtest": "Point on the first glyph of a scaled SVG text resolves to that glyph"
       },
       {
         "url": "/css/cssom/caretPositionFromPoint-textarea.html",
@@ -763,6 +774,12 @@
         "status": "fail",
         "message": "Rule index is outside the rule list",
         "subtest": "Deleting a @namespace rule when list contains anything other than @import or @namespace rules should throw InvalidStateError."
+      },
+      {
+        "url": "/css/cssom/delete-namespace-rule-when-layer-statement-exists.html",
+        "status": "fail",
+        "message": "assert_throws_dom: function \"() => sheet.deleteRule(1)\" did not throw",
+        "subtest": "Deleting a @namespace rule preceded by a @layer statement rule should throw InvalidStateError."
       },
       {
         "url": "/css/cssom/font-variant-shorthand-serialization.html",
@@ -881,6 +898,12 @@
         "status": "error",
         "message": "assert_equals: expected \"50px\" but got \"50%\"",
         "subtest": "Resolution of width is correct for ::before and ::after pseudo-elements of display: contents elements"
+      },
+      {
+        "url": "/css/cssom/getComputedStyle-realm.html",
+        "status": "fail",
+        "message": "assert_equals: expected object \"[object Object]\" but got object \"[object Object]\"",
+        "subtest": "getComputedStyle.call creates CSSStyleDeclaration in the receiver Window's realm"
       },
       {
         "url": "/css/cssom/getComputedStyle-resolved-colors.html",
@@ -1044,6 +1067,12 @@
         "subtest": "custom property '--a;b'"
       },
       {
+        "url": "/css/cssom/xml-stylesheet-pi-malformed-pseudo-attributes.xhtml",
+        "status": "fail",
+        "message": "assert_equals: expected \"1\" but got \"\"",
+        "subtest": "Control: well-formed pseudo-attributes"
+      },
+      {
         "url": "/custom-elements/Document-createElement.html",
         "status": "fail",
         "message": "assert_true: expected true got false",
@@ -1158,6 +1187,12 @@
         "message": "Executor does not support testdriver.js"
       },
       {
+        "url": "/custom-elements/form-associated/upgrade-pseudo-class-invalidation.html",
+        "status": "fail",
+        "message": "assert_equals: control color after upgrade expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\"",
+        "subtest": "Upgrading connected elements invalidates :valid, :enabled, and :has(), while non-form custom elements stay unaffected"
+      },
+      {
         "url": "/custom-elements/microtasks-and-constructors.html",
         "status": "fail",
         "message": "assert_false: The attribute must not be present expected false got true",
@@ -1185,6 +1220,12 @@
         "url": "/custom-elements/parser/parser-sets-attributes-after-built-in-constructor.html",
         "status": "error",
         "message": "TypeError: Cannot convert undefined to object"
+      },
+      {
+        "url": "/custom-elements/parser/parser-sets-attributes-after-built-in-html-script-constructor.html",
+        "status": "fail",
+        "message": "assert_array_equals: lengths differ, expected array [\"data-a:null->1\"] length 1, got [\"slot:null->n\", \"data-a:null->1\"] length 2",
+        "subtest": "<html is=...> sets attributes observably after synchronous custom element constructor"
       },
       {
         "url": "/custom-elements/parser/parser-sets-attributes-and-children.html",
@@ -1256,6 +1297,12 @@
         "status": "fail",
         "message": "assert_array_equals: expected property 0 to be \"root-0\" but got \"\" (expected array [\"root-0\", \"root-0-0\", \"root-1\"] got [\"\", \"\", \"\"])",
         "subtest": "Range.cloneContents should invoke constructor in tree order"
+      },
+      {
+        "url": "/custom-elements/reaction-enqueued-after-nested-reactions-customized-builtins.html",
+        "status": "fail",
+        "message": "assert_true: the summary click opened the details element expected true got false",
+        "subtest": "attributeChangedCallback runs for an attribute set without [CEReactions] after a nested reaction on the same element"
       },
       {
         "url": "/custom-elements/reactions/Animation.html",
@@ -1366,6 +1413,12 @@
         "subtest": "upgrade should upgrade a candidate element when called on a shadow root with an association"
       },
       {
+        "url": "/custom-elements/registries/Document-importNode-explicit-registry.window.html",
+        "status": "fail",
+        "message": "assert_equals: expected object \"[object Object]\" but got null",
+        "subtest": "Cloning with null registry (scoped registry target)"
+      },
+      {
         "url": "/custom-elements/registries/Document-importNode.html",
         "status": "fail",
         "message": "assert_equals: expected object \"[object Object]\" but got null",
@@ -1382,6 +1435,12 @@
         "status": "fail",
         "message": "assert_equals: expected null but got object \"[object Object]\"",
         "subtest": "insertAdjacentHTML should use the element's registry even when the registry is null"
+      },
+      {
+        "url": "/custom-elements/registries/Node-cloneNode.html",
+        "status": "fail",
+        "message": "assert_equals: the clone of the span expected null but got object \"[object Object]\"",
+        "subtest": "cloneNode() keeps the null custom element registry of a descendant"
       },
       {
         "url": "/custom-elements/registries/adoption-before-upgrade.window.html",
@@ -1414,6 +1473,12 @@
         "subtest": "Each navigable document has its own registry"
       },
       {
+        "url": "/custom-elements/registries/parser-scoped-registry-will-execute-script.html",
+        "status": "fail",
+        "message": "assert_not_equals: document.write must throw got disallowed value null",
+        "subtest": "document.write throws inside a scoped-registry constructor run by the parser"
+      },
+      {
         "url": "/custom-elements/registries/per-document.html",
         "status": "fail",
         "message": "assert_not_equals: got disallowed value object \"[object Object]\"",
@@ -1432,6 +1497,36 @@
         "subtest": "XHTML parser should create a custom element candidate with null registry if customelementregistry is set"
       },
       {
+        "url": "/custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-keep-null-in-xhtml.xhtml",
+        "status": "fail",
+        "message": "assert_equals: expected null but got object \"[object Object]\"",
+        "subtest": "XHTML parser should use null registry for a non-empty customelementregistry value"
+      },
+      {
+        "url": "/custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-keep-null.html",
+        "status": "fail",
+        "message": "assert_equals: expected (string) \"\" but got (undefined) undefined",
+        "subtest": "htmlCustomElementRegistry reflects as a string"
+      },
+      {
+        "url": "/custom-elements/registries/scoped-custom-element-registry-serialization.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"<span customelementregistry=\\\"\\\"></span>\" but got \"<span></span>\"",
+        "subtest": "A null registry child of a global registry parent serializes the attribute"
+      },
+      {
+        "url": "/custom-elements/registries/scoped-custom-element-registry-xml-serialization-in-xhtml.xhtml",
+        "status": "fail",
+        "message": "assert_equals: expected true but got false",
+        "subtest": "XMLSerializer uses the document context for a detached null registry element"
+      },
+      {
+        "url": "/custom-elements/registries/scoped-custom-element-registry-xml-serialization.html",
+        "status": "fail",
+        "message": "assert_equals: expected true but got false",
+        "subtest": "XMLSerializer uses the document context for a detached null registry element"
+      },
+      {
         "url": "/custom-elements/registries/scoped-registry-append.html",
         "status": "fail",
         "message": "assert_true: expected true got false",
@@ -1448,6 +1543,12 @@
         "status": "fail",
         "message": "assert_array_equals: expected property 1 to be \"c\" but got \"b\" (expected array [\"a\", \"c\", \"b\"] got [\"a\", \"b\", \"c\"])",
         "subtest": "Upgrade order does not depend on shadow root attach order"
+      },
+      {
+        "url": "/custom-elements/registries/scoped-registry-foreign-elements.window.html",
+        "status": "fail",
+        "message": "assert_equals: svg expected object \"[object Object]\" but got object \"[object Object]\"",
+        "subtest": "setHTMLUnsafe gives SVG and MathML elements in a shadow root its scoped registry"
       },
       {
         "url": "/custom-elements/registries/scoped-registry-initialize-upgrades.html",
@@ -1486,6 +1587,12 @@
         "subtest": "customstateset doesn't crash after GC on detached node"
       },
       {
+        "url": "/custom-elements/state/state-css-selector-invalidation.html",
+        "status": "fail",
+        "message": "Cannot convert undefined to object",
+        "subtest": ":nth-child(2 of :state(on)) after add() on an earlier sibling"
+      },
+      {
         "url": "/custom-elements/state/state-css-selector-nth-of.html",
         "status": "error",
         "message": "Test named 'state selector has influence on nth-of when state is applied' specified 2 'cleanup' functions, and 2 failed."
@@ -1518,6 +1625,12 @@
         "url": "/custom-elements/throw-on-dynamic-markup-insertion-counter-construct.html",
         "status": "timeout",
         "message": "palim execution timed out"
+      },
+      {
+        "url": "/custom-elements/throw-on-dynamic-markup-insertion-counter-cross-document.html",
+        "status": "fail",
+        "message": "assert_true: constructor should have run synchronously expected true got false",
+        "subtest": "document.open() on parser's Document throws InvalidStateError in constructor when parent moved to another document"
       },
       {
         "url": "/custom-elements/throw-on-dynamic-markup-insertion-counter-reactions-xml-parser.xhtml",
@@ -1648,8 +1761,9 @@
       },
       {
         "url": "/dom/events/Event-stopPropagation-cancel-bubbling.html",
-        "status": "error",
-        "message": "ReferenceError: \"event\" is not defined"
+        "status": "fail",
+        "message": "assert_unreached: stopPropagation in the capture handler should have canceled this bubble handler. Reached unreachable code",
+        "subtest": "stopPropagation in a capture handler on Element cancels bubble handlers on the same target"
       },
       {
         "url": "/dom/events/Event-subclasses-constructors.html",
@@ -2400,6 +2514,18 @@
         "subtest": "BeforeUnloadEvent should be an alias for BeforeUnloadEvent."
       },
       {
+        "url": "/dom/nodes/Document-createProcessingInstruction-xhtml.xhtml",
+        "status": "fail",
+        "message": "assert_throws_dom: function \"function() {\n        document.createProcessingInstruction(invalid[i][0], invalid[i][1])\n      }\" did not throw",
+        "subtest": "Should throw an INVALID_CHARACTER_ERR for target \"ª\" and data \"x\"."
+      },
+      {
+        "url": "/dom/nodes/Document-createProcessingInstruction.html",
+        "status": "fail",
+        "message": "assert_throws_dom: function \"function() {\n        document.createProcessingInstruction(invalid[i][0], invalid[i][1])\n      }\" did not throw",
+        "subtest": "Should throw an INVALID_CHARACTER_ERR for target \"ª\" and data \"x\"."
+      },
+      {
         "url": "/dom/nodes/DocumentFragment-constructor.html",
         "status": "fail",
         "message": "assert_equals: expected Document node with 2 children but got Document node with 0 children",
@@ -2430,12 +2556,6 @@
         "subtest": "Detached Element supports webkitMatchesSelector"
       },
       {
-        "url": "/dom/nodes/MutationObserver-childList.html",
-        "status": "fail",
-        "message": "assert_equals: mutation records must match expected 1 but got 2",
-        "subtest": "childList Node.textContent: replace content mutation"
-      },
-      {
         "url": "/dom/nodes/MutationObserver-cross-realm-callback-report-exception.html",
         "status": "fail",
         "message": "assert_array_equals: expected property 0 to be \"frame1\" but got \"frame0\" (expected array [\"frame1\"] got [\"frame0\"])",
@@ -2446,18 +2566,6 @@
         "status": "fail",
         "message": "assert_unreached: document observer did not trigger Reached unreachable code",
         "subtest": "parser insertion mutations"
-      },
-      {
-        "url": "/dom/nodes/MutationObserver-inner-outer.html",
-        "status": "fail",
-        "message": "assert_equals: mutation records must match expected 2 but got 3",
-        "subtest": "innerHTML mutation"
-      },
-      {
-        "url": "/dom/nodes/MutationObserver-textContent.html",
-        "status": "fail",
-        "message": "assert_equals: Should have one record expected 1 but got 2",
-        "subtest": "Setting Element.textContent to the same value"
       },
       {
         "url": "/dom/nodes/MutationObserver-xml-parser.xhtml",
@@ -2475,6 +2583,12 @@
         "url": "/dom/nodes/Node-isEqualNode-xhtml.xhtml",
         "status": "timeout",
         "message": "palim execution timed out"
+      },
+      {
+        "url": "/dom/nodes/Node-normalize.html",
+        "status": "fail",
+        "message": "assert_equals: mutation records must match expected 1 but got 2",
+        "subtest": "normalize() removes a trailing empty text node without changing the preceding text node"
       },
       {
         "url": "/dom/nodes/Node-parentNode.html",
@@ -2560,12 +2674,6 @@
         "subtest": "Inserting <meta> that uses alternate stylesheets, applies the style during DOM post-insertion steps"
       },
       {
-        "url": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-and-style.html",
-        "status": "fail",
-        "message": "assert_array_equals: expected property 0 to be \"sheet\" but got null (expected array [\"sheet\"] got [null])",
-        "subtest": "Earlier-inserted <script> (via a DocumentFragment) synchronously observes a later-inserted <link rel=stylesheet>'s CSSStyleSheet creation"
-      },
-      {
         "url": "/dom/nodes/insertion-removing-steps/Node-appendChild-script-in-script.html",
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [\"s1\", \"s2\", \"s2ran\"] length 3, got [\"s1\", \"s2\", \"s2ran\", \"s2\", \"s2ran\"] length 5",
@@ -2600,6 +2708,11 @@
         "status": "fail",
         "message": "assert_equals: expected (object) Element node <span></span> but got (undefined) undefined",
         "subtest": "children on Element instances remains live across batched mutations and supported access methods"
+      },
+      {
+        "url": "/dom/nodes/moveBefore/active-style-update.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
       },
       {
         "url": "/dom/nodes/moveBefore/continue-css-animation-left.html",
@@ -2657,6 +2770,11 @@
         "message": "palim execution timed out"
       },
       {
+        "url": "/dom/nodes/moveBefore/dialog-moveBefore-shadow-root.html",
+        "status": "error",
+        "message": "Test named 'moveBefore of an open non-modal dialog into a ShadowRoot updates :focus-within' specified 1 'cleanup' function, and 1 failed."
+      },
+      {
         "url": "/dom/nodes/moveBefore/fire-focusin-focusout.html",
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [\"button.onfocusin\", \"button.onfocusout\"] length 2, got [\"button.onfocusin\"] length 1",
@@ -2673,6 +2791,12 @@
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [] length 0, got [\"HTML\", \"BODY\", \"inert_parent\", \"button\"] length 4",
         "subtest": ":focus-within should be eventually up to date when moving to an inert subtree"
+      },
+      {
+        "url": "/dom/nodes/moveBefore/form-owner-after-move.html",
+        "status": "fail",
+        "message": "assert_equals: expected (object) null but got (undefined) undefined",
+        "subtest": "Moving an input into a form associates it with the form"
       },
       {
         "url": "/dom/nodes/moveBefore/fullscreen-preserve.html",
@@ -2702,6 +2826,24 @@
         "subtest": "when reparenting a modal dialog, the dialog should stay modal"
       },
       {
+        "url": "/dom/nodes/moveBefore/moveBefore-display-contents-detach.html",
+        "status": "fail",
+        "message": "assert_equals: expected 80 but got 0",
+        "subtest": "moveBefore() of display:contents element updates layout to match new parent"
+      },
+      {
+        "url": "/dom/nodes/moveBefore/moveBefore-display-lock-preserve.html",
+        "status": "fail",
+        "message": "assert_equals: content-visibility: hidden should be locked before moveBefore expected 0 but got 50",
+        "subtest": "moveBefore() of content-visibility elements preserves display lock state cleanly"
+      },
+      {
+        "url": "/dom/nodes/moveBefore/moveBefore-first-letter-detach.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"rgb(255, 0, 0)\" but got \"\"",
+        "subtest": "moveBefore() of element with ::first-letter into visible container reattaches cleanly"
+      },
+      {
         "url": "/dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html",
         "status": "fail",
         "message": "assert_true: expected true got false",
@@ -2714,10 +2856,22 @@
         "subtest": "An image stops using a map that is moved into a shadow root"
       },
       {
+        "url": "/dom/nodes/moveBefore/moveBefore-into-disconnecting-subtree-iframe.html",
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: Cannot convert undefined to object\"",
+        "subtest": "moveBefore() into a disconnecting subtree disconnects moved iframe"
+      },
+      {
         "url": "/dom/nodes/moveBefore/moveBefore-optgroup.html",
         "status": "fail",
         "message": "Cannot convert undefined to object",
         "subtest": "Moving an optgroup between selects moves its options with it"
+      },
+      {
+        "url": "/dom/nodes/moveBefore/moveBefore-parent-slot-changed-detach.html",
+        "status": "fail",
+        "message": "assert_equals: expected 50 but got 0",
+        "subtest": "ParentSlotChanged() eagerly detaches display:contents children"
       },
       {
         "url": "/dom/nodes/moveBefore/moveBefore-radio-groups.html",
@@ -2742,6 +2896,12 @@
         "status": "fail",
         "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\"",
         "subtest": "moveBefore() between different size containers invalidates target"
+      },
+      {
+        "url": "/dom/nodes/moveBefore/moveBefore-style-roots.html",
+        "status": "fail",
+        "message": "undefined is not a function",
+        "subtest": "moveBefore() with dirty pseudo-element into display:none container clears recalc root"
       },
       {
         "url": "/dom/nodes/moveBefore/nonce.html",
@@ -2812,6 +2972,12 @@
         "subtest": "cloneNode() preserves processing instruction attributes (source: html-dom)"
       },
       {
+        "url": "/dom/nodes/processing-instruction-attributes-greater-than.html",
+        "status": "fail",
+        "message": "pi.hasAttributes is not a function. (In \"pi.hasAttributes()\", it is undefined)",
+        "subtest": "\"name=\\\"p\\\" ><lol\" yields no attributes (source: html-dom)"
+      },
+      {
         "url": "/dom/nodes/processing-instruction-attributes.html",
         "status": "fail",
         "message": "pi.getAttribute is not a function. (In \"pi.getAttribute(\"a\")\", it is undefined)",
@@ -2841,10 +3007,27 @@
         "subtest": "25,21: resulting DOM for range [document, 0, document, 1], node doctype"
       },
       {
+        "url": "/dom/ranges/Range-mutations-normalize.html",
+        "status": "fail",
+        "message": "assert_equals: expected Element node <div>a</div> but got Text node \"a\"",
+        "subtest": "normalize() collapses a range at a trailing empty text node to a position in the parent"
+      },
+      {
         "url": "/dom/ranges/Range-mutations-splitText.html",
         "status": "fail",
         "message": "assert_equals: Wrong end container expected Text node \"U\" but got Text node \"vwxyzab\"",
         "subtest": "detachedTextNode.splitText(1), with unselected range on detachedTextNode from 1 to 3"
+      },
+      {
+        "url": "/dom/ranges/StaticRange-constructor.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
+        "url": "/domparsing/DOMParser-parseFromString-html-quirks.window.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"BackCompat\" but got \"CSS1Compat\"",
+        "subtest": "compatMode for \"\""
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-url-base-pushstate.html",
@@ -2948,6 +3131,12 @@
         "status": "fail",
         "message": "assert_array_equals: lengths differ, expected array [\"slow\", \"inline\"] length 2, got [\"inline\"] length 1",
         "subtest": "streamHTMLUnsafe with parser blocking script should process in order"
+      },
+      {
+        "url": "/domparsing/stream-html-pending-text.html",
+        "status": "fail",
+        "message": "assert_equals: First chunk does not queue characterData mutations expected 0 but got 15",
+        "subtest": "streamHTML() coalesces character tokens per write() and appends subsequent chunks via replace data"
       },
       {
         "url": "/domparsing/stream-html-reentrancy.html",
@@ -3172,6 +3361,11 @@
         "subtest": "The end: DOMContentLoaded and defer scripts"
       },
       {
+        "url": "/html/syntax/parsing/adoption-agency-remove-steps.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
         "url": "/html/syntax/parsing/adoption-agency-reparenting-cycle.html",
         "status": "timeout",
         "message": "palim execution timed out"
@@ -3276,6 +3470,17 @@
         "subtest": "A DOCTYPE token is dropped when the Document already has a doctype child"
       },
       {
+        "url": "/html/syntax/parsing/parser-text-node-coalescing-and-mutations.html",
+        "status": "timeout",
+        "message": "palim execution timed out"
+      },
+      {
+        "url": "/html/syntax/parsing/processing-instruction-parsing.html",
+        "status": "fail",
+        "message": "assert_equals: \"<?foo a\\u0000b?>\" expected \"pi:foo:a\\ufffdb\" but got \"pi:foo:a\\0b\"",
+        "subtest": "tokenizer states"
+      },
+      {
         "url": "/html/syntax/parsing/template/clearing-the-stack-back-to-a-given-context/clearing-stack-back-to-a-table-body-context.html",
         "status": "fail",
         "message": "assert_equals: Table should have no caption expected (object) null but got (undefined) undefined",
@@ -3303,6 +3508,12 @@
         "status": "fail",
         "message": "assert_true: expected true got false",
         "subtest": "SVG scripts with self-closing start tag should run"
+      },
+      {
+        "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-quirks.window.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"BackCompat\" but got \"CSS1Compat\"",
+        "subtest": "compatMode for \"\""
       },
       {
         "url": "/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-base-pushstate.html",
@@ -3638,6 +3849,11 @@
         "message": "Executor does not support testdriver.js"
       },
       {
+        "url": "/shadow-dom/focus-navigation/focus-navigation-radio-group-shadow-roots.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-fallback-default-tabindex.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
@@ -3714,6 +3930,11 @@
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-nested-slots.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/focus-nested-unassignable-slots.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
       },
@@ -3803,22 +4024,7 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-007.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-008.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-010.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-011.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
       },
@@ -3833,22 +4039,12 @@
         "message": "Executor does not support testdriver.js"
       },
       {
-        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-001.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-002.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-003.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-004.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
       },
@@ -4109,10 +4305,10 @@
         "subtest": "Form control's form attribute should point to the form element."
       },
       {
-        "url": "/shadow-dom/imperative-slot-api-slotchange.html",
+        "url": "/shadow-dom/imperative-slot-api-cross-shadow-root.html",
         "status": "fail",
-        "message": "assert_equals: expected 0 but got 1",
-        "subtest": "slotchange event should not fire when assignments do not change assignedNodes."
+        "message": "assert_equals: slotB slotchange should fire because it gained its assigned node (even if not rendered) expected 1 but got 0",
+        "subtest": "HTMLSlotElement.assign drops DidSlotChange for previous_slot in different shadow root"
       },
       {
         "url": "/shadow-dom/imperative-slot-fallback-clear.html",
@@ -4178,15 +4374,16 @@
         "message": "b'TypeError: window.scrollTo is not a function. (In \"window.scrollTo(0, 0)\", it is undefined)\\n    at executeNextTest (http://web-platform.test:8000/shadow-dom/scroll-to-the-fragment-in-shadow-tree.html:34:24)\\n    at http://web-platform.test:8000/shadow-dom/scroll-to-the-fragment-in-shadow-tree.html:110:1'"
       },
       {
+        "url": "/shadow-dom/slot-moved-across-documents-style-recalc.html",
+        "status": "fail",
+        "message": "assert_greater_than_equal: expected a number but got a \"undefined\"",
+        "subtest": "Moving an active slot to another document does not cross-wire style recalc roots"
+      },
+      {
         "url": "/shadow-dom/slotchange-customelements.html",
         "status": "fail",
         "message": "assert_true: expected true got false",
         "subtest": "slotchange must fire on initialization of custom elements with slotted children"
-      },
-      {
-        "url": "/shadow-dom/slotchange-event.html",
-        "status": "error",
-        "message": "Error: assert_equals: slotchange must not be fired on a slot element if the assigned nodes changed after the slot was removed expected 2 but got 0"
       },
       {
         "url": "/shadow-dom/slotchange.html",
@@ -4337,12 +4534,22 @@
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
         "status": "timeout",
-        "message": "b\"(node:94) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
+        "message": "b\"(node:100) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html",
+        "status": "timeout",
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+      },
+      {
+        "url": "/streams/writable-streams/crashtests/garbage-collection.any.worker.html",
+        "status": "timeout",
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/url/data-uri-fragment.html",
@@ -4383,6 +4590,18 @@
         "status": "fail",
         "message": "\"TextEncoder\" is not defined",
         "subtest": "Input † with encoding big5"
+      },
+      {
+        "url": "/url/urlsearchparams-stringifier.any.html",
+        "status": "fail",
+        "message": "\"TextEncoder\" is not defined",
+        "subtest": "Serialize U+0000 to U+00FF"
+      },
+      {
+        "url": "/url/urlsearchparams-stringifier.any.worker.html",
+        "status": "fail",
+        "message": "\"TextEncoder\" is not defined",
+        "subtest": "Serialize U+0000 to U+00FF"
       },
       {
         "url": "/xhr/formdata.html",
@@ -4429,11 +4648,11 @@
   },
   "tentative": {
     "totals": {
-      "total": 123,
-      "executed": 123,
+      "total": 175,
+      "executed": 175,
       "pass": 6,
-      "fail": 50,
-      "skip": 39,
+      "fail": 53,
+      "skip": 88,
       "error": 2,
       "timeout": 26,
       "pending": 0
@@ -4442,10 +4661,10 @@
       {
         "prefix": "/custom-elements/",
         "totals": {
-          "total": 7,
-          "executed": 7,
+          "total": 8,
+          "executed": 8,
           "pass": 0,
-          "fail": 4,
+          "fail": 5,
           "skip": 2,
           "error": 1,
           "timeout": 0,
@@ -4624,11 +4843,11 @@
       {
         "prefix": "/shadow-dom/",
         "totals": {
-          "total": 75,
-          "executed": 75,
+          "total": 126,
+          "executed": 126,
           "pass": 2,
-          "fail": 15,
-          "skip": 32,
+          "fail": 17,
+          "skip": 81,
           "error": 0,
           "timeout": 26,
           "pending": 0
@@ -4688,10 +4907,10 @@
       }
     ],
     "subtests": {
-      "total": 448,
+      "total": 509,
       "pass": 85,
-      "fail": 296,
-      "skip": 39,
+      "fail": 308,
+      "skip": 88,
       "error": 2,
       "timeout": 26
     },
@@ -4754,6 +4973,12 @@
         "url": "/custom-elements/form-associated/ElementInternals-behavior-accessibility.tentative.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/custom-elements/form-associated/ElementInternals-submit-behavior-default-invalidation.tentative.html",
+        "status": "fail",
+        "message": "assert_equals: expected \"rgb(0, 128, 0)\" but got \"rgb(0, 0, 0)\"",
+        "subtest": "Upgrading form-associated custom elements with HTMLSubmitButtonBehavior invalidates :default"
       },
       {
         "url": "/custom-elements/form-associated/ElementInternals-submit-behavior-dialog.tentative.html",
@@ -4953,6 +5178,12 @@
         "subtest": "Adoption agency where pagehide runs script in the middle of the algorithm"
       },
       {
+        "url": "/shadow-dom/Document-caretPositionFromPoint-input-type-change.tentative.html",
+        "status": "fail",
+        "message": "document.caretPositionFromPoint is not a function. (In \"document.caretPositionFromPoint(\n      rect.right + 10, rect.top + rect.height / 2)\", it is undefined)",
+        "subtest": "offsetNode stays the input when the input type changes"
+      },
+      {
         "url": "/shadow-dom/Document-caretPositionFromPoint.tentative.html",
         "status": "fail",
         "message": "document.caretPositionFromPoint is not a function. (In \"document.caretPositionFromPoint(x, y, {})\", it is undefined)",
@@ -5149,7 +5380,28 @@
         "subtest": "Element.getHTML() round-trips shadowrootadoptedstylesheets across absent, empty, basic, and whitespace values."
       },
       {
+        "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-svg-use.html",
+        "status": "fail",
+        "message": "use.getBBox is not a function. (In \"use.getBBox()\", it is undefined)",
+        "subtest": "SVG use handles a HTML subtree containing a clonable shadow root with adopted stylesheets."
+      },
+      {
         "url": "/shadow-dom/focus-navigation/menu/tentative/focus-menu-elements.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-007.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-010.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-011.tentative.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
       },
@@ -5190,6 +5442,236 @@
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-021.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-column-fill-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-row-vertical-rl-rtl.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dense-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dense-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-descendants-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-absolute-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-absolute-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-fixed-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-fixed-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-absolute-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-absolute-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-fixed-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-fixed-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-reading-order-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column-fill-reverse-track-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column-fill-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column-track-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row-fill-reverse-track-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row-fill-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row-track-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-column-fill-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-row-fill-reverse.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-fragmented-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-fragmented-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-full-width-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-full-width-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-column-vertical-rl-rtl.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-row-vertical-rl-rtl.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-negative-margin-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-negative-margin-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-focusable-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-focusable-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-owning-seed-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-owning-seed-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-overlapping-column.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-overlapping-row.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-001.tentative.html",
+        "status": "skip",
+        "message": "Executor does not support testdriver.js"
+      },
+      {
+        "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-004.tentative.html",
         "status": "skip",
         "message": "Executor does not support testdriver.js"
       },
