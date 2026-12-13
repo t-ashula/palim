@@ -566,13 +566,11 @@ export class Node extends EventTarget {
       return;
     }
     const data = nullableDOMStringToString(value);
-    while (this.firstChild !== null) {
-      removeNode(this.firstChild);
-    }
     const document = this.ownerDocument;
-    if (data !== "" && document !== null) {
-      appendNode(this, createText(document, data));
-    }
+    replaceAll(
+      data === "" || document === null ? null : createText(document, data),
+      this,
+    );
   }
 
   normalize(): void {
@@ -2455,10 +2453,7 @@ export class Element extends Node {
   set innerHTML(value: string) {
     const fragment = this.#parseFragment(domString(value), this);
     const target = templateContents(this) ?? this;
-    while (target.firstChild !== null) {
-      target.removeChild(target.firstChild);
-    }
-    target.appendChild(fragment);
+    replaceAll(fragment, target);
   }
 
   getHTML(options: GetHTMLOptions = {}): string {
@@ -3729,10 +3724,7 @@ export class ShadowRoot extends DocumentFragment {
     const fragment = parser.parse(domString(value), this.host, {
       customElementRegistry: customElementRegistryForNode(this),
     });
-    while (this.firstChild !== null) {
-      this.removeChild(this.firstChild);
-    }
-    this.appendChild(fragment);
+    replaceAll(fragment, this);
   }
 
   getHTML(options: GetHTMLOptions = {}): string {

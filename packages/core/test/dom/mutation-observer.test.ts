@@ -1,8 +1,38 @@
 import { describe, expect, it } from "vitest";
 
+import { parseHTML, requireElement } from "../helper/dom.js";
 import { Document, MutationObserver } from "../public-test-api.js";
 
 describe("MutationObserver", () => {
+  it("queues one childList record for each whole-child replacement", () => {
+    const document = parseHTML("<main><b></b><i></i></main>");
+    const target = requireElement(document, "main");
+    const observer = new MutationObserver(() => undefined);
+    observer.observe(target, { childList: true });
+
+    for (const replace of [
+      () => {
+        target.innerHTML = "<em></em><strong></strong>";
+      },
+      () => {
+        target.textContent = "replacement";
+      },
+      () => {
+        target.textContent = "";
+      },
+    ]) {
+      const removed = [...target.childNodes];
+      replace();
+      const records = observer.takeRecords();
+      expect(records).toHaveLength(1);
+      expect(Array.from(records[0]?.removedNodes ?? [])).toEqual(removed);
+      expect(Array.from(records[0]?.addedNodes ?? [])).toEqual([
+        ...target.childNodes,
+      ]);
+    }
+    target.textContent = "";
+    expect(observer.takeRecords()).toHaveLength(0);
+  });
   it("normalizes observation options and rejects contradictory options", () => {
     const document = new Document();
     const target = document.createElement("div");
