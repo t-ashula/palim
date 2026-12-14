@@ -6,15 +6,15 @@
     "revision": "58cc52bbd79d7894a8783f5d7a11aab962d5c208"
   },
   "campaign": {
-    "id": "20261213t161156074z-3275735",
+    "id": "20261214t010434748z-3999397",
     "state": "completed",
     "palim": {
-      "revision": "3655dc31734276500241d4e65e03bb938f0992bf",
+      "revision": "f91b460279a0cae719ca6585be0f37859fb2d510",
       "dirty": true,
-      "imageId": "sha256:f52abcb753813794c60a960d9a0651926571a4f266a44377cd08303a8e0cc1df"
+      "imageId": "sha256:107aeb1478165a57a71088b532a17577ff5f1b67d51ef8072f36a6a1cf39c9dc"
     },
     "lastAttemptSequence": 2334,
-    "snapshotAt": "2026-12-13T16:55:12.864Z",
+    "snapshotAt": "2026-12-14T01:54:34.655Z",
     "workerFailures": 0,
     "retries": 0
   },
@@ -52,11 +52,11 @@
   "totals": {
     "total": 2334,
     "executed": 2334,
-    "pass": 1436,
-    "fail": 464,
-    "skip": 295,
-    "error": 15,
-    "timeout": 124,
+    "pass": 1450,
+    "fail": 660,
+    "skip": 0,
+    "error": 25,
+    "timeout": 199,
     "pending": 0
   },
   "areas": [
@@ -66,9 +66,9 @@
         "total": 228,
         "executed": 228,
         "pass": 118,
-        "fail": 95,
-        "skip": 5,
-        "error": 6,
+        "fail": 98,
+        "skip": 0,
+        "error": 8,
         "timeout": 4,
         "pending": 0
       }
@@ -104,11 +104,11 @@
       "totals": {
         "total": 215,
         "executed": 215,
-        "pass": 56,
-        "fail": 50,
-        "skip": 101,
-        "error": 0,
-        "timeout": 8,
+        "pass": 62,
+        "fail": 57,
+        "skip": 0,
+        "error": 7,
+        "timeout": 89,
         "pending": 0
       }
     },
@@ -130,11 +130,11 @@
       "totals": {
         "total": 435,
         "executed": 435,
-        "pass": 347,
-        "fail": 57,
-        "skip": 6,
-        "error": 2,
-        "timeout": 23,
+        "pass": 348,
+        "fail": 64,
+        "skip": 0,
+        "error": 3,
+        "timeout": 20,
         "pending": 0
       }
     },
@@ -143,11 +143,11 @@
       "totals": {
         "total": 69,
         "executed": 69,
-        "pass": 42,
-        "fail": 23,
-        "skip": 3,
+        "pass": 43,
+        "fail": 26,
+        "skip": 0,
         "error": 0,
-        "timeout": 1,
+        "timeout": 0,
         "pending": 0
       }
     },
@@ -195,11 +195,11 @@
       "totals": {
         "total": 70,
         "executed": 70,
-        "pass": 47,
-        "fail": 8,
-        "skip": 1,
+        "pass": 48,
+        "fail": 9,
+        "skip": 0,
         "error": 0,
-        "timeout": 14,
+        "timeout": 13,
         "pending": 0
       }
     },
@@ -247,9 +247,9 @@
       "totals": {
         "total": 368,
         "executed": 368,
-        "pass": 91,
-        "fail": 63,
-        "skip": 178,
+        "pass": 96,
+        "fail": 236,
+        "skip": 0,
         "error": 4,
         "timeout": 32,
         "pending": 0
@@ -274,10 +274,10 @@
         "total": 79,
         "executed": 79,
         "pass": 70,
-        "fail": 7,
+        "fail": 8,
         "skip": 0,
         "error": 0,
-        "timeout": 2,
+        "timeout": 1,
         "pending": 0
       }
     },
@@ -287,8 +287,8 @@
         "total": 28,
         "executed": 28,
         "pass": 21,
-        "fail": 6,
-        "skip": 1,
+        "fail": 7,
+        "skip": 0,
         "error": 0,
         "timeout": 0,
         "pending": 0
@@ -309,22 +309,22 @@
     }
   ],
   "subtests": {
-    "total": 109877,
-    "pass": 103590,
-    "fail": 5834,
-    "skip": 295,
-    "error": 34,
-    "timeout": 124
+    "total": 110426,
+    "pass": 103855,
+    "fail": 6327,
+    "skip": 0,
+    "error": 45,
+    "timeout": 199
   },
   "nonTentative": {
     "totals": {
       "total": 2159,
       "executed": 2159,
-      "pass": 1430,
-      "fail": 411,
-      "skip": 207,
-      "error": 13,
-      "timeout": 98,
+      "pass": 1442,
+      "fail": 525,
+      "skip": 0,
+      "error": 21,
+      "timeout": 171,
       "pending": 0
     },
     "areas": [
@@ -334,8 +334,8 @@
           "total": 220,
           "executed": 220,
           "pass": 118,
-          "fail": 90,
-          "skip": 3,
+          "fail": 93,
+          "skip": 0,
           "error": 5,
           "timeout": 4,
           "pending": 0
@@ -372,11 +372,11 @@
         "totals": {
           "total": 212,
           "executed": 212,
-          "pass": 56,
-          "fail": 49,
-          "skip": 99,
-          "error": 0,
-          "timeout": 8,
+          "pass": 62,
+          "fail": 56,
+          "skip": 0,
+          "error": 7,
+          "timeout": 87,
           "pending": 0
         }
       },
@@ -398,11 +398,11 @@
         "totals": {
           "total": 435,
           "executed": 435,
-          "pass": 347,
-          "fail": 57,
-          "skip": 6,
-          "error": 2,
-          "timeout": 23,
+          "pass": 348,
+          "fail": 64,
+          "skip": 0,
+          "error": 3,
+          "timeout": 20,
           "pending": 0
         }
       },
@@ -411,11 +411,11 @@
         "totals": {
           "total": 46,
           "executed": 46,
-          "pass": 42,
+          "pass": 43,
           "fail": 3,
           "skip": 0,
           "error": 0,
-          "timeout": 1,
+          "timeout": 0,
           "pending": 0
         }
       },
@@ -463,11 +463,11 @@
         "totals": {
           "total": 70,
           "executed": 70,
-          "pass": 47,
-          "fail": 8,
-          "skip": 1,
+          "pass": 48,
+          "fail": 9,
+          "skip": 0,
           "error": 0,
-          "timeout": 14,
+          "timeout": 13,
           "pending": 0
         }
       },
@@ -515,9 +515,9 @@
         "totals": {
           "total": 242,
           "executed": 242,
-          "pass": 89,
-          "fail": 46,
-          "skip": 97,
+          "pass": 92,
+          "fail": 140,
+          "skip": 0,
           "error": 4,
           "timeout": 6,
           "pending": 0
@@ -542,10 +542,10 @@
           "total": 79,
           "executed": 79,
           "pass": 70,
-          "fail": 7,
+          "fail": 8,
           "skip": 0,
           "error": 0,
-          "timeout": 2,
+          "timeout": 1,
           "pending": 0
         }
       },
@@ -555,8 +555,8 @@
           "total": 28,
           "executed": 28,
           "pass": 21,
-          "fail": 6,
-          "skip": 1,
+          "fail": 7,
+          "skip": 0,
           "error": 0,
           "timeout": 0,
           "pending": 0
@@ -577,12 +577,12 @@
       }
     ],
     "subtests": {
-      "total": 109368,
-      "pass": 103505,
-      "fail": 5526,
-      "skip": 207,
-      "error": 32,
-      "timeout": 98
+      "total": 109591,
+      "pass": 103576,
+      "fail": 5803,
+      "skip": 0,
+      "error": 41,
+      "timeout": 171
     },
     "nonPassingTests": [
       {
@@ -1097,8 +1097,9 @@
       },
       {
         "url": "/custom-elements/ElementInternals-role.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Applies \"alert\" via Element Internals"
       },
       {
         "url": "/custom-elements/HTMLElement-attachInternals.html",
@@ -1138,8 +1139,9 @@
       },
       {
         "url": "/custom-elements/element-internals-aria-element-reflection.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected (object) null but got (undefined) undefined",
+        "subtest": "Getting previously-unset ARIA element reflection properties on ElementInternals should return null."
       },
       {
         "url": "/custom-elements/form-associated/ElementInternals-labels.html",
@@ -1183,8 +1185,9 @@
       },
       {
         "url": "/custom-elements/form-associated/label-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Clicking on a label for a form associated custom element with delegatesFocus should focus the custom element's focus delegate."
       },
       {
         "url": "/custom-elements/form-associated/upgrade-pseudo-class-invalidation.html",
@@ -1680,12 +1683,6 @@
         "subtest": "Set HTMLBodyElement.onblur"
       },
       {
-        "url": "/dom/events/Event-cancelBubble.html",
-        "status": "fail",
-        "message": "assert_false: cancelBubble must be false after an event has been dispatched. expected false got true",
-        "subtest": "cancelBubble must be false after an event has been dispatched."
-      },
-      {
         "url": "/dom/events/Event-dispatch-click.html",
         "status": "timeout",
         "message": "palim execution timed out"
@@ -1697,21 +1694,9 @@
         "subtest": "attached checkbox should emit input and change events on click()."
       },
       {
-        "url": "/dom/events/Event-dispatch-multiple-cancelBubble.html",
-        "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [Element node <div id=\"parent\" style=\"display: none\">\n    <input id=\"ta...] length 1, got [] length 0",
-        "subtest": "Multiple dispatchEvent() and cancelBubble"
-      },
-      {
-        "url": "/dom/events/Event-dispatch-multiple-stopPropagation.html",
-        "status": "fail",
-        "message": "assert_array_equals: lengths differ, expected array [Element node <div id=\"parent\" style=\"display: none\">\n    <input id=\"ta...] length 1, got [] length 0",
-        "subtest": " Multiple dispatchEvent() and stopPropagation() "
-      },
-      {
         "url": "/dom/events/Event-dispatch-on-disabled-elements.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/Event-dispatch-order.html",
@@ -1720,8 +1705,8 @@
       },
       {
         "url": "/dom/events/Event-dispatch-redispatch.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "b'Error: Tried to run in a non-testharness window without a call to set_test_context\\n    at create_action (http://web-platform.test:8000/resources/testdriver.js:3418:33)\\n    at create_context_action (http://web-platform.test:8000/resources/testdriver.js:3460:36)\\n    at <anonymous> (http://web-platform.test:8000/resources/testdriver.js:3807:57)\\n    at new click (http://web-platform.test:8000/resources/testdriver.js:1468:70)\\n    at async testMouseUpAndClickEvent (http://web-platform.test:8000/dom/events/Event-dispatch-redispatch.html:98:25)'"
       },
       {
         "url": "/dom/events/Event-dispatch-single-activation-behavior.html",
@@ -1754,12 +1739,6 @@
         "subtest": "Event-isTrusted"
       },
       {
-        "url": "/dom/events/Event-propagation.html",
-        "status": "fail",
-        "message": "assert_equals: Propagation flag after first dispatch expected true but got false",
-        "subtest": "After stopPropagation()"
-      },
-      {
         "url": "/dom/events/Event-stopPropagation-cancel-bubbling.html",
         "status": "fail",
         "message": "assert_unreached: stopPropagation in the capture handler should have canceled this bubble handler. Reached unreachable code",
@@ -1788,18 +1767,6 @@
         "status": "fail",
         "message": "assert_equals: expected \"object\" but got \"undefined\"",
         "subtest": "EventListener is cross-realm plain object without 'handleEvent' property"
-      },
-      {
-        "url": "/dom/events/EventListener-incumbent-global-1.sub.html",
-        "status": "fail",
-        "message": "frames[0].postMessage is not a function. (In \"frames[0].postMessage(\"start\", \"*\")\", it is undefined)",
-        "subtest": "Check the incumbent global EventListeners  are called with"
-      },
-      {
-        "url": "/dom/events/EventListener-incumbent-global-2.sub.html",
-        "status": "fail",
-        "message": "frames[0].postMessage is not a function. (In \"frames[0].postMessage(\"start\", \"*\")\", it is undefined)",
-        "subtest": "Check the incumbent global EventListeners  are called with"
       },
       {
         "url": "/dom/events/EventListener-invoke-legacy.html",
@@ -1838,8 +1805,9 @@
       },
       {
         "url": "/dom/events/click-on-absolute-pseudo.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Click on pseudo-element that disappears on mousedown"
       },
       {
         "url": "/dom/events/event-disabled-dynamic.html",
@@ -1907,23 +1875,24 @@
       },
       {
         "url": "/dom/events/focus-event-document-move.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "Tried to run in a non-testharness window without a call to set_test_context",
+        "subtest": "Moving a node during mousedown should not crash"
       },
       {
         "url": "/dom/events/handler-count.html?document",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "b'Error: Tried to run in a non-testharness window without a call to set_test_context\\n    at create_action (http://web-platform.test:8000/resources/testdriver.js:3418:33)\\n    at create_context_action (http://web-platform.test:8000/resources/testdriver.js:3460:36)\\n    at <anonymous> (http://web-platform.test:8000/resources/testdriver.js:3898:67)\\n    at action_sequence (http://web-platform.test:8000/resources/testdriver.js:1824:73)\\n    at send (http://web-platform.test:8000/resources/testdriver-actions.js:99:51)\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/handler-count.html?document:19:37)\\n    at new Promise (native)\\n    at resetAndRecordEvents (http://web-platform.test:8000/dom/events/handler-count.html?document:14:29)\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/handler-count.html?document:50:9)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:2869:79)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:738:53)\\n    at new Promise (native)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:737:32)'"
       },
       {
         "url": "/dom/events/handler-count.html?element",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "b'Error: Tried to run in a non-testharness window without a call to set_test_context\\n    at create_action (http://web-platform.test:8000/resources/testdriver.js:3418:33)\\n    at create_context_action (http://web-platform.test:8000/resources/testdriver.js:3460:36)\\n    at <anonymous> (http://web-platform.test:8000/resources/testdriver.js:3898:67)\\n    at action_sequence (http://web-platform.test:8000/resources/testdriver.js:1824:73)\\n    at send (http://web-platform.test:8000/resources/testdriver-actions.js:99:51)\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/handler-count.html?element:19:37)\\n    at new Promise (native)\\n    at resetAndRecordEvents (http://web-platform.test:8000/dom/events/handler-count.html?element:14:29)\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/handler-count.html?element:50:9)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:2869:79)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:738:53)\\n    at new Promise (native)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:737:32)'"
       },
       {
         "url": "/dom/events/handler-count.html?window",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "b'Error: Tried to run in a non-testharness window without a call to set_test_context\\n    at create_action (http://web-platform.test:8000/resources/testdriver.js:3418:33)\\n    at create_context_action (http://web-platform.test:8000/resources/testdriver.js:3460:36)\\n    at <anonymous> (http://web-platform.test:8000/resources/testdriver.js:3898:67)\\n    at action_sequence (http://web-platform.test:8000/resources/testdriver.js:1824:73)\\n    at send (http://web-platform.test:8000/resources/testdriver-actions.js:99:51)\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/handler-count.html?window:19:37)\\n    at new Promise (native)\\n    at resetAndRecordEvents (http://web-platform.test:8000/dom/events/handler-count.html?window:14:29)\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/handler-count.html?window:50:9)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:2869:79)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:738:53)\\n    at new Promise (native)\\n    at <anonymous> (http://web-platform.test:8000/resources/testharness.js:737:32)'"
       },
       {
         "url": "/dom/events/label-default-action.html",
@@ -1939,208 +1908,209 @@
       },
       {
         "url": "/dom/events/no-focus-events-at-clicking-editable-content-in-link.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Click editable element in link"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-body.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-div.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-root.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/non-cancelable-when-passive/synthetic-events-cancelable.html",
@@ -2156,8 +2126,9 @@
       },
       {
         "url": "/dom/events/pointer-event-document-move.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Moving a node to new document should move the registered event listeners together"
       },
       {
         "url": "/dom/events/preventDefault-during-activation-behavior.html",
@@ -2173,23 +2144,24 @@
       },
       {
         "url": "/dom/events/scrolling/iframe-chains.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Wheel scroll in iframe chains to containing element."
       },
       {
         "url": "/dom/events/scrolling/input-text-scroll-event-when-using-arrow-keys.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html",
         "status": "timeout",
-        "message": "b'TypeError: undefined is not a function\\n    at async <anonymous> (http://web-platform.test:8000/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html:29:8)\\n    at new Promise (native)\\n    at iframeScrollTo (http://web-platform.test:8000/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html:22:22)\\n    at async testIFrame (http://web-platform.test:8000/dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html:51:47)'"
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scroll-cross-origin-iframes.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scroll-event-fired-to-element.html",
@@ -2216,8 +2188,9 @@
       },
       {
         "url": "/dom/events/scrolling/scrollIntoView-in-onscroll-to-sticky.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "scrollIntoView-in-onscroll-to-sticky"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-after-instant-scroll-in-microtask.html",
@@ -2233,163 +2206,163 @@
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-after-snap.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-mandatory-snap-point-after-load.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=root-scrollBy-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=root-scrollBy-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=root-scrollTo-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=root-scrollTo-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=subframe-scrollBy-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=subframe-scrollBy-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=subframe-scrollTo-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html?include=subframe-scrollTo-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=root-scrollLeft-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=root-scrollLeft-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=root-scrollTop-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=root-scrollTop-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=subframe-scrollLeft-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=subframe-scrollLeft-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=subframe-scrollTop-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html?include=subframe-scrollTop-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html?include=nested-scrollIntoView",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "TypeError: Cannot convert undefined to object"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html?include=root-inline-end-block-end-behavior-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "TypeError: Cannot convert undefined to object"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html?include=root-inline-start-block-start-behavior-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "TypeError: Cannot convert undefined to object"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html?include=subframe-inline-end-block-end-behavior-auto",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "TypeError: Cannot convert undefined to object"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html?include=subframe-inline-start-block-start-behavior-smooth",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "TypeError: Cannot convert undefined to object"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-to-document.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-to-element-with-overscroll-behavior.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-to-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fires-for-repeat-key-ending-after-scroll-container-end-is-reached.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fires-on-visual-viewport.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "Unhandled rejection: Cannot convert undefined to object"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fires-to-iframe-window.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-for-user-scroll.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-handler-content-attributes.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-not-fired-on-no-scroll.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "Test named 'No scroll via wheel on div shouldn't fire scrollend.' specified 1 'cleanup' function, and 1 failed."
       },
       {
         "url": "/dom/events/scrolling/scrollend-fires-to-text-input.html",
@@ -2404,73 +2377,80 @@
       },
       {
         "url": "/dom/events/scrolling/visibility-hidden-scrolls.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Scrolling should chain to a visibility: hidden element."
       },
       {
         "url": "/dom/events/scrolling/wheel-event-composed.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "wheel event must be composed"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-no-scroll-after-prevent-default.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "When `preventDefault` is called on a WheelEvent, scrolling should be prevented."
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-basic.html?include=scroll-over-scrollable-child",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-basic.html?include=target-basic",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-basic.html?include=transaction-not-bound-to-scroll-frame",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-multiple-action-chains.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: document.body.animate is not a function. (In \"document.body.animate({ opacity: [ 0, 1 ] }, {duration: 1 })\", it is undefined)\"",
+        "subtest": "Two separate webdriver action chains should have different wheel event transactions"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-display-change.html?include=contents",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-display-change.html?include=none",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-elements.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: document.body.animate is not a function. (In \"document.body.animate({ opacity: [ 0, 1 ] }, {duration: 1 })\", it is undefined)\"",
+        "subtest": "Wheel event transactions target elements"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-move.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: document.body.animate is not a function. (In \"document.body.animate({ opacity: [ 0, 1 ] }, {duration: 1 })\", it is undefined)\"",
+        "subtest": "Move the initial wheel event target."
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-removal.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: document.body.animate is not a function. (In \"document.body.animate({ opacity: [ 0, 1 ] }, {duration: 1 })\", it is undefined)\"",
+        "subtest": "Remove the initial wheel event target."
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-resize.html?include=passive-false",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/wheel-event-transactions-target-resize.html?include=passive-true",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/webkit-animation-end-event.html",
@@ -2501,11 +2481,6 @@
         "status": "fail",
         "message": "assert_equals: window.event is the outer event before the nested dispatch expected (object) object \"[object Object]\" but got (undefined) undefined",
         "subtest": "window.event is restored after a throwing window.onerror handler"
-      },
-      {
-        "url": "/dom/nodes/Document-contentType/contentType/contenttype_datauri_02.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
       },
       {
         "url": "/dom/nodes/Document-createEvent.https.html",
@@ -2711,8 +2686,8 @@
       },
       {
         "url": "/dom/nodes/moveBefore/active-style-update.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "Test named 'Releasing the pointer after moving the pressed element clears :active everywhere' specified 1 'cleanup' function, and 1 failed."
       },
       {
         "url": "/dom/nodes/moveBefore/continue-css-animation-left.html",
@@ -2800,18 +2775,21 @@
       },
       {
         "url": "/dom/nodes/moveBefore/fullscreen-preserve.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Document#fullscreenElement"
       },
       {
         "url": "/dom/nodes/moveBefore/hover-style-update.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Element loses hover when moved to different position"
       },
       {
         "url": "/dom/nodes/moveBefore/iframe-document-preserve.window.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_equals: iframe1 comes first in frames expected (string) \"iframe1\" but got (undefined) undefined",
+        "subtest": "window.frames ordering does not change due to moveBefore()"
       },
       {
         "url": "/dom/nodes/moveBefore/listed-form-element-reset.html",
@@ -2911,8 +2889,9 @@
       },
       {
         "url": "/dom/nodes/moveBefore/pointer-events.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Pointer capture should not be released when moving"
       },
       {
         "url": "/dom/nodes/moveBefore/popover-preserve.html",
@@ -2939,8 +2918,9 @@
       },
       {
         "url": "/dom/nodes/moveBefore/role-updates-after-move.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "header elements role should become sectionheader when moved into a section"
       },
       {
         "url": "/dom/nodes/moveBefore/select-option-optgroup.html",
@@ -2950,8 +2930,9 @@
       },
       {
         "url": "/dom/nodes/moveBefore/selection-preserve.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "moveBefore should not reset selection with preceding text"
       },
       {
         "url": "/dom/nodes/moveBefore/stylesheet-no-refetch.html",
@@ -2985,8 +2966,9 @@
       },
       {
         "url": "/dom/nodes/query-target-in-load-event.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_equals: expected \"PASS\" but got \"FAIL\"",
+        "subtest": "document.querySelector(\":target\") must work when called in the window.load event"
       },
       {
         "url": "/dom/nodes/remove-and-adopt-thcrash.html",
@@ -3017,11 +2999,6 @@
         "status": "fail",
         "message": "assert_equals: Wrong end container expected Text node \"U\" but got Text node \"vwxyzab\"",
         "subtest": "detachedTextNode.splitText(1), with unselected range on detachedTextNode from 1 to 3"
-      },
-      {
-        "url": "/dom/ranges/StaticRange-constructor.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
       },
       {
         "url": "/domparsing/DOMParser-parseFromString-html-quirks.window.html",
@@ -3232,11 +3209,6 @@
         "subtest": "innerHTML with Trusted Types default policy setting runScripts: true: external scripts execute as async"
       },
       {
-        "url": "/html/dom/elements/global-attributes/cdata-dir_auto.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
-      },
-      {
         "url": "/html/dom/elements/global-attributes/custom-attrs.html",
         "status": "fail",
         "message": "assert_equals: expected 3 but got 2",
@@ -3250,8 +3222,9 @@
       },
       {
         "url": "/html/dom/elements/global-attributes/dir-not-changed-text-input-typing.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: undefined is not a function\"",
+        "subtest": "entering LTR text doesn't change directionality of a text input without dir=auto"
       },
       {
         "url": "/html/dom/elements/global-attributes/lang-attribute.window.html",
@@ -3756,11 +3729,6 @@
         "subtest": "assignedSlot must return null when the assigned slot element is inside a closed shadow tree"
       },
       {
-        "url": "/shadow-dom/attachShadow-with-ShadowRoot.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
         "url": "/shadow-dom/declarative/declarative-shadow-dom-attachment.html",
         "status": "fail",
         "message": "assert_true: expected true got false",
@@ -3824,13 +3792,15 @@
       },
       {
         "url": "/shadow-dom/dragenter-related-target.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "Tried to run in a non-testharness window without a call to set_test_context",
+        "subtest": "dragleave relatedTarget should be retargeted to shadow host when entering shadow DOM"
       },
       {
         "url": "/shadow-dom/dragleave-related-target.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "Tried to run in a non-testharness window without a call to set_test_context",
+        "subtest": "dragleave relatedTarget should be retargeted to shadow host when entering shadow DOM"
       },
       {
         "url": "/shadow-dom/event-post-dispatch.html",
@@ -3840,353 +3810,411 @@
       },
       {
         "url": "/shadow-dom/execcommand-insertList-in-shadow.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Toggle off List for all the child nodes in the ShadowRoot"
       },
       {
         "url": "/shadow-dom/focus-navigation/delegatesFocus-highlight-sibling.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "crbug/474687 :focus style should properly be applied to shadow hosts."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-radio-group-shadow-roots.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Same-name radio buttons in separate shadow roots are separate groups for focus navigation"
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-fallback-default-tabindex.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Default tabindex for a slot node should be 0."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-fallback.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus should jump to fallback elements when a slot does not have any assigned nodes."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-nested-2levels.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus controller should treat each slot as a focus scope."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-nested-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus controller should treat each slot as a focus scope."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-nested-fallback.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus should cover assigned elements of an assigned slot espacially there are fallback contents."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-nested.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus controller should treat each slot as a focus scope."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-shadow-in-fallback.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus should cover assigned elements of an assigned slot, as well as elements that are directly assigned to a slot."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-shadow-in-slot.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus should cover assigned elements of an assigned slot, as well as elements that are directly assigned to a slot."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slot-with-tabindex.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Slots tabindex should be considred in focus navigation."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slots-in-slot.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus should cover assigned nodes of slot, especially for nested slots in slot scope."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-slots.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus should cover assigned elements of an assigned slot, as well as elements that are directly assigned to a slot."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-web-component-radio.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus for web component input type elements should be bound by <form> inside shadow DOM"
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation-with-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Testing tab navigation order with mode open, no tabindex and delegatesFocus=false."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-navigation.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus controller should treat slots as a focus scope."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-negative-tabindex-at-end-of-shadow-tree.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Tab moves focus past the shadow host, not back to the start of the shadow tree"
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-nested-slots.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Verifies that focus order goes in flat tree order with buttons inside nested slots which have a mixture of assigned and unassigned states."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-nested-unassignable-slots.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus navigation should leave a slot nested in another slot, both without a shadow root."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-reverse-unassignable-slot.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Verifies that focusing backwards from an input inside a slot which has no shadow root goes to the previous focusable element in light DOM."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-reverse-unassigned-slot.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Verifies that focusing backwards from a button inside a slot which has no assigned nodes goes to the previous focusable element."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-unassignable-slot.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Verifies that focusing forwards from an input inside a slot which has no shadow root goes to the next focusable element in light DOM."
       },
       {
         "url": "/shadow-dom/focus-navigation/focus-with-negative-index.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus controller should treat slots as a focus scope."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/carousel-grid-order.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_true: Failed to focus scroller expected true got false",
+        "subtest": "Grid items in carousel should follow grid-order reading flow"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/flex-flow.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Flex items in flexbox should follow flex-flow reading flow"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/flex-visual-fragmentation.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Reading-flow flex items fragmented across 3 columns are all reachable in flex-visual order"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/flex-visual-order.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Flex items in flexbox should follow flex-visual reading flow"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/flex-visual-wrapped-fragmentation.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Display: reading-flow: flex-visual finishes reading down each column, across fragments, before moving on to the next column "
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-auto-flow-reading-order.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items should follow grid-rows reading flow, but let reading-order can move item's focus order to the top."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-columns-fragmentation.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "grid-columns follows complete grid columns across three multicol fragments"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-columns.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items in grid template columns should follow grid-columns reading flow"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-001.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "`normal` follows source order and overrides visual placement"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-002.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Invalid `column` keyword for reading-flow falls back to normal focus order"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-003.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "`grid-lanes-track` follows CSS order right-to-left within columns in `vertical-rl`"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-004.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow reads down each stacking axis with auto-placement"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-006.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-order uses CSS order and source order for ties"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-008.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads spanning items once in visual column order"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-012.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: grid-lanes-track reading flow with equal stacking axis offsets"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-013.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: stacking axis reading flow with densely-packed items"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-002.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads spanning items once in visual row order"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-003.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads each row completely before the next"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-across-scopes.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items in shadow host that is a display contents grid item"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-on-shadow-host.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items in shadow host with delegatesFocus"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-pseudo-elements.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid pseudo items are not focusable"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-display-contents.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Items in display contents are sorted in same grid container and are placed in the position where their first child resides."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-iframe.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items are iframes."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-nested-grids.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items are not grid containers."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-popover.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Popover is reading-flow item."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-position-absolute.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Items in position:absolute container are visited at the end of the focus sequence. reading-order can override DOM order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-position-fixed.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Items in position:fixed container are visited at the end of the focus sequence. reading-order can override DOM order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order-with-slots.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Slot assigned element is a grid with reading-flow."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-order.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items without `order` property"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-rows.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items in grid template columns should follow grid-rows reading flow"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/normal.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid items. Focus should be in DOM tabindexed-order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/simplified-layout.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "simplified-layout"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/source-order-invalid.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Inline elements. Focus should be in DOM tabindexed-order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/source-order-valid.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus/DocumentOrShadowRoot-activeElement.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Block elements. Focus should be in DOM tabindexed-order, but reading-order takes effect."
       },
       {
         "url": "/shadow-dom/focus/blur-on-shadow-host-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected Element node <input id=\"slotted\"></input> but got Element node <body><div id=\"host\">\n  <input id=\"slotted\">\n</div>\n\n<scr...",
+        "subtest": "Calling blur() on shadow host with delegatesFocus when the focus is on a slotted element should not remove the focus."
       },
       {
         "url": "/shadow-dom/focus/click-focus-delegatesFocus-click.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "click on the host with delegatesFocus with another host with delegatesFocus and a focusable child"
       },
       {
         "url": "/shadow-dom/focus/click-focus-delegatesFocus-tabindex-varies.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "click on host with delegatesFocus, #aboveSlot tabindex = 2, #slot and #slotted tabindex = 1"
       },
       {
         "url": "/shadow-dom/focus/click-focus-delegatesFocus-tabindex-zero.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "click on host with delegatesFocus, all tabindex=0 except spacer"
       },
       {
         "url": "/shadow-dom/focus/click-focus-slot-ancestor.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Clicking on non-focusable slot inside focusable div will make the flat-tree focusable ancestor get focused"
       },
       {
         "url": "/shadow-dom/focus/focus-autofocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected Element node <div tabindex=\"0\" autofocus=\"true\"></div> but got Element node <div tabindex=\"0\"></div>",
+        "subtest": "The second input should be focused since it has autofocus"
       },
       {
         "url": "/shadow-dom/focus/focus-click-on-shadow-host.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: undefined is not a function\"",
+        "subtest": ":focus should be applied to the host and the child node when the focus is moved by mouse click"
       },
       {
         "url": "/shadow-dom/focus/focus-delegatesFocus-display-contents.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus/focus-method-delegatesFocus-nested-browsing-context.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Clicking a label for a display: contents host with delegatesFocus focuses the delegate"
       },
       {
         "url": "/shadow-dom/focus/focus-method-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected Element node <body>\n<div id=\"host\" tabindex=\"0\">\n  <div id=\"slottedToS... but got Element node <div id=\"host\" tabindex=\"0\">\n  <div id=\"slottedToSecondSl...",
+        "subtest": "focus() on host with delegatesFocus & tabindex=0, #outside with tabindex=0"
       },
       {
         "url": "/shadow-dom/focus/focus-method-with-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected \"two\" but got \"one\"",
+        "subtest": "xshadow2.focus() shouldn't move focus to #one when its inner element is already focused."
       },
       {
         "url": "/shadow-dom/focus/focus-pseudo-matches-on-shadow-host.html",
@@ -4195,8 +4223,9 @@
       },
       {
         "url": "/shadow-dom/focus/focus-scroll-under-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "delegatesFocus shouldn't cause extra focus steps"
       },
       {
         "url": "/shadow-dom/focus/focus-shadowhost-display-none.html",
@@ -4205,98 +4234,117 @@
       },
       {
         "url": "/shadow-dom/focus/focus-slot-box-generated-tabindex-0.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "slot with tabindex=0 that generates a box should be focusable"
       },
       {
         "url": "/shadow-dom/focus/focus-tab-on-shadow-host.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: undefined is not a function\"",
+        "subtest": ":focus should be applied to the host and :focus-visible should be applied to the child node when the focus is moved by <tab>"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-negative-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=-1 is and delegatesFocus = true"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-negative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all elements in shadow tree has negative tabindex"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-slot-one.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0, except for one slot that has tabindex=1"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-varying-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when tabindex varies and delegatesFocus = true"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-varying-tabindex-2.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: undefined is not a function\"",
+        "subtest": "Order with different tabindex on host"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-varying-tabindex-3.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: undefined is not a function\"",
+        "subtest": "Order with different tabindex on host"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-varying-tabindex.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order with various tabindex values"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 is and delegatesFocus = true"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero-host-negative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 except for host, which has tabindex=-1"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero-host-not-set-scrollable.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 except scrollable host (tabindex not set)"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero-host-not-set.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 except host (tabindex not set)"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero-host-one.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 except for host, which has tabindex=1"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero-host-scrollable.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 and host is scrollable"
       },
       {
         "url": "/shadow-dom/focus/focus-tabindex-order-shadow-zero.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Order when all tabindex=0 is and delegatesFocus = false"
       },
       {
         "url": "/shadow-dom/focus/text-selection-with-delegatesFocus-on-slotted-content.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: host.shadowRoot.firstElementChild.show is not a function. (In \"host.shadowRoot.firstElementChild.show()\", it is undefined)\"",
+        "subtest": "select slotted text in shadow root with delegatesFocus."
       },
       {
         "url": "/shadow-dom/focus/text-selection-with-delegatesFocus-text-control.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "shadow root has selectable text when focus is delegated. Selection goes to text control if it is the delegated focusable area."
       },
       {
         "url": "/shadow-dom/focus/text-selection-with-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "shadow root has selectable text when focus is not delegated"
       },
       {
         "url": "/shadow-dom/form-control-form-attribute.html",
@@ -4342,8 +4390,9 @@
       },
       {
         "url": "/shadow-dom/leaktests/selection.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "selection API should not leak nodes in Shadow DOM."
       },
       {
         "url": "/shadow-dom/leaktests/window-frames.html",
@@ -4365,8 +4414,9 @@
       },
       {
         "url": "/shadow-dom/pointer-event-retargeting-leak.https.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "pointermove.getCoalescedEvents() does not leak closed shadow-dom nodes to host during capturing"
       },
       {
         "url": "/shadow-dom/scroll-to-the-fragment-in-shadow-tree.html",
@@ -4410,8 +4460,9 @@
       },
       {
         "url": "/shadow-dom/touch-event-retargeting-leak.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "TouchEvent retargeting does not leak closed shadow-dom nodes to host during capturing"
       },
       {
         "url": "/shadow-dom/untriaged/elements-and-dom-objects/extensions-to-element-interface/methods/test-002.html",
@@ -4504,8 +4555,9 @@
       },
       {
         "url": "/shadow-dom/wheel-event-related-target.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "wheel relatedTarget should be retargeted to shadow host when entering shadow DOM"
       },
       {
         "url": "/streams/writable-streams/aborting.any.html",
@@ -4534,27 +4586,28 @@
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.serviceworker.html",
         "status": "timeout",
-        "message": "b\"(node:100) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
+        "message": "b\"(node:93) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.\\n(Use `node --trace-warnings ...` to show where the warning was created)\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\""
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.sharedworker.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/streams/writable-streams/crashtests/garbage-collection.any.worker.html",
         "status": "timeout",
-        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
+        "message": "b'Tests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.\\nTests are running without the ability to do manual garbage collection. They will still work, but coverage will be suboptimal.'"
       },
       {
         "url": "/url/data-uri-fragment.html",
-        "status": "timeout",
-        "message": "palim execution timed out"
+        "status": "fail",
+        "message": "assert_true: expected true got false",
+        "subtest": "Data URI parsing of fragments"
       },
       {
         "url": "/url/failure.html",
@@ -4641,8 +4694,9 @@
       },
       {
         "url": "/xhr/formdata/submitter-coordinate-value.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: undefined is not a function\"",
+        "subtest": "dispatched event coordinates should match user intention coordinates"
       }
     ]
   },
@@ -4650,11 +4704,11 @@
     "totals": {
       "total": 175,
       "executed": 175,
-      "pass": 6,
-      "fail": 53,
-      "skip": 88,
-      "error": 2,
-      "timeout": 26,
+      "pass": 8,
+      "fail": 135,
+      "skip": 0,
+      "error": 4,
+      "timeout": 28,
       "pending": 0
     },
     "areas": [
@@ -4665,8 +4719,8 @@
           "executed": 8,
           "pass": 0,
           "fail": 5,
-          "skip": 2,
-          "error": 1,
+          "skip": 0,
+          "error": 3,
           "timeout": 0,
           "pending": 0
         }
@@ -4704,9 +4758,9 @@
           "executed": 3,
           "pass": 0,
           "fail": 1,
-          "skip": 2,
+          "skip": 0,
           "error": 0,
-          "timeout": 0,
+          "timeout": 2,
           "pending": 0
         }
       },
@@ -4742,8 +4796,8 @@
           "total": 23,
           "executed": 23,
           "pass": 0,
-          "fail": 20,
-          "skip": 3,
+          "fail": 23,
+          "skip": 0,
           "error": 0,
           "timeout": 0,
           "pending": 0
@@ -4845,9 +4899,9 @@
         "totals": {
           "total": 126,
           "executed": 126,
-          "pass": 2,
-          "fail": 17,
-          "skip": 81,
+          "pass": 4,
+          "fail": 96,
+          "skip": 0,
           "error": 0,
           "timeout": 26,
           "pending": 0
@@ -4907,12 +4961,12 @@
       }
     ],
     "subtests": {
-      "total": 509,
-      "pass": 85,
-      "fail": 308,
-      "skip": 88,
-      "error": 2,
-      "timeout": 26
+      "total": 835,
+      "pass": 279,
+      "fail": 524,
+      "skip": 0,
+      "error": 4,
+      "timeout": 28
     },
     "nonPassingTests": [
       {
@@ -4971,8 +5025,8 @@
       },
       {
         "url": "/custom-elements/form-associated/ElementInternals-behavior-accessibility.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "ReferenceError: \"HTMLSubmitButtonBehavior\" is not defined"
       },
       {
         "url": "/custom-elements/form-associated/ElementInternals-submit-behavior-default-invalidation.tentative.html",
@@ -4987,8 +5041,8 @@
       },
       {
         "url": "/custom-elements/form-associated/ElementInternals-submit-behavior.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "error",
+        "message": "ReferenceError: \"HTMLSubmitButtonBehavior\" is not defined"
       },
       {
         "url": "/custom-elements/reactions/AriaMixin-string-attributes.tentative.html",
@@ -5004,13 +5058,13 @@
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-fired-after-sequence-of-scrolls.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/events/scrolling/scrollend-event-not-fired-after-removing-scroller.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "timeout",
+        "message": "palim execution timed out"
       },
       {
         "url": "/dom/ranges/Range-cloneContents-around-shadow.tentative.html",
@@ -5098,13 +5152,15 @@
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-interactive-basic.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: element.createValueRange is not a function. (In \"element.createValueRange(init.s, init.e)\", it is undefined)\"",
+        "subtest": "Insertion: at start boundary keeps start; end extends (multi-char) (input)."
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-interactive-overlap-and-selection.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: element.createValueRange is not a function. (In \"element.createValueRange(tc.init.rangeStart, tc.init.rangeEnd)\", it is undefined)\"",
+        "subtest": "Overlap: partial overlap at start (delete selection) (input)."
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-offset.html",
@@ -5138,8 +5194,9 @@
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-update-event-order.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"TypeError: element.createValueRange is not a function. (In \"element.createValueRange(1, 3)\", it is undefined)\"",
+        "subtest": "Event order: OpaqueRange updates between beforeinput and input (input)."
       },
       {
         "url": "/dom/ranges/tentative/OpaqueRange-validation.html",
@@ -5191,8 +5248,9 @@
       },
       {
         "url": "/shadow-dom/accesskey.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "button element with accesskey in the shadow tree of open mode"
       },
       {
         "url": "/shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-disconnect-iframe.html",
@@ -5387,343 +5445,399 @@
       },
       {
         "url": "/shadow-dom/focus-navigation/menu/tentative/focus-menu-elements.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Focus navigation should skip over other menuitems in menubars."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-007.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads left-to-right columns with track-reverse placement"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-010.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads fill-reverse columns from top-to-bottom"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-011.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads each complete column across fragments"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-014.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across columns tracks with auto-placement"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-015.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across column tracks with track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-016.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across columns tracks with auto-placement and fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-017.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across columns tracks with auto-placement, fill-reverse, and track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-018.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: tentative across-track dense backfill in column tracks with start alignment"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-019.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: tentative across-track reading flow in column tracks in vertical-rl with RTL"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-020.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across column tracks where row gaps affect the reading row"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-021.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-flow reads across fragmented column tracks"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-column-fill-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column, fill-reverse): OOFs follow in-flow items in DOM order, ignoring order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column, forward): OOFs follow in-flow items in DOM order, ignoring order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-row-vertical-rl-rtl.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (row, vertical-rl, rtl): OOF geometry does not change logical reading regions"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-auto-placement-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (row, forward): OOFs follow in-flow items in DOM order, ignoring order."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dense-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column): OOFs do not occupy lanes or affect dense packing around spanners."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dense-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (row): OOFs do not occupy lanes or affect dense packing around spanners."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-descendants-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column): OOF descendants stay with their in-flow reading-flow item."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-absolute-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column, absolute): A spanner can leave and rejoin reading regions."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-absolute-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (row, absolute): A spanner can leave and rejoin reading regions."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-fixed-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column, fixed): A spanner can leave and rejoin reading regions."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-dynamic-fixed-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (row, fixed): A spanner can leave and rejoin reading regions."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-absolute-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_greater_than: The spanner must actually fragment expected a number greater than 1 but got 1",
+        "subtest": "CSS Grid Lanes (column, absolute): Fragmented OOF children are visited once after in-flow items."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-absolute-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_greater_than: The spanner must actually fragment expected a number greater than 1 but got 1",
+        "subtest": "CSS Grid Lanes (row, absolute): Fragmented OOF children are visited once after in-flow items."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-fixed-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_greater_than: The spanner must actually fragment expected a number greater than 1 but got 1",
+        "subtest": "CSS Grid Lanes (column, fixed): Fragmented OOF children are visited once after in-flow items."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-fragmented-fixed-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_greater_than: The spanner must actually fragment expected a number greater than 1 but got 1",
+        "subtest": "CSS Grid Lanes (row, fixed): Fragmented OOF children are visited once after in-flow items."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-oof-reading-order-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes (column): reading-order overrides OOF placement, preserving sibling groups."
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column-fill-reverse-track-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: column, fill-reverse track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column-fill-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: column, fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column-track-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: column, track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row-fill-reverse-track-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: row, fill-reverse track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row-fill-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: row, fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row-track-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: row, track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-auto-placement-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Auto-placed spanners occupy every lane they span with placement reversals: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-column-fill-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Dense packing retains spanner occupancy with different lane trees: column, fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Dense packing retains spanner occupancy with different lane trees: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-row-fill-reverse.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Dense packing retains spanner occupancy with different lane trees: row, fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-dense-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Dense packing retains spanner occupancy with different lane trees: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-fragmented-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_greater_than: The spanner must actually fragment expected a number greater than 1 but got 1",
+        "subtest": "The spanner must actually fragment"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-fragmented-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_greater_than: The spanner must actually fragment expected a number greater than 1 but got 1",
+        "subtest": "The spanner must actually fragment"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-full-width-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Full-width spanners are read once in stacking order: column, fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-full-width-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Full-width spanners are read once in stacking order: row, fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-column-vertical-rl-rtl.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner blocks following items from seeding its lanes: column, forward, vertical-rl RTL"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner blocks following items from seeding its lanes: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-row-vertical-rl-rtl.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner blocks following items from seeding its lanes: row, forward, vertical-rl RTL"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-initial-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner blocks following items from seeding its lanes: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-negative-margin-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner is emitted through a non-owning lane before its owner: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-negative-margin-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner is emitted through a non-owning lane before its owner: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-focusable-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A non-focusable spanner still seeds all of its lanes: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-focusable-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A non-focusable spanner still seeds all of its lanes: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-owning-seed-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner seeds a region through a non-owning lane: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-non-owning-seed-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "A spanner seeds a region through a non-owning lane: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-overlapping-column.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Overlapping spanners seed different lanes but are each read once: column, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-cross-track-reading-flow-spanning-overlapping-row.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Overlapping spanners seed different lanes but are each read once: row, forward"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-001.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reads top-to-bottom rows with track-reverse placement"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-004.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-track reverses nested dense items within each row, not the rows"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-005.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across row tracks with auto-placement"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-006.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across row tracks with track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-007.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across row tracks with auto-placement and fill-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-008.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: reading-flow across row tracks with auto-placement, fill-reverse, and track-reverse"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-009.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: tentative across-track dense backfill in row tracks with mixed alignment"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-010.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "CSS Grid Lanes: tentative across-track reading flow in row tracks in vertical-rl with RTL"
       },
       {
         "url": "/shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-011.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus-navigation/tentative/focus-navigation-scroller-delegatesFocus.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Grid-lanes-flow reads across fragmented row tracks"
       },
       {
         "url": "/shadow-dom/focus-navigation/tentative/focus-navigation-scroller-interactive-child.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
-      },
-      {
-        "url": "/shadow-dom/focus-navigation/tentative/focus-navigation-scroller-tabindex.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "While focusing a keyboard-focusable scroller, adding interactive content should not cancel focusability"
       },
       {
         "url": "/shadow-dom/focus-navigation/tentative/focus-scroller-layout-update.html",
@@ -5733,18 +5847,21 @@
       },
       {
         "url": "/shadow-dom/reference-target/tentative/aria-labelledby.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Label 1"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/commandfor.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0",
+        "subtest": "Shadow root reference target works with commandfor attribute."
       },
       {
         "url": "/shadow-dom/reference-target/tentative/dom-mutation.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Changing the ID of the referenced element results in an empty computed label"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/event-path.html",
@@ -5753,8 +5870,9 @@
       },
       {
         "url": "/shadow-dom/reference-target/tentative/form.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: The .elements property should have 2 elements. expected 2 but got 0",
+        "subtest": "Reference target works with form attribute."
       },
       {
         "url": "/shadow-dom/reference-target/tentative/gethtml-serialization.html",
@@ -5764,18 +5882,21 @@
       },
       {
         "url": "/shadow-dom/reference-target/tentative/interestfor.tentative.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Shadow root reference target works with interestfor attribute."
       },
       {
         "url": "/shadow-dom/reference-target/tentative/label-descendant.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Label applies to descendant custom element that uses shadowrootreferencetarget (Input 1)"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/label-for.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "promise_test: Unhandled rejection with value: object \"Error: Tried to run in a non-testharness window without a call to set_test_context\"",
+        "subtest": "Label for attribute targeting a custom element using shadowrootreferencetarget works for computed name"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/label-lifetime.html",
@@ -5785,28 +5906,33 @@
       },
       {
         "url": "/shadow-dom/reference-target/tentative/popovertarget.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0",
+        "subtest": "Shadow root reference target works with popovertarget attribute."
       },
       {
         "url": "/shadow-dom/reference-target/tentative/property-reflection-idl-setters.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_array_equals: lengths differ, expected array [\"host-id\"] length 1, got [] length 0",
+        "subtest": "output.htmlFor has IDL setter behavior ReflectsHostIDInDOMTokenList when pointing to button with reference target"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/property-reflection-imperative-setup.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected Element node <div id=\"host-id\"></div> but got null",
+        "subtest": "button.form has reflection behavior ReflectsHostReadOnly when pointing to form with reference target with imperative setup"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/property-reflection.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected Element node <div id=\"host-id\">\n        \n      </div> but got null",
+        "subtest": "button.form has reflection behavior ReflectsHostReadOnly when pointing to form with reference target"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/reference-target-basics.html",
-        "status": "skip",
-        "message": "Executor does not support testdriver.js"
+        "status": "fail",
+        "message": "assert_equals: expected (object) null but got (undefined) undefined",
+        "subtest": "ShadowRoot.referenceTarget defaults to null when shadow is created declaratively"
       },
       {
         "url": "/shadow-dom/reference-target/tentative/shadowrootreferencetarget-idl-reflection.html",

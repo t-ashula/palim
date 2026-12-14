@@ -15,7 +15,7 @@ TESTHARNESS_REPORT = os.path.join(
 
 
 class PalimExecutor(TestharnessExecutor):
-    supports_testdriver = False
+    supports_testdriver = True
     supports_jsshell = True
 
     def __init__(
