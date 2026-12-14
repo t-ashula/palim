@@ -155,7 +155,16 @@
 ## Conformance infrastructure
 
 - [ ] WPT runner向けWebDriver対応を追加する
+  - [ ] palim の testharnessreport で test context を設定し、wptrunner の callback から testdriver の操作要求を受け取る
+  - [ ] WPT 用 Window extension から公開 host API を利用し、操作結果と未対応操作のエラーを要求ごとに page の Promise へ返す
+  - [ ] 操作の成功・失敗・連続実行と通常の testharness の最終結果を確認して `PalimExecutor` の testdriver 対応を有効にする
+  - [ ] 子フレームからの操作要求と応答を元のブラウジングコンテキストへ配送し、破棄済みの文書への操作を拒否する
+  - [ ] `get_computed_role` と `get_computed_label` に要素の計算済みのロールとアクセシブルな名前を返す
 - [ ] WPT testdriver の pointer / keyboard action を page の hit testing・focus・event dispatch へ渡して action promise を完了する
+  - [ ] host からの入力機器の状態をブラウジングコンテキストごとに管理し、WebDriver Actions の tick と入力の解放を処理する
+  - [ ] `click` と pointer action の要素指定・座標指定を解決し、移動・押下・解放に伴うイベントと既定動作を処理する
+  - [ ] `send_keys` と key action で修飾キー、Tab / Shift+Tab によるフォーカス移動、および文字入力を処理する
+  - [ ] wheel action と touch pointer action でスクロール、イベントの取消、および passive listener の挙動を検証する
 - [ ] `packages/*/test/fixtures/**/*.js` を ESLint 対象に含め、fixture として分離した page script も検査する
 - [ ] テストファイルを実装ファイルと責務に対応づけ、公開 API の入口を使うだけの内部処理テストを分離する（まず `packages/window/test/open.test.ts` の `WindowDocumentLoader` / iframe navigation を対応するテストファイルへ移す）
 - [ ] browser profile で `meta timeout=long` の WPT に long-test 用 timeout budget を適用する
