@@ -28,6 +28,7 @@ import {
   installWindowInterface,
   installWindowMembers,
 } from "./window-realm-interfaces.js";
+import { installWindowMessaging } from "./window-realm-messaging.js";
 
 export class WindowRealmBinding {
   readonly #binding: WindowRealmBindingContext;
@@ -61,6 +62,7 @@ export class WindowRealmBinding {
     installWindowMembers(this.#binding);
     installLocationMembers(this.#binding);
     installHistory(this.#binding);
+    installWindowMessaging(this.#binding);
     installTimers(this.#binding);
     installAnimationFrameProvider(this.#binding);
     installConsole(this.#binding);

@@ -260,6 +260,7 @@ export {
 } from "./dom/event-implementation.js";
 export {
   dispatchEvent,
+  dispatchTrustedEvent,
   MessageEvent,
   PromiseRejectionEvent,
 } from "./dom/events.js";

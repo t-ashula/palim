@@ -12,6 +12,27 @@ import {
 } from "../public-test-api.js";
 
 describe("EventTarget", () => {
+  it("clears propagation flags after dispatch without resetting cancellation", () => {
+    const target = new EventTarget();
+    const event = new Event("message", { cancelable: true });
+    let calls = 0;
+    target.addEventListener(
+      "message",
+      (received) => {
+        received.preventDefault();
+        received.stopImmediatePropagation();
+      },
+      { once: true },
+    );
+    target.addEventListener("message", () => {
+      calls += 1;
+    });
+    expect(target.dispatchEvent(event)).toBe(false);
+    expect(calls).toBe(0);
+    expect(target.dispatchEvent(event)).toBe(false);
+    expect(calls).toBe(1);
+  });
+
   it("constructs error events with diagnostic fields", () => {
     const error = { reason: "failure" };
     const event = new ErrorEvent("error", {

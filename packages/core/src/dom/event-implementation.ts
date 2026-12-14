@@ -52,6 +52,7 @@ export class AbortControllerImplementation {
 }
 
 export class EventImplementation {
+  isTrusted = false;
   initialized = true;
   dispatching = false;
   target: EventTargetImplementation | null = null;

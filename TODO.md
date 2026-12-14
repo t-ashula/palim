@@ -31,6 +31,7 @@
 - [ ] media loading・再生状態・track
 - [ ] canvas rendering context
 - [ ] iframe の post-connection / removing steps、`load` event ordering、atomic move 時の child document 維持
+- [ ] iframe の `onload` 内容属性からハンドラーを登録し、子文書の読み込み完了時に親の realm で実行する
 - [ ] iframe navigation で response MIME type を保持し、`data:` URL の body と fragment を分離して HTML / XML / text / image document を生成する
 - [ ] frame/object/embed の browsing context
 - [ ] external stylesheet の読み込み、`LinkStyle`、preferred / alternate stylesheet の選択、`disabled` state、および stylesheet 挿入順
@@ -107,6 +108,8 @@
 - [x] `Performance` interface、`performance.now()`、`performance.timeOrigin`
 - [ ] dialog / popover の top layer と event
 - [ ] `Window.postMessage()` / `MessageEvent` の structured serialization、target origin 検査、source、および posted-message task delivery
+  - [x] プリミティブ、通常のオブジェクト、配列を送信時に複製し、origin が一致する場合または `*` 指定時に受信側の realm で非同期に配送する
+  - [ ] `Date`、`Map`、`Set`、`ArrayBuffer` などの構造化複製、transfer list、受信側で復元できない場合の `messageerror` 配送
 - [ ] `structuredClone`
 
 ### Networking and resource loading

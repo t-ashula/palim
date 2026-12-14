@@ -81,7 +81,9 @@ export class Event {
   readonly CAPTURING_PHASE = 1;
   readonly AT_TARGET = 2;
   readonly BUBBLING_PHASE = 3;
-  readonly isTrusted = false;
+  get isTrusted(): boolean {
+    return eventImplementation(this).isTrusted;
+  }
   readonly timeStamp = Date.now();
 
   constructor(type: string, eventInit: EventInit = {}) {
@@ -258,6 +260,7 @@ export class Event {
       return;
     }
     implementation.initialized = true;
+    implementation.isTrusted = false;
     implementation.type = domString(type);
     implementation.bubbles = bubbles;
     implementation.cancelable = cancelable;
@@ -643,6 +646,22 @@ export function dispatchEvent(
   event: Event,
   eventHandler?: (event: Event) => void,
 ): boolean {
+  return dispatch(target, event, false, eventHandler);
+}
+
+export function dispatchTrustedEvent(
+  target: EventTarget,
+  event: Event,
+): boolean {
+  return dispatch(target, event, true);
+}
+
+function dispatch(
+  target: EventTarget,
+  event: Event,
+  trusted: boolean,
+  eventHandler?: (event: Event) => void,
+): boolean {
   if (!(event instanceof Event)) {
     throw new TypeError("The event is not an Event");
   }
@@ -653,6 +672,7 @@ export function dispatchEvent(
       "InvalidStateError",
     );
   }
+  implementation.isTrusted = trusted;
   const targetImplementation = eventTargetImplementation(target);
   const originalRelatedTarget = implementation.relatedTarget;
   const initialRelatedTarget = retarget(
@@ -772,6 +792,8 @@ export function dispatchEvent(
     implementation.currentTarget = null;
     implementation.eventPhase = Event.NONE;
     implementation.dispatching = false;
+    implementation.stopPropagation = false;
+    implementation.stopImmediatePropagation = false;
     implementation.path = [];
   }
   return !event.defaultPrevented;

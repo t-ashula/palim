@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import type { Window } from "../src/window.js";
 import {
   createWindow,
+  prepareWindowMessage,
   replaceWindowDocument,
   runWindowAnimationFrameCallbacks,
   scheduleWindowMicrotask,
@@ -22,6 +23,34 @@ import {
 } from "../src/window-named-properties.js";
 
 describe("Window", () => {
+  it("drops messages to a replaced document and distinguishes opaque origins", async () => {
+    const source = createWindow();
+    const target = createWindow();
+    const received: string[] = [];
+    prepareWindowMessage(source, target, "*")(() => received.push("stale"));
+    replaceWindowDocument(
+      target,
+      new DOMParser().parseFromString("<p>new", "text/html"),
+    );
+    prepareWindowMessage(source, target, "/")(() => received.push("other"));
+    prepareWindowMessage(
+      source,
+      source,
+      "/",
+    )((event) => received.push(event.origin));
+    await new Promise<void>((resolve) => {
+      prepareWindowMessage(
+        source,
+        target,
+        "*",
+      )((event) => {
+        expect(event.source).toBe(source);
+        resolve();
+      });
+    });
+    expect(received).toEqual(["null"]);
+  });
+
   it("provides the Window animation frame API", () => {
     const window = createWindow();
     const renderingRequests: string[] = [];

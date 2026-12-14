@@ -3,6 +3,7 @@ import type {
   Element,
   FrameRequestCallback,
   Location,
+  Origin,
   Window as WindowInstance,
   WindowErrorHandler,
   WindowErrorReport,
@@ -14,6 +15,7 @@ import {
   DOMException,
   EventTarget,
   eventTargetImplementation,
+  MessageEvent,
   originFromURL,
   parseHTML,
   selectionForDocument,
@@ -21,6 +23,7 @@ import {
 } from "@palim/core";
 import { documentLayout } from "@palim/layout";
 
+import { serializeBlobURLOrigin } from "./blob-url.js";
 import type { WindowConsoleCall, WindowConsoleHandler } from "./console.js";
 import { resolvedStyle } from "./resolved-style.js";
 import { TrustedTypePolicyFactory } from "./trusted-types.js";
@@ -458,6 +461,55 @@ export function reportWindowConsole(
 ): void {
   const environment = windowEnvironment(window);
   environment.consoleHandler?.(call);
+}
+
+function sameOrigin(left: Origin, right: Origin): boolean {
+  if (left.type === "opaque") {
+    return left.isSameOrigin(right);
+  }
+  return (
+    right.type === "tuple" &&
+    left.scheme === right.scheme &&
+    left.host === right.host &&
+    left.port === right.port
+  );
+}
+
+export function prepareWindowMessage(
+  source: Window,
+  target: Window,
+  targetOrigin: string,
+): (deliver: (event: MessageEvent) => void) => void {
+  const document = target.document;
+  const origin = documentImplementation(source.document).origin;
+  let expected: Origin | null = null;
+  if (targetOrigin === "/") {
+    expected = origin;
+  } else if (targetOrigin !== "*") {
+    const url = URL.parse(targetOrigin);
+    if (url === null) {
+      throw new DOMException("Invalid target origin", "SyntaxError");
+    }
+    expected = originFromURL(url);
+  }
+  return (deliver) => {
+    hostTimers().setTimeout(() => {
+      if (
+        document.defaultView !== target ||
+        target.document !== document ||
+        (expected !== null &&
+          !sameOrigin(expected, documentImplementation(document).origin))
+      ) {
+        return;
+      }
+      deliver(
+        new MessageEvent("message", {
+          origin: serializeBlobURLOrigin(origin),
+          source: source.window,
+        }),
+      );
+    }, 0);
+  };
 }
 
 export function scheduleWindowTimeout(

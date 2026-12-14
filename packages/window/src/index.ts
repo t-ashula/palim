@@ -194,6 +194,7 @@ export { WindowDocumentLoader } from "./document-loader.js";
 export {
   clearWindowTimeout,
   createWindow,
+  prepareWindowMessage,
   reportWindowConsole,
   reportWindowError,
   runWindowAnimationFrameCallbacks,
