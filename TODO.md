@@ -158,9 +158,10 @@
 ## Conformance infrastructure
 
 - [ ] WPT runner向けWebDriver対応を追加する
+  - [x] `PalimExecutor` で testdriver を使用する URL を実行対象に含め、操作が未対応の場合も実行結果を記録する
   - [ ] palim の testharnessreport で test context を設定し、wptrunner の callback から testdriver の操作要求を受け取る
   - [ ] WPT 用 Window extension から公開 host API を利用し、操作結果と未対応操作のエラーを要求ごとに page の Promise へ返す
-  - [ ] 操作の成功・失敗・連続実行と通常の testharness の最終結果を確認して `PalimExecutor` の testdriver 対応を有効にする
+  - [ ] 操作の成功・失敗・連続実行で要求ごとの Promise が完了し、通常の testharness と同様に最終結果が一度だけ報告されることを確認する
   - [ ] 子フレームからの操作要求と応答を元のブラウジングコンテキストへ配送し、破棄済みの文書への操作を拒否する
   - [ ] `get_computed_role` と `get_computed_label` に要素の計算済みのロールとアクセシブルな名前を返す
 - [ ] WPT testdriver の pointer / keyboard action を page の hit testing・focus・event dispatch へ渡して action promise を完了する
