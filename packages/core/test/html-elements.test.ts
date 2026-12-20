@@ -969,6 +969,38 @@ describe("HTML element members", () => {
     expect(object.codeBase).toBe("https://example.test/");
   });
 
+  it.each([
+    ["button", HTMLButtonElement],
+    ["fieldset", HTMLFieldSetElement],
+    ["input", HTMLInputElement],
+    ["object", HTMLObjectElement],
+    ["output", HTMLOutputElement],
+    ["select", HTMLSelectElement],
+    ["textarea", HTMLTextAreaElement],
+  ])("updates the form owner of <%s>", (tag, Interface) => {
+    const document = parse('<form id="first"></form><form id="second"></form>');
+    const body = select(document, "body");
+    const first = select(document, "#first");
+    const second = select(document, "#second");
+    const control = document.createElement(tag);
+    if (!(control instanceof Interface)) {
+      throw new Error(`Unexpected interface for <${tag}>`);
+    }
+    body.append(control);
+    expect(control.form).toBeNull();
+    first.moveBefore(control, null);
+    expect(control.form).toBe(first);
+    control.setAttribute("form", "second");
+    expect(control.form).toBe(second);
+    control.setAttribute("form", "first");
+    second.id = "first";
+    expect(control.form).toBe(first);
+    body.moveBefore(second, first);
+    expect(control.form).toBe(second);
+    control.removeAttribute("form");
+    expect(control.form).toBe(first);
+  });
+
   it("implements form controls and validation members", () => {
     const document = parse(`
       <form id="form" action="https://example.test/submit">

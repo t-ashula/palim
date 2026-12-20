@@ -25,7 +25,6 @@ import {
   installHTMLAnchorElementMembers,
   installHTMLAreaElementMembers,
   installHTMLBaseElementMembers,
-  installHTMLButtonElementMembers,
   installHTMLCollectionMembers,
   installHTMLElementMembers,
   installHTMLIFrameElementMembers,
@@ -75,7 +74,6 @@ export function installDOMRealmInterfaces(
   installHTMLAnchorElementMembers(binding);
   installHTMLAreaElementMembers(binding);
   installHTMLBaseElementMembers(binding);
-  installHTMLButtonElementMembers(binding);
   installHTMLReflectedIDLAttributeMembers(binding);
   installHTMLTextControlMembers(binding);
   installHTMLIFrameElementMembers(binding);

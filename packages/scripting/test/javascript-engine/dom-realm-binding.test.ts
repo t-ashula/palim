@@ -774,6 +774,22 @@ describe("DOMRealmBinding", () => {
     expect(document.body?.getAttribute("data-observer")).toBe("continued");
   });
 
+  it.each([
+    "button",
+    "fieldset",
+    "input",
+    "object",
+    "output",
+    "select",
+    "textarea",
+  ])("exposes the live form owner of <%s>", (tag) => {
+    const control = tag === "input" ? "<input>" : `<${tag}></${tag}>`;
+    const { engine, realm } = createTestRealm(
+      `<form id="first"></form><form id="second"></form>${control}`,
+    );
+    evaluate(engine, realm, fixture("form-owner.js"));
+  });
+
   it("updates a button form owner after an atomic move", () => {
     const { engine, realm } = createTestRealm(`
       <form id="form1"></form>

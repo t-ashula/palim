@@ -48,7 +48,8 @@
 - [ ] `HTMLSelectElement` / `HTMLOptionsCollection` の options、selectedOptions、indexed / named property surface
 - [ ] `FormData` の form / submitter による entry list 構築、successful controls、改行の正規化
 - [ ] form submission / reset / constraint validation
-- [ ] form-associated element の完全な owner 解決
+- [x] `input`、`fieldset`、`object`、`output`、`select`、`textarea` の `form` getter を page realm に公開し、core と同じ form owner または `null` を返す
+- [ ] form-associated element の form owner の決定と更新。パーサーが関連付けた祖先以外の form、未接続の tree での form 属性、挿入・移動・除去時の再判定を含む
 - [ ] input type ごとの value sanitization
 - [ ] selection API の type 別制約
 

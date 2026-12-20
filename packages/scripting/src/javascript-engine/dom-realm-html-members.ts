@@ -11,6 +11,7 @@ import {
   HTML_REFLECTED_IDL_ATTRIBUTE_BINDINGS,
   HTMLBaseElement,
   HTMLBodyElement,
+  HTMLButtonElement,
   HTMLEmbedElement,
   HTMLFieldSetElement,
   HTMLFormElement,
@@ -19,7 +20,9 @@ import {
   HTMLInputElement,
   HTMLLabelElement,
   HTMLObjectElement,
+  HTMLOutputElement,
   HTMLScriptElement,
+  HTMLSelectElement,
   HTMLSlotElement,
   HTMLStyleElement,
   HTMLTextAreaElement,
@@ -641,6 +644,23 @@ export function installDocumentNamedElementMembers(
 export function installFormElementMembers(
   binding: DOMRealmBindingContext,
 ): void {
+  for (const constructor of [
+    HTMLButtonElement,
+    HTMLFieldSetElement,
+    HTMLInputElement,
+    HTMLObjectElement,
+    HTMLOutputElement,
+    HTMLSelectElement,
+    HTMLTextAreaElement,
+  ] as const) {
+    const prototype = binding.htmlElementInterfacePrototype(constructor);
+    binding.attribute(prototype, "form", (thisValue) => {
+      const element = binding.htmlElement(thisValue);
+      return !(element instanceof constructor)
+        ? binding.typeError(`Invalid ${constructor.name} receiver for form`)
+        : binding.platformValue(element.form);
+    });
+  }
   for (const constructor of [HTMLFormElement, HTMLFieldSetElement] as const) {
     const prototype = binding.htmlElementInterfacePrototype(constructor);
     binding.attribute(prototype, "elements", (thisValue) => {
@@ -986,17 +1006,6 @@ function installHTMLHyperlinkElementMembers(
       },
     );
   }
-}
-
-export function installHTMLButtonElementMembers(
-  binding: DOMRealmBindingContext,
-): void {
-  binding.attribute(binding.htmlButtonElementPrototype, "form", (thisValue) => {
-    const button = binding.htmlButtonElement(thisValue);
-    return button === null
-      ? binding.typeError("Invalid HTMLButtonElement receiver for form")
-      : binding.platformValue(button.form);
-  });
 }
 
 export function installHTMLReflectedIDLAttributeMembers(

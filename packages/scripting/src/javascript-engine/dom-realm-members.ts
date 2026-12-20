@@ -29,7 +29,6 @@ export {
   installHTMLAnchorElementMembers,
   installHTMLAreaElementMembers,
   installHTMLBaseElementMembers,
-  installHTMLButtonElementMembers,
   installHTMLReflectedIDLAttributeMembers,
   installHTMLTextControlMembers,
   installHTMLIFrameElementMembers,
